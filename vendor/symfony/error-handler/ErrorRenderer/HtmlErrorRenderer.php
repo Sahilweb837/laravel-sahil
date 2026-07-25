@@ -251,10 +251,9 @@ class HtmlErrorRenderer implements ErrorRendererInterface
      */
     private function fileExcerpt(string $file, int $line, int $srcContext = 3): string
     {
-        if (is_file($file) && is_readable($file)) {
-            // highlight_file could throw warnings
+            // highlight_file could throw warnings or be disabled by host
             // see https://bugs.php.net/25725
-            $code = @highlight_file($file, true);
+            $code = function_exists('highlight_file') ? @highlight_file($file, true) : file_get_contents($file);
             if (\PHP_VERSION_ID >= 80300) {
                 // remove main pre/code tags
                 $code = preg_replace('#^<pre.*?>\s*<code.*?>(.*)</code>\s*</pre>#s', '\\1', $code);
