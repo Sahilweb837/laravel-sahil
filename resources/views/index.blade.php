@@ -6,6 +6,58 @@
     <link rel="canonical" href="https://www.netcoder.in/">
 @endsection
 
+@section('schema')
+<!-- FAQ's schema markup -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What Makes Netcoder Different?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Netcoder Technology focuses on practical learning, industry-oriented training, and real-world project experience. Our programs are designed to help students and professionals build job-ready skills that match current digital industry requirements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Netcoder Provide Placement Support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we provide career guidance, portfolio development support, interview preparation, and placement assistance to help learners explore better opportunities in the IT and digital industry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Programs Does Netcoder Offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We offer training in Data Science & AI, Data Analytics, Cyber Security, Full Stack Development, Digital Marketing, UI/UX Design, Graphic Design, Animation, Multimedia, and Content Creation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Netcoder Offer Business Services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, apart from training, we provide professional IT and digital solutions including website development, branding, UI/UX design, social media management, content creation, and digital marketing services for startups and businesses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who Can Join Netcoder’s Programs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our programs are suitable for students, graduates, working professionals, freelancers, entrepreneurs, and anyone looking to build technical, creative, or digital skills for career growth or business development."
+      }
+    }
+  ]
+}
+</script>
+@endsection
+
 @section('content')
 <!-- hero section -->
     <section class="hero-carousel">
@@ -24,41 +76,31 @@
         <div class="img-slider container">
             <div class="slide active">
                 <div class="info">
-                    <h2>Become Job-Ready with Web and Design Skills That
-                        Shape the Digital Future</h2>
-                    <p>Get hands-on training in web and graphic design,
-                        preparing you for creative roles in the
-                        industry.</p>
+                    <h2>Become Job-Ready with Web and Design Skills That Shape the Digital Future</h2>
+                    <p>Get hands-on training in web and graphic design, preparing you for creative roles in the industry.</p>
                     <div class="cta">
                         <a href="#" class="white-btn" onclick="openBox()">Book Demo Class</a>
-                        <a href="{{ url('/contact') }}" class="outline-btn">Contact
-                            us</a>
+                        <a href="{{ url('/contact') }}" class="outline-btn">Contact us</a>
                     </div>
                 </div>
             </div>
             <div class="slide">
                 <div class="info">
-                    <h2>Multimedia Mastery for the Digital Age &minus; Be
-                        Job-Ready in a Visual World</h2>
-                    <p>Prepare for creative careers with hands-on multimedia
-                        training in video and animation.</p>
+                    <h2>Multimedia Mastery for the Digital Age &minus; Be Job-Ready in a Visual World</h2>
+                    <p>Prepare for creative careers with hands-on multimedia training in video and animation.</p>
                     <div class="cta">
                         <a href="#" class="white-btn" onclick="openBox()">Book Demo Class</a>
-                        <a href="{{ url('/contact') }}" class="outline-btn">Contact
-                            us</a>
+                        <a href="{{ url('/contact') }}" class="outline-btn">Contact us</a>
                     </div>
                 </div>
             </div>
             <div class="slide">
                 <div class="info">
-                    <h2>Data Science & AI Skills &minus; Your Fast track to
-                        a Job in Tomorrow’s Tech Landscape</h2>
-                    <p>Master AI and data science essentials to secure a job
-                        in the future of technology.</p>
+                    <h2>Data Science & AI Skills &minus; Your Fast track to a Job in Tomorrow’s Tech Landscape</h2>
+                    <p>Master AI and data science essentials to secure a job in the future of technology.</p>
                     <div class="cta">
                         <a href="#" class="white-btn" onclick="openBox()">Book Demo Class</a>
-                        <a href="{{ url('/contact') }}" class="outline-btn">Contact
-                            us</a>
+                        <a href="{{ url('/contact') }}" class="outline-btn">Contact us</a>
                     </div>
                 </div>
             </div>
@@ -68,8 +110,7 @@
                     <p>Hands-on ethical hacking & cyber defense to secure your dream job.</p>
                     <div class="cta">
                         <a href="#" class="white-btn" onclick="openBox()">Book Demo Class</a>
-                        <a href="{{ url('/contact') }}" class="outline-btn">Contact
-                            us</a>
+                        <a href="{{ url('/contact') }}" class="outline-btn">Contact us</a>
                     </div>
                 </div>
             </div>
@@ -78,7 +119,6 @@
                 <div class="btn"></div>
                 <div class="btn"></div>
                 <div class="btn"></div>
-
             </div>
         </div>
     </section>
@@ -693,7 +733,7 @@
                         <small>#Web Development</small> <small>#Web Designing</small> <small>#AI</small>
                     </div>
                 </div>
-            @endif
+            <?php endif; ?>
         </div>
         <div class="button">
             <a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a>

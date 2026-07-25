@@ -7,10 +7,14 @@ use App\Http\Controllers\AdminBlogController;
 
 // Front Page
 Route::get('/', function () {
-    $blogs = \App\Models\Blog::where('status', 'published')
-        ->orderBy('date_posted', 'desc')
-        ->limit(3)
-        ->get();
+    try {
+        $blogs = \App\Models\Blog::where('status', 'published')
+            ->orderBy('date_posted', 'desc')
+            ->limit(3)
+            ->get();
+    } catch (\Throwable $e) {
+        $blogs = collect();
+    }
     return view('index', compact('blogs'));
 });
 

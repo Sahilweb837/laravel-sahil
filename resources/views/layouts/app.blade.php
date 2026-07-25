@@ -2,21 +2,188 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <!-- Mobile Specific Meta -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@yield('meta_description', 'Netcoder Technology is a leading EdTech and IT services company in Dharamshala.')">
-    <title>@yield('title', 'Netcoder Technology')</title>
+    <!-- Author Meta -->
+    <meta name="Netcoder Technology" content="Netcoder">
+    <!-- Meta Description -->
+    <meta name="description" content="@yield('meta_description', 'Netcoder Technology is a leading EdTech and IT services company in Dharamshala offering training in Data Science, AI, Cyber Security, Full Stack Development, Digital Marketing, UI/UX, Animation, and AutoCAD with practical learning and placement support.')">
+    <title>@yield('title', 'Best IT Training Institute in Dharamshala | Netcoder Technology')</title>
+
     <!-- canonical tag -->
     @yield('canonical')
+
     <!-- favicon -->
     <link rel="shortcut icon" href="{{ asset('images/net-coder-logo icon.png') }}">
+
+    <!-- Organization schema markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Netcoder Technology",
+      "url": "https://www.netcoder.in/",
+      "logo": "https://www.netcoder.in/images/logo.png",
+      "description": "Netcoder Technology is an EdTech and IT services company in Dharamshala, Himachal Pradesh, offering professional training in Data Science, AI, Cyber Security, Full Stack Development, Digital Marketing, UI/UX Design, Animation, AutoCAD, and other industry-focused programs.",
+      "foundingDate": "2016",
+      "founder": {
+        "@type": "Person",
+        "name": "Nitin Kapoor"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1st Floor, above Gramin Bank, near Govt. ITI, Dari",
+        "addressLocality": "Dharamshala",
+        "addressRegion": "Himachal Pradesh",
+        "postalCode": "176057",
+        "addressCountry": "IN"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-9816732055",
+        "contactType": "customer support",
+        "areaServed": "IN",
+        "availableLanguage": ["English", "Hindi"]
+      },
+      "sameAs": [
+        "https://www.facebook.com/",
+        "https://www.instagram.com/",
+        "https://www.linkedin.com/"
+      ]
+    }
+    </script>
+
+    <!-- Local Business schema markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Netcoder Technology",
+      "image": "https://www.netcoder.in/images/logo.png",
+      "url": "https://www.netcoder.in/",
+      "telephone": "+91-9816732055",
+      "description": "Netcoder Technology is an EdTech and IT services company in Dharamshala, Himachal Pradesh, offering professional training programs and digital solutions in Data Science, AI, Cyber Security, Full Stack Development, Digital Marketing, UI/UX Design, Animation, Multimedia, and Content Creation.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1st Floor, above Gramin Bank, near Govt. ITI, Dari",
+        "addressLocality": "Dharamshala",
+        "addressRegion": "Himachal Pradesh",
+        "postalCode": "176057",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "32.2190",
+        "longitude": "76.3234"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "sameAs": [
+        "https://www.facebook.com/",
+        "https://www.instagram.com/",
+        "https://www.linkedin.com/"
+      ],
+      "priceRange": "₹₹"
+    }
+    </script>
+
+    <!-- Page Specific Schema Markup -->
+    @yield('schema')
+
     <!-- css -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap-grid.min.css"
+        integrity="sha512-i1b/nzkVo97VN5WbEtaPebBG8REvjWeqNclJ6AItj7msdVcaveKrlIIByDpvjk5nwHjXkIqGZscVxOrTb9tsMA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <!-- font awesome kit -->
     <script src="https://kit.fontawesome.com/d77f9101f7.js" crossorigin="anonymous"></script>
+
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init({
+                publicKey: "arbtZPAg8iH0kJRCt",
+            });
+        })();
+    </script>
+
+    <!-- Open Graph Meta Tags -->
+    @section('og_tags')
+    <meta property="og:title" content="@yield('og_title', 'Netcoder Technology | IT Training & Digital Services in Dharamshala')" />
+    <meta property="og:description" content="@yield('og_description', 'Professional IT training and digital solutions in Dharamshala. Learn Data Science, AI, Cyber Security, Full Stack Development, Digital Marketing, UI/UX, Animation & more.')" />
+    <meta property="og:image" content="@yield('og_image', 'https://www.netcoder.in/images/logo.png')" />
+    <meta property="og:url" content="@yield('og_url', 'https://www.netcoder.in/')" />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@yield('twitter_title', 'Netcoder Technology | IT Training in Dharamshala')" />
+    <meta name="twitter:description" content="@yield('twitter_description', 'Career-focused IT and multimedia training programs with practical learning and placement support.')" />
+    <meta name="twitter:image" content="@yield('twitter_image', 'https://www.netcoder.in/images/logo.png')" />
+    @show
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WDK7VQMHJH"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-WDK7VQMHJH');
+    </script>
     
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-NH7LGTL');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1269010997308189');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=1269010997308189&ev=PageView&noscript=1" /></noscript> 
+    <!-- End Meta Pixel Code -->
+
     @yield('head')
 </head>
 <body>
+    <!-- Messenger Chat plugin Code -->
+    <div id="fb-root"></div>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.php?id=GTM-NH7LGTL" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <header class="main-header">
         <nav class="main-nav">
@@ -123,119 +290,96 @@
     </header>
 
     <!-- side menu -->
-    <div class="side-menu" id="mobileMenu" style="position: relative;">
-        <!-- Animated Background Bubbles -->
-        <ul class="circles sidebar-bubbles" style="pointer-events: none; z-index: 0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; margin: 0; padding: 0;">
-            <li style="background: rgba(255, 85, 50, 0.05); left: 10%; width: 40px; height: 40px; animation-delay: 0s; animation-duration: 15s;"></li>
-            <li style="background: rgba(255, 85, 50, 0.05); left: 30%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 10s;"></li>
-            <li style="background: rgba(255, 85, 50, 0.05); left: 55%; width: 50px; height: 50px; animation-delay: 4s; animation-duration: 18s;"></li>
-            <li style="background: rgba(255, 85, 50, 0.05); left: 75%; width: 30px; height: 30px; animation-delay: 1s; animation-duration: 12s;"></li>
-            <li style="background: rgba(255, 85, 50, 0.05); left: 90%; width: 15px; height: 15px; animation-delay: 6s; animation-duration: 8s;"></li>
-        </ul>
+    <div class="side-menu" id="mobileMenu">
 
-        <div class="sidebar-content" style="position: relative; z-index: 1; display: flex; flex-direction: column; min-height: calc(100vh - 60px); justify-content: space-between;">
-            <div>
-                <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid rgba(0,0,0,0.06); margin-bottom: 20px;">
-                    <a href="{{ url('/') }}">
-                        <img src="{{ asset('images/logo.png') }}" alt="Netcoder Logo" style="height: 38px;">
-                    </a>
-                    <div class="close-icon" id="closeMenu" style="position: static; font-size: 24px; cursor: pointer; color: #ff5532; padding: 0;">✕</div>
+        <div class="close-icon" id="closeMenu">✕</div>
+
+        <div class="side-links">
+
+            <a href="{{ url('/') }}">Home</a>
+            <a href="{{ url('/about') }}">About</a>
+
+            <div class="side-item course-campus">
+                <div class="menu-link">
+                    <i class="fa-solid fa-building-columns"></i>
+                    On-Campus Courses <span class="icon-arrow"></span>
                 </div>
-                <div class="side-links">
-                    <a href="{{ url('/') }}">Home</a>
-                    <a href="{{ url('/about') }}">About</a>
 
-                    <div class="side-item course-campus">
-                        <div class="menu-link">
-                            <i class="fa-solid fa-building-columns"></i>
-                            On-Campus Courses <span class="icon-arrow"></span>
-                        </div>
+                <!-- side dropdom my all courses are not visible  -->
+                <div class="side-dropdown">
 
-                        <div class="side-dropdown">
-                            <!-- COL 1 -->
-                            <div class="side-col">
-                                <h4>Design & Multimedia</h4>
-                                <a href="{{ url('/foundation-graphic') }}">Graphic Designing</a>
-                                <a href="{{ url('/web-designing') }}">Web Designing</a>
-                                <a href="{{ url('/ui-ux') }}">UI & UX Design</a>
-                                <a href="{{ url('/animation') }}">2D/3D Animation</a>
-                                <a href="{{ url('/motion-graphics') }}">Motion Graphics</a>
-                                <a href="{{ url('/graphic-and-web-designing') }}">Graphics & Web Designing</a>
-                                <a href="{{ url('/digital-content-creator') }}">Digital Content Creator</a>
-                                <a href="{{ url('/autocad') }}">Auto Cad</a>
-                            </div>
-
-                            <!-- COL 2 -->
-                            <div class="mega-col">
-                                <h4>CMS & Web Tech</h4>
-                                <a href="{{ url('/web-development') }}">Web Development</a>
-                                <a href="{{ url('/fullstack-web-development') }}">Full Stack Development</a>
-                                <a href="{{ url('/mern-stack') }}">MERN Stack</a>
-                                <a href="{{ url('/mean-stack') }}">MEAN Stack</a>
-                                <a href="{{ url('/php-training') }}">PHP Training</a>
-                                <a href="{{ url('/wordpress') }}">WordPress</a>
-                            </div>
-
-                            <!-- COL 3 -->
-                            <div class="mega-col">
-                                <h4>Professional Courses</h4>
-                                <a href="{{ url('/business-analytics') }}">Data Science & Business Analytics</a>
-                                <a href="{{ url('/data-science-machine-learning') }}">Data Science & Machine Learning</a>
-                                <a href="{{ url('/data-analytics') }}">Data Analytics</a>
-                                <a href="{{ url('/cyber-security') }}">Complete Cyber Security Course</a>
-                                <a href="{{ url('/ethical-hacking') }}">Ethical Hacking</a>
-                                <a href="{{ url('/software-engineering') }}">Software Engineering With Python</a>
-                            </div>
-
-                            <!-- COL 4 -->
-                            <div class="mega-col">
-                                <h4 class="bottomh4">Additional Courses</h4>
-                                <a href="{{ url('/system-design') }}">System Design & Operating Systems</a>
-                                <a href="{{ url('/data-structures') }}">Algorithm & Data Structures In Python</a>
-                                <a href="{{ url('/devops-course') }}">DevOps Course</a>
-
-                                <h4 class="mt">Digital Marketing</h4>
-                                <a href="{{ url('/digital-marketing') }}">Digital Marketing</a>
-                                <a href="{{ url('/social-media-marketing') }}">Social Media Marketing</a>
-                                <a href="{{ url('/seo-course') }}">SEO Course</a>
-                            </div>
-                        </div>
+                    <!-- COL 1 -->
+                    <div class="side-col">
+                        <h4>Design & Multimedia</h4>
+                        <a href="{{ url('/foundation-graphic') }}">Graphic Designing</a>
+                        <a href="{{ url('/web-designing') }}">Web Designing</a>
+                        <a href="{{ url('/ui-ux') }}">UI & UX Design</a>
+                        <a href="{{ url('/animation') }}">2D/3D Animation</a>
+                        <a href="{{ url('/motion-graphics') }}">Motion Graphics</a>
+                        <a href="{{ url('/graphic-and-web-designing') }}">Graphics & Web Designing</a>
+                        <a href="{{ url('/digital-content-creator') }}">Digital Content Creator</a>
+                        <a href="{{ url('/autocad') }}">Auto Cad</a>
                     </div>
 
-                    <!-- ONLINE -->
-                    <div class="side-item course-online">
-                        <div class="side-title">
-                            <i class="fa-solid fa-laptop"></i>
-                            Online Courses<span class="icon-arrow"></span>
-                        </div>
-                        <div class="side-dropdown">
-                            <a href="{{ url('/web-app-online') }}">Full Stack & Apps</a>
-                            <a href="{{ url('/digital-marketing-online') }}">Digital Marketing</a>
-                            <a href="{{ url('/data-science-online') }}">Data Science</a>
-                            <a href="{{ url('/data-analytics-online') }}">Data Analytics</a>
-                            <a href="{{ url('/ethical-hacking-online') }}">Ethical Hacking</a>
-                        </div>
+                    <!-- COL 2 -->
+                    <div class="mega-col">
+                        <h4>CMS & Web Tech</h4>
+                        <a href="{{ url('/web-development') }}">Web Development</a>
+                        <a href="{{ url('/fullstack-web-development') }}">Full Stack Development</a>
+                        <a href="{{ url('/mern-stack') }}">MERN Stack</a>
+                        <a href="{{ url('/mean-stack') }}">MEAN Stack</a>
+                        <a href="{{ url('/php-training') }}">PHP Training</a>
+                        <a href="{{ url('/wordpress') }}">WordPress</a>
                     </div>
-                    
-                    <a href="{{ url('/industrial-training') }}">Industrial Training</a>
-                    <a href="{{ url('/gallery') }}">Gallery</a>
-                    <a href="{{ url('/blog') }}">Blog</a>
-                    <a href="{{ url('/career') }}">Career</a>
-                    <a href="{{ url('/contact') }}">Contact</a>
+
+                    <!-- COL 3 -->
+                    <div class="mega-col">
+                        <h4>Professional Courses</h4>
+                        <a href="{{ url('/business-analytics') }}">Data Science & Business Analytics</a>
+                        <a href="{{ url('/data-science-machine-learning') }}">Data Science & Machine Learning</a>
+                        <a href="{{ url('/data-analytics') }}">Data Analytics</a>
+                        <a href="{{ url('/cyber-security') }}">Complete Cyber Security Course</a>
+                        <a href="{{ url('/ethical-hacking') }}">Ethical Hacking</a>
+                        <a href="{{ url('/software-engineering') }}">Software Engineering With Python</a>
+                    </div>
+
+                    <!-- COL 4 -->
+                    <div class="mega-col">
+                        <h4 class="bottomh4">Additional Courses</h4>
+                        <a href="{{ url('/system-design') }}">System Design & Operating Systems</a>
+                        <a href="{{ url('/data-structures') }}">Algorithm & Data Structures In Python</a>
+                        <a href="{{ url('/devops-course') }}">DevOps Course</a>
+
+
+                        <h4 class="mt">Digital Marketing</h4>
+                        <a href="{{ url('/digital-marketing') }}">Digital Marketing</a>
+                        <a href="{{ url('/social-media-marketing') }}">Social Media Marketing</a>
+                        <a href="{{ url('/seo-course') }}">SEO Course</a>
+                    </div>
+
                 </div>
             </div>
-            
-            <!-- Address and Info at the Bottom -->
-            <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.06); text-align: left;">
-                <h5 style="color: #ff5532; margin-bottom: 8px; font-size: 15px; font-weight: 700;">Office Address</h5>
-                <p style="font-size: 13px; color: #555; line-height: 1.6; margin: 0 0 10px 0;">
-                    1st Floor, above Gramin Bank, near Govt. ITI, Dari, Dharamshala, Himachal Pradesh (176057)
-                </p>
-                <div style="font-size: 13px; color: #777;">
-                    <div style="margin-bottom: 4px;"><i class="fa-solid fa-phone" style="color: #ff5532; margin-right: 6px;"></i> +91 85807-68196</div>
-                    <div><i class="fa-solid fa-envelope" style="color: #ff5532; margin-right: 6px;"></i> info@netcoder.in</div>
+            <!-- ONLINE -->
+            <div class="side-item course-online">
+                <div class="side-title"><i class="fa-solid fa-laptop"></i>
+                    Online Courses<span class="icon-arrow"></span></div>
+                <div class="side-dropdown">
+
+                    <a href="{{ url('/web-app-online') }}">Full Stack & Apps</a>
+                    <a href="{{ url('/digital-marketing-online') }}">Digital Marketing</a>
+                    <a href="{{ url('/data-science-online') }}">Data Science</a>
+                    <a href="{{ url('/data-analytics-online') }}">Data Analytics</a>
+                    <a href="{{ url('/ethical-hacking-online') }}">Ethical Hacking</a>
                 </div>
             </div>
+            <a href="{{ url('/industrial-training') }}">Industrial Training</a>
+
+            <a href="{{ url('/gallery') }}">Gallery</a>
+            <a href="{{ url('/blog') }}">Blog</a>
+            <a href="{{ url('/career') }}">Career</a>
+
+            <a href="{{ url('/contact') }}">Contact</a>
+
         </div>
     </div>
 
