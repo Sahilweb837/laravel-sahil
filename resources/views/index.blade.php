@@ -675,11 +675,11 @@
                 inspired.</small>
         </div>
         <div class="blog-col">
-            @if (!empty($blogs) && $blogs->isNotEmpty())
+            @if(!empty($blogs) && count($blogs) > 0)
                 @foreach ($blogs as $blog)
                 <div class="blog-card">
                     <a href="{{ url('/blog/' . ($blog->slug ?: $blog->id)) }}">
-                        @if (!empty($blog->main_image) && file_exists(public_path($blog->main_image)))
+                        @if(!empty($blog->main_image) && file_exists(public_path($blog->main_image)))
                             <img src="{{ asset($blog->main_image) }}" alt="{{ $blog->title }}">
                         @else
                             <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
@@ -692,9 +692,9 @@
                         <h5>{{ $blog->title }}</h5>
                     </a>
                     <div>
-                        @if (!empty($blog->tags))
+                        @if(!empty($blog->tags))
                             @foreach (explode(',', $blog->tags) as $tag)
-                                @if (trim($tag))
+                                @if(trim($tag))
                                     <small>#{{ trim($tag) }}</small>
                                 @endif
                             @endforeach
@@ -733,7 +733,7 @@
                         <small>#Web Development</small> <small>#Web Designing</small> <small>#AI</small>
                     </div>
                 </div>
-            <?php endif; ?>
+            @endif
         </div>
         <div class="button">
             <a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a>
