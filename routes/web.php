@@ -98,5 +98,13 @@ Route::get('/clear-cache', function () {
     @array_map('unlink', glob(base_path('bootstrap/cache/*.php')));
     @array_map('unlink', glob(storage_path('framework/views/*.php')));
 
-    return 'All application, view, and config caches cleared successfully!';
+    $dbStatus = 'OK';
+    try {
+        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+        \Illuminate\Support\Facades\DB::connection()->getPdo();
+    } catch (\Throwable $e) {
+        $dbStatus = 'DB Error: ' . $e->getMessage();
+    }
+
+    return 'All application, view, and config caches cleared successfully! DB Status: ' . $dbStatus;
 });
