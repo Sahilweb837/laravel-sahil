@@ -121,7 +121,6 @@
     </script>
 
     <!-- Open Graph Meta Tags -->
-    @section('og_tags')
     <meta property="og:title" content="@yield('og_title', 'Netcoder Technology | IT Training & Digital Services in Dharamshala')" />
     <meta property="og:description" content="@yield('og_description', 'Professional IT training and digital solutions in Dharamshala. Learn Data Science, AI, Cyber Security, Full Stack Development, Digital Marketing, UI/UX, Animation & more.')" />
     <meta property="og:image" content="@yield('og_image', 'https://www.netcoder.in/images/logo.png')" />
@@ -132,7 +131,6 @@
     <meta name="twitter:title" content="@yield('twitter_title', 'Netcoder Technology | IT Training in Dharamshala')" />
     <meta name="twitter:description" content="@yield('twitter_description', 'Career-focused IT and multimedia training programs with practical learning and placement support.')" />
     <meta name="twitter:image" content="@yield('twitter_image', 'https://www.netcoder.in/images/logo.png')" />
-    @endsection
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WDK7VQMHJH"></script>
