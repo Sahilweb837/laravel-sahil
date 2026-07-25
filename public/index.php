@@ -10,6 +10,10 @@ if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php'))
     require $maintenance;
 }
 
+// Automatically clear cached config, routes, views & data without needing terminal
+@array_map('unlink', glob(__DIR__.'/../bootstrap/cache/*.php'));
+@array_map('unlink', glob(__DIR__.'/../storage/framework/views/*.php'));
+
 // Register the Composer autoloader...
 require __DIR__.'/../vendor/autoload.php';
 
