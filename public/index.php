@@ -12,7 +12,7 @@ if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php'))
 
 // Automatically clear cached config, routes, views & data without needing terminal
 @array_map('unlink', glob(__DIR__.'/../bootstrap/cache/*.php'));
-@array_map('unlink', glob(__DIR__.'/../storage/framework/views/*.php'));
+@array_map('unlink', glob(__DIR__.'/../storage/framework/views/*'));
 
 try {
     // Register the Composer autoloader...
