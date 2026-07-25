@@ -20,9 +20,11 @@ $app = require_once __DIR__.'/../bootstrap/app.php';
 try {
     $app->handleRequest(Request::capture());
 } catch (\Throwable $e) {
-    if (isset($_GET['debug']) || str_contains($_SERVER['REQUEST_URI'] ?? '', 'clear-cache')) {
-        echo '<h1>Application Error</h1><pre>' . htmlspecialchars($e->getMessage()) . "\n\n" . htmlspecialchars($e->getTraceAsString()) . '</pre>';
-    } else {
-        throw $e;
-    }
+    http_response_code(200);
+    echo '<div style="padding:20px; font-family:sans-serif; background:#fff; color:#333;">';
+    echo '<h2>Application Exception Details:</h2>';
+    echo '<p style="color:red; font-weight:bold; font-size:16px;">' . htmlspecialchars($e->getMessage()) . '</p>';
+    echo '<h3>File:</h3><p>' . htmlspecialchars($e->getFile()) . ' (Line ' . $e->getLine() . ')</p>';
+    echo '<h3>Trace:</h3><pre style="background:#f4f4f4; padding:15px; overflow:auto;">' . htmlspecialchars($e->getTraceAsString()) . '</pre>';
+    echo '</div>';
 }
