@@ -101,9 +101,42 @@ Route::get('/clear-cache', function () {
     $dbStatus = 'Connected Successfully!';
     try {
         \Illuminate\Support\Facades\DB::connection()->getPdo();
+
+        // Create blogs table if missing
+        if (!\Illuminate\Support\Facades\Schema::hasTable('blogs')) {
+            \Illuminate\Support\Facades\Schema::create('blogs', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->string('title');
+                $table->string('slug')->default('');
+                $table->text('excerpt')->nullable();
+                $table->text('main_content')->nullable();
+                $table->string('main_image')->nullable();
+                $table->string('author')->default('Admin');
+                $table->string('tags')->nullable();
+                $table->string('category')->default('Uncategorized');
+                $table->string('status', 50)->default('published');
+                $table->date('date_posted')->nullable();
+                $table->timestamps();
+            });
+            $dbStatus .= ' (Created blogs table)';
+        }
+
+        // Create blog_sections table if missing
+        if (!\Illuminate\Support\Facades\Schema::hasTable('blog_sections')) {
+            \Illuminate\Support\Facades\Schema::create('blog_sections', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->foreignId('blog_id')->constrained('blogs')->onDelete('cascade');
+                $table->string('section_title')->nullable();
+                $table->text('section_content')->nullable();
+                $table->string('section_image')->nullable();
+                $table->timestamps();
+            });
+            $dbStatus .= ' (Created blog_sections table)';
+        }
+
     } catch (\Throwable $e) {
         $dbStatus = 'DB Error: ' . $e->getMessage();
     }
 
-    return 'All application, view, and config caches cleared successfully! DB Connection: ' . $dbStatus;
+    return 'All application, view, and config caches cleared successfully! DB Status: ' . $dbStatus;
 });
