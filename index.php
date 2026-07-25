@@ -7,9 +7,14 @@
 error_reporting(E_ALL);
 ini_set('display_errors', '1');
 
-// Automatically clear all caches without requiring terminal commands
-@array_map('unlink', glob(__DIR__.'/bootstrap/cache/*.php'));
-@array_map('unlink', glob(__DIR__.'/storage/framework/views/*'));
-@array_map('unlink', glob(__DIR__.'/storage/framework/cache/data/*'));
+// Force-clear compiled Blade view cache files from disk
+$files = glob(__DIR__.'/storage/framework/views/*');
+if (is_array($files)) {
+    foreach ($files as $f) {
+        if (is_file($f) && basename($f) !== '.gitignore') {
+            @unlink($f);
+        }
+    }
+}
 
 require __DIR__.'/public/index.php';
