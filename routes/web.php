@@ -94,5 +94,8 @@ Route::get('/clear-cache', function () {
     \Illuminate\Support\Facades\Artisan::call('cache:clear');
     \Illuminate\Support\Facades\Artisan::call('view:clear');
     \Illuminate\Support\Facades\Artisan::call('route:clear');
+
+    @array_map('unlink', glob(base_path('bootstrap/cache/*.php')));
+
     return 'Caches cleared successfully!';
 });
