@@ -1,0 +1,892 @@
+@extends('layouts.app')
+
+@section('title', 'Online Ethical Hacking Course in India | Netcoder Technology')
+@section('meta_description', 'Join Netcoder Technology’s Online Ethical Hacking Course and learn cyber security, penetration testing, Linux, network security, vulnerability assessment, and ethical hacking through live practical training.')
+@section('canonical')
+    <link rel="canonical" href="https://www.netcoder.in/Ethical-hacking-online.php">
+@endsection
+
+@section('content')
+<!-- HERO -->
+    <section class="hero-section-custom">
+        <div class="container">
+            <div class="row">
+                <!-- IMAGE -->
+                <div class="col hero-image-box-wrapper">
+                    <div class="hero-image-box">
+
+                        <div class="image-holder">
+                            <img src="{{ asset('images/') }}/Cyber attack-pana.png" class="main-hero-img" alt="">
+                        </div>
+
+                        <!-- FLOATING TAGS -->
+                        <div class="floating-tag tag1">Kali Linux </div>
+                        <div class="floating-tag tag2">Pen Testing </div>
+                        <div class="floating-tag tag3">Networking </div>
+                        <div class="floating-tag tag4">Google Ads </div>
+                        <div class="floating-tag tag5">Exploits </div>
+
+                    </div>
+                </div>
+
+                <!-- TEXT -->
+                <div class="col">
+                    <div class="hero-content-box">
+                        <h5>Online Ethical Hacking </h5>
+                        <h2>Mentorship Program</h2>
+                        <p>Build practical cyber security and ethical hacking skills with Netcoder Technology’s Online Ethical Hacking course. Learn penetration testing, Linux, network security, cyber defense techniques, and vulnerability assessment through live online classes, practical labs, and industry-focused training from anywhere in India.</p>
+
+                        <ul>
+                            <li>
+                                <img src="{{ asset('images/') }}/Group 643.svg">
+                                20-Week Structured Program
+                            </li>
+                            <li>
+                                <img src="{{ asset('images/') }}/Group 643.svg">
+                                Hands-on Cyber Security Labs
+                            </li>
+                            <li>
+                                <img src="{{ asset('images/') }}/Group 643.svg">
+                                Real-Time Hacking Simulations
+                            </li>
+                            <li>
+                                <img src="{{ asset('images/') }}/Group 643.svg">
+                                Placement & Certification Support
+                            </li>
+                        </ul>
+
+                       <div class="btn-group">
+                             <a href="{{ url('/contact') }}"><button class="color-btn">Get Started</button></a>
+                            <button class="color-btn outline" onclick="callAdvisor()">
+                                Talk to Advisor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- who should join -->
+    <!-- <div class="container about about-2 section-height">
+        <div><img src="{{ asset('images/') }}/mission.png" alt></div>
+        <div>
+            <h3>Who Should Join Our </h3>
+            <h2><span>Ethical Hacking Course?</span></h2>
+
+          <p>This course is ideal for students, IT professionals, and tech enthusiasts who want to build a career in
+                cyber security.</p>
+
+            <p>If you are curious about how hackers think, want to secure systems, or aim to work in ethical hacking,
+                penetration testing, or security analysis, this program is for you.</p>
+        </div>
+    </div> -->
+    <section class="internship-section container">
+        <div class="wrapper">
+
+            <!-- Heading -->
+            <div class="section-heading">
+                <h2>
+                    Ethical Hacking:
+                    <span>Highlights</span>
+                </h2>
+                <p>
+                    Discover the key features that make this Ethical Hacking course practical,
+                    interactive, and career-focused.
+                </p>
+            </div>
+
+            <!-- Cards -->
+            <div class="card-grid">
+
+                <!-- Card 1 -->
+                <div class="intern-card">
+                    <div class="card-top">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3>hands-on hacking labs</h3>
+
+                    </div>
+
+                    <p class="card-desc">Practice real hacking techniques in a safe environment.</p>
+                    <ul class="custom-list">
+                        <li>Live attack simulations</li>
+                        <li>Capture The Flag (CTF) challenges</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="intern-card">
+                    <div class="card-top">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3>industry tools & techniques</h3>
+
+
+                    </div>
+
+                    <p class="card-desc">Work with tools used by security professionals.</p>
+                    <ul class="custom-list">
+
+                        <li>Kali Linux, Metasploit</li>
+                        <li>Wireshark, Burp Suite</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="intern-card">
+                    <div class="card-top">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3>real-world scenarios</h3>
+
+
+                    </div>
+
+                    <p class="card-desc">Understand real cyber attack cases.</p>
+                    <ul class="custom-list">
+
+                        <li>Vulnerability assessment</li>
+                        <li>Security auditing</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <div class="container break left">
+        <img src="{{ asset('images/') }}/which-course.png" alt="Need guidance">
+        <div>
+            <h2>Want To Become An Ethical Hacker?</h2>
+            <p>Build practical cybersecurity and ethical hacking skills with Netcoder Technology’s Online Ethical Hacking Mentorship Program. Learn network security, penetration testing, Kali Linux, vulnerability assessment, and modern cyber defense techniques through live mentorship, practical assignments, and real-world security learning designed for aspiring cybersecurity professionals.</p>
+            <a href="{{ url('/contact') }}" class="white-btn">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- Not Sure -->
+    <!-- <div class="container break mt-3">
+        <img src="{{ asset('images/') }}/query.png" alt="Have any query">
+        <div>
+            <h2>How Our Full Stack Course Works?</h2>
+            <p>Learn step-by-step from basics to advanced development with hands-on projects, live sessions, and
+                mentorship support. Get guidance from industry experts and build real applications.</p>
+            <a href="{{ url('/contact') }}" class="white-btn">Contact Us</a>
+        </div>
+    </div> -->
+
+
+
+    <!-- roadmap  -->
+    <section class="timeline container">
+        <h1 class="mb-5"><span>Training Roadmap</span></h1>
+        <div class="timeline-line">
+            <div class="timeline-progress"></div>
+        </div>
+
+        <!-- ITEM 1-->
+        <div class="timeline-item">
+            <div class="circle">1</div>
+            <div class="timeline-card">
+                <h3>Networking <span>Fundamentals</span></h3>
+                <p>Learn how networks work, protocols, IP addressing, and security basics.</p>
+            </div>
+        </div>
+
+        <!-- ITEM 2-->
+        <div class="timeline-item">
+            <div class="circle">2</div>
+            <div class="timeline-card">
+                <h3>System <span>Security</span></h3>
+                <p>Understand operating systems, vulnerabilities, and system hardening.</p>
+            </div>
+        </div>
+
+
+        <!-- ITEM 3-->
+        <div class="timeline-item">
+            <div class="circle">3</div>
+            <div class="timeline-card">
+                <h3>Ethical <span>Hacking</span></h3>
+                <p>Learn penetration testing, scanning, and exploitation techniques.</p>
+            </div>
+        </div>
+
+        <!-- ITEM 4-->
+        <div class="timeline-item">
+            <div class="circle">4</div>
+            <div class="timeline-card">
+                <h3>Web App <span>Security</span></h3>
+                <p>Identify vulnerabilities like XSS, SQL Injection, CSRF.</p>
+            </div>
+        </div>
+
+        <!-- ITEM 5-->
+        <div class="timeline-item">
+            <div class="circle">5</div>
+            <div class="timeline-card">
+                <h3>Advanced <span>Security</span></h3>
+                <p>Work on real-world cyber attacks and defense strategies.</p>
+            </div>
+        </div>
+
+
+        <!-- ITEM 6-->
+        <div class="timeline-item">
+            <div class="circle">6</div>
+            <div class="timeline-card">
+                <h3>Career <span>Preparation</span></h3>
+                <p>Prepare for interviews, certifications, and job roles.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="container courseCurriculum">
+
+            <div>
+                <h2 class="dm-heading">
+                    Ethical Hacking <span>Course Curriculum</span>
+                </h2>
+
+                <p class="dm-desc">
+                    A complete overview of our Ethical Hacking program, covering cybersecurity fundamentals, network
+                    security,
+                    penetration testing, vulnerability assessment, tools, and real-world security projects.
+                </p>
+            </div>
+
+            <!-- <button class="color-btn mt-3 mt-md-0">
+                Download Curriculum
+            </button> -->
+
+        </div>
+
+        <!-- Info Box -->
+        <div class="dm-box">
+
+            <div class="row align-items-center text-center text-md-start">
+
+                <div class="col-md-2 mb-3 mb-md-0">
+                    <ul class="dm-list">
+                        <li>Duration</li>
+                        <li>20 Weeks</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2 mb-3 mb-md-0">
+                    <ul class="dm-list">
+                        <li>Mode</li>
+                        <li>Online</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2 mb-3 mb-md-0">
+                    <ul class="dm-list">
+                        <li>Live Sessions</li>
+                        <li>120+ hrs</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-2 mb-3 mb-md-0">
+                    <ul class="dm-list">
+                        <li>Projects</li>
+                        <li>21+</li>
+                    </ul>
+                </div>
+
+                <!-- Divider -->
+                <div class="col-md-1 d-none d-md-flex justify-content-center">
+                    <div class="dm-line"></div>
+                </div>
+
+                <!-- Highlight -->
+                <div class="col-md-3 text-center text-md-start">
+                    <span class="dm-highlight">• Placement Support</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Milestone 1 -->
+    <div class="container milestone-container">
+
+
+        <div class="milestone-header">
+            <h2>Milestone 1 - Duration: <span class="duration-text">2 weeks</span></h2>
+            <div class="feature-bar">
+                <span>Networking & Cyber Security Basics</span>
+                <span class="text-muted">• 6 Live Sessions</span>
+                <span class="text-muted">• 2 Projects</span>
+                <span class="text-muted">• 2 Case Studies</span>
+            </div>
+            <p class="summary-text">
+                This milestone builds a strong foundation in cyber security and networking by introducing core concepts
+                such as network architecture, protocols, system security, and ethical hacking fundamentals. You will
+                understand how systems communicate, how vulnerabilities arise, and how attackers think, setting the base
+                for advanced penetration testing and security practices.
+            </p>
+            <button class="toggle-btn" type="button" aria-expanded="false">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="collapse" id="weekContent1">
+            <div class="milestonecards row">
+
+                <!-- WEEK 1 -->
+                <div class="card-1">
+                    <div class="week-card">
+                        <div class="week-label">Week <span>1</span></div>
+                        <h3 class="card-title">Networking Fundamentals &
+                            <span class="highlight-orange">Security Basics</span>
+                        </h3>
+
+                        <ul class="course-list">
+                            <li>Introduction to Cyber Security & Ethical Hacking</li>
+                            <li>Types of Hackers (White Hat, Black Hat, Grey Hat)</li>
+                            <li>Networking Basics (LAN, WAN, TCP/IP, OSI Model)</li>
+                            <li>IP Addressing, DNS, DHCP & Ports</li>
+                            <li>Common Network Attacks (MITM, DoS, Phishing)</li>
+                        </ul>
+                    </div>
+                </div>
+
+
+
+
+                <!-- WEEK 2 -->
+                <div class="card-1">
+                    <div class="week-card">
+                        <div class="week-label">Week <span>2</span></div>
+                        <h3 class="card-title">Linux &
+                            <span class="highlight-orange">Hacking Environment</span>
+                        </h3>
+                        <ul class="course-list">
+                            <li>Introduction to Linux for Hackers</li>
+                            <li>Kali Linux Installation & Setup</li>
+                            <li>Linux Commands & File System Navigation</li>
+                            <li>Setting up Virtual Lab (VirtualBox / VMware)</li>
+                            <li>Introduction to Ethical Hacking Tools</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+
+
+    <!-- Milestone 2 -->
+    <div class="container milestone-container">
+        <div class="milestone-header">
+            <h2>Milestone 2 - Duration: <span class="duration-text">5 weeks</span></h2>
+            <div class="feature-bar mt-3">
+                <span>Ethical Hacking & Penetration Testing</span>
+                <span class="text-muted">• 6 Live Sessions</span>
+                <span class="text-muted">• 2 Projects</span>
+            </div>
+            <p class="summary-text">
+                This milestone introduces core ethical hacking techniques and penetration testing methodologies. You
+                will learn how attackers gather information, scan systems, and identify vulnerabilities using
+                industry-standard tools and techniques.
+            </p>
+            <button class="toggle-btn" type="button" aria-expanded="false">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="collapse" id="weekContent2">
+            <div class="milestonecards row">
+                <!-- WEEK 1 -->
+                <div class="card-1">
+                    <div class="week-card">
+                        <div class="week-label">Week <span>1</span></div>
+                        <h3 class="card-title">Reconnaissance & <span class="highlight-orange">Footprinting</span></h3>
+                        <ul class="course-list">
+                            <li>Passive & active reconnaissance techniques</li>
+                            <li>Information gathering using OSINT tools</li>
+                            <li>Domain, DNS & IP intelligence analysis</li>
+                            <li>Understanding attack surface mapping</li>
+                            <li>Target profiling techniques</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- WEEK 2 -->
+
+                <div class="card-1">
+                    <div class="week-card">
+                        <div class="week-label">Week <span>2</span></div>
+                        <h3 class="card-title">Scanning & <span class="highlight-orange">Vulnerability Analysis</span>
+                        </h3>
+                        <ul class="course-list">
+                            <li>Network scanning using Nmap</li>
+                            <li>Identifying open ports & services</li>
+                            <li>Vulnerability scanning tools</li>
+                            <li>Analyzing system weaknesses</li>
+                            <li>Introduction to exploitation</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Milestone 3 -->
+    <div class="container milestone-container">
+        <div class="milestone-header">
+            <h2>Milestone 3 - Duration: <span class="duration-text">4 weeks</span></h2>
+            <div class="feature-bar mt-3">
+                <span>Web Application Security</span>
+                <span class="text-muted">• 12 Live Sessions</span>
+            </div>
+            <p class="summary-text">
+                This milestone focuses on web application security and common vulnerabilities. You will learn how
+                attackers exploit websites and how to secure applications using best security practices.
+            </p>
+            <button class="toggle-btn" type="button" aria-expanded="false">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="collapse" id="weekContent3">
+            <div class="milestonecards row">
+
+                <!-- WEEK 1 -->
+                <div class="card-1">
+                    <div class="week-card">
+                        <div class="week-label">Week <span>2</span></div>
+                        <h3 class="card-title">XSS, CSRF & <span class="highlight-orange">Web Attacks</span></h3>
+                        <ul class="course-list">
+                            <li>Cross-Site Scripting (XSS)</li>
+                            <li>Cross-Site Request Forgery (CSRF)</li>
+                            <li>Session hijacking basics</li>
+                            <li>Client-side vulnerabilities</li>
+                            <li>Secure coding practices</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- WEEK 2 -->
+                <div class="card-1">
+                    <div class="week-card">
+                        <div class="week-label">Week <span>1</span></div>
+                        <h3 class="card-title">OWASP Top 10 & <span class="highlight-orange">SQL Injection</span></h3>
+                        <ul class="course-list">
+                            <li>Understanding OWASP Top 10</li>
+                            <li>SQL Injection attacks</li>
+                            <li>Database exploitation basics</li>
+                            <li>Input validation techniques</li>
+                            <li>Preventing SQL vulnerabilities</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Milestone 4 -->
+    <div class="container milestone-container">
+        <div class="milestone-header">
+            <h2>Milestone 4 - Duration: <span class="duration-text">4 weeks</span></h2>
+            <div class="feature-bar mt-3">
+                <span>Advanced Hacking Techniques</span>
+                <span class="text-muted">• 12 Live Sessions</span>
+            </div>
+            <p class="summary-text">
+                This milestone dives into advanced ethical hacking techniques including exploitation, wireless attacks,
+                and social engineering strategies used in real-world cyber attacks.
+            </p>
+            <button class="toggle-btn" type="button" aria-expanded="false">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="collapse" id="weekContent4">
+            <div class="milestonecards row">
+
+                <!-- WEEK 1 -->
+                <div class="card-1">
+                    <div class="week-card">
+                        <div class="week-label">Week <span>1</span></div>
+                        <h3 class="card-title">Exploitation & <span class="highlight-orange">Metasploit Framework</span>
+                        </h3>
+                        <ul class="course-list">
+                            <li>Introduction to exploitation</li>
+                            <li>Working with Metasploit</li>
+                            <li>Payloads & reverse shells</li>
+                            <li>Privilege escalation basics</li>
+                            <li>Post-exploitation techniques</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- WEEK 2 -->
+
+                <div class="card-1">
+                    <div class="week-card">
+                        <div class="week-label">Week <span>2</span></div>
+                        <h3 class="card-title">Wireless Hacking & <span class="highlight-orange">Social
+                                Engineering</span></h3>
+                        <ul class="course-list">
+                            <li>Wi-Fi security vulnerabilities</li>
+                            <li>Password cracking techniques</li>
+                            <li>Wireless attack tools</li>
+                            <li>Social engineering attacks</li>
+                            <li>Human psychology in hacking</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Milestone 5 -->
+    <div class="container milestone-container">
+        <div class="milestone-header">
+            <h2>Milestone 5 - Duration: <span class="duration-text">2 weeks</span></h2>
+            <div class="feature-bar mt-3">
+                <span>Security Analyst & Career Readiness</span>
+                <span class="text-muted">• 6 Live Sessions</span>
+            </div>
+            <p class="summary-text">
+                This final milestone prepares you for real-world cyber security roles. You will learn threat analysis,
+                incident response, and build your career profile for ethical hacking jobs.
+            </p>
+            <button class="toggle-btn" type="button" aria-expanded="false">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>>
+
+
+        <div class="collapse" id="weekContent5">
+            <div class="milestonecards row">
+
+                <div class="card-1">
+                    <div class="week-card">
+                        <div class="week-label">Week <span>1</span></div>
+                        <h3 class="card-title">Security Monitoring & <span class="highlight-orange">Incident
+                                Response</span></h3>
+                        <ul class="course-list">
+                            <li>Threat detection basics</li>
+                            <li>Incident response lifecycle</li>
+                            <li>Log analysis & monitoring</li>
+                            <li>SIEM introduction</li>
+                            <li>Security reporting</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- WEEK 2 -->
+                <div class="card-1">
+                    <div class="week-card">
+                        <div class="week-label">Week <span>2</span></div>
+                        <h3 class="card-title">Career Preparation & <span class="highlight-orange">Certifications</span>
+                        </h3>
+                        <ul class="course-list">
+                            <li>Resume building</li>
+                            <li>Portfolio creation</li>
+                            <li>Mock interviews</li>
+                            <li>CEH & Security+ guidance</li>
+                            <li>Cyber security career roadmap</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Fees Structure -->
+    <section class="growth-track">
+        <div class="container-custom">
+
+            <h2 class="section-title">
+                Choose Your <span>Learning Track</span>
+            </h2>
+
+            <div class="track-wrapper">
+
+                <!-- Growth Track -->
+                <div class="track-card">
+                    <h4 class="track-title">Growth Track</h4>
+
+                    <p class="track-desc">Perfect for beginners, freelancers & business owners to grow digitally</p>
+
+
+                    <p class="old-price">₹4,999 Per Month</p>
+
+                    <h3 class="new-price">
+                        ₹2,999 Per Month
+                        <span class="tax">Inclusive of all taxes</span>
+                    </h3>
+
+                    <ul class="track-list">
+                        <li>20 Weeks Ethical Hacking Mentorship Program</li>
+                        <li>20+ Real-World Security Projects & Certification</li>
+                        <li>Hands-on Practice with Kali Linux & Tools</li>
+                        <li>Community Access & Expert Mentorship</li>
+                        <li>Bug Bounty & Freelancing Guidance</li>
+                    </ul>
+
+                    <div class="btn-wrap">
+                        <!-- <button class="color-btn">Read More</button> -->
+                    </div>
+                </div>
+
+                <!-- Career Track -->
+                <div class="track-card">
+                    <h4 class="track-title">Career Track</h4>
+
+                    <p class="track-desc">Job-focused program with placement support & advanced training</p>
+
+
+                    <p class="old-price">₹6,999 Per Month</p>
+
+                    <h3 class="new-price">
+                        ₹3,999 Per Month
+                        <span class="tax">Inclusive of all taxes</span>
+                    </h3>
+
+                    <ul class="track-list">
+                        <li>20 Weeks Advanced Ethical Hacking Program</li>
+                        <li>30+ Industry-Level Projects & Certification</li>
+                        <li>100% Placement Assistance Program</li>
+                        <li>Advanced Penetration Testing Training</li>
+                        <li>Resume, LinkedIn & Interview Preparation</li>
+                    </ul>
+
+                    <div class="btn-wrap">
+                        <!-- <button class="color-btn">Read More</button> -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- Table -->
+    <div class="container my-5">
+        <h2 class="text-center fw-bold mb-4">Choose Your <span>Learning Track</span></h2>
+        <div class="online-page-table">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Program Features</th>
+                            <th>Growth Track</th>
+                            <th>Career Track</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Primary Goal</td>
+                            <td>Upskill for Career, Freelancing, Business & Marketing Growth</td>
+                            <td>Land a Full-Time Digital Marketing Job</td>
+                        </tr>
+                        <tr>
+                            <td>Ideal For</td>
+                            <td>Students, Business Owners, Freelancers & Professionals</td>
+                            <td>Students, Job Seekers & Career Switchers</td>
+                        </tr>
+                        <tr>
+                            <td>Placement Support</td>
+                            <td>Guidance & Mentorship Support</td>
+                            <td>Dedicated Placement Team</td>
+                        </tr>
+                        <tr>
+                            <td>Job Guarantee</td>
+                            <td>Not Included</td>
+                            <td>Included</td>
+                        </tr>
+                        <tr>
+                            <td>Program Duration</td>
+                            <td><strong>20 Weeks</strong></td>
+                            <td><strong>20 Weeks</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Hours of Learning</td>
+                            <td><strong>120+ Hours</strong></td>
+                            <td><strong>150+ Hours</strong></td>
+                        </tr>
+                        <tr>
+                            <td>1:1 Mock Interviews</td>
+                            <td>1 Mock Interviews</td>
+                            <td>2 Mock Interviews</td>
+                        </tr>
+                        <tr>
+                            <td>LOR from Company</td>
+                            <td>Not Applicable</td>
+                            <td><strong>Available</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Learner Success Team</td>
+                            <td><strong>Included</strong></td>
+                            <td><strong>Included</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Certification</td>
+                            <td><strong>Included</strong></td>
+                            <td><strong>Included</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Program Fee</td>
+                            <td><strong>₹2,999 Per Month</strong></td>
+                            <td><strong>₹3,999 Per Month</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="accordion container">
+        <div class="headings">
+            <h2>Frequently Asked <span>Questions</span></h2>
+            <small>Get answers about our Online Ethical Hacking Course, cybersecurity training, penetration testing,
+                network security, and career opportunities in ethical hacking.</small>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header active">
+                <h5>Who can join Online Ethical Hacking course?</h5>
+            </div>
+            <div class="accordion-content show">
+                <p>This Online Ethical Hacking course is ideal for beginners, students, IT professionals, cybersecurity
+                    enthusiasts, and anyone who wants to learn how to protect systems and networks from cyber attacks.
+                </p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Do I need any experience for Ethical Hacking training?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>No prior experience is required. We start with basics like networking, Linux fundamentals, and
+                    cybersecurity concepts, then move to advanced ethical hacking and penetration testing techniques.
+                </p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>What will I learn in Ethical Hacking course online?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>You will learn network security, penetration testing, vulnerability assessment, web application
+                    security, Kali Linux tools, password cracking, and real-world cyber attack prevention techniques.
+                </p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Is Ethical Hacking a good career option?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, Ethical Hacking is a high-demand career in cybersecurity. Organizations need ethical hackers to
+                    secure their systems, prevent data breaches, and protect sensitive information from cyber threats.
+                </p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Will I work on real projects during training?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, you will work on real-world scenarios such as penetration testing labs, vulnerability scanning,
+                    network security analysis, and simulated cyber attack environments for practical experience.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Will I get a certificate after completion?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, you will receive an Ethical Hacking certification after completing the course, which helps in
+                    job opportunities, freelancing, and building a strong cybersecurity career.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Do you provide internship or job assistance?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, we provide internship opportunities, resume building, interview preparation, and job assistance
+                    for roles like Ethical Hacker, Security Analyst, and Penetration Tester.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blogs -->
+    <div class="blogs container">
+        <div class="headings container">
+            <h2>Latest <span>Blogs</span></h2><small>Visit our blog to discover comprehensive information</small>
+        </div>
+                <div class="blog-col">
+            <?php if (!empty($blogs)): ?>
+                <?php foreach ($blogs as $blog): ?>
+                <div class="blog-card">
+                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
+                        <?php if (!empty($blog['main_image'])): ?>
+                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>">
+                        <?php else: ?>
+                            <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
+                                <img src="{{ asset('images/') }}/default-blog.jpg" alt="Default Blog" style="object-fit:cover; height:100%;">
+                            </div>
+                        <?php endif; ?>
+                    </a>
+                    
+                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
+                        <h5><?php echo htmlspecialchars($blog['title']); ?></h5>
+                    </a>
+                    <div>
+                        <?php if (!empty($blog['tags'])): ?>
+                            <?php 
+                            $tags = explode(',', $blog['tags']);
+                            foreach ($tags as $tag): 
+                                $trimmedTag = trim($tag);
+                                if ($trimmedTag !== ''):
+                            ?>
+                                <small>#<?php echo htmlspecialchars($trimmedTag); ?></small>
+                            <?php 
+                                endif;
+                            endforeach;
+                            ?>
+                        <?php else: ?>
+                            <small>#Uncategorized</small>
+                        <?php endif; ?>
+                    </div>
+                </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p>No blogs found.</p>
+            <?php endif; ?>
+        </div>
+        <div class="button"><a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a></div>
+    </div>
+@endsection
