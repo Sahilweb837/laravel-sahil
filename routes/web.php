@@ -8,14 +8,23 @@ use App\Http\Controllers\AdminBlogController;
 // Front Page
 Route::get('/', function () {
     try {
-        $blogs = \App\Models\Blog::where('status', 'published')
-            ->orderBy('date_posted', 'desc')
-            ->limit(3)
-            ->get();
-    } catch (\Throwable $e) {
-        $blogs = collect();
+        try {
+            $blogs = \App\Models\Blog::where('status', 'published')
+                ->orderBy('date_posted', 'desc')
+                ->limit(3)
+                ->get();
+        } catch (\Throwable $e) {
+            $blogs = collect();
+        }
+        return view('index', compact('blogs'));
+    } catch (\Throwable $err) {
+        return '<div style="padding:20px; font-family:sans-serif; background:#fff; color:#333;">'
+             . '<h2>Homepage View Error Details:</h2>'
+             . '<p style="color:red; font-weight:bold;">' . htmlspecialchars($err->getMessage()) . '</p>'
+             . '<p><b>File:</b> ' . htmlspecialchars($err->getFile()) . ' (Line ' . $err->getLine() . ')</p>'
+             . '<pre style="background:#f4f4f4; padding:15px; overflow:auto;">' . htmlspecialchars($err->getTraceAsString()) . '</pre>'
+             . '</div>';
     }
-    return view('index', compact('blogs'));
 });
 
 // Static Pages
