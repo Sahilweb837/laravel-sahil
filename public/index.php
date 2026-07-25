@@ -10,16 +10,6 @@ if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php'))
     require $maintenance;
 }
 
-// Automatically clear cached config, routes, views & data without needing terminal
-$views = glob(__DIR__.'/../storage/framework/views/*');
-if (is_array($views)) {
-    foreach ($views as $v) {
-        if (is_file($v) && basename($v) !== '.gitignore') {
-            @unlink($v);
-        }
-    }
-}
-
 try {
     // Register the Composer autoloader...
     require __DIR__.'/../vendor/autoload.php';
