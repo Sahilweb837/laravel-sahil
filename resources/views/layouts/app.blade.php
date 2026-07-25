@@ -132,7 +132,7 @@
     <meta name="twitter:title" content="@yield('twitter_title', 'Netcoder Technology | IT Training in Dharamshala')" />
     <meta name="twitter:description" content="@yield('twitter_description', 'Career-focused IT and multimedia training programs with practical learning and placement support.')" />
     <meta name="twitter:image" content="@yield('twitter_image', 'https://www.netcoder.in/images/logo.png')" />
-    @show
+    @endsection
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WDK7VQMHJH"></script>
