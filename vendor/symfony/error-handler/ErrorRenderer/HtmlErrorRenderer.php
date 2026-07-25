@@ -251,6 +251,7 @@ class HtmlErrorRenderer implements ErrorRendererInterface
      */
     private function fileExcerpt(string $file, int $line, int $srcContext = 3): string
     {
+        if (is_file($file) && is_readable($file)) {
             // highlight_file could throw warnings or be disabled by host
             // see https://bugs.php.net/25725
             $code = function_exists('highlight_file') ? @highlight_file($file, true) : file_get_contents($file);
