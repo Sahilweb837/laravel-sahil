@@ -87,3 +87,12 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('/admin/blog/delete/{id}', [AdminBlogController::class, 'destroy']);
     Route::get('/admin/blog/section/delete/{id}', [AdminBlogController::class, 'destroySection']);
 });
+
+// Helper route to clear caches via browser URL
+Route::get('/clear-cache', function () {
+    \Illuminate\Support\Facades\Artisan::call('config:clear');
+    \Illuminate\Support\Facades\Artisan::call('cache:clear');
+    \Illuminate\Support\Facades\Artisan::call('view:clear');
+    \Illuminate\Support\Facades\Artisan::call('route:clear');
+    return 'Caches cleared successfully!';
+});
