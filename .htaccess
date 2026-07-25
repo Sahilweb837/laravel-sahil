@@ -6,7 +6,8 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Direct all requests to the public directory
+    # Prevent infinite rewrite loops on Cloudways / cPanel
     RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{DOCUMENT_ROOT}/public -d
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
