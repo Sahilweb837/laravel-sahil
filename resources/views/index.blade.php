@@ -675,34 +675,34 @@
                 inspired.</small>
         </div>
         <div class="blog-col">
-            @if(!empty($blogs) && count($blogs) > 0)
-                @foreach ($blogs as $blog)
+            <?php if (!empty($blogs) && count($blogs) > 0): ?>
+                <?php foreach ($blogs as $blog): ?>
                 <div class="blog-card">
-                    <a href="{{ url('/blog/' . ($blog->slug ?: $blog->id)) }}">
-                        @if(!empty($blog->main_image) && file_exists(public_path($blog->main_image)))
-                            <img src="{{ asset($blog->main_image) }}" alt="{{ $blog->title }}">
-                        @else
+                    <a href="<?php echo url('/blog/' . ($blog->slug ?: $blog->id)); ?>">
+                        <?php if (!empty($blog->main_image) && file_exists(public_path($blog->main_image))): ?>
+                            <img src="<?php echo asset($blog->main_image); ?>" alt="<?php echo e($blog->title); ?>">
+                        <?php else: ?>
                             <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;">
+                                <img src="<?php echo asset('images/default-blog.jpg'); ?>" alt="Default Blog" style="object-fit:cover; height:100%;">
                             </div>
-                        @endif
+                        <?php endif; ?>
                     </a>
                     
-                    <a href="{{ url('/blog/' . ($blog->slug ?: $blog->id)) }}">
-                        <h5>{{ $blog->title }}</h5>
+                    <a href="<?php echo url('/blog/' . ($blog->slug ?: $blog->id)); ?>">
+                        <h5><?php echo e($blog->title); ?></h5>
                     </a>
                     <div>
-                        @if(!empty($blog->tags))
-                            @foreach (explode(',', $blog->tags) as $tag)
-                                @if(trim($tag))
-                                    <small>#{{ trim($tag) }}</small>
-                                @endif
-                            @endforeach
-                        @endif
+                        <?php if (!empty($blog->tags)): ?>
+                            <?php foreach (explode(',', $blog->tags) as $tag): ?>
+                                <?php if (trim($tag)): ?>
+                                    <small>#<?php echo e(trim($tag)); ?></small>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
                     </div>
                 </div>
-                @endforeach
-            @else
+                <?php endforeach; ?>
+            <?php else: ?>
                 <!-- Fallback to static cards if database is empty -->
                 <div class="blog-card">
                     <img src="{{ asset('images/') }}/typography-blog.png" alt>
@@ -733,7 +733,7 @@
                         <small>#Web Development</small> <small>#Web Designing</small> <small>#AI</small>
                     </div>
                 </div>
-            @endif
+            <?php endif; ?>
         </div>
         <div class="button">
             <a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a>
