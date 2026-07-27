@@ -8,8 +8,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- TinyMCE Rich Text Editor -->
-    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
     
     <style>
         :root {
@@ -1290,25 +1288,6 @@
 
     <!-- Embedded Scripts for Instant Real-Time Interactions -->
     <script>
-        // Initialize TinyMCE Rich Text Editor
-        tinymce.init({
-            selector: '#content',
-            height: 400,
-            menubar: false,
-            plugins: [
-                'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-                'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                'insertdatetime', 'media', 'table', 'code', 'wordcount'
-            ],
-            toolbar: 'undo redo | blocks | ' +
-                'bold italic backcolor | alignleft aligncenter ' +
-                'alignright alignjustify | bullist numlist outdent indent | ' +
-                'removeformat | link image | code',
-            content_style: 'body { font-family:Inter,system-ui,sans-serif; font-size:16px; background-color:#ffffff; color:#0f172a; }',
-            skin: 'oxide',
-            content_css: 'default'
-        });
-
         // Live Cover Image File Preview
         function previewMainImage(event) {
             const input = event.target;
