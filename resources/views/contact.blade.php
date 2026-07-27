@@ -356,5 +356,5 @@
 @endsection
 
 @section('scripts')
-    <script defer src="{{ asset('js/new.js') }}"></script>
+    <script src="{{ asset('js/new.js') }}"></script>
 @endsection

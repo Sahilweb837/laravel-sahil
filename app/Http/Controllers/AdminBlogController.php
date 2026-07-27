@@ -51,6 +51,9 @@ class AdminBlogController extends Controller
 
         $title = $request->input('title');
         $slug = Str::slug($title);
+        if (empty($slug)) {
+            $slug = 'post-' . time() . '-' . Str::random(5);
+        }
 
         $main_image_path = null;
         if ($request->hasFile('image')) {
@@ -115,6 +118,9 @@ class AdminBlogController extends Controller
         $blog = Blog::findOrFail($id);
         $title = $request->input('title');
         $slug = Str::slug($title);
+        if (empty($slug)) {
+            $slug = $blog->slug ?: ('post-' . time() . '-' . Str::random(5));
+        }
 
         $main_image_path = $request->input('current_image_path');
         if ($request->hasFile('image')) {

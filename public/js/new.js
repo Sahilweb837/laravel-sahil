@@ -365,7 +365,7 @@ window.verifyOTP = function () {
 emailjs.init("arbtZPAg8iH0kJRCt");
 
 // ================= OTP INPUTS SETUP =================
-const verifyBtn = document.getElementById("verifyBtn");
+verifyBtn = document.getElementById("verifyBtn");
 if (verifyBtn) {
   verifyBtn.style.display = "none";
 }
@@ -433,9 +433,9 @@ function startRedirect() {
   }, 1000);
 }
 // ===== Buttons & helpers =====
-const sendBtn = document.getElementById("sendBtn");
-const verifyBtn = document.getElementById("verifyBtn");
-const otpErrorEl = document.getElementById("otpError");
+var sendBtn = document.getElementById("sendBtn");
+var verifyBtn = document.getElementById("verifyBtn");
+var otpErrorEl = document.getElementById("otpError");
 
 function setLoading(btn, isLoading, text = "") {
   if (!btn) return;
