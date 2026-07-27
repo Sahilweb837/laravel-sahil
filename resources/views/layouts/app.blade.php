@@ -19,7 +19,7 @@
     <!-- Organization schema markup -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
+      "@@context": "https://schema.org",
       "@type": "Organization",
       "name": "Netcoder Technology",
       "url": "https://www.netcoder.in/",
@@ -56,7 +56,7 @@
     <!-- Local Business schema markup -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
+      "@@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Netcoder Technology",
       "image": "https://www.netcoder.in/images/logo.png",

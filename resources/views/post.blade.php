@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', '<?php echo htmlspecialchars($blog[\'title\']); ?> | Netcoder Technology')
-@section('meta_description', '<?php echo htmlspecialchars($blog[\'excerpt\']); ?>')
+@section('title', ($blog['title'] ?? 'Blog Post') . ' | Netcoder Technology')
+@section('meta_description', $blog['excerpt'] ?? '')
 
 @section('content')
 <div class="blog-detail-page">
