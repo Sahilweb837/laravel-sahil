@@ -55,13 +55,12 @@ class AdminBlogController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'title' => 'required|string|max=255',
-            'content' => 'nullable|string',
-            'excerpt' => 'nullable|string',
-        ]);
-
         try {
+            $request->validate([
+                'title' => 'required|string|max=255',
+                'content' => 'nullable|string',
+                'excerpt' => 'nullable|string',
+            ]);
             $title = $request->input('title');
             $slug = Str::slug($title);
             if (empty($slug)) {
@@ -130,13 +129,12 @@ class AdminBlogController extends Controller
 
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'title' => 'required|string|max=255',
-            'content' => 'nullable|string',
-            'excerpt' => 'nullable|string',
-        ]);
-
         try {
+            $request->validate([
+                'title' => 'required|string|max=255',
+                'content' => 'nullable|string',
+                'excerpt' => 'nullable|string',
+            ]);
             $blog = Blog::findOrFail($id);
             $title = $request->input('title');
             $slug = Str::slug($title);
