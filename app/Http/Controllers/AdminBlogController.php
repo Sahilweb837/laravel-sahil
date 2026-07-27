@@ -86,6 +86,10 @@ class AdminBlogController extends Controller
                 $main_image_path = 'uploads/blog_images/' . $filename;
             }
 
+            $contentStr = strip_tags(($request->input('content') ?: '') . ' ' . ($request->input('excerpt') ?: ''));
+            $wordCount = str_word_count($contentStr);
+            $readingTime = max(1, (int) ceil($wordCount / 200));
+
             $blog = Blog::create([
                 'title' => $title,
                 'slug' => $slug,
@@ -96,6 +100,11 @@ class AdminBlogController extends Controller
                 'tags' => $request->input('tags'),
                 'category' => $request->input('category') ?: 'Uncategorized',
                 'status' => $request->input('status') ?: 'published',
+                'reading_time' => $readingTime,
+                'meta_title' => $request->input('meta_title') ?: $title,
+                'meta_description' => $request->input('meta_description') ?: $request->input('excerpt'),
+                'meta_keywords' => $request->input('meta_keywords') ?: $request->input('tags'),
+                'canonical_url' => $request->input('canonical_url'),
                 'date_posted' => now()->format('Y-m-d')
             ]);
 
