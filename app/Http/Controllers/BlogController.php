@@ -76,6 +76,9 @@ class BlogController extends Controller
             $recentBlogs = collect();
         }
 
+        if (view()->exists('blogs.show')) {
+            return view('blogs.show', compact('blog', 'recentBlogs'));
+        }
         return view('post', compact('blog', 'recentBlogs'));
     }
 }

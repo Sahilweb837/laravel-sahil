@@ -27,7 +27,7 @@
                     }
                     if (seconds <= 0) {
                         clearInterval(timer);
-                        window.location.href = "index.php";
+                        window.location.href = "{{ url('/') }}";
                     }
                 }, 1000);
             })();
