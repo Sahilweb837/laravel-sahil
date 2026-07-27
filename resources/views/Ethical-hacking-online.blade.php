@@ -840,6 +840,201 @@
                     for roles like Ethical Hacker, Security Analyst, and Penetration Tester.</p>
             </div>
         </div>
+                    <div class="btn-wrap">
+                        <!-- <button class="color-btn">Read More</button> -->
+                    </div>
+                </div>
+
+                <!-- Career Track -->
+                <div class="track-card">
+                    <h4 class="track-title">Career Track</h4>
+
+                    <p class="track-desc">Job-focused program with placement support & advanced training</p>
+
+
+                    <p class="old-price">₹6,999 Per Month</p>
+
+                    <h3 class="new-price">
+                        ₹3,999 Per Month
+                        <span class="tax">Inclusive of all taxes</span>
+                    </h3>
+
+                    <ul class="track-list">
+                        <li>20 Weeks Advanced Ethical Hacking Program</li>
+                        <li>30+ Industry-Level Projects & Certification</li>
+                        <li>100% Placement Assistance Program</li>
+                        <li>Advanced Penetration Testing Training</li>
+                        <li>Resume, LinkedIn & Interview Preparation</li>
+                    </ul>
+
+                    <div class="btn-wrap">
+                        <!-- <button class="color-btn">Read More</button> -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- Table -->
+    <div class="container my-5">
+        <h2 class="text-center fw-bold mb-4">Choose Your <span>Learning Track</span></h2>
+        <div class="online-page-table">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Program Features</th>
+                            <th>Growth Track</th>
+                            <th>Career Track</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Primary Goal</td>
+                            <td>Upskill for Career, Freelancing, Business & Marketing Growth</td>
+                            <td>Land a Full-Time Digital Marketing Job</td>
+                        </tr>
+                        <tr>
+                            <td>Ideal For</td>
+                            <td>Students, Business Owners, Freelancers & Professionals</td>
+                            <td>Students, Job Seekers & Career Switchers</td>
+                        </tr>
+                        <tr>
+                            <td>Placement Support</td>
+                            <td>Guidance & Mentorship Support</td>
+                            <td>Dedicated Placement Team</td>
+                        </tr>
+                        <tr>
+                            <td>Job Guarantee</td>
+                            <td>Not Included</td>
+                            <td>Included</td>
+                        </tr>
+                        <tr>
+                            <td>Program Duration</td>
+                            <td><strong>20 Weeks</strong></td>
+                            <td><strong>20 Weeks</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Hours of Learning</td>
+                            <td><strong>120+ Hours</strong></td>
+                            <td><strong>150+ Hours</strong></td>
+                        </tr>
+                        <tr>
+                            <td>1:1 Mock Interviews</td>
+                            <td>1 Mock Interviews</td>
+                            <td>2 Mock Interviews</td>
+                        </tr>
+                        <tr>
+                            <td>LOR from Company</td>
+                            <td>Not Applicable</td>
+                            <td><strong>Available</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Learner Success Team</td>
+                            <td><strong>Included</strong></td>
+                            <td><strong>Included</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Certification</td>
+                            <td><strong>Included</strong></td>
+                            <td><strong>Included</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Program Fee</td>
+                            <td><strong>₹2,999 Per Month</strong></td>
+                            <td><strong>₹3,999 Per Month</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="accordion container">
+        <div class="headings">
+            <h2>Frequently Asked <span>Questions</span></h2>
+            <small>Get answers about our Online Ethical Hacking Course, cybersecurity training, penetration testing,
+                network security, and career opportunities in ethical hacking.</small>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header active">
+                <h5>Who can join Online Ethical Hacking course?</h5>
+            </div>
+            <div class="accordion-content show">
+                <p>This Online Ethical Hacking course is ideal for beginners, students, IT professionals, cybersecurity
+                    enthusiasts, and anyone who wants to learn how to protect systems and networks from cyber attacks.
+                </p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Do I need any experience for Ethical Hacking training?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>No prior experience is required. We start with basics like networking, Linux fundamentals, and
+                    cybersecurity concepts, then move to advanced ethical hacking and penetration testing techniques.
+                </p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>What will I learn in Ethical Hacking course online?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>You will learn network security, penetration testing, vulnerability assessment, web application
+                    security, Kali Linux tools, password cracking, and real-world cyber attack prevention techniques.
+                </p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Is Ethical Hacking a good career option?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, Ethical Hacking is a high-demand career in cybersecurity. Organizations need ethical hackers to
+                    secure their systems, prevent data breaches, and protect sensitive information from cyber threats.
+                </p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Will I work on real projects during training?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, you will work on real-world scenarios such as penetration testing labs, vulnerability scanning,
+                    network security analysis, and simulated cyber attack environments for practical experience.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Will I get a certificate after completion?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, you will receive an Ethical Hacking certification after completing the course, which helps in
+                    job opportunities, freelancing, and building a strong cybersecurity career.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Do you provide internship or job assistance?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, we provide internship opportunities, resume building, interview preparation, and job assistance
+                    for roles like Ethical Hacker, Security Analyst, and Penetration Tester.</p>
+            </div>
+        </div>
     </div>
 
     <!-- Blogs -->
@@ -847,45 +1042,45 @@
         <div class="headings container">
             <h2>Latest <span>Blogs</span></h2><small>Visit our blog to discover comprehensive information</small>
         </div>
-                <div class="blog-col">
-            <?php if (!empty($blogs)): ?>
-                <?php foreach ($blogs as $blog): ?>
+        <div class="blog-col">
+            @if (!empty($blogs) && count($blogs) > 0)
+                @foreach ($blogs as $blog)
+                @php
+                    $bSlug = is_object($blog) ? ($blog->slug ?: $blog->id) : ($blog['slug'] ?? ($blog['id'] ?? ''));
+                    $bTitle = is_object($blog) ? $blog->title : ($blog['title'] ?? '');
+                    $bImage = is_object($blog) ? $blog->main_image : ($blog['main_image'] ?? '');
+                    $bTags = is_object($blog) ? $blog->tags : ($blog['tags'] ?? '');
+                @endphp
                 <div class="blog-card">
-                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
-                        <?php if (!empty($blog['main_image'])): ?>
-                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>">
-                        <?php else: ?>
+                    <a href="{{ url('/blog/' . $bSlug) }}">
+                        @if (!empty($bImage))
+                            <img src="{{ asset($bImage) }}" alt="{{ $bTitle }}">
+                        @else
                             <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                                <img src="{{ asset('images/') }}/default-blog.jpg" alt="Default Blog" style="object-fit:cover; height:100%;">
+                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;">
                             </div>
-                        <?php endif; ?>
+                        @endif
                     </a>
                     
-                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
-                        <h5><?php echo htmlspecialchars($blog['title']); ?></h5>
+                    <a href="{{ url('/blog/' . $bSlug) }}">
+                        <h5>{{ $bTitle }}</h5>
                     </a>
                     <div>
-                        <?php if (!empty($blog['tags'])): ?>
-                            <?php 
-                            $tags = explode(',', $blog['tags']);
-                            foreach ($tags as $tag): 
-                                $trimmedTag = trim($tag);
-                                if ($trimmedTag !== ''):
-                            ?>
-                                <small>#<?php echo htmlspecialchars($trimmedTag); ?></small>
-                            <?php 
-                                endif;
-                            endforeach;
-                            ?>
-                        <?php else: ?>
+                        @if (!empty($bTags))
+                            @foreach (explode(',', $bTags) as $tag)
+                                @if (trim($tag))
+                                    <small>#{{ trim($tag) }}</small>
+                                @endif
+                            @endforeach
+                        @else
                             <small>#Uncategorized</small>
-                        <?php endif; ?>
+                        @endif
                     </div>
                 </div>
-                <?php endforeach; ?>
-            <?php else: ?>
+                @endforeach
+            @else
                 <p>No blogs found.</p>
-            <?php endif; ?>
+            @endif
         </div>
         <div class="button"><a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a></div>
     </div>

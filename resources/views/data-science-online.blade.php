@@ -811,6 +811,202 @@
                     assistance for eligible students.</p>
             </div>
         </div>
+
+
+
+                    <p class="old-price">₹5,999 Per Month</p>
+
+                    <h3 class="new-price">
+                        ₹3,999 Per Month
+                        <span class="tax">Inclusive of all taxes</span>
+                    </h3>
+
+                    <ul class="track-list">
+                        <li>20 Weeks Data Science & AI Mentorship Program</li>
+                        <li>25+ Industry Projects & Certification</li>
+                        <li>Hands-on Python, SQL & Machine Learning</li>
+                    </ul>
+
+                    <div class="btn-wrap">
+                        <!-- <button class="color-btn">Read More</button> -->
+                    </div>
+                </div>
+
+                <!-- Career Track -->
+                <div class="track-card">
+                    <h4 class="track-title">Career Track</h4>
+
+                    <p class="track-desc">Become Job-Ready Data Scientist with AI Skills & Placement Support</p>
+
+
+
+                     <p class="old-price">₹6990 Per Month</p>
+
+                    <h3 class="new-price">
+                        ₹4,999 Per Month
+                        <span class="tax">Inclusive of all taxes</span>
+                    </h3>
+
+                    <ul class="track-list">
+                        <li>20 Weeks Advanced Data Science & AI Program</li>
+                        <li>30+ Real-World Projects & Capstone</li>
+                        <li>100 % Placement Assistance</li>
+                    </ul>
+
+                    <div class="btn-wrap">
+                        <!-- <button class="color-btn">Read More</button> -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- Table -->
+    <div class="container my-5">
+        <h2 class="text-center fw-bold mb-4">Choose Your <span>Learning Track</span></h2>
+        <div class="online-page-table">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Program Features</th>
+                            <th>Growth Track</th>
+                            <th>Career Track</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Primary Goal</td>
+                            <td>Upskill for Career, Freelancing, Business & Marketing Growth</td>
+                            <td>Land a Full-Time Digital Marketing Job</td>
+                        </tr>
+                        <tr>
+                            <td>Ideal For</td>
+                            <td>Students, Business Owners, Freelancers & Professionals</td>
+                            <td>Students, Job Seekers & Career Switchers</td>
+                        </tr>
+                        <tr>
+                            <td>Placement Support</td>
+                            <td>Guidance & Mentorship Support</td>
+                            <td>Dedicated Placement Team</td>
+                        </tr>
+                        <tr>
+                            <td>Job Guarantee</td>
+                            <td>Not Included</td>
+                            <td>Included</td>
+                        </tr>
+                        <tr>
+                            <td>Program Duration</td>
+                            <td><strong>20 Weeks</strong></td>
+                            <td><strong>20 Weeks</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Hours of Learning</td>
+                            <td><strong>120+ Hours</strong></td>
+                            <td><strong>150+ Hours</strong></td>
+                        </tr>
+                        <tr>
+                            <td>1:1 Mock Interviews</td>
+                            <td>1 Mock Interviews</td>
+                            <td>2 Mock Interviews</td>
+                        </tr>
+                        <tr>
+                            <td>LOR from Company</td>
+                            <td>Not Applicable</td>
+                            <td><strong>Available</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Learner Success Team</td>
+                            <td><strong>Included</strong></td>
+                            <td><strong>Included</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Certification</td>
+                            <td><strong>Included</strong></td>
+                            <td><strong>Included</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Program Fee</td>
+                            <td><strong>₹3999 Per Month</strong></td>
+                            <td><strong>₹4999 Per Month</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="accordion container">
+        <div class="headings">
+            <h2>Frequently Asked <span>Questions</span></h2>
+            <small>Find quick answers to common questions about our Data Science & AI training program, curriculum, and
+                career opportunities.</small>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header active">
+                <h5>Who can join Data Science & AI course?</h5>
+            </div>
+            <div class="accordion-content show">
+                <p>This course is ideal for beginners, graduates, and working professionals who want to build a career
+                    in Data Science, Artificial Intelligence, and Machine Learning.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Do I need a strong math or coding background?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>No, you don’t need advanced math or coding knowledge. We start from basics and gradually cover
+                    Python, statistics, and machine learning concepts in a simple way.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>What technologies will I learn?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>You will learn Python, NumPy, Pandas, Matplotlib, Machine Learning, Deep Learning, AI models, and
+                    tools like Jupyter Notebook and Scikit-learn.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Will I work on real-world data projects?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, you will work on real datasets like sales prediction, fraud detection, recommendation systems,
+                    and AI-based classification projects.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Will I get a certificate after completion?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, you will receive a recognized certificate after completing the course, which helps in job
+                    applications and internships.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Is there internship or placement support?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, we provide internship opportunities, project-based learning, resume building, and placement
+                    assistance for eligible students.</p>
+            </div>
+        </div>
     </div>
 
     <!-- Blogs -->
@@ -818,45 +1014,45 @@
         <div class="headings container">
             <h2>Latest <span>Blogs</span></h2><small>Visit our blog to discover comprehensive information</small>
         </div>
-                <div class="blog-col">
-            <?php if (!empty($blogs)): ?>
-                <?php foreach ($blogs as $blog): ?>
+        <div class="blog-col">
+            @if (!empty($blogs) && count($blogs) > 0)
+                @foreach ($blogs as $blog)
+                @php
+                    $bSlug = is_object($blog) ? ($blog->slug ?: $blog->id) : ($blog['slug'] ?? ($blog['id'] ?? ''));
+                    $bTitle = is_object($blog) ? $blog->title : ($blog['title'] ?? '');
+                    $bImage = is_object($blog) ? $blog->main_image : ($blog['main_image'] ?? '');
+                    $bTags = is_object($blog) ? $blog->tags : ($blog['tags'] ?? '');
+                @endphp
                 <div class="blog-card">
-                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
-                        <?php if (!empty($blog['main_image'])): ?>
-                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>">
-                        <?php else: ?>
+                    <a href="{{ url('/blog/' . $bSlug) }}">
+                        @if (!empty($bImage))
+                            <img src="{{ asset($bImage) }}" alt="{{ $bTitle }}">
+                        @else
                             <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                                <img src="{{ asset('images/') }}/default-blog.jpg" alt="Default Blog" style="object-fit:cover; height:100%;">
+                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;">
                             </div>
-                        <?php endif; ?>
+                        @endif
                     </a>
                     
-                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
-                        <h5><?php echo htmlspecialchars($blog['title']); ?></h5>
+                    <a href="{{ url('/blog/' . $bSlug) }}">
+                        <h5>{{ $bTitle }}</h5>
                     </a>
                     <div>
-                        <?php if (!empty($blog['tags'])): ?>
-                            <?php 
-                            $tags = explode(',', $blog['tags']);
-                            foreach ($tags as $tag): 
-                                $trimmedTag = trim($tag);
-                                if ($trimmedTag !== ''):
-                            ?>
-                                <small>#<?php echo htmlspecialchars($trimmedTag); ?></small>
-                            <?php 
-                                endif;
-                            endforeach;
-                            ?>
-                        <?php else: ?>
+                        @if (!empty($bTags))
+                            @foreach (explode(',', $bTags) as $tag)
+                                @if (trim($tag))
+                                    <small>#{{ trim($tag) }}</small>
+                                @endif
+                            @endforeach
+                        @else
                             <small>#Uncategorized</small>
-                        <?php endif; ?>
+                        @endif
                     </div>
                 </div>
-                <?php endforeach; ?>
-            <?php else: ?>
+                @endforeach
+            @else
                 <p>No blogs found.</p>
-            <?php endif; ?>
+            @endif
         </div>
         <div class="button"><a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a></div>
     </div>

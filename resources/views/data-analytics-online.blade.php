@@ -812,6 +812,201 @@
             </div>
         </div>
     </div>
+                    <ul class="track-list">
+                        <li>16 Weeks Data Analytics Program</li>
+                        <li>10+ Real-World Data Projects</li>
+                        <li>Live Classes + Recorded Access</li>
+                        <li>Excel, SQL & Python Training</li>
+                        <li>Mentor & Community Support</li>
+                        <li>Certification Included</li>
+                    </ul>
+
+                    <div class="btn-wrap">
+                        <!-- <button class="color-btn">Read More</button> -->
+                    </div>
+                </div>
+
+                <!-- Career Track -->
+                <div class="track-card">
+                    <h4 class="track-title">Career Track</h4>
+
+                    <p class="track-desc">Advanced job-focused program with placement support</p>
+
+
+                    <p class="old-price">₹6990 Per Month</p>
+
+                    <h3 class="new-price">
+                        ₹4,999 Per Month
+                        <span class="tax">Inclusive of all taxes</span>
+                    </h3>
+
+                    <ul class="track-list">
+                        <li>16 Weeks Advanced Program</li>
+                        <li>20+ Industry Projects & Case Studies</li>
+                        <li>Hands-on Dashboard & Analytics Tools</li>
+                        <li>1:1 Mentorship & Doubt Support</li>
+                        <li>Placement Assistance</li>
+                        <li>Interview Preparation & Portfolio</li>  
+                    </ul>
+
+                    <div class="btn-wrap">
+                        <!-- <button class="color-btn">Read More</button> -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- Table -->
+    <div class="container my-5">
+        <h2 class="text-center fw-bold mb-4">Choose Your <span>Learning Track</span></h2>
+        <div class="online-page-table">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Program Features</th>
+                            <th>Growth Track</th>
+                            <th>Career Track</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Primary Goal</td>
+                            <td>Upskill for Career, Freelancing, Business & Marketing Growth</td>
+                            <td>Land a Full-Time Digital Marketing Job</td>
+                        </tr>
+                        <tr>
+                            <td>Ideal For</td>
+                            <td>Students, Business Owners, Freelancers & Professionals</td>
+                            <td>Students, Job Seekers & Career Switchers</td>
+                        </tr>
+                        <tr>
+                            <td>Placement Support</td>
+                            <td>Guidance & Mentorship Support</td>
+                            <td>Dedicated Placement Team</td>
+                        </tr>
+                        <tr>
+                            <td>Job Guarantee</td>
+                            <td>Not Included</td>
+                            <td>Included</td>
+                        </tr>
+                        <tr>
+                            <td>Program Duration</td>
+                            <td><strong>20 Weeks</strong></td>
+                            <td><strong>20 Weeks</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Hours of Learning</td>
+                            <td><strong>120+ Hours</strong></td>
+                            <td><strong>150+ Hours</strong></td>
+                        </tr>
+                        <tr>
+                            <td>1:1 Mock Interviews</td>
+                            <td>1 Mock Interviews</td>
+                            <td>2 Mock Interviews</td>
+                        </tr>
+                        <tr>
+                            <td>LOR from Company</td>
+                            <td>Not Applicable</td>
+                            <td><strong>Available</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Learner Success Team</td>
+                            <td><strong>Included</strong></td>
+                            <td><strong>Included</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Certification</td>
+                            <td><strong>Included</strong></td>
+                            <td><strong>Included</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Program Fee</td>
+                            <td><strong>₹3999 Per Month</strong></td>
+                            <td><strong>₹4999 Per Month</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FAQs -->
+    <div class="accordion container">
+        <div class="headings">
+            <h2>Frequently Asked <span>Questions</span></h2>
+            <small>Find answers about our online Data Analytics training, live classes, Power BI and SQL tools, practical projects, certification, and flexible learning experience.</small>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header active">
+                <h5>How Are Online Data Analytics Classes Conducted?</h5>
+            </div>
+            <div class="accordion-content show">
+                <p>Our online classes are conducted through live interactive sessions with expert mentors, practical demonstrations, assignments, and real-time doubt support to ensure an effective learning experience.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Is This Online Course Beginner Friendly?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, this training program is designed for beginners, students, graduates, and working professionals who want to build practical skills in analytics, reporting, and data visualization.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Which Analytics Tools Will I Learn?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>The course covers Excel, Power BI, SQL, dashboard creation, reporting tools, and data visualization techniques used in modern analytics and business environments.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Are Live Projects Included In Training?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, students work on practical assignments, case studies, dashboards, and real-world analytics projects to gain hands-on industry experience.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Can I Access Recorded Sessions Later?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, recorded sessions and learning resources are provided so students can revise concepts and continue learning at their own pace.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>What Career Roles Can I Apply For?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>After completing the program, learners can explore opportunities such as Data Analyst, Business Analyst, Reporting Analyst, Dashboard Developer, and Analytics Associate.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Do You Provide Certification & Career Support?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, Netcoder Technology provides certification, project guidance, portfolio support, interview preparation, and career assistance for learners.</p>
+            </div>
+        </div>
+    </div>
 
 
     <!-- Blogs -->
@@ -819,45 +1014,45 @@
         <div class="headings container">
             <h2>Latest <span>Blogs</span></h2><small>Visit our blog to discover comprehensive information</small>
         </div>
-                <div class="blog-col">
-            <?php if (!empty($blogs)): ?>
-                <?php foreach ($blogs as $blog): ?>
+        <div class="blog-col">
+            @if (!empty($blogs) && count($blogs) > 0)
+                @foreach ($blogs as $blog)
+                @php
+                    $bSlug = is_object($blog) ? ($blog->slug ?: $blog->id) : ($blog['slug'] ?? ($blog['id'] ?? ''));
+                    $bTitle = is_object($blog) ? $blog->title : ($blog['title'] ?? '');
+                    $bImage = is_object($blog) ? $blog->main_image : ($blog['main_image'] ?? '');
+                    $bTags = is_object($blog) ? $blog->tags : ($blog['tags'] ?? '');
+                @endphp
                 <div class="blog-card">
-                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
-                        <?php if (!empty($blog['main_image'])): ?>
-                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>">
-                        <?php else: ?>
+                    <a href="{{ url('/blog/' . $bSlug) }}">
+                        @if (!empty($bImage))
+                            <img src="{{ asset($bImage) }}" alt="{{ $bTitle }}">
+                        @else
                             <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                                <img src="{{ asset('images/') }}/default-blog.jpg" alt="Default Blog" style="object-fit:cover; height:100%;">
+                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;">
                             </div>
-                        <?php endif; ?>
+                        @endif
                     </a>
                     
-                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
-                        <h5><?php echo htmlspecialchars($blog['title']); ?></h5>
+                    <a href="{{ url('/blog/' . $bSlug) }}">
+                        <h5>{{ $bTitle }}</h5>
                     </a>
                     <div>
-                        <?php if (!empty($blog['tags'])): ?>
-                            <?php 
-                            $tags = explode(',', $blog['tags']);
-                            foreach ($tags as $tag): 
-                                $trimmedTag = trim($tag);
-                                if ($trimmedTag !== ''):
-                            ?>
-                                <small>#<?php echo htmlspecialchars($trimmedTag); ?></small>
-                            <?php 
-                                endif;
-                            endforeach;
-                            ?>
-                        <?php else: ?>
+                        @if (!empty($bTags))
+                            @foreach (explode(',', $bTags) as $tag)
+                                @if (trim($tag))
+                                    <small>#{{ trim($tag) }}</small>
+                                @endif
+                            @endforeach
+                        @else
                             <small>#Uncategorized</small>
-                        <?php endif; ?>
+                        @endif
                     </div>
                 </div>
-                <?php endforeach; ?>
-            <?php else: ?>
+                @endforeach
+            @else
                 <p>No blogs found.</p>
-            <?php endif; ?>
+            @endif
         </div>
         <div class="button"><a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a></div>
     </div>

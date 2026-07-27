@@ -377,51 +377,246 @@ Our internship training focuses on practical skill development, project experien
     </div>
 </div>
 
+                        <p>Social Gtm</p>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/') }}/sapna.jpg" alt="Sapna" />
+                        <h2>Sapna</h2>
+                        <h3>Front-End Developer</h3>
+                        <p>Unmetered Technologies LLP</p>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/') }}/Manju.jpeg" alt="manju" />
+                        <h2>Manju</h2>
+                        <h3>Graphic Designer</h3>
+                        <p>Cube Infotech</p>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/') }}/Saurabh.jpeg" alt="Saurabh" />
+                        <h2>Saurabh Guleria</h2>
+                        <h3>UI/UX Designer</h3>
+                        <p>App Mechanic</p>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/') }}/Shivdeep.png" alt="Shivdeep" />
+                        <h2>Shivdeep Singh</h2>
+                        <h3>Sr.Port Engineer</h3>
+                        <p>Smith Enterprises At JNPT</p>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/') }}/Akhil.jpeg" alt="Akhil" />
+                        <h2>Akhil Katoch</h2>
+                        <h3>Full-Stack Developer</h3>
+                        <p>RichestSoft</p>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/') }}/abhishek.png" alt="abhishek" />
+                        <h2>Abhishek Bhardwaj</h2>
+                        <h3>Sr. Graphic Designer</h3>
+                        <p>Social Simba</p>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/') }}/harshit.jpeg" alt="Harshit" />
+                        <h2>Harshit Awasthi</h2>
+                        <h3>UI/UX Designer</h3>
+                        <p>Development Logics</p>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/') }}/manhor.jpeg" alt="Manohar" />
+                        <h2>Manohar Lal</h2>
+                        <h3>Full-Stack Developer</h3>
+                        <p>Cubix Technologies</p>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/') }}/rohit.png" alt="Rohit Jaswal" />
+                        <h2>Rohit Jaswal</h2>
+                        <h3>UI/UX Designer</h3>
+                        <p>The Vagabond</p>
+                    </div>
+                </div>
+
+                <!-- Navigation buttons -->
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+        </section>
+    </div>
+    
+
+  <!-- roadmap  -->
+    <section class="timeline container">
+
+        <div class="timeline-line">
+            <div class="timeline-progress"></div>
+        </div>
+
+        <!-- ITEM -->
+        <div class="timeline-item">
+            <div class="circle">1</div>
+            <div class="timeline-card">
+                <h3>Resume <span>Revamp</span></h3>
+                <p>Transform your resume into a powerful marketing tool that showcases your digital marketing skills and
+                    achievements. Learn industry best practices and get expert feedback.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">2</div>
+            <div class="timeline-card">
+                <h3>LinkedIn <span>Optimization</span></h3>
+                <p>Optimize your LinkedIn profile to attract recruiters and potential employers. Master the art of
+                    personal branding and build a strong professional online presence.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">3</div>
+            <div class="timeline-card">
+                <h3>Portfolio <span>Building</span></h3>
+                <p>Create a stunning portfolio that demonstrates your digital marketing expertise. Showcase real-world
+                    projects, campaigns, and measurable results that set you apart.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">4</div>
+            <div class="timeline-card">
+                <h3>Pitch <span>Perfect</span></h3>
+                <p>Develop compelling elevator pitches and learn to articulate your value proposition. Master the art of
+                    selling yourself and your skills with confidence.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">5</div>
+            <div class="timeline-card">
+                <h3>Mock <span>Interviews</span></h3>
+                <p>Practice with industry experts through realistic mock interviews. Receive personalized feedback,
+                    refine your responses, and build confidence for the real thing.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">6</div>
+            <div class="timeline-card">
+                <h3>Resume <span>Revamp</span></h3>
+                <p>Transform your resume into a powerful marketing tool that showcases your digital marketing skills and
+                    achievements.</p>
+            </div>
+        </div>
+    </section>
+
+
+
+
+<!-- FAQs -->
+<div class="accordion container">
+    <div class="headings">
+            <h2>Frequently Asked <span>Questions</span></h2>
+
+        <small>Explore different internship opportunities designed to give you practical experience, industry exposure, and career growth.</small>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header active">
+            <h5>Which Students Can Join This Industrial Training Program?</h5>
+        </div>
+        <div class="accordion-content show">
+            <p>This program is designed for BCA, BBA, MCA, MBA, B.Tech, M.Tech, BE, and Polytechnic students who need practical industrial training and internship experience during their academic programs.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <h5>Do You Provide 4 Weeks, 6 Weeks & 6 Months Internship Programs?</h5>
+        </div>
+        <div class="accordion-content">
+            <p>Yes, Netcoder Technology provides flexible industrial training and internship durations including 4 weeks, 6 weeks, and 6 months programs according to university and college requirements.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <h5>Will Students Work On Live Industry Projects During Training?</h5>
+        </div>
+        <div class="accordion-content">
+            <p>Yes, students gain practical exposure through live projects, real-world assignments, and hands-on technical tasks related to modern IT and digital technologies.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <h5>Which Technologies & Domains Are Covered In The Internship?</h5>
+        </div>
+        <div class="accordion-content">
+            <p>The program includes practical training in Full Stack Development, Digital Marketing, Cyber Security, Data Analytics, Graphic & Web Designing, Python technologies, UI/UX Design, and more.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <h5>Why Is Industrial Training Important For IT & Technical Students?</h5>
+        </div>
+        <div class="accordion-content">
+            <p>Industrial training helps students improve practical skills, project experience, technical confidence, and industry understanding, making them more prepared for jobs, freelancing, and future career opportunities.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <h5>Will I receive a certificate after internship?</h5>
+        </div>
+        <div class="accordion-content">
+            <p>Yes, upon successful completion of the internship, you will receive an industry-recognized certificate along with project experience to showcase in your portfolio.</p>
+        </div>
+    </div>
+</div>
+
     
     <!-- Blogs -->
     <div class="blogs container">
         <div class="headings container">
             <h2>Latest <span>Blogs</span></h2><small>Visit our blog to discover comprehensive information</small>
         </div>
-                <div class="blog-col">
-            <?php if (!empty($blogs)): ?>
-                <?php foreach ($blogs as $blog): ?>
+        <div class="blog-col">
+            @if (!empty($blogs) && count($blogs) > 0)
+                @foreach ($blogs as $blog)
+                @php
+                    $bSlug = is_object($blog) ? ($blog->slug ?: $blog->id) : ($blog['slug'] ?? ($blog['id'] ?? ''));
+                    $bTitle = is_object($blog) ? $blog->title : ($blog['title'] ?? '');
+                    $bImage = is_object($blog) ? $blog->main_image : ($blog['main_image'] ?? '');
+                    $bTags = is_object($blog) ? $blog->tags : ($blog['tags'] ?? '');
+                @endphp
                 <div class="blog-card">
-                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
-                        <?php if (!empty($blog['main_image'])): ?>
-                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>">
-                        <?php else: ?>
+                    <a href="{{ url('/blog/' . $bSlug) }}">
+                        @if (!empty($bImage))
+                            <img src="{{ asset($bImage) }}" alt="{{ $bTitle }}">
+                        @else
                             <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                                <img src="{{ asset('images/') }}/default-blog.jpg" alt="Default Blog" style="object-fit:cover; height:100%;">
+                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;">
                             </div>
-                        <?php endif; ?>
+                        @endif
                     </a>
                     
-                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
-                        <h5><?php echo htmlspecialchars($blog['title']); ?></h5>
+                    <a href="{{ url('/blog/' . $bSlug) }}">
+                        <h5>{{ $bTitle }}</h5>
                     </a>
                     <div>
-                        <?php if (!empty($blog['tags'])): ?>
-                            <?php 
-                            $tags = explode(',', $blog['tags']);
-                            foreach ($tags as $tag): 
-                                $trimmedTag = trim($tag);
-                                if ($trimmedTag !== ''):
-                            ?>
-                                <small>#<?php echo htmlspecialchars($trimmedTag); ?></small>
-                            <?php 
-                                endif;
-                            endforeach;
-                            ?>
-                        <?php else: ?>
+                        @if (!empty($bTags))
+                            @foreach (explode(',', $bTags) as $tag)
+                                @if (trim($tag))
+                                    <small>#{{ trim($tag) }}</small>
+                                @endif
+                            @endforeach
+                        @else
                             <small>#Uncategorized</small>
-                        <?php endif; ?>
+                        @endif
                     </div>
                 </div>
-                <?php endforeach; ?>
-            <?php else: ?>
+                @endforeach
+            @else
                 <p>No blogs found.</p>
-            <?php endif; ?>
+            @endif
         </div>
         <div class="button"><a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a></div>
     </div>
