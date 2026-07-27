@@ -12,31 +12,43 @@ class AdminBlogController extends Controller
     public function index(Request $request)
     {
         $edit_blog = null;
-        if ($request->has('edit_id')) {
-            $edit_blog = Blog::with('sections')->find($request->edit_id);
+        try {
+            if ($request->has('edit_id')) {
+                $edit_blog = Blog::with('sections')->find($request->edit_id);
+            }
+        } catch (\Throwable $e) {
+            $edit_blog = null;
         }
 
-        // Stats
-        $totalBlogs = Blog::count();
-        $totalSections = BlogSection::count();
-        $uniqueAuthors = Blog::distinct('author')->count('author');
-        
-        $tagsSet = [];
-        $blogsWithTags = Blog::select('tags')->get();
-        foreach ($blogsWithTags as $b) {
-            if ($b->tags) {
-                foreach (explode(',', $b->tags) as $t) {
-                    $trimmed = trim($t);
-                    if ($trimmed) {
-                        $tagsSet[$trimmed] = true;
+        try {
+            // Stats
+            $totalBlogs = Blog::count();
+            $totalSections = BlogSection::count();
+            $uniqueAuthors = Blog::distinct('author')->count('author');
+            
+            $tagsSet = [];
+            $blogsWithTags = Blog::select('tags')->get();
+            foreach ($blogsWithTags as $b) {
+                if ($b->tags) {
+                    foreach (explode(',', $b->tags) as $t) {
+                        $trimmed = trim($t);
+                        if ($trimmed) {
+                            $tagsSet[$trimmed] = true;
+                        }
                     }
                 }
             }
-        }
-        $totalTags = count($tagsSet);
+            $totalTags = count($tagsSet);
 
-        // Blogs list
-        $blogs = Blog::orderBy('id', 'desc')->get();
+            // Blogs list
+            $blogs = Blog::orderBy('id', 'desc')->get();
+        } catch (\Throwable $e) {
+            $totalBlogs = 0;
+            $totalSections = 0;
+            $uniqueAuthors = 0;
+            $totalTags = 0;
+            $blogs = collect();
+        }
 
         return view('admin.dashboard', compact('blogs', 'edit_blog', 'totalBlogs', 'totalSections', 'uniqueAuthors', 'totalTags'));
     }
