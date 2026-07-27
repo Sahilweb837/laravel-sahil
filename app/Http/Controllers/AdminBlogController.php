@@ -62,9 +62,15 @@ class AdminBlogController extends Controller
                 'excerpt' => 'nullable|string',
             ]);
             $title = $request->input('title');
-            $slug = Str::slug($title);
-            if (empty($slug)) {
-                $slug = 'post-' . time() . '-' . Str::random(5);
+            $originalSlug = Str::slug($title);
+            if (empty($originalSlug)) {
+                $originalSlug = 'post-' . time();
+            }
+            $slug = $originalSlug;
+            $count = 1;
+            while (Blog::where('slug', $slug)->exists()) {
+                $slug = $originalSlug . '-' . $count;
+                $count++;
             }
 
             $uploadDir = public_path('uploads/blog_images');
