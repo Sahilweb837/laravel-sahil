@@ -57,7 +57,7 @@ class AdminBlogController extends Controller
     {
         try {
             $request->validate([
-                'title' => 'required|string|max=255',
+                'title' => 'required|string|max:255',
                 'content' => 'nullable|string',
                 'excerpt' => 'nullable|string',
             ]);
@@ -131,7 +131,7 @@ class AdminBlogController extends Controller
     {
         try {
             $request->validate([
-                'title' => 'required|string|max=255',
+                'title' => 'required|string|max:255',
                 'content' => 'nullable|string',
                 'excerpt' => 'nullable|string',
             ]);
