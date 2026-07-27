@@ -49,62 +49,71 @@ class AdminBlogController extends Controller
             'excerpt' => 'nullable|string',
         ]);
 
-        $title = $request->input('title');
-        $slug = Str::slug($title);
-        if (empty($slug)) {
-            $slug = 'post-' . time() . '-' . Str::random(5);
-        }
+        try {
+            $title = $request->input('title');
+            $slug = Str::slug($title);
+            if (empty($slug)) {
+                $slug = 'post-' . time() . '-' . Str::random(5);
+            }
 
-        $main_image_path = null;
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $filename = time() . '_main_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/blog_images'), $filename);
-            $main_image_path = 'uploads/blog_images/' . $filename;
-        }
+            $uploadDir = public_path('uploads/blog_images');
+            if (!file_exists($uploadDir)) {
+                @mkdir($uploadDir, 0777, true);
+            }
 
-        $blog = Blog::create([
-            'title' => $title,
-            'slug' => $slug,
-            'main_content' => $request->input('content'),
-            'excerpt' => $request->input('excerpt'),
-            'main_image' => $main_image_path,
-            'author' => $request->input('author') ?: 'Admin',
-            'tags' => $request->input('tags'),
-            'category' => $request->input('category') ?: 'Uncategorized',
-            'status' => $request->input('status') ?: 'published',
-            'date_posted' => now()->format('Y-m-d')
-        ]);
+            $main_image_path = null;
+            if ($request->hasFile('image')) {
+                $file = $request->file('image');
+                $filename = time() . '_main_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+                $file->move($uploadDir, $filename);
+                $main_image_path = 'uploads/blog_images/' . $filename;
+            }
 
-        // Save new sections
-        if ($request->has('section_title')) {
-            $section_titles = $request->input('section_title');
-            $section_contents = $request->input('section_content');
-            
-            for ($i = 0; $i < count($section_titles); $i++) {
-                $s_title = trim($section_titles[$i]);
-                $s_content = trim($section_contents[$i] ?? '');
-                $s_image_path = null;
+            $blog = Blog::create([
+                'title' => $title,
+                'slug' => $slug,
+                'main_content' => $request->input('content'),
+                'excerpt' => $request->input('excerpt'),
+                'main_image' => $main_image_path,
+                'author' => $request->input('author') ?: 'Admin',
+                'tags' => $request->input('tags'),
+                'category' => $request->input('category') ?: 'Uncategorized',
+                'status' => $request->input('status') ?: 'published',
+                'date_posted' => now()->format('Y-m-d')
+            ]);
 
-                if ($request->hasFile("section_image.$i")) {
-                    $file = $request->file("section_image.$i");
-                    $filename = time() . "_sec{$i}_" . $file->getClientOriginalName();
-                    $file->move(public_path('uploads/blog_images'), $filename);
-                    $s_image_path = 'uploads/blog_images/' . $filename;
-                }
+            // Save new sections
+            if ($request->has('section_title')) {
+                $section_titles = $request->input('section_title');
+                $section_contents = $request->input('section_content');
+                
+                for ($i = 0; $i < count($section_titles); $i++) {
+                    $s_title = trim($section_titles[$i]);
+                    $s_content = trim($section_contents[$i] ?? '');
+                    $s_image_path = null;
 
-                if (!empty($s_title) || !empty($s_content) || !empty($s_image_path)) {
-                    BlogSection::create([
-                        'blog_id' => $blog->id,
-                        'section_title' => $s_title,
-                        'section_content' => $s_content,
-                        'section_image' => $s_image_path,
-                    ]);
+                    if ($request->hasFile("section_image.$i")) {
+                        $file = $request->file("section_image.$i");
+                        $filename = time() . "_sec{$i}_" . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+                        $file->move($uploadDir, $filename);
+                        $s_image_path = 'uploads/blog_images/' . $filename;
+                    }
+
+                    if (!empty($s_title) || !empty($s_content) || !empty($s_image_path)) {
+                        BlogSection::create([
+                            'blog_id' => $blog->id,
+                            'section_title' => $s_title,
+                            'section_content' => $s_content,
+                            'section_image' => $s_image_path,
+                        ]);
+                    }
                 }
             }
-        }
 
-        return redirect('/admin/dashboard')->with('success', 'Blog post published successfully!');
+            return redirect('/admin/dashboard')->with('success', 'Blog post published successfully!');
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard')->with('error', 'Error publishing post: ' . $e->getMessage());
+        }
     }
 
     public function update(Request $request, $id)
