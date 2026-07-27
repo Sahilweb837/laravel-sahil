@@ -208,3 +208,14 @@ Route::get('/setup-db', function () {
          . '<p><b>Tables Setup Result:</b> ' . htmlspecialchars(implode(', ', $createdTables)) . '</p>'
          . '</div>';
 });
+
+// Dynamic Root Blog URL Fallback (Prevents 404s for direct /post-slug links)
+Route::get('/{id_or_slug}', function($id_or_slug) {
+    try {
+        $blog = \App\Models\Blog::where('slug', $id_or_slug)->orWhere('id', $id_or_slug)->first();
+        if ($blog && $blog->status === 'published') {
+            return app(\App\Http\Controllers\BlogController::class)->show($id_or_slug);
+        }
+    } catch (\Throwable $e) {}
+    abort(404);
+});
