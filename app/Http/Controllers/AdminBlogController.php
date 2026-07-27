@@ -137,9 +137,13 @@ class AdminBlogController extends Controller
             ]);
             $blog = Blog::findOrFail($id);
             $title = $request->input('title');
-            $slug = Str::slug($title);
+            // Keep existing slug to prevent 404 redirects when title changes
+            $slug = $blog->slug;
             if (empty($slug)) {
-                $slug = $blog->slug ?: ('post-' . time() . '-' . Str::random(5));
+                $slug = Str::slug($title);
+            }
+            if (empty($slug)) {
+                $slug = 'post-' . time() . '-' . Str::random(5);
             }
 
             $uploadDir = public_path('uploads/blog_images');

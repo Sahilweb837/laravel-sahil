@@ -53,6 +53,9 @@ class BlogController extends Controller
                 $blog = Blog::with('sections')->find($id_or_slug);
             } else {
                 $blog = Blog::with('sections')->where('slug', $id_or_slug)->first();
+                if (!$blog && is_numeric($id_or_slug)) {
+                    $blog = Blog::with('sections')->find($id_or_slug);
+                }
             }
         } catch (\Throwable $e) {
             $blog = null;
