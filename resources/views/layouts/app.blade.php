@@ -12,6 +12,7 @@
 
     <!-- canonical tag -->
     @yield('canonical')
+    @yield('head')
 
     <!-- favicon -->
     <link rel="shortcut icon" href="{{ asset('images/net-coder-logo icon.png') }}">

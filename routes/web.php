@@ -75,6 +75,36 @@ Route::get('/ethical-hacking-online', function () { return view('ethical-hacking
 Route::get('/blog', [BlogController::class, 'index']);
 Route::get('/blog/{id_or_slug}', [BlogController::class, 'show']);
 
+// Dynamic XML Sitemap for SEO / Search Console
+Route::get('/sitemap.xml', function () {
+    try {
+        $blogs = \App\Models\Blog::where('status', 'published')->get();
+    } catch (\Throwable $e) {
+        $blogs = collect();
+    }
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>';
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+    
+    // Homepage
+    $xml .= '<url><loc>' . url('/') . '</loc><changefreq>daily</changefreq><priority>1.0</priority></url>';
+    $xml .= '<url><loc>' . url('/blog') . '</loc><changefreq>daily</changefreq><priority>0.9</priority></url>';
+
+    foreach ($blogs as $blog) {
+        $slug = $blog->slug ?: $blog->id;
+        $xml .= '<url>';
+        $xml .= '<loc>' . url('/blog/' . $slug) . '</loc>';
+        $xml .= '<lastmod>' . ($blog->updated_at ? $blog->updated_at->toAtomString() : date('Y-m-d')) . '</lastmod>';
+        $xml .= '<changefreq>weekly</changefreq>';
+        $xml .= '<priority>0.8</priority>';
+        $xml .= '</url>';
+    }
+
+    $xml .= '</urlset>';
+
+    return response($xml, 200)->header('Content-Type', 'text/xml');
+});
+
 // Static Blogs
 Route::get('/blog-4', function () { return view('blog-4'); });
 Route::get('/blog-5', function () { return view('blog-5'); });

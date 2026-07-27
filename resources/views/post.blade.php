@@ -1,7 +1,56 @@
 @extends('layouts.app')
 
 @section('title', ($blog->title ?? 'Blog Post') . ' | Netcoder Technology')
-@section('meta_description', $blog->excerpt ?? '')
+@section('meta_description', Str::limit(strip_tags($blog->excerpt ?: $blog->main_content), 160))
+
+@section('canonical')
+    <link rel="canonical" href="{{ url()->current() }}">
+@endsection
+
+@section('head')
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:title" content="{{ $blog->title }} | Netcoder Technology">
+    <meta property="og:description" content="{{ Str::limit(strip_tags($blog->excerpt ?: $blog->main_content), 160) }}">
+    @if(!empty($blog->main_image))
+        <meta property="og:image" content="{{ asset($blog->main_image) }}">
+    @endif
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ url()->current() }}">
+    <meta name="twitter:title" content="{{ $blog->title }} | Netcoder Technology">
+    <meta name="twitter:description" content="{{ Str::limit(strip_tags($blog->excerpt ?: $blog->main_content), 160) }}">
+    @if(!empty($blog->main_image))
+        <meta name="twitter:image" content="{{ asset($blog->main_image) }}">
+    @endif
+
+    <!-- JSON-LD BlogPosting Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "{{ addslashes($blog->title) }}",
+        "image": "{{ !empty($blog->main_image) ? asset($blog->main_image) : asset('images/default-blog.jpg') }}",
+        "author": {
+            "@type": "Person",
+            "name": "{{ addslashes($blog->author ?: 'Admin') }}"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Netcoder Technology",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "{{ asset('images/logo.png') }}"
+            }
+        },
+        "datePublished": "{{ !empty($blog->date_posted) ? \Carbon\Carbon::parse($blog->date_posted)->toIso8601String() : ($blog->created_at ? $blog->created_at->toIso8601String() : date('c')) }}",
+        "dateModified": "{{ $blog->updated_at ? $blog->updated_at->toIso8601String() : date('c') }}",
+        "description": "{{ addslashes(Str::limit(strip_tags($blog->excerpt ?: $blog->main_content), 160)) }}"
+    }
+    </script>
+@endsection
 
 @section('content')
 <div class="blog-detail-page">
