@@ -76,6 +76,10 @@ class BlogController extends Controller
             $recentBlogs = collect();
         }
 
+        $slugView = 'blogs.' . ($blog->slug ?: $blog->id);
+        if (view()->exists($slugView)) {
+            return view($slugView, compact('blog', 'recentBlogs'));
+        }
         if (view()->exists('blogs.show')) {
             return view('blogs.show', compact('blog', 'recentBlogs'));
         }

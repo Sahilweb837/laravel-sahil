@@ -127,6 +127,8 @@ class AdminBlogController extends Controller
                 }
             }
 
+            $this->generateBladeFile($blog);
+
             return redirect('/admin/dashboard')->with('success', 'Blog post published successfully!');
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error publishing post: ' . $e->getMessage());
@@ -210,6 +212,8 @@ class AdminBlogController extends Controller
                 }
             }
 
+            $this->generateBladeFile($blog);
+
             return redirect('/admin/dashboard')->with('success', 'Blog post updated successfully!');
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error updating post: ' . $e->getMessage());
@@ -233,11 +237,54 @@ class AdminBlogController extends Controller
                 }
             }
 
+            $this->removeBladeFile($blog);
             $blog->delete();
 
             return redirect('/admin/dashboard')->with('success', 'Blog post deleted successfully!');
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error deleting post: ' . $e->getMessage());
+        }
+    }
+
+    private function generateBladeFile(Blog $blog)
+    {
+        try {
+            $blogsDir = resource_path('views/blogs');
+            if (!file_exists($blogsDir)) {
+                @mkdir($blogsDir, 0777, true);
+            }
+
+            $slug = $blog->slug ?: $blog->id;
+            $filename = $blogsDir . '/' . $slug . '.blade.php';
+
+            $content = "@extends('layouts.app')\n\n";
+            $content .= "@section('title', " . var_export(($blog->title ?: 'Blog Post') . ' | Netcoder Technology', true) . ")\n";
+            $content .= "@section('meta_description', " . var_export(\Illuminate\Support\Str::limit(strip_tags($blog->excerpt ?: $blog->main_content), 160), true) . ")\n\n";
+            $content .= "@section('content')\n";
+            $content .= "@php \$blog = \\App\\Models\\Blog::with('sections')->find(" . $blog->id . "); @endphp\n";
+            $content .= "@if(\$blog)\n";
+            $content .= "    @include('blogs.show', ['blog' => \$blog])\n";
+            $content .= "@else\n";
+            $content .= "    <div class=\"container\" style=\"padding: 50px 20px; text-align: center;\"><h3>Blog Post Not Found</h3></div>\n";
+            $content .= "@endif\n";
+            $content .= "@endsection\n";
+
+            file_put_contents($filename, $content);
+        } catch (\Throwable $e) {
+            // Silently ignore blade generation errors to prevent blocking admin operations
+        }
+    }
+
+    private function removeBladeFile(Blog $blog)
+    {
+        try {
+            $slug = $blog->slug ?: $blog->id;
+            $filename = resource_path('views/blogs/' . $slug . '.blade.php');
+            if (file_exists($filename)) {
+                @unlink($filename);
+            }
+        } catch (\Throwable $e) {
+            // Silently ignore
         }
     }
 
