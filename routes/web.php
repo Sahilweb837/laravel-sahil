@@ -119,34 +119,62 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('/admin/blog/section/delete/{id}', [AdminBlogController::class, 'destroySection']);
 });
 
-// Helper route to clear caches via browser URL
-Route::get('/clear-cache', function () {
+// Helper route to setup database tables directly via browser URL
+Route::get('/setup-db', function () {
     try {
-        \Illuminate\Support\Facades\Artisan::call('view:clear');
-        \Illuminate\Support\Facades\Artisan::call('config:clear');
-        \Illuminate\Support\Facades\Artisan::call('cache:clear');
-        \Illuminate\Support\Facades\Artisan::call('route:clear');
-    } catch (\Throwable $e) {}
-
-    $viewsPath = storage_path('framework/views');
-    if (is_dir($viewsPath)) {
-        $files = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($viewsPath, \RecursiveDirectoryIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST
-        );
-        foreach ($files as $fileinfo) {
-            if ($fileinfo->isFile() && $fileinfo->getFilename() !== '.gitignore') {
-                @unlink($fileinfo->getRealPath());
-            }
-        }
-    }
-
-    $dbStatus = 'Connected Successfully!';
-    try {
-        \Illuminate\Support\Facades\DB::connection()->getPdo();
+        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+        $artisanMsg = \Illuminate\Support\Facades\Artisan::output();
     } catch (\Throwable $e) {
-        $dbStatus = 'DB Error: ' . $e->getMessage();
+        $artisanMsg = 'Artisan migrate note: ' . $e->getMessage();
     }
 
-    return 'All compiled view files and caches cleared successfully! DB Status: ' . $dbStatus;
+    $createdTables = [];
+
+    // Create blogs table if missing
+    try {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('blogs')) {
+            \Illuminate\Support\Facades\Schema::create('blogs', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->string('title');
+                $table->string('slug')->unique();
+                $table->text('excerpt')->nullable();
+                $table->longText('main_content')->nullable();
+                $table->string('main_image')->nullable();
+                $table->string('author')->default('Admin');
+                $table->string('tags')->nullable();
+                $table->string('category')->default('Uncategorized');
+                $table->string('status')->default('published');
+                $table->date('date_posted')->nullable();
+                $table->timestamps();
+            });
+            $createdTables[] = 'blogs';
+        }
+    } catch (\Throwable $e) {
+        $createdTables[] = 'blogs error: ' . $e->getMessage();
+    }
+
+    // Create blog_sections table if missing
+    try {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('blog_sections')) {
+            \Illuminate\Support\Facades\Schema::create('blog_sections', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->unsignedBigInteger('blog_id');
+                $table->string('section_title')->nullable();
+                $table->longText('section_content')->nullable();
+                $table->string('section_image')->nullable();
+                $table->timestamps();
+
+                $table->foreign('blog_id')->references('id')->on('blogs')->onDelete('cascade');
+            });
+            $createdTables[] = 'blog_sections';
+        }
+    } catch (\Throwable $e) {
+        $createdTables[] = 'blog_sections error: ' . $e->getMessage();
+    }
+
+    return '<div style="padding:20px;font-family:sans-serif;background:#fff;color:#333;">'
+         . '<h2>Database Setup Status:</h2>'
+         . '<p><b>Artisan Output:</b> ' . htmlspecialchars($artisanMsg) . '</p>'
+         . '<p><b>Tables Setup Result:</b> ' . htmlspecialchars(implode(', ', $createdTables)) . '</p>'
+         . '</div>';
 });
