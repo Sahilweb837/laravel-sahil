@@ -1189,7 +1189,8 @@ a{
     padding: 20px;
     box-shadow: var(--shadow);
     flex-basis: 250px;
-    flex-grow: 1;
+    flex-grow: 0;
+    max-width: 400px;
     border-radius: 8px;
     margin-top: 20px;
 }
@@ -2932,9 +2933,13 @@ s .optimhire {
 
 .blog-col {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 2rem;
     margin-bottom: 2rem;
+}
+
+.blog-col .blog-card {
+    max-width: 420px;
 }
 
 .blog-card {
@@ -2995,6 +3000,12 @@ s .optimhire {
     border-top: 1px solid #333;
 }
 
+.blog-excerpt {
+    color: #aaa;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0.5rem 0;
+}
 
 /* new contact form css */
          /* Contact Form Container */

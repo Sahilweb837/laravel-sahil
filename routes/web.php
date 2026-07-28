@@ -76,7 +76,7 @@ Route::get('/blog', [BlogController::class, 'index']);
 Route::get('/blog/search', [BlogController::class, 'search']);
 Route::get('/blog/category/{slug}', [BlogController::class, 'category']);
 Route::get('/blog/tag/{slug}', [BlogController::class, 'tag']);
-Route::get('/blog/{id}', [BlogController::class, 'show']);
+Route::get('/blog/{slug}', [BlogController::class, 'show']);
 
 // Dynamic XML Sitemap & Robots for SEO
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index']);
