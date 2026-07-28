@@ -22,6 +22,11 @@ return new class extends Migration
             $table->string('tags')->nullable();
             $table->string('category')->default('Uncategorized');
             $table->string('status', 50)->default('published');
+            $table->unsignedInteger('reading_time')->default(3); // in minutes
+            $table->string('meta_title')->nullable();
+            $table->text('meta_description')->nullable();
+            $table->string('meta_keywords')->nullable();
+            $table->string('canonical_url')->nullable();
             $table->date('date_posted')->useCurrent();
             $table->timestamps();
         });
