@@ -9,6 +9,25 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Blog extends Model
 {
+    protected static function booted()
+    {
+        static::saving(function ($blog) {
+            if (empty($blog->slug) && !empty($blog->title)) {
+                $originalSlug = \Illuminate\Support\Str::slug($blog->title);
+                if (empty($originalSlug)) {
+                    $originalSlug = 'post-' . time();
+                }
+                $slug = $originalSlug;
+                $count = 1;
+                while (static::where('slug', $slug)->where('id', '!=', $blog->id)->exists()) {
+                    $slug = $originalSlug . '-' . $count;
+                    $count++;
+                }
+                $blog->slug = $slug;
+            }
+        });
+    }
+
     protected $fillable = [
         'title',
         'slug',

@@ -70,9 +70,13 @@ class BlogController extends Controller
         if (!$blog && is_numeric($slug)) {
             $blog = Blog::with(['sections', 'categoryRelation', 'tagRelations'])->find($slug);
 
-            // If found by ID and has a slug, redirect to the slug-based URL for SEO
-            if ($blog && $blog->slug) {
-                return redirect($blog->url, 301);
+            if ($blog) {
+                if (empty($blog->slug)) {
+                    $blog->save(); // Triggers booted saving event to auto-generate slug
+                }
+                if (!empty($blog->slug)) {
+                    return redirect($blog->url, 301);
+                }
             }
         }
 
