@@ -53,6 +53,7 @@
                 @foreach ($blogs as $blog)
                 @php
                     $blogId = is_object($blog) ? $blog->id : ($blog['id'] ?? '');
+                    $blogSlug = is_object($blog) ? ($blog->slug ?: $blog->id) : ($blog['slug'] ?? $blog['id'] ?? '');
                     $blogTitle = is_object($blog) ? $blog->title : ($blog['title'] ?? '');
                     $blogImage = is_object($blog) ? $blog->main_image : ($blog['main_image'] ?? '');
                     $blogTags = is_object($blog) ? $blog->tags : ($blog['tags'] ?? '');
@@ -61,7 +62,7 @@
                     $blogDate = is_object($blog) ? $blog->date_posted : ($blog['date_posted'] ?? '');
                 @endphp
                 <div class="blog-card">
-                    <a href="{{ url('/blog/' . $blogId) }}">
+                    <a href="{{ url('/blog/' . $blogSlug) }}">
                         @if (!empty($blogImage))
                             <img src="{{ asset($blogImage) }}" alt="{{ $blogTitle }}">
                         @else
@@ -84,7 +85,7 @@
                         </div>
 
                         <h5>
-                            <a href="{{ url('/blog/' . $blogId) }}">
+                            <a href="{{ url('/blog/' . $blogSlug) }}">
                                 {{ $blogTitle }}
                             </a>
                         </h5>

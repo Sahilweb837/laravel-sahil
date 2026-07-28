@@ -52,4 +52,13 @@ class Blog extends Model
         $this->increment('views');
         $this->timestamps = true;
     }
+
+    /**
+     * Get the SEO-friendly URL for the blog post.
+     * Uses slug if available, falls back to ID.
+     */
+    public function getUrlAttribute(): string
+    {
+        return url('/blog/' . ($this->slug ?: $this->id));
+    }
 }

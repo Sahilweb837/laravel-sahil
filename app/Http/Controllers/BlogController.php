@@ -59,9 +59,22 @@ class BlogController extends Controller
         return view('blog', compact('blogs', 'search', 'categorySlug', 'categories'));
     }
 
-    public function show($id)
+    public function show($slug)
     {
-        $blog = Blog::with(['sections', 'categoryRelation', 'tagRelations'])->find($id);
+        // Try finding by slug first (SEO-friendly URL)
+        $blog = Blog::with(['sections', 'categoryRelation', 'tagRelations'])
+            ->where('slug', $slug)
+            ->first();
+
+        // Fallback: find by ID for backward compatibility (e.g. /blog/1)
+        if (!$blog && is_numeric($slug)) {
+            $blog = Blog::with(['sections', 'categoryRelation', 'tagRelations'])->find($slug);
+
+            // If found by ID and has a slug, redirect to the slug-based URL for SEO
+            if ($blog && $blog->slug) {
+                return redirect($blog->url, 301);
+            }
+        }
 
         if (!$blog || $blog->status !== 'published') {
             abort(404);

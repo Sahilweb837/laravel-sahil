@@ -678,7 +678,7 @@
             @if (!empty($blogs) && count($blogs) > 0)
                 @foreach ($blogs as $blog)
                 <div class="blog-card">
-                    <a href="{{ url('/blog/' . $blog->id) }}">
+                    <a href="{{ url('/blog/' . ($blog->slug ?: $blog->id)) }}">
                         @if (!empty($blog->main_image))
                             <img src="{{ asset($blog->main_image) }}" alt="{{ $blog->title }}">
                         @else
@@ -688,7 +688,7 @@
                         @endif
                     </a>
                     
-                    <a href="{{ url('/blog/' . $blog->id) }}">
+                    <a href="{{ url('/blog/' . ($blog->slug ?: $blog->id)) }}">
                         <h5>{{ $blog->title }}</h5>
                     </a>
                     <div>

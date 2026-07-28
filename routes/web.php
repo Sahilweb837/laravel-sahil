@@ -292,11 +292,16 @@ Route::get('/setup-db', function () {
 });
 
 // Dynamic Root Blog URL Fallback (Prevents 404s for direct /post-id links)
-Route::get('/{id}', function($id) {
+Route::get('/{slug}', function($slug) {
     try {
-        $blog = \App\Models\Blog::where('id', $id)->first();
+        // Check by slug first, then by ID
+        $blog = \App\Models\Blog::where('slug', $slug)->first();
+        if (!$blog && is_numeric($slug)) {
+            $blog = \App\Models\Blog::find($slug);
+        }
         if ($blog && $blog->status === 'published') {
-            return app(\App\Http\Controllers\BlogController::class)->show($id);
+            // Redirect to proper /blog/slug URL
+            return redirect(url('/blog/' . $blog->slug), 301);
         }
     } catch (\Throwable $e) {}
     abort(404);
