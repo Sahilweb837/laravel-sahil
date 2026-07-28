@@ -122,7 +122,7 @@
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; margin-top: 15px;">
                     @foreach($recentBlogs as $rBlog)
                         <div style="background: #f9f9f9; padding: 15px; border-radius: 6px;">
-                            <a href="{{ url('/blog/' . ($rBlog->slug ?: $rBlog->id)) }}" style="font-weight: bold; color: #222; text-decoration: none;">
+                            <a href="{{ url('/blog/' . $rBlog->id) }}" style="font-weight: bold; color: #222; text-decoration: none;">
                                 {{ $rBlog->title }}
                             </a>
                         </div>

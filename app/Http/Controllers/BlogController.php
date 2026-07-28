@@ -59,21 +59,9 @@ class BlogController extends Controller
         return view('blog', compact('blogs', 'search', 'categorySlug', 'categories'));
     }
 
-    public function show($id_or_slug)
+    public function show($id)
     {
-        $blog = null;
-        try {
-            if (is_numeric($id_or_slug)) {
-                $blog = Blog::with(['sections', 'categoryRelation', 'tagRelations'])->find($id_or_slug);
-            } else {
-                $blog = Blog::with(['sections', 'categoryRelation', 'tagRelations'])->where('slug', $id_or_slug)->first();
-                if (!$blog && is_numeric($id_or_slug)) {
-                    $blog = Blog::with(['sections', 'categoryRelation', 'tagRelations'])->find($id_or_slug);
-                }
-            }
-        } catch (\Throwable $e) {
-            $blog = null;
-        }
+        $blog = Blog::with(['sections', 'categoryRelation', 'tagRelations'])->find($id);
 
         if (!$blog || $blog->status !== 'published') {
             abort(404);
@@ -97,11 +85,6 @@ class BlogController extends Controller
 
         if (view()->exists('frontend.blog.show')) {
             return view('frontend.blog.show', compact('blog', 'recentBlogs'));
-        }
-
-        $slugView = 'blogs.' . ($blog->slug ?: $blog->id);
-        if (view()->exists($slugView)) {
-            return view($slugView, compact('blog', 'recentBlogs'));
         }
 
         if (view()->exists('blogs.show')) {

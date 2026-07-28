@@ -76,7 +76,7 @@ Route::get('/blog', [BlogController::class, 'index']);
 Route::get('/blog/search', [BlogController::class, 'search']);
 Route::get('/blog/category/{slug}', [BlogController::class, 'category']);
 Route::get('/blog/tag/{slug}', [BlogController::class, 'tag']);
-Route::get('/blog/{id_or_slug}', [BlogController::class, 'show']);
+Route::get('/blog/{id}', [BlogController::class, 'show']);
 
 // Dynamic XML Sitemap & Robots for SEO
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index']);
@@ -186,12 +186,12 @@ Route::get('/setup-db', function () {
          . '</div>';
 });
 
-// Dynamic Root Blog URL Fallback (Prevents 404s for direct /post-slug links)
-Route::get('/{id_or_slug}', function($id_or_slug) {
+// Dynamic Root Blog URL Fallback (Prevents 404s for direct /post-id links)
+Route::get('/{id}', function($id) {
     try {
-        $blog = \App\Models\Blog::where('slug', $id_or_slug)->orWhere('id', $id_or_slug)->first();
+        $blog = \App\Models\Blog::where('id', $id)->first();
         if ($blog && $blog->status === 'published') {
-            return app(\App\Http\Controllers\BlogController::class)->show($id_or_slug);
+            return app(\App\Http\Controllers\BlogController::class)->show($id);
         }
     } catch (\Throwable $e) {}
     abort(404);

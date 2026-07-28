@@ -1025,13 +1025,13 @@
             @if (!empty($blogs) && count($blogs) > 0)
                 @foreach ($blogs as $blog)
                 @php
-                    $bSlug = is_object($blog) ? ($blog->slug ?: $blog->id) : ($blog['slug'] ?? ($blog['id'] ?? ''));
+                    $bId = is_object($blog) ? $blog->id : ($blog['id'] ?? '');
                     $bTitle = is_object($blog) ? $blog->title : ($blog['title'] ?? '');
                     $bImage = is_object($blog) ? $blog->main_image : ($blog['main_image'] ?? '');
                     $bTags = is_object($blog) ? $blog->tags : ($blog['tags'] ?? '');
                 @endphp
                 <div class="blog-card">
-                    <a href="{{ url('/blog/' . $bSlug) }}">
+                    <a href="{{ url('/blog/' . $bId) }}">
                         @if (!empty($bImage))
                             <img src="{{ asset($bImage) }}" alt="{{ $bTitle }}">
                         @else
@@ -1041,7 +1041,7 @@
                         @endif
                     </a>
                     
-                    <a href="{{ url('/blog/' . $bSlug) }}">
+                    <a href="{{ url('/blog/' . $bId) }}">
                         <h5>{{ $bTitle }}</h5>
                     </a>
                     <div>
