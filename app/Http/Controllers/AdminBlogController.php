@@ -263,8 +263,7 @@ class AdminBlogController extends Controller
                 @mkdir($blogsDir, 0777, true);
             }
 
-            $slug = $blog->slug ?: $blog->id;
-            $filename = $blogsDir . '/' . $slug . '.blade.php';
+            $filename = $blogsDir . '/' . $blog->id . '.blade.php';
 
             $content = "@extends('layouts.app')\n\n";
             $content .= "@section('title', " . var_export(($blog->title ?: 'Blog Post') . ' | Netcoder Technology', true) . ")\n";
@@ -287,8 +286,7 @@ class AdminBlogController extends Controller
     private function removeBladeFile(Blog $blog)
     {
         try {
-            $slug = $blog->slug ?: $blog->id;
-            $filename = resource_path('views/blogs/' . $slug . '.blade.php');
+            $filename = resource_path('views/blogs/' . $blog->id . '.blade.php');
             if (file_exists($filename)) {
                 @unlink($filename);
             }

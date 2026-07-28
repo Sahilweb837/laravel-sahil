@@ -1256,7 +1256,7 @@
                                     </div>
                                 </div>
                                 <div class="blog-actions">
-                                    <a href="{{ url('/blog/' . ($row->slug ?: $row->id)) }}" target="_blank" class="btn-action" title="View Article" style="background: rgba(255, 102, 0, 0.1); color: #ff6600;">
+                                    <a href="{{ url('/blog/' . $row->id) }}" target="_blank" class="btn-action" title="View Article" style="background: rgba(255, 102, 0, 0.1); color: #ff6600;">
                                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                     </a>
                                     <a href="{{ url('/admin/dashboard?edit_id=' . $row->id) }}" class="btn-action btn-edit" title="Edit Article">

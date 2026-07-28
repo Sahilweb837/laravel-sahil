@@ -137,27 +137,134 @@ Route::get('/setup-db', function () {
 
     $createdTables = [];
 
+    // Create categories table if missing
+    try {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('categories')) {
+            \Illuminate\Support\Facades\Schema::create('categories', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->string('name');
+                $table->string('slug')->unique();
+                $table->text('description')->nullable();
+                $table->string('status')->default('active');
+                $table->timestamps();
+            });
+            $createdTables[] = 'categories';
+        }
+    } catch (\Throwable $e) {
+        $createdTables[] = 'categories error: ' . $e->getMessage();
+    }
+
+    // Create tags table if missing
+    try {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('tags')) {
+            \Illuminate\Support\Facades\Schema::create('tags', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->string('name');
+                $table->string('slug')->unique();
+                $table->timestamps();
+            });
+            $createdTables[] = 'tags';
+        }
+    } catch (\Throwable $e) {
+        $createdTables[] = 'tags error: ' . $e->getMessage();
+    }
+
     // Create blogs table if missing
     try {
         if (!\Illuminate\Support\Facades\Schema::hasTable('blogs')) {
             \Illuminate\Support\Facades\Schema::create('blogs', function (\Illuminate\Database\Schema\Blueprint $table) {
                 $table->id();
                 $table->string('title');
-                $table->string('slug')->unique();
+                $table->string('slug')->default('');
                 $table->text('excerpt')->nullable();
                 $table->longText('main_content')->nullable();
                 $table->string('main_image')->nullable();
                 $table->string('author')->default('Admin');
-                $table->string('tags')->nullable();
+                $table->unsignedBigInteger('category_id')->nullable();
                 $table->string('category')->default('Uncategorized');
+                $table->string('tags')->nullable();
                 $table->string('status')->default('published');
+                $table->unsignedBigInteger('views')->default(0);
+                $table->unsignedInteger('reading_time')->default(3);
+                $table->string('meta_title')->nullable();
+                $table->text('meta_description')->nullable();
+                $table->string('meta_keywords')->nullable();
+                $table->string('canonical_url')->nullable();
+                $table->string('og_image')->nullable();
                 $table->date('date_posted')->nullable();
+                $table->timestamp('published_at')->nullable();
                 $table->timestamps();
             });
-            $createdTables[] = 'blogs';
+            $createdTables[] = 'blogs (created)';
+        } else {
+            // Add missing columns to existing blogs table
+            $missingColumns = [
+                'category_id'      => ['type' => 'unsignedBigInteger', 'nullable' => true],
+                'views'            => ['type' => 'unsignedBigInteger', 'default' => 0],
+                'reading_time'     => ['type' => 'unsignedInteger', 'default' => 3],
+                'meta_title'       => ['type' => 'string', 'nullable' => true],
+                'meta_description' => ['type' => 'text', 'nullable' => true],
+                'meta_keywords'    => ['type' => 'string', 'nullable' => true],
+                'canonical_url'    => ['type' => 'string', 'nullable' => true],
+                'og_image'         => ['type' => 'string', 'nullable' => true],
+                'published_at'     => ['type' => 'timestamp', 'nullable' => true],
+            ];
+
+            $addedColumns = [];
+            foreach ($missingColumns as $col => $def) {
+                if (!\Illuminate\Support\Facades\Schema::hasColumn('blogs', $col)) {
+                    \Illuminate\Support\Facades\Schema::table('blogs', function (\Illuminate\Database\Schema\Blueprint $table) use ($col, $def) {
+                        $column = null;
+                        switch ($def['type']) {
+                            case 'unsignedBigInteger':
+                                $column = $table->unsignedBigInteger($col);
+                                break;
+                            case 'unsignedInteger':
+                                $column = $table->unsignedInteger($col);
+                                break;
+                            case 'text':
+                                $column = $table->text($col);
+                                break;
+                            case 'timestamp':
+                                $column = $table->timestamp($col);
+                                break;
+                            default:
+                                $column = $table->string($col);
+                                break;
+                        }
+                        if (isset($def['nullable']) && $def['nullable']) {
+                            $column->nullable();
+                        }
+                        if (isset($def['default'])) {
+                            $column->default($def['default']);
+                        }
+                    });
+                    $addedColumns[] = $col;
+                }
+            }
+            if (!empty($addedColumns)) {
+                $createdTables[] = 'blogs (added columns: ' . implode(', ', $addedColumns) . ')';
+            } else {
+                $createdTables[] = 'blogs (all columns exist)';
+            }
         }
     } catch (\Throwable $e) {
         $createdTables[] = 'blogs error: ' . $e->getMessage();
+    }
+
+    // Create blog_tag pivot table if missing
+    try {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('blog_tag')) {
+            \Illuminate\Support\Facades\Schema::create('blog_tag', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->unsignedBigInteger('blog_id');
+                $table->unsignedBigInteger('tag_id');
+                $table->timestamps();
+            });
+            $createdTables[] = 'blog_tag';
+        }
+    } catch (\Throwable $e) {
+        $createdTables[] = 'blog_tag error: ' . $e->getMessage();
     }
 
     // Create blog_sections table if missing
@@ -170,8 +277,6 @@ Route::get('/setup-db', function () {
                 $table->longText('section_content')->nullable();
                 $table->string('section_image')->nullable();
                 $table->timestamps();
-
-                $table->foreign('blog_id')->references('id')->on('blogs')->onDelete('cascade');
             });
             $createdTables[] = 'blog_sections';
         }
