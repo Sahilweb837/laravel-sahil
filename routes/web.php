@@ -5,6 +5,33 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminBlogController;
 
+// Clear Cache Route
+Route::get('/clear-cache', function () {
+    try {
+        \Illuminate\Support\Facades\Artisan::call('optimize:clear');
+        return '<div style="font-family:sans-serif; padding:40px; text-align:center;">'
+             . '<h2 style="color:green;">✓ Cache Cleared Successfully!</h2>'
+             . '<p>All view, config, route, and application caches have been cleared on the server.</p>'
+             . '<a href="' . url('/blog') . '" style="display:inline-block; margin-top:20px; padding:10px 20px; background:#4f46e5; color:#fff; text-decoration:none; border-radius:5px;">Go to Blog</a>'
+             . '</div>';
+    } catch (\Throwable $e) {
+        return 'Error: ' . $e->getMessage();
+    }
+});
+
+// View live file content for debugging
+Route::get('/view-show-blade', function () {
+    try {
+        $path = resource_path('views/frontend/blog/show.blade.php');
+        if (!file_exists($path)) {
+            return 'File not found at: ' . $path;
+        }
+        return '<pre>' . htmlspecialchars(file_get_contents($path)) . '</pre>';
+    } catch (\Throwable $e) {
+        return 'Error: ' . $e->getMessage();
+    }
+});
+
 // Front Page
 Route::get('/', function () {
     try {
