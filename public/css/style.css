@@ -6449,15 +6449,20 @@ padding:140px 0 60px;
     gap: 30px !important;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 991.98px) {
     .blogs .blog-col {
         grid-template-columns: repeat(2, 1fr) !important;
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     .blogs .blog-col {
         grid-template-columns: 1fr !important;
+        justify-items: center !important;
+    }
+    .blogs .blog-col .blog-card {
+        max-width: 450px !important;
+        width: 100% !important;
     }
 }
 
@@ -6473,6 +6478,9 @@ padding:140px 0 60px;
     height: 100% !important;
     margin-top: 0 !important; /* Reset old margins */
     padding: 0 !important; /* Reset old paddings */
+    max-width: 100% !important; /* Overrides old max-width: 400px to allow column scaling */
+    flex-basis: auto !important; /* Overrides old flex-basis: 250px */
+    flex-grow: 1 !important;
 }
 
 .blog-card:hover {

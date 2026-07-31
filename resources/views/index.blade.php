@@ -675,68 +675,9 @@
                 inspired.</small>
         </div>
         <div class="blog-col">
-            @if (!empty($blogs) && count($blogs) > 0)
+                  @if (!empty($blogs) && count($blogs) > 0)
                 @foreach ($blogs as $blog)
-                @php
-                    $blogSlug = $blog->slug ?: $blog->id;
-                    $blogTitle = $blog->title;
-                    $blogImage = $blog->main_image;
-                    $blogExcerpt = $blog->excerpt;
-                    $blogAuthor = $blog->author ?: 'Admin';
-                    $blogDate = $blog->date_posted;
-                    $blogReadTime = $blog->reading_time ?? 3;
-                    $blogViews = $blog->views ?? 0;
-                    $blogCategory = $blog->category ?: 'General';
-                @endphp
-                <div class="blog-card">
-                    <div class="blog-image-wrapper">
-                        <a href="{{ url('/blog/' . $blogSlug) }}">
-                            @if (!empty($blogImage))
-                                <img src="{{ asset($blogImage) }}" alt="{{ $blogTitle }}" loading="lazy">
-                            @else
-                                <img src="{{ asset('images/default-blog.jpg') }}" alt="{{ $blogTitle }}" loading="lazy">
-                            @endif
-                        </a>
-                    </div>
-                    
-                    <div class="blog-card-content">
-                        <div class="blog-card-header">
-                            @if(!empty($blogCategory))
-                                <span class="category-badge">{{ $blogCategory }}</span>
-                            @endif
-                            <span class="read-time">
-                                <i class="fa-regular fa-clock"></i> {{ $blogReadTime }} min read
-                            </span>
-                            <span class="read-time" style="margin-left: auto;">
-                                <i class="fa-regular fa-eye"></i> {{ $blogViews }}
-                            </span>
-                        </div>
-
-                        <h5>
-                            <a href="{{ url('/blog/' . $blogSlug) }}">
-                                {{ $blogTitle }}
-                            </a>
-                        </h5>
-                        
-                        @if (!empty($blogExcerpt))
-                            <p class="blog-excerpt">
-                                {{ \Illuminate\Support\Str::limit($blogExcerpt, 120) }}
-                            </p>
-                        @endif
-                        
-                        <div class="blog-meta-footer">
-                            <div class="author-info">
-                                <div class="author-avatar">
-                                    {{ strtoupper(substr($blogAuthor, 0, 1)) }}
-                                </div>
-                                <span class="author-name">{{ $blogAuthor }}</span>
-                            </div>
-                            <span class="post-date">
-                                <i class="fa-regular fa-calendar-days"></i> {{ !empty($blogDate) ? \Carbon\Carbon::parse($blogDate)->format('M d, Y') : '' }}
-                            </span>
-                        </div>
-                    </div>
-                </div>
+                    @include('partials.blog-card', ['blog' => $blog])
                 @endforeach
             @else
                 <!-- Fallback to static cards if database is empty -->

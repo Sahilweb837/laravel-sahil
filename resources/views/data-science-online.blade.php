@@ -1017,38 +1017,7 @@
         <div class="blog-col">
             @if (!empty($blogs) && count($blogs) > 0)
                 @foreach ($blogs as $blog)
-                @php
-                    $bId = is_object($blog) ? $blog->id : ($blog['id'] ?? '');
-                    $bTitle = is_object($blog) ? $blog->title : ($blog['title'] ?? '');
-                    $bImage = is_object($blog) ? $blog->main_image : ($blog['main_image'] ?? '');
-                    $bTags = is_object($blog) ? $blog->tags : ($blog['tags'] ?? '');
-                @endphp
-                <div class="blog-card">
-                    <a href="{{ url('/blog/' . $bId) }}">
-                        @if (!empty($bImage))
-                            <img src="{{ asset($bImage) }}" alt="{{ $bTitle }}">
-                        @else
-                            <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;">
-                            </div>
-                        @endif
-                    </a>
-                    
-                    <a href="{{ url('/blog/' . $bId) }}">
-                        <h5>{{ $bTitle }}</h5>
-                    </a>
-                    <div>
-                        @if (!empty($bTags))
-                            @foreach (explode(',', $bTags) as $tag)
-                                @if (trim($tag))
-                                    <small>#{{ trim($tag) }}</small>
-                                @endif
-                            @endforeach
-                        @else
-                            <small>#Uncategorized</small>
-                        @endif
-                    </div>
-                </div>
+                    @include('partials.blog-card', ['blog' => $blog])
                 @endforeach
             @else
                 <p>No blogs found.</p>
