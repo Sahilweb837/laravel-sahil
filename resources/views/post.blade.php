@@ -58,10 +58,7 @@
         <div class="blog-content-wrapper">
             
             <a href="{{ url('/blog') }}" class="back-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
+                <i class="fa-solid fa-arrow-left-long"></i>
                 Back to All Blogs
             </a>
 
@@ -72,22 +69,26 @@
                     <div class="article-meta">
                         @if(!empty($blog->author))
                         <span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <i class="fa-regular fa-user" style="color: var(--first-color); margin-right: 4px;"></i>
                             {{ $blog->author }}
                         </span>
                         @endif
                         @if(!empty($blog->date_posted))
                         <span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <i class="fa-regular fa-calendar-days" style="color: var(--first-color); margin-right: 4px;"></i>
                             {{ \Carbon\Carbon::parse($blog->date_posted)->format('F d, Y') }}
                         </span>
                         @endif
-                        @if(!empty($blog->tags))
+                        @if(!empty($blog->category))
                         <span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-                            {{ $blog->tags }}
+                            <i class="fa-regular fa-folder-open" style="color: var(--first-color); margin-right: 4px;"></i>
+                            {{ $blog->category }}
                         </span>
                         @endif
+                        <span>
+                            <i class="fa-regular fa-eye" style="color: var(--first-color); margin-right: 4px;"></i>
+                            {{ $blog->views ?? 0 }} views
+                        </span>
                     </div>
                 </header>
 
@@ -96,7 +97,7 @@
                 @endif
 
                 <div class="article-body">
-                    {!! nl2br(e($blog->main_content)) !!}
+                    {!! $blog->main_content !!}
                 </div>
 
                 @if($blog->sections && $blog->sections->count() > 0)
@@ -108,7 +109,7 @@
 
                             @if(!empty($sec->section_content))
                                 <div class="article-body">
-                                    {!! nl2br(e($sec->section_content)) !!}
+                                    {!! $sec->section_content !!}
                                 </div>
                             @endif
 

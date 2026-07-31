@@ -677,63 +677,162 @@
         <div class="blog-col">
             @if (!empty($blogs) && count($blogs) > 0)
                 @foreach ($blogs as $blog)
+                @php
+                    $blogSlug = $blog->slug ?: $blog->id;
+                    $blogTitle = $blog->title;
+                    $blogImage = $blog->main_image;
+                    $blogExcerpt = $blog->excerpt;
+                    $blogAuthor = $blog->author ?: 'Admin';
+                    $blogDate = $blog->date_posted;
+                    $blogReadTime = $blog->reading_time ?? 3;
+                    $blogViews = $blog->views ?? 0;
+                    $blogCategory = $blog->category ?: 'General';
+                @endphp
                 <div class="blog-card">
-                    <a href="{{ url('/blog/' . ($blog->slug ?: $blog->id)) }}">
-                        @if (!empty($blog->main_image))
-                            <img src="{{ asset($blog->main_image) }}" alt="{{ $blog->title }}">
-                        @else
-                            <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;">
-                            </div>
-                        @endif
-                    </a>
+                    <div class="blog-image-wrapper">
+                        <a href="{{ url('/blog/' . $blogSlug) }}">
+                            @if (!empty($blogImage))
+                                <img src="{{ asset($blogImage) }}" alt="{{ $blogTitle }}" loading="lazy">
+                            @else
+                                <img src="{{ asset('images/default-blog.jpg') }}" alt="{{ $blogTitle }}" loading="lazy">
+                            @endif
+                        </a>
+                    </div>
                     
-                    <a href="{{ url('/blog/' . ($blog->slug ?: $blog->id)) }}">
-                        <h5>{{ $blog->title }}</h5>
-                    </a>
-                    <div>
-                        @if (!empty($blog->tags))
-                            @foreach (explode(',', $blog->tags) as $tag)
-                                @if (trim($tag))
-                                    <small>#{{ trim($tag) }}</small>
-                                @endif
-                            @endforeach
+                    <div class="blog-card-content">
+                        <div class="blog-card-header">
+                            @if(!empty($blogCategory))
+                                <span class="category-badge">{{ $blogCategory }}</span>
+                            @endif
+                            <span class="read-time">
+                                <i class="fa-regular fa-clock"></i> {{ $blogReadTime }} min read
+                            </span>
+                            <span class="read-time" style="margin-left: auto;">
+                                <i class="fa-regular fa-eye"></i> {{ $blogViews }}
+                            </span>
+                        </div>
+
+                        <h5>
+                            <a href="{{ url('/blog/' . $blogSlug) }}">
+                                {{ $blogTitle }}
+                            </a>
+                        </h5>
+                        
+                        @if (!empty($blogExcerpt))
+                            <p class="blog-excerpt">
+                                {{ \Illuminate\Support\Str::limit($blogExcerpt, 120) }}
+                            </p>
                         @endif
+                        
+                        <div class="blog-meta-footer">
+                            <div class="author-info">
+                                <div class="author-avatar">
+                                    {{ strtoupper(substr($blogAuthor, 0, 1)) }}
+                                </div>
+                                <span class="author-name">{{ $blogAuthor }}</span>
+                            </div>
+                            <span class="post-date">
+                                <i class="fa-regular fa-calendar-days"></i> {{ !empty($blogDate) ? \Carbon\Carbon::parse($blogDate)->format('M d, Y') : '' }}
+                            </span>
+                        </div>
                     </div>
                 </div>
                 @endforeach
             @else
                 <!-- Fallback to static cards if database is empty -->
                 <div class="blog-card">
-                    <img src="{{ asset('images/') }}/typography-blog.png" alt>
-                    <a href="{{ url('/typography-blog') }}">
-                        <h5>How can typography be used effectively in branding and social media graphics?</h5>
-                    </a>
-                    <div>
-                        <small>#Graphic Designing</small> <small>#Web Designing</small> <small>#UX & UI Designing</small>
+                    <div class="blog-image-wrapper">
+                        <a href="{{ url('/typography-blog') }}">
+                            <img src="{{ asset('images/typography-blog.png') }}" alt="Typography Branding">
+                        </a>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-card-header">
+                            <span class="category-badge">Designing</span>
+                            <span class="read-time">
+                                <i class="fa-regular fa-clock"></i> 5 min read
+                            </span>
+                        </div>
+                        <h5>
+                            <a href="{{ url('/typography-blog') }}">How can typography be used effectively in branding and social media graphics?</a>
+                        </h5>
+                        <p class="blog-excerpt">
+                            Learn the essential rules of typography in branding, social media graphics, and digital communication to stand out.
+                        </p>
+                        <div class="blog-meta-footer">
+                            <div class="author-info">
+                                <div class="author-avatar">A</div>
+                                <span class="author-name">Admin</span>
+                            </div>
+                            <span class="post-date">
+                                <i class="fa-regular fa-calendar-days"></i> Jan 12, 2026
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <!--  -->
                 <div class="blog-card">
-                    <img src="{{ asset('images/') }}/trends.png" alt>
-                    <a href="{{ url('/graphics-trend-blog') }}">
-                        <h5>Top Graphic Design Trends to Watch in 2025</h5>
-                    </a>
-                    <div>
-                        <small>#Graphic Designing</small> <small>#2025 trending</small> <small>#UX & UI Designing</small>
+                    <div class="blog-image-wrapper">
+                        <a href="{{ url('/graphics-trend-blog') }}">
+                            <img src="{{ asset('images/trends.png') }}" alt="Graphic Design Trends">
+                        </a>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-card-header">
+                            <span class="category-badge">Design Trends</span>
+                            <span class="read-time">
+                                <i class="fa-regular fa-clock"></i> 6 min read
+                            </span>
+                        </div>
+                        <h5>
+                            <a href="{{ url('/graphics-trend-blog') }}">Top Graphic Design Trends to Watch in 2025</a>
+                        </h5>
+                        <p class="blog-excerpt">
+                            Stay ahead of the curve by exploring the emerging visual, color, and typographical trends shaping graphic design.
+                        </p>
+                        <div class="blog-meta-footer">
+                            <div class="author-info">
+                                <div class="author-avatar">A</div>
+                                <span class="author-name">Admin</span>
+                            </div>
+                            <span class="post-date">
+                                <i class="fa-regular fa-calendar-days"></i> Feb 18, 2026
+                            </span>
+                        </div>
                     </div>
                 </div>
                 <!--  -->
                 <div class="blog-card">
-                    <img src="{{ asset('images/') }}/web-blog.png" alt>
-                    <a href="{{ url('/web-dev-blog') }}">
-                        <h5>How is Artificial Intelligence (AI) shaping the future of web development?</h5>
-                    </a>
-                    <div>
-                        <small>#Web Development</small> <small>#Web Designing</small> <small>#AI</small>
+                    <div class="blog-image-wrapper">
+                        <a href="{{ url('/web-dev-blog') }}">
+                            <img src="{{ asset('images/web-blog.png') }}" alt="AI Web Dev">
+                        </a>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-card-header">
+                            <span class="category-badge">Technology</span>
+                            <span class="read-time">
+                                <i class="fa-regular fa-clock"></i> 7 min read
+                            </span>
+                        </div>
+                        <h5>
+                            <a href="{{ url('/web-dev-blog') }}">How is Artificial Intelligence (AI) shaping the future of web development?</a>
+                        </h5>
+                        <p class="blog-excerpt">
+                            Analyze the profound impact of AI, automated coding assistants, and modern frameworks on visual page layout designs.
+                        </p>
+                        <div class="blog-meta-footer">
+                            <div class="author-info">
+                                <div class="author-avatar">A</div>
+                                <span class="author-name">Admin</span>
+                            </div>
+                            <span class="post-date">
+                                <i class="fa-regular fa-calendar-days"></i> Mar 24, 2026
+                            </span>
+                        </div>
                     </div>
                 </div>
-            <?php endif; ?>
+            @endif
         </div>
         <div class="button">
             <a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a>

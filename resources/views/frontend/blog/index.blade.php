@@ -54,27 +54,30 @@
                 $blogDate = is_object($blog) ? $blog->date_posted : ($blog['date_posted'] ?? '');
                 $blogReadTime = is_object($blog) ? ($blog->reading_time ?? 3) : 3;
                 $blogViews = is_object($blog) ? ($blog->views ?? 0) : 0;
+                $blogCategory = is_object($blog) ? ($blog->category ?: 'General') : ($blog['category'] ?? 'General');
             @endphp
             <div class="blog-card">
-                <a href="{{ url('/blog/' . $blogSlug) }}">
-                    @if (!empty($blogImage))
-                        <img src="{{ asset($blogImage) }}" alt="{{ $blogTitle }}" loading="lazy">
-                    @else
-                        <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                            <img src="{{ asset('images/default-blog.jpg') }}" alt="{{ $blogTitle }}" loading="lazy" style="object-fit:cover; height:100%;">
-                        </div>
-                    @endif
-                </a>
+                <div class="blog-image-wrapper">
+                    <a href="{{ url('/blog/' . $blogSlug) }}">
+                        @if (!empty($blogImage))
+                            <img src="{{ asset($blogImage) }}" alt="{{ $blogTitle }}" loading="lazy">
+                        @else
+                            <img src="{{ asset('images/default-blog.jpg') }}" alt="{{ $blogTitle }}" loading="lazy">
+                        @endif
+                    </a>
+                </div>
                 
                 <div class="blog-card-content">
-                    <div style="margin-bottom: 8px; font-size: 0.85rem; color: #666;">
-                        @if(!empty($blog->category))
-                            <span style="background: #eef2ff; color: #4f46e5; padding: 2px 8px; border-radius: 4px; font-weight: 600;">
-                                {{ $blog->category }}
-                            </span>
+                    <div class="blog-card-header">
+                        @if(!empty($blogCategory))
+                            <span class="category-badge">{{ $blogCategory }}</span>
                         @endif
-                        <span style="margin-left: 8px;">⏱️ {{ $blogReadTime }} min read</span>
-                        <span style="margin-left: 8px;">👁️ {{ $blogViews }} views</span>
+                        <span class="read-time">
+                            <i class="fa-regular fa-clock"></i> {{ $blogReadTime }} min read
+                        </span>
+                        <span class="read-time" style="margin-left: auto;">
+                            <i class="fa-regular fa-eye"></i> {{ $blogViews }}
+                        </span>
                     </div>
 
                     <h5>
@@ -89,9 +92,16 @@
                         </p>
                     @endif
                     
-                    <div class="blog-meta">
-                        By {{ $blogAuthor }} | 
-                        {{ !empty($blogDate) ? \Carbon\Carbon::parse($blogDate)->format('M d, Y') : '' }}
+                    <div class="blog-meta-footer">
+                        <div class="author-info">
+                            <div class="author-avatar">
+                                {{ strtoupper(substr($blogAuthor, 0, 1)) }}
+                            </div>
+                            <span class="author-name">{{ $blogAuthor }}</span>
+                        </div>
+                        <span class="post-date">
+                            <i class="fa-regular fa-calendar-days"></i> {{ !empty($blogDate) ? \Carbon\Carbon::parse($blogDate)->format('M d, Y') : '' }}
+                        </span>
                     </div>
                 </div>
             </div>
