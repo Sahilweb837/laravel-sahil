@@ -8,6 +8,7 @@
 
 @section('schema')
 <script type="application/ld+json">
+@verbatim
 {
   "@context": "https://schema.org",
   "@type": "Course",
@@ -19,8 +20,10 @@
     "sameAs": "https://www.netcoder.in/"
   }
 }
+@endverbatim
 </script>
 <script type="application/ld+json">
+@verbatim
 {
  "@context": "https://schema.org",
  "@type": "BreadcrumbList",
@@ -45,6 +48,7 @@
    }
  ]
 }
+@endverbatim
 </script>
 @endsection
 
@@ -378,7 +382,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 <!--  -->
                 <div>
                     <label for="email">Email</label>
-                    <input type="email" name="email" id="email" placeholder="your@gmail.com">
+                    <input type="email" name="email" id="email" placeholder="your&#64;gmail.com">
                 </div>
                 <!--  -->
                 <div>

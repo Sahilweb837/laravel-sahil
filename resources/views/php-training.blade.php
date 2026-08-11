@@ -332,7 +332,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                 <!--  -->
                 <div>
                     <label for="email">Email</label>
-                    <input type="email" name="email" id="email" placeholder="your@gmail.com">
+                    <input type="email" name="email" id="email" placeholder="your&#64;gmail.com">
                 </div>
                 <!--  -->
                 <div>

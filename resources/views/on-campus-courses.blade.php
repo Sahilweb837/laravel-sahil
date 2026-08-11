@@ -9,6 +9,7 @@
 
 @section('schema')
 <script type="application/ld+json">
+@verbatim
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
@@ -45,6 +46,7 @@
     { "@type": "ListItem", "position": 26, "name": "DevOps Course", "url": "https://www.netcoder.in/devops-course/" }
   ]
 }
+@endverbatim
 </script>
 @endsection
 

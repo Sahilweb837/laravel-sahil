@@ -8,6 +8,7 @@
 
 @section('schema')
 <script type="application/ld+json">
+@verbatim
 {
   "@context": "https://schema.org",
   "@type": "Course",
@@ -19,8 +20,10 @@
     "sameAs": "https://www.netcoder.in/"
   }
 }
+@endverbatim
 </script>
 <script type="application/ld+json">
+@verbatim
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -73,8 +76,10 @@
 
   ]
 }
+@endverbatim
 </script>
 <script type="application/ld+json">
+@verbatim
 {
  "@context": "https://schema.org",
  "@type": "BreadcrumbList",
@@ -99,6 +104,7 @@
    }
  ]
 }
+@endverbatim
 </script>
 @endsection
 
@@ -510,7 +516,7 @@ With project-based learning, expert mentorship, and practical campaign experienc
                 <!--  -->
                 <div>
                     <label for="email">Email</label>
-                    <input type="email" name="email" id="email" placeholder="your@gmail.com">
+                    <input type="email" name="email" id="email" placeholder="your&#64;gmail.com">
                 </div>
                 <!--  -->
                 <div>

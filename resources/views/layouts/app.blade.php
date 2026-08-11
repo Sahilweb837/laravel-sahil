@@ -19,7 +19,8 @@
 
     <!-- Organization schema markup -->
     <script type="application/ld+json">
-    {
+@verbatim
+{
       "@@context": "https://schema.org",
       "@type": "Organization",
       "name": "Netcoder Technology",
@@ -52,11 +53,13 @@
         "https://www.linkedin.com/"
       ]
     }
-    </script>
+@endverbatim
+</script>
 
     <!-- Local Business schema markup -->
     <script type="application/ld+json">
-    {
+@verbatim
+{
       "@@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Netcoder Technology",
@@ -97,7 +100,8 @@
       ],
       "priceRange": "₹₹"
     }
-    </script>
+@endverbatim
+</script>
 
     <!-- Page Specific Schema Markup -->
     @yield('schema')

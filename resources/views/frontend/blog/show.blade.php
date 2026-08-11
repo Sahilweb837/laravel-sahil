@@ -28,7 +28,8 @@
 
     <!-- JSON-LD BlogPosting Schema -->
     <script type="application/ld+json">
-    {
+@verbatim
+{
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "{{ addslashes($blog->title) }}",
@@ -49,7 +50,8 @@
         "dateModified": "{{ $blog->updated_at ? $blog->updated_at->toIso8601String() : date('c') }}",
         "description": "{{ addslashes(Str::limit(strip_tags($blog->excerpt ?: $blog->main_content), 160)) }}"
     }
-    </script>
+@endverbatim
+</script>
 @endsection
 
 @section('content')
