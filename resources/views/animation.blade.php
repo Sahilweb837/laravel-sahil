@@ -6,6 +6,73 @@
     <link rel="canonical" href="https://www.netcoder.in/animation/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Diploma in 2D & 3D Animation",
+  "description": "Professional 2D & 3D Animation training program covering character design, Maya, Blender, motion graphics, VFX, and multimedia production.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What will I learn in this Animation course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You will learn 2D & 3D animation, character design, motion graphics, Maya, Blender, rigging, rendering, and VFX fundamentals with practical training."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who can join this Animation course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This course is suitable for students, beginners, and creative learners interested in animation, multimedia, gaming, and digital content creation."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "2D & 3D Animation Course",
+     "item": "https://www.netcoder.in/animation.html/"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -300,7 +367,7 @@ With practical projects, portfolio development, and expert mentorship, this cour
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -310,7 +377,7 @@ With practical projects, portfolio development, and expert mentorship, this cour
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

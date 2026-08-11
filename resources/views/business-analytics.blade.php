@@ -6,6 +6,73 @@
     <link rel="canonical" href="https://www.netcoder.in/business-analytics/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Data Science & Business Analytics Course in Dharamshala – Netcoder Technology",
+  "description": "Professional training program covering Python, Power BI, SQL, machine learning, data visualization, and business analytics with practical learning.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What will I learn in this Data Science course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You will learn Python programming, Power BI, SQL, machine learning, data visualization, and business analytics through practical projects and real-world datasets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who can join this Business Analytics program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This course is suitable for students, graduates, working professionals, and beginners interested in analytics, AI, and data-driven careers."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Data Science & Business Analytics",
+     "item": "https://www.netcoder.in/business-analytics.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -262,7 +329,7 @@
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -272,7 +339,7 @@
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

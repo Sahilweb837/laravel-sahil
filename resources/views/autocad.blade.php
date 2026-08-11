@@ -6,6 +6,73 @@
     <link rel="canonical" href="https://www.netcoder.in/autocad/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "AutoCAD Course & Training",
+  "description": "Professional AutoCAD training program covering 2D drafting, 3D modeling, CAD design, rendering, and technical drawing with practical learning.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What will I learn in the AutoCAD course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You will learn 2D drafting, 3D modeling, floor planning, rendering, technical drawing, and practical AutoCAD tools used in engineering and design industries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who can join this AutoCAD training program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This course is suitable for students, engineers, architects, interior designers, diploma holders, and mechanical engineering learners interested in CAD design and drafting."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AutoCAD Course",
+     "item": "https://www.netcoder.in/autocad.html/"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -461,7 +528,7 @@ The course covers AutoCAD fundamentals, 2D drafting, 3D modeling, floor planning
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -471,7 +538,7 @@ The course covers AutoCAD fundamentals, 2D drafting, 3D modeling, floor planning
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

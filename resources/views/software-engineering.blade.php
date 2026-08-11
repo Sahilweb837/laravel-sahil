@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/software-engineering/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Software Engineering with Python Training Program",
+  "description": "Professional training covering Python Programming, Software Development Concepts, Database Management, Automation, APIs, Object-Oriented Programming, Web Technologies, and Real-World Python Projects.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Why Is Python Popular In Software Development?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Python is widely used because it is easy to learn, powerful, flexible, and useful for software development, automation, web applications, AI, and data technologies."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Learn Practical Python Programming In This Course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students work on practical coding assignments, Python projects, automation tasks, and real-world software development exercises for hands-on experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Which Concepts & Technologies Are Covered In Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The course includes Python programming, software development concepts, databases, automation, APIs, object-oriented programming, and application development techniques."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is This Course Suitable For Beginners In Programming?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. The training starts from Python fundamentals and gradually moves towards practical software engineering and application development concepts."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Career Opportunities Are Available After Learning Python?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing this program, learners can explore opportunities in Python Development, Software Engineering, Automation, Backend Development, Application Development, and modern IT industries."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Software Engineering with Python Course",
+     "item": "https://www.netcoder.in/software-engineering.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -245,7 +342,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -255,7 +352,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

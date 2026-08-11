@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/mean-stack/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "MEAN Stack Development Training Program",
+  "description": "Professional MEAN Stack Development training covering MongoDB, Express.js, Angular, Node.js, REST APIs, frontend development, backend development, and practical full-stack web application projects.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "What Is The Difference Between MEAN Stack & Traditional Web Development?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MEAN Stack uses modern JavaScript technologies like MongoDB, Express.js, Angular, and Node.js to build fast, scalable, and dynamic web applications with frontend and backend integration."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Why Is MEAN Stack Popular In Modern Web Development?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MEAN Stack allows developers to use JavaScript for both frontend and backend development, making application development faster, scalable, and efficient for modern businesses and startups."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Build Real Full Stack Applications During Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students work on practical web applications, REST APIs, database integration projects, and responsive frontend-backend development assignments for real-world experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is This Course Suitable For Beginners In Programming?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. The training starts from web development fundamentals and gradually moves towards advanced frontend and backend technologies used in MEAN Stack development."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Career Opportunities Are Available After Learning MEAN Stack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing this program, learners can explore opportunities in Full Stack Development, Web Application Development, Frontend Development, Backend Development, and Software Engineering roles."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "MEAN Stack Development Course",
+     "item": "https://www.netcoder.in/mean-stack.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -271,7 +368,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -281,7 +378,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

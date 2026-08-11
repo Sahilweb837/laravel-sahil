@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/social-media-marketing/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Social Media Marketing Training Program",
+  "description": "Professional Social Media Marketing training covering Instagram marketing, Facebook marketing, Meta Ads, content creation, branding strategies, audience engagement, reels marketing, and digital campaign management.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Why Is Social Media Marketing Important For Businesses Today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Social media marketing helps businesses improve brand visibility, audience engagement, customer communication, and online growth through platforms like Instagram and Facebook."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Learn Instagram & Facebook Marketing In This Course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students learn practical Instagram marketing, Facebook marketing, Meta Ads, content planning, branding strategies, and audience engagement techniques."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Are Practical Social Media Campaigns Included In Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. Students work on live social media campaigns, content strategies, ad creatives, and audience targeting projects for practical experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is This Course Helpful For Freelancers & Content Creators?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, social media marketing skills are highly useful for freelancers, influencers, creators, startups, and businesses looking to grow online presence and audience reach."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Career Opportunities Are Available After Learning Social Media Marketing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing this program, learners can explore opportunities in Social Media Management, Digital Marketing, Content Creation, Branding, Advertising, Freelancing, and Online Business Marketing."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Social Media Marketing Course",
+     "item": "https://www.netcoder.in/social-media-marketing.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -283,7 +380,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -293,7 +390,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

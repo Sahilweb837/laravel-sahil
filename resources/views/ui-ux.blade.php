@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/ui&ux/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "UI/UX Design Training Program",
+  "description": "Professional training covering User Interface Design, User Experience Design, Wireframing, Prototyping, Figma, Responsive Design, Mobile App Design, Website UI Design, and Interactive Design Concepts.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "What Is The Difference Between UI & UX Design?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UI Design focuses on the visual appearance of digital products, while UX Design focuses on improving user experience, usability, and interaction flow."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Why Is UI/UX Design Important For Websites & Apps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UI/UX Design helps businesses create visually attractive, user-friendly, and engaging digital experiences that improve customer satisfaction and interaction."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Learn Figma & Practical Design Tools During Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students learn practical UI/UX tools including Figma, wireframing, prototyping, responsive layouts, and modern interface design techniques."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is This Course Helpful For Freelancing & Creative Careers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. UI/UX skills are highly valuable for freelancers, designers, startups, agencies, and companies building websites, apps, and digital products."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Career Opportunities Are Available After Learning UI/UX Design?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing this program, learners can explore opportunities in UI Design, UX Design, Product Design, Web Design, Mobile App Design, Freelancing, and Digital Product Development."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "UI/UX Design Course",
+     "item": "https://www.netcoder.in/ui&ux.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -337,7 +434,7 @@ Through practical projects and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -347,7 +444,7 @@ Through practical projects and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

@@ -3,8 +3,51 @@
 @section('title', 'DevOps Course in Dharamshala | DevOps Training Program')
 @section('meta_description', 'Netcoder Technology is a leading training institute.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/devops-course.html">
+    <link rel="canonical" href="https://www.netcoder.in/devops-course/">
 @endsection
+
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Professional DevOps Training Program",
+  "description": "Professional DevOps training covering Linux, Docker, Kubernetes, Jenkins, CI/CD pipelines, cloud deployment, and automation workflows with practical learning.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "DevOps Course",
+     "item": "https://www.netcoder.in/devops-course-dharamshala/"
+   }
+ ]
+}
+</script>
+@endsection
+
 
 @section('content')
 <div class="course-single container">
@@ -290,7 +333,7 @@ With practical training, project-based learning, and expert mentorship, this pro
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -300,7 +343,7 @@ With practical training, project-based learning, and expert mentorship, this pro
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

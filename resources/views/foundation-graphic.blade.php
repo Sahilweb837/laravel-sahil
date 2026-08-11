@@ -3,8 +3,51 @@
 @section('title', 'Graphic Design Course in Dharamshala | Netcoder Technology')
 @section('meta_description', 'Join Netcoder Technology’s Graphic Design Course in Dharamshala and learn Photoshop, Illustrator, branding, visual design, typography, and creative design skills through practical training and projects.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/foundation-graphic.html/">
+    <link rel="canonical" href="https://www.netcoder.in/foundation-graphic/">
 @endsection
+
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Foundation Graphic Design Training Program",
+  "description": "Professional Graphic Design training covering Photoshop, Illustrator, branding, typography, social media creatives, and visual communication with practical learning.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Graphic Design Course",
+     "item": "https://www.netcoder.in/foundation-graphic.html"
+   }
+ ]
+}
+</script>
+@endsection
+
 
 @section('content')
 <div class="course-single container">
@@ -317,7 +360,7 @@ With project-based learning, expert mentorship, and practical creative training,
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -327,7 +370,7 @@ With project-based learning, expert mentorship, and practical creative training,
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

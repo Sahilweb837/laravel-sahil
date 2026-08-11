@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/web-development/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Web Development Training Program",
+  "description": "Professional training covering HTML, CSS, JavaScript, Responsive Web Development, Frontend Development, Backend Basics, Database Integration, APIs, Dynamic Website Development, and Full Stack Web Concepts.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "What Is The Difference Between Web Designing & Web Development?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Web Designing focuses on the visual appearance and layout of a website, while Web Development focuses on coding, functionality, databases, and interactive features of websites and web applications."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Learn Both Frontend And Backend Development?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The training introduces students to frontend development concepts along with backend basics, databases, APIs, and dynamic website functionality."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Are Real Coding Projects Included In This Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. Students work on responsive websites, interactive pages, dynamic website projects, and practical coding assignments for real-world experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is Web Development A Good Career Option Today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Businesses, startups, and organizations continuously need skilled web developers for websites, applications, ecommerce platforms, and digital services."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Opportunities Can I Explore After This Course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing the course, learners can explore opportunities in Frontend Development, Backend Development, Full Stack Development, Website Development, Freelancing, and Software Development industries."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Web Development Course",
+     "item": "https://www.netcoder.in/web-development.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -257,7 +354,7 @@ Netcoder Technology’s Web Development Training in Himachal Pradesh helps learn
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -267,7 +364,7 @@ Netcoder Technology’s Web Development Training in Himachal Pradesh helps learn
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

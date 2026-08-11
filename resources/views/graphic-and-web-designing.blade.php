@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/graphic-and-web-designing/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Graphic & Web Designing Training Program",
+  "description": "Professional Graphic and Web Designing training covering Photoshop, Illustrator, branding, HTML, CSS, responsive website designing, UI concepts, and creative digital design with practical learning.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Why Should I Learn Graphic & Web Designing Together?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Learning both graphic and web designing helps students develop creative branding skills along with website designing knowledge, making them capable of creating complete digital experiences for modern businesses and brands."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Is The Main Purpose Of Graphic & Web Designing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The main purpose is to create visually appealing designs and user-friendly websites that improve branding, communication, online presence, and customer engagement in the digital world."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Learn How Creative Design Works In Real Websites?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students understand how graphics, colors, layouts, typography, and UI elements are used together in responsive and modern website design projects."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "How Can This Course Help In Freelancing Or Business Growth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This training helps learners create branding materials, social media creatives, and professional websites, which are highly useful for freelancing, startups, local businesses, and digital marketing services."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is Graphic & Web Designing A Good Career Option Today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. Businesses, startups, creators, and digital brands continuously need skilled designers for branding, social media, UI design, and responsive website development, making it a strong creative career option."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Graphic & Web Designing Course",
+     "item": "https://www.netcoder.in/graphic-and-web-designing.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -276,7 +373,7 @@ With project-based learning, portfolio development, and expert mentorship, this 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -286,7 +383,7 @@ With project-based learning, portfolio development, and expert mentorship, this 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

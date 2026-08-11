@@ -3,8 +3,105 @@
 @section('title', 'Digital Marketing Course in Dharamshala | Netcoder Technology')
 @section('meta_description', 'Netcoder Technology is a leading training institute.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/digital-marketing.html/">
+    <link rel="canonical" href="https://www.netcoder.in/digital-marketing/">
 @endsection
+
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Professional Digital Marketing Training Program",
+  "description": "Professional Digital Marketing training covering SEO, Google Ads, Meta Ads, branding, social media marketing, analytics, and performance marketing with practical learning.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Is This Digital Marketing Course Suitable For Beginners In Dharamshala?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, this program is designed for students, freelancers, entrepreneurs, and beginners in Dharamshala and Himachal Pradesh who want to build practical digital marketing skills."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Learn SEO & Google Ads Practically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students gain hands-on experience in SEO, Google Ads, Meta Ads, social media marketing, audience targeting, and live digital campaign management."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Are Practical Marketing Projects Included In Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the course includes live projects, branding assignments, ad campaign practice, and real-world marketing strategies for practical industry exposure."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is This Course Helpful For Freelancing & Business Promotion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. The training is highly useful for freelancers, startups, local businesses, influencers, and entrepreneurs looking to grow online visibility and branding."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Does Netcoder Provide Certification & Career Guidance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Netcoder Technology provides certification, portfolio guidance, project mentorship, and career support to help learners explore opportunities in digital marketing and online branding."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Digital Marketing Course",
+     "item": "https://www.netcoder.in/digital-marketing.html"
+   }
+ ]
+}
+</script>
+@endsection
+
 
 @section('content')
 <div class="course-single container">
@@ -331,7 +428,7 @@ With project-based learning, expert mentorship, and practical campaign experienc
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -341,7 +438,7 @@ With project-based learning, expert mentorship, and practical campaign experienc
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

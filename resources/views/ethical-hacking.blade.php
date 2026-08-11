@@ -3,8 +3,105 @@
 @section('title', 'No.1 Ethical Hacking Training Institute in Dharamshala, Himachal Pradesh.')
 @section('meta_description', 'Netcoder Technology is a leading training institute.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/ethical-hacking.html/">
+    <link rel="canonical" href="https://www.netcoder.in/ethical-hacking/">
 @endsection
+
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Professional Ethical Hacking & Cyber Security Training",
+  "description": "Professional Ethical Hacking and Cyber Security training covering penetration testing, Linux, vulnerability assessment, network security, and cyber defense with practical labs.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Ethical Hacking Course",
+     "item": "https://www.netcoder.in/ethical-hacking.html"
+   }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Is This Ethical Hacking Course Suitable For Beginners In Dharamshala?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, this program is designed for beginners, students, IT learners, and professionals in Dharamshala and Himachal Pradesh interested in cyber security and ethical hacking careers."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Learn Ethical Hacking Through Practical Labs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students gain hands-on experience through live labs, penetration testing exercises, vulnerability assessments, and practical cyber security activities."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Which Cyber Security Tools & Technologies Are Covered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The training covers Linux, penetration testing tools, network security concepts, vulnerability assessment techniques, and cyber defense methodologies used in modern industries."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Are Practical Security Projects Included In Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students work on practical cyber security labs, real-world security scenarios, and ethical hacking exercises for hands-on industry exposure."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Does Netcoder Provide Certification & Career Guidance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Netcoder Technology provides certification, practical mentorship, project guidance, and career support to help learners explore opportunities in cyber security and ethical hacking."
+      }
+    }
+
+  ]
+}
+</script>
+@endsection
+
 
 @section('content')
 <div class="course-single container">
@@ -378,7 +475,7 @@ With project-based learning, practical labs, and expert mentorship, this program
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -388,7 +485,7 @@ With project-based learning, practical labs, and expert mentorship, this program
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

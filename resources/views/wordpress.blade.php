@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/wordpress/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "WordPress Development Training Program",
+  "description": "Professional training covering WordPress Installation, Elementor, Theme Customization, Plugin Management, Responsive Website Design, Blog Creation, SEO Basics, and Business Website Development.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Is WordPress Good For Beginners In Website Development?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. WordPress is beginner-friendly and allows learners to create professional websites, blogs, and business websites without advanced coding knowledge."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Learn Elementor & Theme Customization?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. Students learn Elementor page building, theme customization, responsive layouts, plugin management, and modern website design workflows."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Can I Build Business Websites After Completing This Course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The training helps students create portfolio websites, company websites, blogs, landing pages, and dynamic business websites using WordPress."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is WordPress Useful For Freelancing & Online Work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. WordPress development is highly popular in freelancing, website management, blogging, and small business website creation services."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Career Opportunities Are Available After WordPress Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing the course, learners can explore opportunities in WordPress Development, Website Management, Freelancing, Blogging, Digital Marketing Support, and Website Design Services."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "WordPress Course",
+     "item": "https://www.netcoder.in/wordpress.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -337,7 +434,7 @@ Netcoder Technology’s WordPress Training in Himachal Pradesh helps learners bu
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -347,7 +444,7 @@ Netcoder Technology’s WordPress Training in Himachal Pradesh helps learners bu
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

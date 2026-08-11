@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/machine-learning/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Data Science, Machine Learning & AI Training Program",
+  "description": "Professional training covering Python programming, Machine Learning, Artificial Intelligence, Power BI, predictive analytics, automation, data visualization, and real-world AI projects with practical learning.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "What Is The Difference Between Data Science, Machine Learning & AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Data Science focuses on analyzing and interpreting data, Machine Learning helps systems learn patterns from data, and Artificial Intelligence enables machines to simulate intelligent decision-making and automation."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Why Are AI & Machine Learning Important In Today’s Industry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modern industries use AI and machine learning for automation, business analytics, recommendation systems, customer insights, prediction models, and intelligent software solutions."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Work On Real AI & Data Science Projects During Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students work on live datasets, machine learning models, dashboards, AI-based problem-solving projects, and practical analytics assignments for real-world experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is Python Necessary For Learning AI & Data Science?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Python is one of the most important programming languages for artificial intelligence, machine learning, automation, analytics, and data science because of its simplicity and powerful libraries."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Career Opportunities Are Available After This Course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing this program, learners can explore opportunities in Data Analytics, AI Engineering, Machine Learning, Business Intelligence, Automation Systems, Data Visualization, and modern technology-driven industries."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Data Science, Machine Learning & AI Course",
+     "item": "https://www.netcoder.in/data-science-machine-learning.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -272,7 +369,7 @@ Through practical training and industry mentorship, learners understand how busi
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -282,7 +379,7 @@ Through practical training and industry mentorship, learners understand how busi
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

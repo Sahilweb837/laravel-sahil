@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/motion-graphics/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Graphic Design and Motion Graphics Training Program",
+  "description": "Professional training covering Graphic Design, Motion Graphics, Adobe After Effects, animation, visual effects, video editing, typography animation, and creative digital content production with practical projects.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "What Is The Difference Between Graphic Design & Motion Graphics?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Graphic Design focuses on static visual communication like posters and branding, while Motion Graphics adds animation and movement to visuals for videos, advertisements, and digital content."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Why Are Motion Graphics Important In Digital Marketing & Media?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Motion graphics help businesses and creators make content more engaging, visually attractive, and interactive for social media, advertising, branding, and audience communication."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Create Animated Video Projects During Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students work on animated videos, typography animations, promotional visuals, transitions, social media creatives, and real-world motion graphics projects."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Which Software & Tools Are Covered In This Course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The program includes practical training in Adobe After Effects, graphic design tools, video editing software, animation techniques, and creative visual production workflows."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Career Opportunities Are Available After Learning Motion Graphics?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing this program, learners can explore opportunities in Motion Graphics Design, Video Editing, Content Creation, Animation, Advertising, Social Media Marketing, and Digital Media Production."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Motion Graphics Course",
+     "item": "https://www.netcoder.in/motion-graphics.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -248,7 +345,7 @@ Through practical projects and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -258,7 +355,7 @@ Through practical projects and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

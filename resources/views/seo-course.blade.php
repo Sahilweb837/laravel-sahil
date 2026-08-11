@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/seo-course/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "SEO Training Program",
+  "description": "Professional SEO training covering On-Page SEO, Off-Page SEO, Technical SEO, keyword research, Google Search Console, Google Analytics, link building, local SEO, and website optimization strategies.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "What Is SEO And Why Is It Important For Websites?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SEO helps websites improve visibility on search engines like Google, making it easier for businesses and users to reach the right audience organically."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Learn How To Rank Websites On Google?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students learn practical SEO strategies including keyword research, content optimization, technical SEO, and ranking improvement techniques used for Google search visibility."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Which SEO Tools Are Covered In This Training Program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The course includes practical training in Google Search Console, Google Analytics, keyword research tools, website audit tools, and SEO optimization techniques."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is This Course Helpful For Freelancing & Blogging?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. SEO skills are highly useful for freelancers, bloggers, digital marketers, website owners, and businesses looking to increase online visibility and organic traffic."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Career Opportunities Are Available After Learning SEO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing this program, learners can explore opportunities in SEO, Digital Marketing, Content Strategy, Blogging, Website Optimization, Freelancing, and Online Business Growth."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SEO Course",
+     "item": "https://www.netcoder.in/seo-course.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -281,7 +378,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -291,7 +388,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/data-structures/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Algorithms & Data Structures in Python Training Program",
+  "description": "Professional DSA with Python training covering algorithms, data structures, problem-solving, coding logic, and Python programming with practical learning.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Algorithms & Data Structures in Python",
+     "item": "https://www.netcoder.in/data-structures.html/"
+   }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "What will I learn in this DSA with Python course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You will learn Python programming, arrays, linked lists, stacks, queues, trees, sorting algorithms, searching techniques, and coding problem-solving concepts."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is this course suitable for beginners?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the training program is suitable for beginners, students, and aspiring developers who want to build strong programming and logical thinking skills."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Are practical coding sessions included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students work on live coding exercises, problem-solving tasks, and practical programming assignments for hands-on learning experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "How does this course help in technical interviews?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The course strengthens problem-solving, algorithms, and coding logic skills that are commonly required in software development and technical interviews."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What career opportunities are available after this training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Learners can prepare for software development roles, Python programming careers, coding interviews, and advanced computer science learning paths."
+      }
+    }
+
+  ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -291,7 +388,7 @@ With expert mentorship, project-based learning, and practical coding exercises, 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -301,7 +398,7 @@ With expert mentorship, project-based learning, and practical coding exercises, 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

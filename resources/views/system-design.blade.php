@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/system-design/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "System Design & Operating System Training Program",
+  "description": "Professional training covering Operating System Concepts, Process Management, Memory Management, Software Architecture, Scalable System Design, Database Design, APIs, Backend Architecture, and Distributed Systems.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Why Are Operating Systems Important In Software Engineering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Operating systems help manage processes, memory, hardware resources, and application execution, making them a core foundation of modern software systems."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Is System Design And Why Is It Important?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "System Design focuses on creating scalable, reliable, and efficient software systems that can handle large applications, databases, APIs, and high user traffic."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Learn Real-World Software Architecture Concepts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students learn practical concepts related to scalable applications, backend architecture, operating systems, databases, APIs, and distributed systems."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Which Topics Are Covered In This Course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The course includes Operating Systems, Process Management, Memory Management, Software Architecture, APIs, Database Design, Cloud Concepts, and Scalable System Design."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Career Opportunities Are Available After This Course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing this program, learners can explore opportunities in Software Engineering, Backend Development, System Architecture, Cloud Technologies, and Enterprise Application Development."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "System Design & Operating System Course",
+     "item": "https://www.netcoder.in/system-design.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -383,7 +480,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -393,7 +490,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

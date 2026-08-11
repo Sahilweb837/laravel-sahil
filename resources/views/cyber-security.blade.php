@@ -1,10 +1,53 @@
 @extends('layouts.app')
 
-@section('title', 'Cyber Security Course in Dharamshala | Ethical Hacking Training"')
-@section('meta_description', 'Netcoder Technology is a leading training institute.')
+@section('title', 'Cyber Security Course in Dharamshala | Ethical Hacking Training')
+@section('meta_description', 'Join Netcoder Technology’s Cyber Security Course in Dharamshala and learn ethical hacking, network defense, Linux security, cryptography, and penetration testing with practical training.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/cyber-security/">
 @endsection
+
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Complete Cyber Security Course",
+  "description": "Professional cyber security training program covering ethical hacking, penetration testing, Linux, network security, and vulnerability assessment with practical learning.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cyber Security Course",
+     "item": "https://www.netcoder.in/cyber-security/"
+   }
+ ]
+}
+</script>
+@endsection
+
 
 @section('content')
 <div class="course-single container">
@@ -253,7 +296,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -263,7 +306,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/mern-stack/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "MERN Stack Development Training Program",
+  "description": "Professional MERN Stack Development training covering MongoDB, Express.js, React.js, Node.js, REST APIs, frontend development, backend development, and practical full-stack web application projects.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "What Makes MERN Stack Different From Traditional Web Development?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MERN Stack uses modern JavaScript technologies like MongoDB, Express.js, React.js, and Node.js to build fast, scalable, and interactive web applications with frontend and backend integration."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Why Is React.js Important In MERN Stack Development?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "React.js helps developers create fast, dynamic, and reusable user interfaces, making modern web applications more interactive and user-friendly."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Build Real Full Stack Applications During Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students work on practical web applications, REST APIs, database integration projects, and responsive frontend-backend development assignments for real-world experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is This Course Suitable For Beginners In Programming?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. The training starts from web development fundamentals and gradually moves towards advanced frontend and backend technologies used in MERN Stack development."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Career Opportunities Are Available After Learning MERN Stack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing this program, learners can explore opportunities in Full Stack Development, Frontend Development, Backend Development, Web Application Development, and Software Engineering roles."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "MERN Stack Development Course",
+     "item": "https://www.netcoder.in/mern-stack.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -253,7 +350,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -263,7 +360,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

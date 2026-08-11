@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/fullstack-web-development/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Professional Full Stack Web Development Training",
+  "description": "Professional Full Stack Web Development training covering MERN Stack, frontend development, backend development, APIs, databases, and responsive web application development with practical learning.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Will I Build Real Websites During This Full Stack Course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students work on responsive websites, dynamic web applications, APIs, and full-stack development projects for practical coding experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Which Technologies Are Covered In This Training Program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The course covers HTML, CSS, JavaScript, React.js, Node.js, Express.js, MongoDB, APIs, Git & GitHub, and responsive web development concepts."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Is This Course Suitable For Beginners Interested In Web Development?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. The program is designed for beginners, students, and aspiring developers who want to learn modern frontend and backend web technologies from scratch."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Can This Course Help Me Start Freelancing Or Web Projects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, learners develop practical development and project-building skills useful for freelancing, startup projects, portfolio development, and client-based web solutions."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Makes Netcoder’s Full Stack Training Different In Dharamshala?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Netcoder Technology focuses on practical coding, real-world projects, MERN Stack technologies, mentorship, and industry-oriented development skills to help learners become job-ready developers."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Full Stack Web Development Course",
+     "item": "https://www.netcoder.in/fullstack-web-development.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -272,7 +369,7 @@ With project-based learning, coding practice, and expert mentorship, this progra
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -282,7 +379,7 @@ With project-based learning, coding practice, and expert mentorship, this progra
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>

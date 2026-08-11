@@ -197,7 +197,7 @@
                 <div class="menu-item">
                     <div class="menu-link">
                         <i class="fa-solid fa-building-columns"></i>
-                        On-Campus Courses <span class="icon-arrow"></span>
+                        <a href="{{ url('/on-campus-courses') }}" style="color: inherit; text-decoration: none;">On-Campus Courses</a> <span class="icon-arrow"></span>
                     </div>
 
                     <div class="mega-box">
@@ -299,7 +299,7 @@
             <div class="side-item course-campus">
                 <div class="menu-link">
                     <i class="fa-solid fa-building-columns"></i>
-                    On-Campus Courses <span class="icon-arrow"></span>
+                    <a href="{{ url('/on-campus-courses') }}" style="color: inherit; text-decoration: none;">On-Campus Courses</a> <span class="icon-arrow"></span>
                 </div>
 
                 <!-- side dropdom my all courses are not visible  -->

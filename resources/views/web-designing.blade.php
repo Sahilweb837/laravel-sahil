@@ -6,6 +6,103 @@
     <link rel="canonical" href="https://www.netcoder.in/web-designing/">
 @endsection
 
+@section('schema')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Web Designing Training Program",
+  "description": "Professional training covering HTML, CSS, Responsive Web Design, Bootstrap, UI Layout Design, Landing Pages, Mobile-Friendly Website Design, and Modern Frontend Design Techniques.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Is Web Designing Only About Making Websites Look Attractive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Modern web designing also focuses on user experience, responsive layouts, readability, mobile optimization, and easy website navigation along with visual appearance."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I Create Real Websites During The Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Students work on responsive business websites, landing pages, portfolio websites, and creative frontend projects for practical experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Do I Need Coding Knowledge Before Joining This Course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No prior coding experience is required. The course starts from fundamentals and gradually moves toward practical responsive website designing concepts."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Why Is Responsive Design Important Today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most users browse websites on mobile devices, so responsive design helps websites work properly across mobiles, tablets, and desktops for a better user experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What Can I Do After Completing A Web Designing Course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After completing the training, learners can explore opportunities in Web Designing, Frontend Design Support, UI Design, Freelancing, Website Creation, and Digital Creative Services."
+      }
+    }
+
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Web Designing Course",
+     "item": "https://www.netcoder.in/web-designing.html"
+   }
+ ]
+}
+</script>
+@endsection
+
+
 @section('content')
 <div class="course-single container">
         <div>
@@ -249,7 +346,7 @@ For learners searching for a professional Web Designing Institute in Dharamshala
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
             <div class="course-row">
@@ -259,7 +356,7 @@ For learners searching for a professional Web Designing Institute in Dharamshala
                 <a href="{{ url('/system-design') }}" class="color-btn">Operating Systems</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Algorithm & Data Structures in Python</a>
                 <a href="{{ url('/data-structures') }}" class="color-btn">Data Structures Python</a>
-                 <!-- <a href="app-development.php" class="color-btn">App Development</a> -->
+                 <!-- <a href="#" onclick="openBox(); return false;" class="color-btn">App Development</a> -->
             </div>
 
         </div>
