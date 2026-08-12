@@ -282,20 +282,11 @@
             </div>
 
             <!-- RIGHT -->
-            <div class="right-menu" style="display: flex; align-items: center; gap: 10px;">
+            <div class="right-menu">
                 <div class="menu-toggle" id="openMenu">
                     <span></span><span></span><span></span>
                 </div>
-                @auth
-                    @if(auth()->user()->isAdmin())
-                        <a href="{{ url('/admin/dashboard') }}" class="color-btn" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color:#fff; font-weight:700; border-radius:12px; padding:10px 18px;"><i class="fa-solid fa-user-gear"></i> Admin Dashboard</a>
-                    @else
-                        <a href="{{ url('/student/dashboard') }}" class="color-btn" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color:#fff; font-weight:700; border-radius:12px; padding:10px 18px;"><i class="fa-solid fa-user-graduate"></i> My Dashboard</a>
-                    @endif
-                @else
-                    <a href="{{ url('/auth/login') }}" class="color-btn" style="background: linear-gradient(135deg, #ff5532 0%, #e04423 100%); color:#fff; font-weight:700; border-radius:12px; padding:10px 18px;"><i class="fa-solid fa-user-plus"></i> Register / Login</a>
-                @endauth
-                <a href="{{ url('/contact') }}" class="color-btn" style="background: transparent; border: 1px solid #cbd5e1; color: #334155; border-radius:12px; padding:10px 18px;">Contact</a>
+                <a href="{{ url('/contact') }}" class="color-btn">Contact</a>
             </div>
         </nav>
     </header>
