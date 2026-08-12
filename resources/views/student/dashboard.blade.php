@@ -1,0 +1,161 @@
+@extends('layouts.app')
+
+@section('title', 'Student Dashboard - Netcoder Learning Platform')
+
+@section('content')
+<style>
+    .student-dashboard {
+        padding: 50px 20px 80px;
+        background: #f8fafc;
+        min-height: 80vh;
+    }
+    .dash-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #ffffff;
+        padding: 35px 30px;
+        border-radius: 20px;
+        margin-bottom: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .dash-user-info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+    .dash-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 3px solid #ff5532;
+        object-fit: cover;
+    }
+    .dash-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 28px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        margin-bottom: 30px;
+    }
+    .dash-card-title {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .dash-card-title i {
+        color: #ff5532;
+    }
+    .prog-bar-wrap {
+        height: 10px;
+        background: #f1f5f9;
+        border-radius: 100px;
+        overflow: hidden;
+        margin: 12px 0;
+    }
+    .prog-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #ff5532, #ff8c69);
+        border-radius: 100px;
+    }
+    .grid-dashboard {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+    }
+    @media (max-width: 980px) {
+        .grid-dashboard { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="student-dashboard container">
+    <!-- Header Banner -->
+    <div class="dash-header">
+        <div class="dash-user-info">
+            <img src="{{ asset($user->avatar ?? 'images/abhishek.png') }}" class="dash-avatar" alt="User Avatar">
+            <div>
+                <h1 style="font-size:1.8rem; font-weight:800; margin:0;">Welcome back, {{ $user->name ?? 'Student' }}! 👋</h1>
+                <p style="color:#cbd5e1; margin:4px 0 0; font-size:0.95rem;">Track your enrolled courses, live interactive classes, and quiz attempts.</p>
+            </div>
+        </div>
+        <div>
+            <a href="{{ url('/auth/logout') }}" class="btn-demo-course" style="text-decoration:none !important;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="grid-dashboard">
+        <!-- Main Column: Enrolled Courses -->
+        <div>
+            <div class="dash-card">
+                <h2 class="dash-card-title"><i class="fa-solid fa-book-open-reader"></i> My Enrolled Courses</h2>
+                
+                @if(count($enrollments) > 0)
+                    @foreach($enrollments as $item)
+                    <div style="padding:18px; border:1px solid #f1f5f9; border-radius:14px; margin-bottom:16px; background:#fff;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <div>
+                                <h3 style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:0;">{{ $item->course->title ?? 'Course' }}</h3>
+                                <span style="font-size:0.8rem; color:#64748b;">Enrolled: {{ $item->enrolled_at ? $item->enrolled_at->format('M d, Y') : 'Active' }}</span>
+                            </div>
+                            <a href="{{ url('/on-campus-courses') }}" class="btn-view-course" style="padding:8px 18px; font-size:0.85rem;">Continue Learning <i class="fa-solid fa-play"></i></a>
+                        </div>
+                        <div class="prog-bar-wrap">
+                            <div class="prog-bar-fill" style="width: 45%;"></div>
+                        </div>
+                        <div style="font-size:0.82rem; color:#64748b; font-weight:600;">45% Completed (4 of 9 Lessons)</div>
+                    </div>
+                    @endforeach
+                @else
+                    <div style="padding:30px; text-align:center; background:#f8fafc; border-radius:14px; border:1px dashed #cbd5e1;">
+                        <i class="fa-solid fa-graduation-cap" style="font-size:2.5rem; color:#ff5532; margin-bottom:12px;"></i>
+                        <h3 style="font-size:1.2rem; font-weight:700; color:#0f172a;">No Active Course Enrollment Yet</h3>
+                        <p style="color:#64748b; font-size:0.9rem; margin-bottom:16px;">Browse our 26+ On-Campus & Online Bootcamp courses to get started.</p>
+                        <a href="{{ url('/on-campus-courses') }}" class="btn-view-course" style="display:inline-block; max-width:240px;">Browse Courses <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                @endif
+            </div>
+
+            <!-- Quiz Attempts -->
+            <div class="dash-card">
+                <h2 class="dash-card-title"><i class="fa-solid fa-clipboard-check"></i> Recent Quiz Results</h2>
+                <div style="padding:16px; background:#f8fafc; border-radius:12px; border:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <h4 style="font-size:1rem; font-weight:700; margin:0; color:#0f172a;">JavaScript ES6 Assessment Quiz</h4>
+                        <span style="font-size:0.8rem; color:#16a34a; font-weight:700;">Score: 8/10 (80%) • PASSED</span>
+                    </div>
+                    <span class="duration-badge" style="background:#dcfce7; color:#15803d;">Passed</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Column: Live Classes & Quick Shortcuts -->
+        <div>
+            <div class="dash-card">
+                <h2 class="dash-card-title"><i class="fa-solid fa-video"></i> Upcoming Live Classes</h2>
+                <div style="padding:16px; background:#fff9f5; border:1px solid rgba(255,85,50,0.2); border-radius:12px; margin-bottom:15px;">
+                    <span style="font-size:0.75rem; font-weight:700; color:#ff5532; text-transform:uppercase;">TODAY • 7:00 PM</span>
+                    <h4 style="font-size:0.95rem; font-weight:700; margin:4px 0; color:#0f172a;">React.js Live Code Review</h4>
+                    <p style="font-size:0.82rem; color:#64748b; margin-bottom:10px;">Interactive doubt clearing with Nitin Kapoor.</p>
+                    <a href="https://meet.google.com" target="_blank" class="btn-view-course" style="display:block; text-align:center; font-size:0.85rem; padding:8px;">Join Live Class <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <h2 class="dash-card-title"><i class="fa-solid fa-certificate"></i> My Certificates</h2>
+                <div style="padding:16px; background:#f8fafc; border-radius:12px; border:1px solid #e2e8f0; text-align:center;">
+                    <i class="fa-solid fa-award" style="font-size:2rem; color:#eab308; margin-bottom:8px;"></i>
+                    <h4 style="font-size:0.92rem; font-weight:700; margin:0; color:#0f172a;">Training Certificate</h4>
+                    <p style="font-size:0.78rem; color:#64748b; margin-top:4px;">Available after completing 100% course syllabus & final quiz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

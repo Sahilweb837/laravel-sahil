@@ -320,6 +320,16 @@ Route::get('/setup-db', function () {
          . '</div>';
 });
 
+// ============================================================================
+// LMS Authentication & Student Dashboard Routes
+// ============================================================================
+Route::get('/auth/login', [\App\Http\Controllers\Auth\OtpAuthController::class, 'showLogin'])->name('login');
+Route::post('/auth/verify-otp', [\App\Http\Controllers\Auth\OtpAuthController::class, 'verifyOtp']);
+Route::get('/auth/dummy-login', [\App\Http\Controllers\Auth\OtpAuthController::class, 'dummyLogin']);
+Route::get('/auth/logout', [\App\Http\Controllers\Auth\OtpAuthController::class, 'logout']);
+
+Route::get('/student/dashboard', [\App\Http\Controllers\Student\StudentDashboardController::class, 'index']);
+
 // Dynamic Root Blog URL Fallback (Prevents 404s for direct /post-id links)
 Route::get('/{slug}', function($slug) {
     try {
