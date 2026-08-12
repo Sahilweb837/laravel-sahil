@@ -104,14 +104,28 @@
         <div class="dash-user-info">
             <img src="{{ asset($user->avatar ?? 'images/abhishek.png') }}" class="dash-avatar" alt="User Avatar" loading="lazy">
             <div>
-                <h1 style="font-size:1.8rem; font-weight:800; margin:0;">Welcome back, {{ $user->name ?? 'Student' }}! 👋</h1>
-                <p style="color:#cbd5e1; margin:4px 0 0; font-size:0.95rem;">Logged in as active user. Access your enrolled courses & portal learning material.</p>
+                <h1 style="font-size:1.8rem; font-weight:800; margin:0;">Welcome, {{ $user->name ?? 'Student' }}! 👋</h1>
+                <p style="color:#cbd5e1; margin:4px 0 0; font-size:0.95rem;">
+                    Mobile: <strong>{{ $user->phone ?? 'Registered' }}</strong> | Email: <strong>{{ $user->email }}</strong>
+                </p>
             </div>
         </div>
         <div>
-            <a href="{{ url('/auth/logout') }}" class="btn-demo-course" style="text-decoration:none !important;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            <a href="{{ url('/auth/logout') }}" class="btn-demo-course" style="text-decoration:none !important; background:rgba(255,255,255,0.15); color:#fff; padding:10px 20px; border-radius:12px; border:1px solid rgba(255,255,255,0.2);"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
         </div>
     </div>
+
+    <!-- Alert Notifications -->
+    @if (session('success'))
+        <div style="background:#dcfce7; color:#166534; padding:14px 20px; border-radius:14px; margin-bottom:25px; border:1px solid #bbf7d0; font-weight:600;">
+            <i class="fa-solid fa-circle-check"></i> {{ session('success') }}
+        </div>
+    @endif
+    @if (session('error'))
+        <div style="background:#fee2e2; color:#991b1b; padding:14px 20px; border-radius:14px; margin-bottom:25px; border:1px solid #fecaca; font-weight:600;">
+            <i class="fa-solid fa-circle-xmark"></i> {{ session('error') }}
+        </div>
+    @endif
 
     <div class="grid-dashboard">
         <!-- Main Column: Enrolled Courses & Portal Courses Added by Admin -->
@@ -127,25 +141,25 @@
                                 <h3 style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:0;">{{ $item->course->title ?? 'Course' }}</h3>
                                 <span style="font-size:0.8rem; color:#64748b;">Enrolled: {{ $item->enrolled_at ? $item->enrolled_at->format('M d, Y') : 'Active' }}</span>
                             </div>
-                            <a href="{{ url('/on-campus-courses') }}" class="btn-view-course" style="padding:8px 18px; font-size:0.85rem;">Continue Learning <i class="fa-solid fa-play"></i></a>
+                            <a href="{{ url('/on-campus-courses') }}" class="btn-view-course" style="padding:8px 18px; font-size:0.85rem;">Access Course Lessons <i class="fa-solid fa-play"></i></a>
                         </div>
                         <div class="prog-bar-wrap">
-                            <div class="prog-bar-fill" style="width: 45%;"></div>
+                            <div class="prog-bar-fill" style="width: 60%;"></div>
                         </div>
-                        <div style="font-size:0.82rem; color:#64748b; font-weight:600;">45% Completed (4 of 9 Lessons)</div>
+                        <div style="font-size:0.82rem; color:#64748b; font-weight:600;">60% Progress (Completed)</div>
                     </div>
                     @endforeach
                 @else
                     <div style="padding:20px; background:#f8fafc; border-radius:14px; border:1px dashed #cbd5e1; text-align:center;">
                         <h4 style="font-size:1.05rem; font-weight:700; color:#0f172a; margin:0;">No Active Enrollment Yet</h4>
-                        <p style="color:#64748b; font-size:0.85rem; margin-top:4px;">Select any course below added by Admin to get started.</p>
+                        <p style="color:#64748b; font-size:0.85rem; margin-top:4px;">Click "Enroll Now" on any available course below to start learning immediately.</p>
                     </div>
                 @endif
             </div>
 
-            <!-- Portal Online Courses Added by Admin -->
+            <!-- Portal Online Courses Added by Admin for Sale/Enrollment -->
             <div class="dash-card">
-                <h2 class="dash-card-title"><i class="fa-solid fa-laptop-code"></i> Platform Online Portal Courses (Managed by Admin)</h2>
+                <h2 class="dash-card-title"><i class="fa-solid fa-laptop-code"></i> Platform Online Portal Courses (Added by Admin)</h2>
                 
                 @if(isset($allCourses) && count($allCourses) > 0)
                 <div class="course-portal-grid">
@@ -155,8 +169,13 @@
                         <div style="padding:15px;">
                             <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:6px; color:#0f172a;">{{ $c->title }}</h4>
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-                                <span style="font-weight:800; color:#ff5532; font-size:0.95rem;">₹{{ number_format($c->sale_price ?: $c->price) }}</span>
-                                <a href="{{ url('/on-campus-courses') }}" class="btn-view-course" style="padding:6px 12px; font-size:0.78rem;">Enroll Now <i class="fa-solid fa-arrow-right"></i></a>
+                                <div>
+                                    <span style="font-weight:800; color:#ff5532; font-size:1rem;">₹{{ number_format($c->sale_price ?: $c->price) }}</span>
+                                    @if($c->sale_price && $c->sale_price < $c->price)
+                                        <small style="text-decoration:line-through; color:#94a3b8; margin-left:4px;">₹{{ number_format($c->price) }}</small>
+                                    @endif
+                                </div>
+                                <a href="{{ url('/student/enroll/' . $c->id) }}" class="btn-view-course" style="padding:6px 14px; font-size:0.8rem; background:linear-gradient(135deg, #ff5532 0%, #e04423 100%); color:#fff; border-radius:8px;">Enroll Now <i class="fa-solid fa-cart-shopping"></i></a>
                             </div>
                         </div>
                     </div>
@@ -175,13 +194,34 @@
                         <h4 style="font-size:1rem; font-weight:700; margin:0; color:#0f172a;">JavaScript ES6 Assessment Quiz</h4>
                         <span style="font-size:0.8rem; color:#16a34a; font-weight:700;">Score: 8/10 (80%) • PASSED</span>
                     </div>
-                    <span class="duration-badge" style="background:#dcfce7; color:#15803d;">Passed</span>
+                    <span class="duration-badge" style="background:#dcfce7; color:#15803d; padding:4px 10px; border-radius:12px; font-size:12px;">Passed</span>
                 </div>
             </div>
         </div>
 
-        <!-- Sidebar Column: Live Classes & Quick Shortcuts -->
+        <!-- Sidebar Column: User Profile Editor & Live Classes -->
         <div>
+            <!-- Profile Info & Edit Card -->
+            <div class="dash-card">
+                <h2 class="dash-card-title"><i class="fa-solid fa-id-card"></i> My Student Profile</h2>
+                <form action="{{ url('/student/profile/update') }}" method="POST">
+                    @csrf
+                    <div style="margin-bottom:12px;">
+                        <label style="font-size:11px; font-weight:700; color:#64748b; display:block; margin-bottom:4px;">FULL NAME</label>
+                        <input type="text" name="name" value="{{ $user->name }}" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.9rem;">
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <label style="font-size:11px; font-weight:700; color:#64748b; display:block; margin-bottom:4px;">QUALIFICATION</label>
+                        <input type="text" name="qualification" value="{{ $profile->qualification ?? 'IT Student' }}" placeholder="e.g. BCA / B.Tech" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.9rem;">
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <label style="font-size:11px; font-weight:700; color:#64748b; display:block; margin-bottom:4px;">CITY / LOCATION</label>
+                        <input type="text" name="city" value="{{ $profile->city ?? 'Dharamshala' }}" placeholder="e.g. Dharamshala" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.9rem;">
+                    </div>
+                    <button type="submit" style="width:100%; padding:10px; background:#0f172a; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer;">Update Profile</button>
+                </form>
+            </div>
+
             <div class="dash-card">
                 <h2 class="dash-card-title"><i class="fa-solid fa-video"></i> Upcoming Live Classes</h2>
                 <div style="padding:16px; background:#fff9f5; border:1px solid rgba(255,85,50,0.2); border-radius:12px; margin-bottom:15px;">
@@ -193,11 +233,11 @@
             </div>
 
             <div class="dash-card">
-                <h2 class="dash-card-title"><i class="fa-solid fa-certificate"></i> My Certificates</h2>
+                <h2 class="dash-card-title"><i class="fa-solid fa-certificate"></i> Training Certificates</h2>
                 <div style="padding:16px; background:#f8fafc; border-radius:12px; border:1px solid #e2e8f0; text-align:center;">
                     <i class="fa-solid fa-award" style="font-size:2rem; color:#eab308; margin-bottom:8px;"></i>
-                    <h4 style="font-size:0.92rem; font-weight:700; margin:0; color:#0f172a;">Training Certificate</h4>
-                    <p style="font-size:0.78rem; color:#64748b; margin-top:4px;">Available after completing 100% course syllabus.</p>
+                    <h4 style="font-size:0.92rem; font-weight:700; margin:0; color:#0f172a;">Official Certificate</h4>
+                    <p style="font-size:0.78rem; color:#64748b; margin-top:4px;">Unlocked upon 100% course syllabus completion.</p>
                 </div>
             </div>
         </div>

@@ -44,7 +44,7 @@ class OtpAuthController extends Controller
     }
 
     /**
-     * Show OTP Login & Registration View
+     * Show OTP & Registration Login View
      */
     public function showLogin()
     {
@@ -53,7 +53,7 @@ class OtpAuthController extends Controller
     }
 
     /**
-     * Verify Firebase Token or Dummy OTP
+     * Verify Firebase Token or OTP + Register User Details
      */
     public function verifyOtp(Request $request)
     {
@@ -62,8 +62,9 @@ class OtpAuthController extends Controller
         $request->validate([
             'phone' => 'required|string',
             'otp' => 'nullable|string',
-            'firebase_id_token' => 'nullable|string',
             'name' => 'nullable|string',
+            'email' => 'nullable|email',
+            'password' => 'nullable|string',
         ]);
 
         $phone = preg_replace('/[^0-9]/', '', $request->phone);
@@ -72,39 +73,40 @@ class OtpAuthController extends Controller
         }
 
         try {
-            $userData = [
-                'name' => $request->name ?: 'Student ' . substr($phone, -4),
-                'email' => 'student_' . $phone . '@netcoder.in',
-                'password' => bcrypt(\Illuminate\Support\Str::random(16)),
-            ];
+            $email = $request->email ?: 'student_' . $phone . '@netcoder.in';
+            $name = $request->name ?: 'Student ' . substr($phone, -4);
+            $password = $request->password ? bcrypt($request->password) : bcrypt(\Illuminate\Support\Str::random(16));
 
-            if (Schema::hasColumn('users', 'phone')) {
-                $userData['phone'] = $phone;
-            }
-            if (Schema::hasColumn('users', 'role')) {
-                $userData['role'] = 'student';
-            }
-            if (Schema::hasColumn('users', 'status')) {
-                $userData['status'] = 'active';
-            }
-            if (Schema::hasColumn('users', 'avatar')) {
-                $userData['avatar'] = 'images/abhishek.png';
-            }
-
-            $user = User::where('email', $userData['email'])->first();
+            $user = User::where('email', $email)->first();
             if (!$user && Schema::hasColumn('users', 'phone')) {
                 $user = User::where('phone', $phone)->first();
             }
 
             if (!$user) {
+                $userData = [
+                    'name' => $name,
+                    'email' => $email,
+                    'password' => $password,
+                ];
+                if (Schema::hasColumn('users', 'phone')) $userData['phone'] = $phone;
+                if (Schema::hasColumn('users', 'role')) $userData['role'] = 'student';
+                if (Schema::hasColumn('users', 'status')) $userData['status'] = 'active';
+                if (Schema::hasColumn('users', 'avatar')) $userData['avatar'] = 'images/abhishek.png';
+
                 $user = User::create($userData);
+            } else {
+                // Update name/email if provided
+                if ($request->name) $user->name = $request->name;
+                if ($request->password) $user->password = bcrypt($request->password);
+                $user->save();
             }
 
+            // Create/Update profile
             if (Schema::hasTable('user_profiles')) {
                 try {
                     UserProfile::firstOrCreate(
                         ['user_id' => $user->id],
-                        ['is_complete' => 0]
+                        ['is_complete' => 1, 'city' => $request->city ?: 'Dharamshala', 'qualification' => $request->qualification ?: 'IT Student']
                     );
                 } catch (\Throwable $err) {}
             }
@@ -113,7 +115,7 @@ class OtpAuthController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Logged in successfully!',
+                'message' => 'Registration & OTP login verified successfully!',
                 'redirect' => (method_exists($user, 'isAdmin') && $user->isAdmin()) ? url('/admin/dashboard') : url('/student/dashboard')
             ]);
         } catch (\Throwable $e) {
@@ -126,7 +128,7 @@ class OtpAuthController extends Controller
     }
 
     /**
-     * Quick 1-Click Dummy Login for Testing Roles
+     * Quick 1-Click Dummy Login for Roles
      */
     public function dummyLogin(Request $request)
     {
@@ -161,18 +163,11 @@ class OtpAuthController extends Controller
                     'email' => $email,
                     'password' => bcrypt('password123'),
                 ];
-                if (Schema::hasColumn('users', 'phone')) {
-                    $createData['phone'] = $phone;
-                }
-                if (Schema::hasColumn('users', 'role')) {
-                    $createData['role'] = $role;
-                }
-                if (Schema::hasColumn('users', 'status')) {
-                    $createData['status'] = 'active';
-                }
-                if (Schema::hasColumn('users', 'avatar')) {
-                    $createData['avatar'] = 'images/logo.png';
-                }
+                if (Schema::hasColumn('users', 'phone')) $createData['phone'] = $phone;
+                if (Schema::hasColumn('users', 'role')) $createData['role'] = $role;
+                if (Schema::hasColumn('users', 'status')) $createData['status'] = 'active';
+                if (Schema::hasColumn('users', 'avatar')) $createData['avatar'] = 'images/abhishek.png';
+                
                 $user = User::create($createData);
             }
 

@@ -333,6 +333,8 @@ Route::get('/auth/dummy-login', [\App\Http\Controllers\Auth\OtpAuthController::c
 Route::get('/auth/logout', [\App\Http\Controllers\Auth\OtpAuthController::class, 'logout']);
 
 Route::get('/student/dashboard', [\App\Http\Controllers\Student\StudentDashboardController::class, 'index']);
+Route::get('/student/enroll/{courseId}', [\App\Http\Controllers\Student\StudentDashboardController::class, 'enroll']);
+Route::post('/student/profile/update', [\App\Http\Controllers\Student\StudentDashboardController::class, 'updateProfile']);
 
 // Dynamic Root Blog URL Fallback (Prevents 404s for direct /post-id links)
 Route::get('/{slug}', function($slug) {
