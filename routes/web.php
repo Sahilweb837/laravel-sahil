@@ -155,7 +155,7 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('/admin/blog/section/delete/{id}', [AdminBlogController::class, 'destroySection']);
 
     // Admin Online Portal Course Management Routes
-    Route::post('/admin/course/store', [AdminBlogController::class, 'storeCourse']);
+    Route::match(['get', 'post'], '/admin/course/store', [AdminBlogController::class, 'storeCourse']);
     Route::get('/admin/course/delete/{id}', [AdminBlogController::class, 'destroyCourse']);
 });
 
@@ -335,6 +335,13 @@ Route::get('/auth/logout', [\App\Http\Controllers\Auth\OtpAuthController::class,
 Route::get('/student/dashboard', [\App\Http\Controllers\Student\StudentDashboardController::class, 'index']);
 Route::get('/student/enroll/{courseId}', [\App\Http\Controllers\Student\StudentDashboardController::class, 'enroll']);
 Route::post('/student/profile/update', [\App\Http\Controllers\Student\StudentDashboardController::class, 'updateProfile']);
+
+// LMS Player, Module Syllabus, Quiz & Certificate Routes
+Route::get('/student/course/{courseId}/learn', [\App\Http\Controllers\Student\StudentDashboardController::class, 'learnCourse']);
+Route::get('/student/lesson/complete/{courseId}/{lessonId}', [\App\Http\Controllers\Student\StudentDashboardController::class, 'completeLesson']);
+Route::get('/student/quiz/{quizId}', [\App\Http\Controllers\Student\StudentDashboardController::class, 'takeQuiz']);
+Route::match(['get', 'post'], '/student/quiz/{quizId}/submit', [\App\Http\Controllers\Student\StudentDashboardController::class, 'submitQuiz']);
+Route::get('/student/certificate/{courseId}', [\App\Http\Controllers\Student\StudentDashboardController::class, 'viewCertificate']);
 
 // Dynamic Root Blog URL Fallback (Prevents 404s for direct /post-id links)
 Route::get('/{slug}', function($slug) {

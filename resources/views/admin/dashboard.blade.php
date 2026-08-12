@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Netcoder Admin | Rich Blogging & Course Portal Control Center</title>
     <!-- Google Fonts Outfit & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CKEditor 5 CDN for Rich Text WYSIWYG Formatting -->
+    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
     
     <style>
         :root {
@@ -17,11 +20,9 @@
             --border-color: #e2e8f0;
             --primary-color: #ff5532;
             --primary-gradient: linear-gradient(135deg, #ff5532 0%, #ff8568 100%);
-            --primary-glow: rgba(255, 85, 50, 0.12);
             --text-main: #0f172a;
             --text-muted: #64748b;
             --success: #10b981;
-            --error: #ef4444;
             --indigo: #6366f1;
             --teal: #14b8a6;
         }
@@ -39,27 +40,15 @@
 
         /* --- Glowing Backdrop Visuals --- */
         .glowing-circle {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(140px);
-            z-index: 1;
-            opacity: 0.15;
-            pointer-events: none;
+            position: absolute; border-radius: 50%; filter: blur(140px); z-index: 1; opacity: 0.15; pointer-events: none;
         }
         .circle-1 { width: 500px; height: 500px; background: var(--primary-color); top: -200px; left: 20%; }
         .circle-2 { width: 400px; height: 400px; background: var(--indigo); bottom: 10%; right: 10%; }
 
         /* --- Sidebar Navigation --- */
         .sidebar {
-            width: 280px;
-            background: var(--sidebar-bg);
-            border-right: 1px solid var(--border-color);
-            padding: 2.5rem 1.8rem;
-            display: flex;
-            flex-direction: column;
-            position: fixed;
-            height: 100vh;
-            z-index: 100;
+            width: 280px; background: var(--sidebar-bg); border-right: 1px solid var(--border-color);
+            padding: 2.5rem 1.8rem; display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 100;
         }
 
         .sidebar-brand { display: flex; align-items: center; justify-content: center; margin-bottom: 3rem; }
@@ -67,87 +56,52 @@
         .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 
         .menu-link {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 14px 18px;
-            color: var(--text-muted);
-            text-decoration: none;
-            border-radius: 14px;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            cursor: pointer;
+            display: flex; align-items: center; gap: 14px; padding: 14px 18px; color: var(--text-muted);
+            text-decoration: none; border-radius: 14px; font-weight: 500; font-size: 0.95rem; transition: all 0.3s ease; cursor: pointer;
         }
         .menu-link:hover { color: var(--text-main); background: rgba(255, 85, 50, 0.05); }
         .menu-link.active { background: rgba(255, 85, 50, 0.15); color: var(--primary-color); font-weight:700; }
 
         .sidebar-profile {
-            margin-top: auto;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border-color);
-            padding: 16px;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            margin-top: auto; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color);
+            padding: 16px; border-radius: 18px; display: flex; align-items: center; gap: 12px;
         }
 
         .profile-avatar {
-            width: 40px; height: 40px; background: var(--primary-gradient);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            color: white; font-weight: 700;
+            width: 40px; height: 40px; background: var(--primary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;
         }
 
         /* --- Main Workspace --- */
         .workspace {
-            margin-left: 280px;
-            flex: 1;
-            padding: 3rem;
-            position: relative;
-            z-index: 10;
-            max-width: 1600px;
-            width: calc(100% - 280px);
+            margin-left: 280px; flex: 1; padding: 3rem; position: relative; z-index: 10; max-width: 1600px; width: calc(100% - 280px);
         }
 
         .workspace-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 3rem;
-            flex-wrap: wrap;
-            gap: 20px;
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 20px;
         }
 
         .header-title h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; }
         .header-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 
         .btn-live-site {
-            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color);
-            color: var(--text-main); padding: 12px 20px; border-radius: 14px; text-decoration: none;
-            font-size: 0.92rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); color: var(--text-main);
+            padding: 12px 20px; border-radius: 14px; text-decoration: none; font-size: 0.92rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
         }
 
         .btn-logout {
-            background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.15);
-            color: #fca5a5; padding: 12px 20px; border-radius: 14px; text-decoration: none;
-            font-size: 0.92rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.15); color: #fca5a5;
+            padding: 12px 20px; border-radius: 14px; text-decoration: none; font-size: 0.92rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
         }
 
         .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 2.5rem;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 2.5rem;
         }
 
         .stat-card {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            padding: 24px; border-radius: 20px; display: flex; align-items: center; gap: 18px;
+            background: var(--card-bg); border: 1px solid var(--border-color); padding: 24px; border-radius: 20px; display: flex; align-items: center; gap: 18px;
         }
         .stat-icon {
-            width: 54px; height: 54px; border-radius: 16px; display: flex;
-            align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0;
+            width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0;
         }
         .stat-orange { background: rgba(255, 85, 50, 0.1); color: var(--primary-color); }
         .stat-indigo { background: rgba(99, 102, 241, 0.1); color: var(--indigo); }
@@ -162,36 +116,39 @@
         }
 
         .panel {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 24px; padding: 2.2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.03); margin-bottom: 30px;
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px; padding: 2.2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.03); margin-bottom: 30px;
         }
 
         .panel-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);
         }
         .panel-header h2 { font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
 
         .form-group { margin-bottom: 1.5rem; }
         .form-group label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem; }
 
-        .form-control, .search-control, .form-select {
-            width: 100%; padding: 14px 18px; background: #f8fafc; border: 1px solid #cbd5e1;
-            border-radius: 12px; color: #0f172a; font-family: inherit; font-size: 0.95rem; outline: none;
+        .form-control {
+            width: 100%; padding: 14px 18px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; color: #0f172a; font-family: inherit; font-size: 0.95rem; outline: none;
         }
 
         .btn-publish {
-            background: var(--primary-gradient); color: white; border: none; padding: 14px 24px;
-            border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 0.98rem; display: flex; align-items: center; gap: 8px;
+            background: var(--primary-gradient); color: white; border: none; padding: 14px 24px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 0.98rem; display: flex; align-items: center; gap: 8px;
         }
 
         .section-card-rich {
             background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.2rem; position: relative;
         }
 
-        .alert { padding: 14px 20px; border-radius: 14px; margin-bottom: 2rem; font-size: 0.92rem; display: flex; align-items: center; gap: 12px; }
-        .alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-        .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        /* --- Quick Formatting Toolbar --- */
+        .toolbar-box {
+            display: flex; flex-wrap: wrap; gap: 6px; background: #e2e8f0; padding: 8px; border-radius: 10px 10px 0 0; border: 1px solid #cbd5e1; border-bottom: none;
+        }
+        .toolbar-btn {
+            background: #ffffff; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; color: #334155; cursor: pointer; transition: 0.2s ease;
+        }
+        .toolbar-btn:hover { background: #ff5532; color: #ffffff; border-color: #ff5532; }
+
+        .ck-editor__editable_inline { min-height: 220px; border-radius: 0 0 12px 12px !important; }
 
         .course-card-admin {
             padding: 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap;
@@ -214,7 +171,7 @@
             <li>
                 <div onclick="switchTab('cmsTab')" class="menu-link active" id="btnCmsTab">
                     <i class="fa-solid fa-square-rss"></i>
-                    <span>Rich Blog System</span>
+                    <span>Rich Blog Editor</span>
                 </div>
             </li>
             <li>
@@ -253,7 +210,7 @@
         <div class="workspace-header">
             <div class="header-title">
                 <h1>Admin Online Portal Control</h1>
-                <p>Manage Rich Blog Content (H1-H3, Images, Video Embeds) & Online Student Courses</p>
+                <p>Compose Rich Articles with Formatting Tools (H1-H3, Bold, Italic, Lists, Images, Videos)</p>
             </div>
             <div class="header-actions">
                 <a href="{{ url('/clear-cache') }}" class="btn-live-site" style="background:#e0f2fe; color:#0369a1; border-color:#bae6fd;">
@@ -305,10 +262,14 @@
 
         <!-- Alert Notifications -->
         @if (session('success'))
-            <div class="alert alert-success"><i class="fa-solid fa-circle-check"></i> <span>{{ session('success') }}</span></div>
+            <div style="background:#dcfce7; color:#166534; padding:14px 20px; border-radius:14px; margin-bottom:2rem; border:1px solid #bbf7d0;">
+                <i class="fa-solid fa-circle-check"></i> {{ session('success') }}
+            </div>
         @endif
         @if (session('error'))
-            <div class="alert alert-error"><i class="fa-solid fa-circle-xmark"></i> <span>{{ session('error') }}</span></div>
+            <div style="background:#fee2e2; color:#991b1b; padding:14px 20px; border-radius:14px; margin-bottom:2rem; border:1px solid #fecaca;">
+                <i class="fa-solid fa-circle-xmark"></i> {{ session('error') }}
+            </div>
         @endif
 
         <!-- TAB 1: Rich Blogging System -->
@@ -319,7 +280,7 @@
                     <div class="panel-header">
                         <h2>
                             <i class="fa-solid {{ $edit_blog ? 'fa-pen-to-square' : 'fa-wand-magic-sparkles' }}"></i>
-                            <span>{{ $edit_blog ? 'Edit Rich Blog' : 'Compose Rich Article (H1-H3, Video, Images)' }}</span>
+                            <span>{{ $edit_blog ? 'Edit Rich Blog' : 'Compose Article with Rich Formatting Tools' }}</span>
                         </h2>
                     </div>
 
@@ -340,9 +301,26 @@
                             <textarea name="excerpt" id="excerpt" rows="2" class="form-control" required placeholder="Write a compelling introductory paragraph...">{{ $edit_blog ? $edit_blog->excerpt : '' }}</textarea>
                         </div>
 
+                        <!-- Core Content Body Paragraphs with Interactive Toolbar & WYSIWYG Editor -->
                         <div class="form-group">
-                            <label for="content">Core Content Body Paragraphs *</label>
-                            <textarea name="content" id="content" rows="5" class="form-control" placeholder="Write main core body text here...">{{ $edit_blog ? $edit_blog->main_content : '' }}</textarea>
+                            <label for="content">Core Content Body Paragraphs (Rich Formatting Toolbar Enabled) *</label>
+                            
+                            <div class="toolbar-box">
+                                <button type="button" class="toolbar-btn" onclick="insertTag('content', 'b')" title="Bold"><b>B</b></button>
+                                <button type="button" class="toolbar-btn" onclick="insertTag('content', 'i')" title="Italic"><i>I</i></button>
+                                <button type="button" class="toolbar-btn" onclick="insertTag('content', 'u')" title="Underline"><u>U</u></button>
+                                <button type="button" class="toolbar-btn" onclick="insertHeading('content', 'h1')">H1</button>
+                                <button type="button" class="toolbar-btn" onclick="insertHeading('content', 'h2')">H2</button>
+                                <button type="button" class="toolbar-btn" onclick="insertHeading('content', 'h3')">H3</button>
+                                <button type="button" class="toolbar-btn" onclick="insertTag('content', 'p')">P</button>
+                                <button type="button" class="toolbar-btn" onclick="insertList('content', 'ul')"><i class="fa-solid fa-list-ul"></i> Bullet List</button>
+                                <button type="button" class="toolbar-btn" onclick="insertList('content', 'ol')"><i class="fa-solid fa-list-ol"></i> Numbered List</button>
+                                <button type="button" class="toolbar-btn" onclick="insertBlockquote('content')"><i class="fa-solid fa-quote-right"></i> Quote</button>
+                                <button type="button" class="toolbar-btn" onclick="insertCode('content')"><i class="fa-solid fa-code"></i> Code</button>
+                                <button type="button" class="toolbar-btn" onclick="insertLink('content')"><i class="fa-solid fa-link"></i> Link</button>
+                            </div>
+
+                            <textarea name="content" id="content" rows="6" class="form-control" style="border-radius:0 0 12px 12px;" placeholder="Type body text or use formatting toolbar buttons above...">{{ $edit_blog ? $edit_blog->main_content : '' }}</textarea>
                         </div>
 
                         <div class="form-group">
@@ -382,7 +360,7 @@
                                     <span style="font-size:0.78rem; color:#64748b;">Author: {{ $row->author }}</span>
                                 </div>
                                 <div>
-                                    <a href="{{ url('/admin/blog/delete/' . $row->id) }}" class="btn-action" style="background:#fee2e2; color:#dc2626;" onclick="return confirm('Delete article?');"><i class="fa-solid fa-trash"></i></a>
+                                    <a href="{{ url('/admin/blog/delete/' . $row->id) }}" class="btn-action" style="background:#fee2e2; color:#dc2626; padding:6px 12px; border-radius:8px; text-decoration:none;" onclick="return confirm('Delete article?');"><i class="fa-solid fa-trash"></i></a>
                                 </div>
                             </div>
                         @endforeach
@@ -452,7 +430,7 @@
                             <span style="font-size:0.82rem; color:#16a34a; font-weight:700;">Price: ₹{{ number_format($c->sale_price ?: $c->price) }}</span>
                         </div>
                     </div>
-                    <a href="{{ url('/admin/course/delete/' . $c->id) }}" class="btn-action" style="background:#fee2e2; color:#dc2626; text-decoration:none;" onclick="return confirm('Remove course from portal?');"><i class="fa-solid fa-trash"></i></a>
+                    <a href="{{ url('/admin/course/delete/' . $c->id) }}" class="btn-action" style="background:#fee2e2; color:#dc2626; padding:6px 12px; border-radius:8px; text-decoration:none;" onclick="return confirm('Remove course from portal?');"><i class="fa-solid fa-trash"></i></a>
                 </div>
                 @endforeach
             </div>
@@ -471,10 +449,64 @@
     </div>
 
     <script>
+        // Formatting Toolbar Helper Functions
+        function insertTag(targetId, tag) {
+            const textarea = document.getElementById(targetId);
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            const selectedText = text.substring(start, end) || 'Sample text';
+            const replacement = `<${tag}>${selectedText}</${tag}>`;
+            textarea.value = text.substring(0, start) + replacement + text.substring(end);
+        }
+
+        function insertHeading(targetId, level) {
+            insertTag(targetId, level);
+        }
+
+        function insertList(targetId, type) {
+            const textarea = document.getElementById(targetId);
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            const selectedText = text.substring(start, end) || 'Item 1\nItem 2';
+            const items = selectedText.split('\n').map(i => `  <li>${i.trim()}</li>`).join('\n');
+            const replacement = `<${type}>\n${items}\n</${type}>`;
+            textarea.value = text.substring(0, start) + replacement + text.substring(end);
+        }
+
+        function insertBlockquote(targetId) {
+            insertTag(targetId, 'blockquote');
+        }
+
+        function insertCode(targetId) {
+            const textarea = document.getElementById(targetId);
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            const selectedText = text.substring(start, end) || 'console.log("Hello Netcoder!");';
+            const replacement = `<pre><code>${selectedText}</code></pre>`;
+            textarea.value = text.substring(0, start) + replacement + text.substring(end);
+        }
+
+        function insertLink(targetId) {
+            const url = prompt('Enter URL link:', 'https://netcoder.in');
+            if (url) {
+                const textarea = document.getElementById(targetId);
+                const start = textarea.selectionStart;
+                const end = textarea.selectionEnd;
+                const text = textarea.value;
+                const selectedText = text.substring(start, end) || 'Click Here';
+                const replacement = `<a href="${url}" target="_blank">${selectedText}</a>`;
+                textarea.value = text.substring(0, start) + replacement + text.substring(end);
+            }
+        }
+
         let richSectionIndex = 0;
         function addRichSection() {
             const container = document.getElementById('richSectionsContainer');
             const div = document.createElement('div');
+            const secId = `sec_content_${richSectionIndex}`;
             div.className = 'section-card-rich';
             div.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -483,7 +515,7 @@
                 </div>
                 <div class="form-group">
                     <label>Heading Type</label>
-                    <select name="section_heading_types[]" class="form-control" style="appearance:none;">
+                    <select name="section_heading_types[]" class="form-control">
                         <option value="h2">H2 Heading (Section Title)</option>
                         <option value="h1">H1 Heading (Main Title)</option>
                         <option value="h3">H3 Heading (Sub Topic)</option>
@@ -494,8 +526,17 @@
                     <input type="text" name="section_titles[]" class="form-control" placeholder="Enter section heading title...">
                 </div>
                 <div class="form-group">
-                    <label>Section Paragraph Body</label>
-                    <textarea name="section_contents[]" rows="3" class="form-control" placeholder="Enter detailed paragraph content..."></textarea>
+                    <label>Section Paragraph Body (Toolbar Enabled)</label>
+                    <div class="toolbar-box">
+                        <button type="button" class="toolbar-btn" onclick="insertTag('${secId}', 'b')"><b>B</b></button>
+                        <button type="button" class="toolbar-btn" onclick="insertTag('${secId}', 'i')"><i>I</i></button>
+                        <button type="button" class="toolbar-btn" onclick="insertTag('${secId}', 'u')"><u>U</u></button>
+                        <button type="button" class="toolbar-btn" onclick="insertHeading('${secId}', 'h2')">H2</button>
+                        <button type="button" class="toolbar-btn" onclick="insertTag('${secId}', 'p')">P</button>
+                        <button type="button" class="toolbar-btn" onclick="insertList('${secId}', 'ul')"><i class="fa-solid fa-list-ul"></i> List</button>
+                        <button type="button" class="toolbar-btn" onclick="insertCode('${secId}')"><i class="fa-solid fa-code"></i> Code</button>
+                    </div>
+                    <textarea name="section_contents[]" id="${secId}" rows="3" class="form-control" style="border-radius:0 0 12px 12px;" placeholder="Enter detailed paragraph content..."></textarea>
                 </div>
                 <div class="form-group">
                     <label>Video Embed URL (YouTube Video Link)</label>
@@ -519,6 +560,15 @@
             document.getElementById('btnCourseTab').classList.toggle('active', tabName === 'courseTab');
             document.getElementById('btnDbTab').classList.toggle('active', tabName === 'dbTab');
         }
+
+        // Initialize CKEditor on load for core body
+        document.addEventListener("DOMContentLoaded", function() {
+            if (typeof ClassicEditor !== 'undefined') {
+                ClassicEditor
+                    .create(document.querySelector('#content'))
+                    .catch(error => { console.log('CKEditor note:', error); });
+            }
+        });
     </script>
 </body>
 </html>
