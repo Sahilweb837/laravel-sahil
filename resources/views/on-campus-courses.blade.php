@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'On-Campus Courses in Dharamshala | Professional IT & Digital Training - Netcoder')
-@section('meta_description', 'Explore 26+ career-focused On-Campus courses in Dharamshala at Netcoder Technology. Practical training in Web Development, Data Science, AI, Cyber Security, UI/UX, Graphic Design, Digital Marketing, and DevOps.')
+@section('title', 'On-Campus Courses & 6-Month Bootcamp in Dharamshala | Netcoder Technology')
+@section('meta_description', 'Explore 26+ career-focused On-Campus courses and 6-Month Accelerator Bootcamps in Dharamshala at Netcoder Technology. Practical training, live projects, 1-on-1 mentorship & 100% placement support.')
 
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/on-campus-courses/">
@@ -13,8 +13,8 @@
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Netcoder Technology On-Campus Courses",
-  "description": "Comprehensive list of professional on-campus training programs offered by Netcoder Technology in Dharamshala, HP.",
+  "name": "Netcoder Technology On-Campus Courses & 6-Month Bootcamp",
+  "description": "Comprehensive list of professional on-campus training programs and career accelerator bootcamps offered by Netcoder Technology in Dharamshala, HP.",
   "url": "https://www.netcoder.in/on-campus-courses/",
   "numberOfItems": 26,
   "itemListElement": [
@@ -55,12 +55,14 @@
     /* Netcoder 2026 Modern Aesthetic Styling */
     :root {
         --primary-orange: #ff5532;
-        --primary-orange-hover: #e04423;
+        --primary-dark: #e2431f;
+        --primary-glow: rgba(255, 85, 50, 0.35);
         --dark-navy: #0b1120;
         --card-border: #e2e8f0;
         --text-dark: #0f172a;
         --text-muted: #64748b;
         --bg-slate: #f8fafc;
+        --ease: cubic-bezier(0.16, 0.84, 0.44, 1);
     }
 
     .oncampus-hero {
@@ -80,7 +82,7 @@
         transform: translateX(-50%);
         width: 600px;
         height: 600px;
-        background: radial-gradient(circle, rgba(255, 85, 50, 0.15) 0%, rgba(255, 85, 50, 0) 70%);
+        background: radial-gradient(circle, rgba(255, 85, 50, 0.18) 0%, rgba(255, 85, 50, 0) 70%);
         pointer-events: none;
     }
 
@@ -128,15 +130,15 @@
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 25px;
+        gap: 18px;
         margin-bottom: 35px;
     }
     .stat-pill {
         display: flex;
         align-items: center;
         gap: 10px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
         padding: 8px 18px;
         border-radius: 30px;
         font-size: 0.88rem;
@@ -413,81 +415,334 @@
         transform: translateY(-1px);
     }
 
-    /* Why On-Campus Section */
-    .why-oncampus {
-        background: #ffffff;
-        padding: 70px 20px;
-        border-top: 1px solid #e2e8f0;
+    /* Trust Stats Section */
+    #trustbar {
+        background: #0f1016;
+        padding: 52px 0;
     }
-    .why-grid {
+    .trust-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 25px;
-        margin-top: 45px;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
     }
-    .why-item {
+    .trust-stat {
         text-align: center;
-        padding: 32px 24px;
-        background: #f8fafc;
-        border-radius: 16px;
-        border: 1px solid #e2e8f0;
-        transition: all 0.3s ease;
+        color: #fff;
     }
-    .why-item:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.06);
-        border-color: rgba(255, 85, 50, 0.3);
+    .trust-stat .num {
+        font-size: clamp(24px, 3vw, 34px);
+        font-weight: 700;
+        color: #ff8a68;
     }
-    .why-icon-box {
-        width: 65px;
-        height: 65px;
-        margin: 0 auto 20px;
+    .trust-stat .lbl {
+        font-size: 12px;
+        color: #9a9da8;
+        margin-top: 6px;
+    }
+
+    /* Learning Journey Timeline */
+    .timeline {
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 29px;
+        top: 8px;
+        bottom: 8px;
+        width: 2px;
+        background: #e2e8f0;
+    }
+    .timeline-fill {
+        position: absolute;
+        left: 29px;
+        top: 8px;
+        width: 2px;
+        background: linear-gradient(#ff5532, #ff8a68);
+        height: 0%;
+        transition: height 0.2s linear;
+    }
+    .tl-item {
+        position: relative;
+        padding-left: 78px;
+        padding-bottom: 52px;
+    }
+    .tl-item:last-child {
+        padding-bottom: 0;
+    }
+    .tl-dot {
+        position: absolute;
+        left: 14px;
+        top: 2px;
+        width: 32px;
+        height: 32px;
         border-radius: 50%;
-        background: rgba(255, 85, 50, 0.1);
-        color: var(--primary-orange);
+        background: #ffffff;
+        border: 2px solid #cbd5e1;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.75rem;
+        font-size: 11px;
+        font-weight: 700;
+        color: #64748b;
+        z-index: 2;
+        transition: all 0.5s var(--ease);
     }
-    .why-item h4 {
+    .tl-item.in .tl-dot {
+        border-color: var(--primary-orange);
+        color: var(--primary-orange);
+        background: #fff;
+        box-shadow: 0 0 0 6px rgba(255, 85, 50, 0.12);
+    }
+    .tl-item h4 {
         font-size: 1.2rem;
         font-weight: 700;
-        margin-bottom: 12px;
         color: #0f172a;
     }
-    .why-item p {
+    .tl-item .m {
+        font-size: 12px;
+        color: var(--primary-orange);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+        display: block;
+    }
+    .tl-item p {
         color: #64748b;
-        font-size: 0.92rem;
-        line-height: 1.6;
-        margin: 0;
+        margin-top: 8px;
+        font-size: 0.95rem;
+        max-width: 540px;
+    }
+
+    /* Stack Marquee */
+    .marquee-wrap {
+        overflow: hidden;
+        position: relative;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .marquee-track {
+        display: flex;
+        gap: 14px;
+        width: max-content;
+        animation: scrollx 32s linear infinite;
+    }
+    .marquee-track:hover {
+        animation-play-state: paused;
+    }
+    @keyframes scrollx {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+    .tool-chip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        padding: 14px 22px;
+        border-radius: 100px;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .tool-chip i {
+        color: var(--primary-orange);
+        font-size: 17px;
+    }
+
+    /* Mentors Grid */
+    .mentors-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+    .mentor-card {
+        padding: 28px 20px 24px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .mentor-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        border-color: rgba(255, 85, 50, 0.3);
+    }
+    .mentor-avatar {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        margin: 0 auto 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 22px;
+        color: #fff;
+        box-shadow: 0 0 0 4px #f1f5f9;
+        flex: none;
+    }
+    .mentor-card h4 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+    .mentor-card .role {
+        font-size: 12.5px;
+        color: var(--primary-orange);
+        font-weight: 600;
+        margin-top: 3px;
+    }
+    .mentor-card .exp {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 8px;
+    }
+    .mentor-tags {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 12px;
+    }
+    .mentor-tags span {
+        font-size: 10px;
+        background: #f1f5f9;
+        padding: 4px 9px;
+        border-radius: 100px;
+        color: #334155;
+    }
+
+    /* Google Reviews Slider & Success Stories */
+    .nc-reviews {
+        padding: 60px 20px;
+        background: #ffffff;
+    }
+    .nc-container {
+        max-width: 1240px;
+        margin: auto;
+    }
+    .nc-heading {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 40px;
+    }
+    .nc-heading h2 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    /* Urgency Banner */
+    #urgency {
+        background: linear-gradient(135deg, var(--primary-dark), var(--primary-orange));
+        color: #fff;
+        text-align: center;
+        padding: 70px 20px;
+        position: relative;
+        overflow: hidden;
+    }
+    .urgency-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,255,255,0.18);
+        padding: 8px 18px;
+        border-radius: 100px;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-bottom: 22px;
+    }
+    .urgency-badge .blip {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #fff;
+        animation: blink 1.2s infinite;
+    }
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.2; }
+    }
+    .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin: 35px 0;
+        flex-wrap: wrap;
+    }
+    .cd-box {
+        background: rgba(255,255,255,0.14);
+        backdrop-filter: blur(6px);
+        border-radius: 16px;
+        padding: 16px 20px;
+        min-width: 82px;
+    }
+    .cd-box .n {
+        font-size: 30px;
+        font-weight: 800;
+    }
+    .cd-box .l {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        opacity: 0.85;
+        margin-top: 4px;
+    }
+
+    /* Lead Form Section */
+    #leadform {
+        background: #f8fafc;
+        padding: 80px 20px;
+    }
+    .lead-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+        max-width: 1140px;
+        margin: 0 auto;
+    }
+    .lead-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+        border: 1px solid #e2e8f0;
     }
 
     /* Responsive tweaks */
-    @media (max-width: 768px) {
-        .oncampus-hero {
-            padding: 50px 15px 45px;
-        }
-        .oncampus-hero h1 {
-            font-size: 2rem;
-        }
-        .campus-cards-grid {
-            grid-template-columns: 1fr;
-        }
-        .hero-stats-ribbon {
-            gap: 10px;
-        }
+    @media (max-width: 980px) {
+        .trust-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .mentors-grid { grid-template-columns: repeat(2, 1fr); }
+        .lead-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+        .oncampus-hero { padding: 50px 15px 45px; }
+        .oncampus-hero h1 { font-size: 2rem; }
+        .campus-cards-grid { grid-template-columns: 1fr; }
+        .trust-grid { grid-template-columns: repeat(2, 1fr); }
+        .mentors-grid { grid-template-columns: 1fr; }
     }
 </style>
 
-<!-- Hero Section -->
+<!-- 1. Hero Section -->
 <section class="oncampus-hero">
     <div class="container">
         <span class="oncampus-badge">
-            <i class="fa-solid fa-graduation-cap"></i> 100% Practical On-Campus Learning • Dharamshala
+            <i class="fa-solid fa-graduation-cap"></i> 100% Practical On-Campus Training & 6-Month Bootcamp • Dharamshala
         </span>
-        <h1>Master Industry Skills <span>On-Campus</span></h1>
-        <p>Gain job-ready technical, design, multimedia, and digital marketing skills with live practical projects, expert 1-on-1 mentorship, and placement assistance at Netcoder Technology Institute.</p>
+        <h1>Master Practical Tech & Design Skills <span>On-Campus</span></h1>
+        <p>Gain job-ready engineering, design, data, and digital marketing skills with live practical projects, 1-on-1 expert mentorship, and 100% placement assistance at Netcoder Technology Institute.</p>
         
         <div class="hero-stats-ribbon">
             <div class="stat-pill"><i class="fa-solid fa-book-open"></i> 26+ Practical Courses</div>
@@ -504,7 +759,19 @@
     </div>
 </section>
 
-<!-- Category Filter Pills -->
+<!-- 2. Trust Stats Bar -->
+<section id="trustbar">
+    <div class="container trust-grid">
+        <div class="trust-stat"><div class="num" data-count="500" data-suffix="+">0</div><div class="lbl">Students Trained</div></div>
+        <div class="trust-stat"><div class="num" data-count="50" data-suffix="+">0</div><div class="lbl">Projects Delivered</div></div>
+        <div class="trust-stat"><div class="num" data-count="120" data-suffix="+">0</div><div class="lbl">Internship Placements</div></div>
+        <div class="trust-stat"><div class="num" data-count="10" data-suffix="+">0</div><div class="lbl">Industry Mentors</div></div>
+        <div class="trust-stat"><div class="num" data-count="300" data-suffix="+">0</div><div class="lbl">Portfolios Built</div></div>
+        <div class="trust-stat"><div class="num" data-count="100" data-suffix="%">0</div><div class="lbl">Placement Support Rate</div></div>
+    </div>
+</section>
+
+<!-- 3. Category Filter Pills -->
 <div class="category-tabs-container">
     <div class="category-tabs">
         <button class="cat-btn active" onclick="filterCategory('all', this)"><i class="fa-solid fa-border-all"></i> All Courses (26)</button>
@@ -516,7 +783,7 @@
     </div>
 </div>
 
-<!-- Course List Section -->
+<!-- 4. Course Grid Section (26 Courses) -->
 <section class="course-grid-section">
     <div class="container">
 
@@ -798,8 +1065,8 @@
                         <p class="campus-card-desc">Enterprise full-stack training with MongoDB, Express.js, Angular TypeScript framework, and Node.js backend services.</p>
                         <div class="campus-card-tags">
                             <span class="tag-item">Angular</span>
-                            <span class="tag-item">Node.js</span>
                             <span class="tag-item">TypeScript</span>
+                            <span class="tag-item">Node.js</span>
                             <span class="tag-item">MongoDB</span>
                         </div>
                     </div>
@@ -809,21 +1076,21 @@
                     </div>
                 </div>
 
-                <div class="campus-card" data-title="PHP training mysql core php oop backend server side web development crud" data-category="web">
+                <div class="campus-card" data-title="PHP training laravel mysql backend web development server database" data-category="web">
                     <div>
                         <div class="campus-card-header">
                             <div class="campus-card-icon"><i class="fa-brands fa-php"></i></div>
                             <div>
-                                <h4 class="campus-card-title">PHP Training</h4>
+                                <h4 class="campus-card-title">PHP & Frameworks Training</h4>
                                 <span class="duration-badge">3 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Learn core & object-oriented PHP, MySQL database design, form processing, session management, and custom CRUD web application development.</p>
+                        <p class="campus-card-desc">Learn server-side backend programming with PHP, OOP concepts, MySQL databases, sessions, authentication, and MVC frameworks.</p>
                         <div class="campus-card-tags">
-                            <span class="tag-item">Core & OOP PHP</span>
+                            <span class="tag-item">PHP 8</span>
                             <span class="tag-item">MySQL</span>
-                            <span class="tag-item">Sessions & Cookies</span>
-                            <span class="tag-item">CRUD Apps</span>
+                            <span class="tag-item">OOP PHP</span>
+                            <span class="tag-item">MVC Architecture</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
@@ -832,21 +1099,21 @@
                     </div>
                 </div>
 
-                <div class="campus-card" data-title="wordpress cms website development elementor woocommerce blogging ecommerce" data-category="web">
+                <div class="campus-card" data-title="wordpress development elementor woocommerce custom themes plugins cms blog website" data-category="web">
                     <div>
                         <div class="campus-card-header">
                             <div class="campus-card-icon"><i class="fa-brands fa-wordpress"></i></div>
                             <div>
-                                <h4 class="campus-card-title">WordPress Course</h4>
+                                <h4 class="campus-card-title">WordPress Development</h4>
                                 <span class="duration-badge">2 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Build professional corporate websites, blogs, and WooCommerce e-commerce online stores without complex coding using WordPress & Elementor.</p>
+                        <p class="campus-card-desc">Create custom blogs, business portals, and WooCommerce e-commerce stores with Elementor, custom themes, and plugins.</p>
                         <div class="campus-card-tags">
+                            <span class="tag-item">WordPress CMS</span>
                             <span class="tag-item">Elementor Pro</span>
                             <span class="tag-item">WooCommerce</span>
-                            <span class="tag-item">Plugin Dev</span>
-                            <span class="tag-item">SEO & Security</span>
+                            <span class="tag-item">Theme Customization</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
@@ -863,21 +1130,21 @@
             <h3 class="courses-category-title"><i class="fa-solid fa-bullhorn"></i> Digital Marketing Courses</h3>
             <div class="campus-cards-grid">
 
-                <div class="campus-card" data-title="digital marketing seo sem ppc meta ads google analytics social media email lead generation" data-category="marketing">
+                <div class="campus-card" data-title="digital marketing seo sem ppc google ads social media analytics email marketing" data-category="marketing">
                     <div>
                         <div class="campus-card-header">
                             <div class="campus-card-icon"><i class="fa-solid fa-bullhorn"></i></div>
                             <div>
                                 <h4 class="campus-card-title">Digital Marketing</h4>
-                                <span class="duration-badge">3-6 Months Duration</span>
+                                <span class="duration-badge">3 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Complete 360° digital marketing program: SEO, Meta Ads Manager, Google Ads PPC, Content Marketing, Lead Gen, and Google Analytics 4.</p>
+                        <p class="campus-card-desc">Comprehensive digital growth strategy covering SEO, Google Ads (PPC), Meta Ads, email campaigns, content strategy, and Web Analytics.</p>
                         <div class="campus-card-tags">
-                            <span class="tag-item">SEO & SEM</span>
-                            <span class="tag-item">Google & Meta Ads</span>
+                            <span class="tag-item">SEO</span>
+                            <span class="tag-item">Google Ads</span>
+                            <span class="tag-item">Social Media Ads</span>
                             <span class="tag-item">GA4 Analytics</span>
-                            <span class="tag-item">Lead Gen</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
@@ -886,21 +1153,21 @@
                     </div>
                 </div>
 
-                <div class="campus-card" data-title="social media marketing smm instagram facebook linkedin ads branding viral content strategy" data-category="marketing">
+                <div class="campus-card" data-title="social media marketing instagram facebook linkedin ads branding content creation" data-category="marketing">
                     <div>
                         <div class="campus-card-header">
-                            <div class="campus-card-icon"><i class="fa-solid fa-hashtag"></i></div>
+                            <div class="campus-card-icon"><i class="fa-solid fa-share-nodes"></i></div>
                             <div>
                                 <h4 class="campus-card-title">Social Media Marketing</h4>
-                                <span class="duration-badge">3 Months Duration</span>
+                                <span class="duration-badge">2 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Learn brand growth, viral content strategy, paid ad campaign optimization, and influencer marketing across Instagram, Facebook & LinkedIn.</p>
+                        <p class="campus-card-desc">Master Instagram Reels, Meta Ads Manager, LinkedIn marketing, brand community management, and paid viral advertising.</p>
                         <div class="campus-card-tags">
-                            <span class="tag-item">Instagram Ads</span>
-                            <span class="tag-item">Meta Business Suite</span>
-                            <span class="tag-item">SMM Strategy</span>
-                            <span class="tag-item">Branding</span>
+                            <span class="tag-item">Meta Ads</span>
+                            <span class="tag-item">Instagram Growth</span>
+                            <span class="tag-item">LinkedIn B2B</span>
+                            <span class="tag-item">Content Plan</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
@@ -909,21 +1176,21 @@
                     </div>
                 </div>
 
-                <div class="campus-card" data-title="SEO course search engine optimization onpage offpage technical seo keywords google ranking search console" data-category="marketing">
+                <div class="campus-card" data-title="SEO course search engine optimization on page off page technical google ranking" data-category="marketing">
                     <div>
                         <div class="campus-card-header">
-                            <div class="campus-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="campus-card-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
                             <div>
-                                <h4 class="campus-card-title">SEO Course</h4>
-                                <span class="duration-badge">3 Months Duration</span>
+                                <h4 class="campus-card-title">SEO Master Course</h4>
+                                <span class="duration-badge">2 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Master On-Page, Off-Page, Technical SEO, keyword research, link building, Schema markup, and Google Search Console indexing.</p>
+                        <p class="campus-card-desc">In-depth On-Page SEO, Off-Page backlink strategies, Technical SEO audits, keyword research, and Google Search Console optimization.</p>
                         <div class="campus-card-tags">
-                            <span class="tag-item">On-Page & Off-Page</span>
-                            <span class="tag-item">Technical SEO</span>
-                            <span class="tag-item">Search Console</span>
+                            <span class="tag-item">On-Page SEO</span>
+                            <span class="tag-item">Technical Audits</span>
                             <span class="tag-item">Backlinks</span>
+                            <span class="tag-item">Keyword Research</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
@@ -935,49 +1202,26 @@
             </div>
         </div>
 
-        <!-- 4. Data Science & Security Courses -->
+        <!-- 4. Data & Security Courses -->
         <div class="category-block" data-category="data">
-            <h3 class="courses-category-title"><i class="fa-solid fa-shield-halved"></i> Data Science & Security Courses</h3>
+            <h3 class="courses-category-title"><i class="fa-solid fa-shield-halved"></i> Data & Security Courses</h3>
             <div class="campus-cards-grid">
 
-                <div class="campus-card" data-title="data science business analytics python pandas sql power bi visualization statistics dashboard" data-category="data">
-                    <div>
-                        <div class="campus-card-header">
-                            <div class="campus-card-icon"><i class="fa-solid fa-chart-pie"></i></div>
-                            <div>
-                                <h4 class="campus-card-title">Data Science & Business Analytics</h4>
-                                <span class="duration-badge">6 Months Duration</span>
-                            </div>
-                        </div>
-                        <p class="campus-card-desc">Learn data analysis, statistical modeling, Python Pandas/NumPy, SQL database querying, and Power BI business dashboards.</p>
-                        <div class="campus-card-tags">
-                            <span class="tag-item">Python & Pandas</span>
-                            <span class="tag-item">Power BI</span>
-                            <span class="tag-item">SQL Queries</span>
-                            <span class="tag-item">Statistics</span>
-                        </div>
-                    </div>
-                    <div class="campus-card-footer">
-                        <a href="{{ url('/business-analytics') }}" class="btn-view-course">View Course Details</a>
-                        <button class="btn-demo-course" onclick="openBox()">Book Demo</button>
-                    </div>
-                </div>
-
-                <div class="campus-card" data-title="data science machine learning AI artificial intelligence python scikit-learn deep learning neural networks" data-category="data">
+                <div class="campus-card" data-title="data science machine learning python pandas numpy scikit learn AI statistics" data-category="data">
                     <div>
                         <div class="campus-card-header">
                             <div class="campus-card-icon"><i class="fa-solid fa-brain"></i></div>
                             <div>
-                                <h4 class="campus-card-title">Data Science & Machine Learning</h4>
+                                <h4 class="campus-card-title">Data Science & ML</h4>
                                 <span class="duration-badge">6 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Master predictive modeling, ML algorithms, neural networks, computer vision, NLP, and AI applications in Python.</p>
+                        <p class="campus-card-desc">Python for Data Science, data wrangling with Pandas/NumPy, machine learning algorithms, predictive modeling, and AI workflows.</p>
                         <div class="campus-card-tags">
-                            <span class="tag-item">Python AI</span>
+                            <span class="tag-item">Python</span>
+                            <span class="tag-item">Pandas & NumPy</span>
                             <span class="tag-item">Scikit-Learn</span>
-                            <span class="tag-item">Deep Learning</span>
-                            <span class="tag-item">Predictive Models</span>
+                            <span class="tag-item">ML Models</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
@@ -986,21 +1230,21 @@
                     </div>
                 </div>
 
-                <div class="campus-card" data-title="data analytics power bi excel sql dashboard data visualization reporting business intelligence" data-category="data">
+                <div class="campus-card" data-title="data analytics power bi tableau sql excel python data visualization dashboards" data-category="data">
                     <div>
                         <div class="campus-card-header">
-                            <div class="campus-card-icon"><i class="fa-solid fa-table-cells"></i></div>
+                            <div class="campus-card-icon"><i class="fa-solid fa-chart-pie"></i></div>
                             <div>
                                 <h4 class="campus-card-title">Data Analytics</h4>
-                                <span class="duration-badge">3 Months Duration</span>
+                                <span class="duration-badge">4 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Clean, transform, analyze, and visualize business data using Advanced Excel, SQL queries, Power BI, and interactive dashboards.</p>
+                        <p class="campus-card-desc">Transform raw data into business insights with Advanced Excel, SQL queries, Power BI interactive reports, and Tableau dashboards.</p>
                         <div class="campus-card-tags">
-                            <span class="tag-item">Advanced Excel</span>
                             <span class="tag-item">Power BI</span>
                             <span class="tag-item">SQL Queries</span>
-                            <span class="tag-item">Dashboards</span>
+                            <span class="tag-item">Advanced Excel</span>
+                            <span class="tag-item">Tableau</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
@@ -1009,21 +1253,44 @@
                     </div>
                 </div>
 
-                <div class="campus-card" data-title="cyber security network security penetration testing ethical hacking defense firewalls wireshark" data-category="data">
+                <div class="campus-card" data-title="business analytics data analytics BI strategy reporting forecasting excel sql" data-category="data">
                     <div>
                         <div class="campus-card-header">
-                            <div class="campus-card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="campus-card-icon"><i class="fa-solid fa-chart-line"></i></div>
                             <div>
-                                <h4 class="campus-card-title">Complete Cyber Security Course</h4>
+                                <h4 class="campus-card-title">Business Analytics</h4>
+                                <span class="duration-badge">4 Months Duration</span>
+                            </div>
+                        </div>
+                        <p class="campus-card-desc">Data-driven business decision making, KPI tracking, financial forecasting models, executive dashboarding, and SQL analytics.</p>
+                        <div class="campus-card-tags">
+                            <span class="tag-item">Business Intelligence</span>
+                            <span class="tag-item">SQL Analytics</span>
+                            <span class="tag-item">KPI Modeling</span>
+                            <span class="tag-item">Power BI</span>
+                        </div>
+                    </div>
+                    <div class="campus-card-footer">
+                        <a href="{{ url('/business-analytics') }}" class="btn-view-course">View Course Details</a>
+                        <button class="btn-demo-course" onclick="openBox()">Book Demo</button>
+                    </div>
+                </div>
+
+                <div class="campus-card" data-title="cyber security network security ethical hacking penetration testing firewalls cryptography" data-category="data">
+                    <div>
+                        <div class="campus-card-header">
+                            <div class="campus-card-icon"><i class="fa-solid fa-shield-cat"></i></div>
+                            <div>
+                                <h4 class="campus-card-title">Cyber Security</h4>
                                 <span class="duration-badge">6 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Learn network defense, vulnerability assessment, threat analysis, cryptography, system hardening, firewalls, and incident response.</p>
+                        <p class="campus-card-desc">Network fundamentals, system hardening, vulnerability assessments, security operations (SOC), Wireshark, and threat analysis.</p>
                         <div class="campus-card-tags">
                             <span class="tag-item">Network Security</span>
-                            <span class="tag-item">Cryptography</span>
                             <span class="tag-item">Wireshark</span>
-                            <span class="tag-item">Firewalls</span>
+                            <span class="tag-item">Vulnerability Assessment</span>
+                            <span class="tag-item">SOC Fundamentals</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
@@ -1032,7 +1299,7 @@
                     </div>
                 </div>
 
-                <div class="campus-card" data-title="ethical hacking kali linux penetration testing vulnerability assessment metasploit burp suite bug bounty" data-category="data">
+                <div class="campus-card" data-title="ethical hacking kali linux pentesting nmap burp suite web security bug bounty" data-category="data">
                     <div>
                         <div class="campus-card-header">
                             <div class="campus-card-icon"><i class="fa-solid fa-user-ninja"></i></div>
@@ -1041,12 +1308,12 @@
                                 <span class="duration-badge">6 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Hands-on penetration testing, Kali Linux security tools, web application security testing, bug bounty hunting, and Metasploit exploitation.</p>
+                        <p class="campus-card-desc">Offensive security techniques, penetration testing, Kali Linux tools, Nmap scanning, Burp Suite web testing, and bug bounty basics.</p>
                         <div class="campus-card-tags">
                             <span class="tag-item">Kali Linux</span>
-                            <span class="tag-item">Penetration Testing</span>
                             <span class="tag-item">Burp Suite</span>
                             <span class="tag-item">Metasploit</span>
+                            <span class="tag-item">Penetration Testing</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
@@ -1055,21 +1322,21 @@
                     </div>
                 </div>
 
-                <div class="campus-card" data-title="software engineering python django flask OOP APIs algorithms web development" data-category="data">
+                <div class="campus-card" data-title="software engineering python programming OOP automation scripts APIs backend" data-category="data">
                     <div>
                         <div class="campus-card-header">
                             <div class="campus-card-icon"><i class="fa-brands fa-python"></i></div>
                             <div>
-                                <h4 class="campus-card-title">Software Engineering With Python</h4>
+                                <h4 class="campus-card-title">Software Engineering with Python</h4>
                                 <span class="duration-badge">6 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Build production-ready backend software applications, scalable REST APIs, and database architectures using Python 3 & Django framework.</p>
+                        <p class="campus-card-desc">Core software development lifecycle, Python OOP, automated scripting, web scraping, API development, and software architecture.</p>
                         <div class="campus-card-tags">
-                            <span class="tag-item">Python 3</span>
-                            <span class="tag-item">Django / Flask</span>
-                            <span class="tag-item">OOP & APIs</span>
-                            <span class="tag-item">Software Architecture</span>
+                            <span class="tag-item">Python OOP</span>
+                            <span class="tag-item">Automation</span>
+                            <span class="tag-item">FastAPI / Flask</span>
+                            <span class="tag-item">Clean Architecture</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
@@ -1081,49 +1348,26 @@
             </div>
         </div>
 
-        <!-- 5. Computer Science & DevOps Courses -->
+        <!-- 5. CS & DevOps Courses -->
         <div class="category-block" data-category="cs">
-            <h3 class="courses-category-title"><i class="fa-solid fa-server"></i> Computer Science & DevOps Courses</h3>
+            <h3 class="courses-category-title"><i class="fa-solid fa-server"></i> Computer Science & DevOps</h3>
             <div class="campus-cards-grid">
 
-                <div class="campus-card" data-title="system design operating systems architecture scalability load balancing microservices caching distributed systems" data-category="cs">
+                <div class="campus-card" data-title="data structures algorithms DSA C++ Java problem solving interviewing coding" data-category="cs">
                     <div>
                         <div class="campus-card-header">
                             <div class="campus-card-icon"><i class="fa-solid fa-network-wired"></i></div>
                             <div>
-                                <h4 class="campus-card-title">System Design & Operating Systems</h4>
-                                <span class="duration-badge">3 Months Duration</span>
-                            </div>
-                        </div>
-                        <p class="campus-card-desc">Understand high-level system architecture, distributed systems, caching strategies, load balancers, database sharding, and OS internals.</p>
-                        <div class="campus-card-tags">
-                            <span class="tag-item">Distributed Systems</span>
-                            <span class="tag-item">Microservices</span>
-                            <span class="tag-item">OS Internals</span>
-                            <span class="tag-item">Scalability</span>
-                        </div>
-                    </div>
-                    <div class="campus-card-footer">
-                        <a href="{{ url('/system-design') }}" class="btn-view-course">View Course Details</a>
-                        <button class="btn-demo-course" onclick="openBox()">Book Demo</button>
-                    </div>
-                </div>
-
-                <div class="campus-card" data-title="data structures algorithms DSA python problem solving coding interviews leetcode arrays graphs trees" data-category="cs">
-                    <div>
-                        <div class="campus-card-header">
-                            <div class="campus-card-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
-                            <div>
-                                <h4 class="campus-card-title">Data Structures & Algorithms In Python</h4>
+                                <h4 class="campus-card-title">Data Structures & Algorithms</h4>
                                 <span class="duration-badge">4 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Crack tech coding interviews with deep problem solving in Arrays, Linked Lists, Trees, Graphs, Dynamic Programming & Sorting algorithms.</p>
+                        <p class="campus-card-desc">Arrays, Linked Lists, Trees, Graphs, Sorting, Dynamic Programming, and algorithmic problem-solving for technical interviews.</p>
                         <div class="campus-card-tags">
-                            <span class="tag-item">Arrays & Trees</span>
+                            <span class="tag-item">Arrays & Lists</span>
+                            <span class="tag-item">Trees & Graphs</span>
                             <span class="tag-item">Dynamic Programming</span>
-                            <span class="tag-item">LeetCode Practice</span>
-                            <span class="tag-item">Graph Algorithms</span>
+                            <span class="tag-item">C++ / Java / Python</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
@@ -1132,25 +1376,48 @@
                     </div>
                 </div>
 
-                <div class="campus-card" data-title="devops course docker kubernetes jenkins CI CD aws cloud terraform containerization automation" data-category="cs">
+                <div class="campus-card" data-title="devops docker kubernetes CI CD jenkins linux aws cloud infrastructure" data-category="cs">
                     <div>
                         <div class="campus-card-header">
-                            <div class="campus-card-icon"><i class="fa-solid fa-server"></i></div>
+                            <div class="campus-card-icon"><i class="fa-brands fa-docker"></i></div>
                             <div>
-                                <h4 class="campus-card-title">DevOps Course</h4>
+                                <h4 class="campus-card-title">DevOps & Cloud Engineering</h4>
                                 <span class="duration-badge">6 Months Duration</span>
                             </div>
                         </div>
-                        <p class="campus-card-desc">Master continuous integration & deployment (CI/CD), Docker containerization, Kubernetes cluster orchestration, and AWS cloud management.</p>
+                        <p class="campus-card-desc">Containerization with Docker, orchestration with Kubernetes, Linux administration, AWS cloud deployment, and CI/CD pipelines.</p>
                         <div class="campus-card-tags">
-                            <span class="tag-item">Docker & K8s</span>
-                            <span class="tag-item">Jenkins CI/CD</span>
+                            <span class="tag-item">Docker</span>
+                            <span class="tag-item">Kubernetes</span>
                             <span class="tag-item">AWS Cloud</span>
-                            <span class="tag-item">Terraform</span>
+                            <span class="tag-item">CI/CD Pipelines</span>
                         </div>
                     </div>
                     <div class="campus-card-footer">
                         <a href="{{ url('/devops-course') }}" class="btn-view-course">View Course Details</a>
+                        <button class="btn-demo-course" onclick="openBox()">Book Demo</button>
+                    </div>
+                </div>
+
+                <div class="campus-card" data-title="system design operating systems OS scalability distributed systems architecture" data-category="cs">
+                    <div>
+                        <div class="campus-card-header">
+                            <div class="campus-card-icon"><i class="fa-solid fa-microchip"></i></div>
+                            <div>
+                                <h4 class="campus-card-title">System Design & Operating Systems</h4>
+                                <span class="duration-badge">4 Months Duration</span>
+                            </div>
+                        </div>
+                        <p class="campus-card-desc">High-level architecture, load balancing, caching strategies, database sharding, OS memory management, and concurrency.</p>
+                        <div class="campus-card-tags">
+                            <span class="tag-item">System Design</span>
+                            <span class="tag-item">Load Balancing</span>
+                            <span class="tag-item">Caching & Redis</span>
+                            <span class="tag-item">OS Internals</span>
+                        </div>
+                    </div>
+                    <div class="campus-card-footer">
+                        <a href="{{ url('/system-design') }}" class="btn-view-course">View Course Details</a>
                         <button class="btn-demo-course" onclick="openBox()">Book Demo</button>
                     </div>
                 </div>
@@ -1161,37 +1428,187 @@
     </div>
 </section>
 
-<!-- Why Choose Netcoder On-Campus -->
-<section class="why-oncampus">
+<!-- 5. Who Can Join Section -->
+<section class="why-oncampus" style="background:#ffffff;">
     <div class="container text-center">
-        <h2 style="font-weight: 800; font-size: 2.2rem; color: #0f172a;">Why Study On-Campus at Netcoder Dharamshala?</h2>
-        <p style="max-width: 720px; margin: 12px auto 0; color: #64748b; font-size: 1.05rem;">Experience immersive classroom learning with modern high-performance computer labs, personalized 1-on-1 trainer guidance, real project builds, and placement assistance.</p>
+        <h2 style="font-weight: 800; font-size: 2.2rem; color: #0f172a;">Who Can Join Netcoder Bootcamps?</h2>
+        <p style="max-width: 720px; margin: 12px auto 0; color: #64748b; font-size: 1.05rem;">No matter your background, our structured curriculum and mentorship guide you step-by-step from foundations to a high-paying tech career.</p>
         
         <div class="why-grid">
             <div class="why-item">
-                <div class="why-icon-box"><i class="fa-solid fa-laptop-code"></i></div>
-                <h4>100% Practical Labs</h4>
-                <p>Learn by doing with dedicated individual workstations and real hands-on industry projects from day one.</p>
+                <div class="why-icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h4>College Students</h4>
+                <p>Gain industry-standard practical skills and build real portfolio projects alongside your regular degree.</p>
             </div>
             <div class="why-item">
-                <div class="why-icon-box"><i class="fa-solid fa-chalkboard-user"></i></div>
-                <h4>1-on-1 Mentorship</h4>
-                <p>Get direct personalized attention and instant doubt resolution from experienced industry trainers with small batch sizes.</p>
+                <div class="why-icon-box"><i class="fa-solid fa-user-graduate"></i></div>
+                <h4>Fresh Graduates</h4>
+                <p>Bridge the gap between college theory and corporate requirements to secure your first job.</p>
+            </div>
+            <div class="why-item">
+                <div class="why-icon-box"><i class="fa-solid fa-repeat"></i></div>
+                <h4>Career Switchers</h4>
+                <p>Transition smoothly into IT, Software Development, UI/UX, or Marketing with zero prior coding experience required.</p>
             </div>
             <div class="why-item">
                 <div class="why-icon-box"><i class="fa-solid fa-briefcase"></i></div>
-                <h4>Placement Assistance</h4>
-                <p>Resume building, mock technical interviews, portfolio creation, and direct internship & job placements.</p>
-            </div>
-            <div class="why-item">
-                <div class="why-icon-box"><i class="fa-solid fa-certificate"></i></div>
-                <h4>Recognized Certification</h4>
-                <p>Earn industry-recognized course completion certificates to boost your resume and LinkedIn profile.</p>
+                <h4>Freelancers & Business Owners</h4>
+                <p>Acquire high-demand technical and digital skills to build your own agency or scale your business.</p>
             </div>
         </div>
     </div>
 </section>
 
+<!-- 6. 6-Month Learning Journey Timeline -->
+<section style="background:#f8fafc; padding:70px 20px;">
+    <div class="container text-center">
+        <h2 style="font-weight: 800; font-size: 2.2rem; color: #0f172a; margin-bottom: 12px;">Your 6-Month Learning Journey</h2>
+        <p style="max-width: 700px; margin: 0 auto 50px; color: #64748b; font-size: 1.05rem;">A structured, hands-on roadmap that builds skills, confidence, and a standout portfolio.</p>
+        
+        <div class="timeline" id="timeline">
+            <div class="timeline-fill" id="timelineFill"></div>
+            <div class="tl-item"><div class="tl-dot">01</div><span class="m">Month 01</span><h4>Foundations & Career Planning</h4><p>Core programming & design fundamentals, version control with Git, and a personalized career roadmap.</p></div>
+            <div class="tl-item"><div class="tl-dot">02</div><span class="m">Month 02</span><h4>Core Skills & Frontend UI</h4><p>Interactive UI development, design principles, and building responsive client projects.</p></div>
+            <div class="tl-item"><div class="tl-dot">03</div><span class="m">Month 03</span><h4>Backend & Data Architecture</h4><p>Server-side logic, database management, REST APIs, and system integration.</p></div>
+            <div class="tl-item"><div class="tl-dot">04</div><span class="m">Month 04</span><h4>Specialization & Industry Tools</h4><p>Deep dive into your chosen track — AI, Data, Security, Full Stack, or Design.</p></div>
+            <div class="tl-item"><div class="tl-dot">05</div><span class="m">Month 05</span><h4>Live Client Projects & Internship Prep</h4><p>Build 2+ complete industry projects, refine your portfolio, and handle client briefs.</p></div>
+            <div class="tl-item"><div class="tl-dot">06</div><span class="m">Month 06</span><h4>Capstone, Internship & Placements</h4><p>Ship your capstone project, complete a live internship, and clear technical mock interviews.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. Stack & Tools Marquee -->
+<section style="padding:60px 0; background:#ffffff;">
+    <div class="container text-center" style="margin-bottom:30px;">
+        <h2 style="font-weight: 800; font-size: 2.2rem; color: #0f172a;">Tools & Technologies You'll Master</h2>
+    </div>
+    <div class="marquee-wrap">
+        <div class="marquee-track" id="toolsTrack"></div>
+    </div>
+</section>
+
+<!-- 8. Meet Your Mentors -->
+<section style="padding:70px 20px; background:#f8fafc;">
+    <div class="container">
+        <div class="text-center" style="margin-bottom:45px;">
+            <h2 style="font-weight: 800; font-size: 2.2rem; color: #0f172a;">Meet Your Industry Mentors</h2>
+            <p style="color: #64748b; font-size: 1.05rem; max-width: 600px; margin: 10px auto 0;">Learn directly from experienced practitioners with real industry track records.</p>
+        </div>
+        <div class="mentors-grid" id="mentorsGrid"></div>
+    </div>
+</section>
+
+<!-- 9. Student Placement Hiring Partners Marquee -->
+<section class="hiring-section" style="padding:70px 0; background:#ffffff;">
+    <div class="container text-center">
+        <div class="section-badge" style="background:rgba(255,85,50,0.1); color:var(--primary-orange); padding:6px 18px; border-radius:50px; font-weight:700; font-size:12px; text-transform:uppercase; margin-bottom:15px; display:inline-block;">
+            Student Placements
+        </div>
+        <h2 style="font-weight: 800; font-size: 2.2rem; color: #0f172a; margin-bottom:12px;">Where Our Students Work</h2>
+        <p style="max-width: 700px; margin: 0 auto 40px; color: #64748b; font-size: 1.05rem;">Our alumni work at top software companies, creative agencies, and growing startups.</p>
+
+        <div class="logo-row row-1">
+            <div class="logo-track">
+                <div class="logo-card"><img src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic"></div>
+                <div class="logo-card"><img src="{{ asset('images/social_gtm.avif') }}" alt="Social GTM"></div>
+                <div class="logo-card"><img src="{{ asset('images/cubix_technology_logo.png') }}" alt="Cubix Technology"></div>
+                <div class="logo-card"><img src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics"></div>
+                <div class="logo-card"><img src="{{ asset('images/richest_soft_logo.svg') }}" alt="Richest Soft"></div>
+                <div class="logo-card"><img src="{{ asset('images/social_Simba.png') }}" alt="Social Simba"></div>
+                <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions"></div>
+                <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech"></div>
+                <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies"></div>
+                <div class="logo-card"><img src="{{ asset('images/vagabond_logo.png') }}" alt="Vagabond"></div>
+                <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 10. Student Testimonials / Success Stories -->
+<section style="padding:70px 20px; background:#f8fafc;">
+    <div class="container text-center">
+        <span style="color:var(--primary-orange); font-size:14px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Success Stories</span>
+        <h2 style="font-weight: 800; font-size: 2.2rem; color: #0f172a; margin: 10px 0 35px;">Hear It From Our Students</h2>
+
+        <div class="testimonials-grid" id="testimonialsGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px; max-width:900px; margin:0 auto 35px;"></div>
+        
+        <div>
+            <a class="btn-view-course" style="display:inline-block; max-width:280px;" href="https://www.youtube.com/@netcodertechnology/videos" target="_blank" rel="noopener">View Video Testimonials <i class="fa-brands fa-youtube"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- 11. Urgency & Countdown Timer -->
+<section id="urgency">
+    <div class="container">
+        <div class="urgency-badge"><span class="blip"></span> Limited Seats — Next Batch Starting Soon</div>
+        <h2 style="font-size: clamp(24px, 3.5vw, 38px); font-weight: 800; max-width: 750px; margin: 0 auto 15px;">Transform Your Career in 6 Months. Secure Your Seat Today.</h2>
+        <p style="color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto;">Batches filling fast for Dharamshala campus. Book a free demo class or career counseling session now.</p>
+        
+        <div class="countdown" id="countdown">
+            <div class="cd-box"><div class="n" id="cd-d">00</div><div class="l">Days</div></div>
+            <div class="cd-box"><div class="n" id="cd-h">00</div><div class="l">Hours</div></div>
+            <div class="cd-box"><div class="n" id="cd-m">00</div><div class="l">Mins</div></div>
+            <div class="cd-box"><div class="n" id="cd-s">00</div><div class="l">Secs</div></div>
+        </div>
+        
+        <button type="button" onclick="openBox()" style="background:#ffffff; color:var(--primary-dark); font-weight:700; padding:15px 36px; border-radius:50px; border:none; cursor:pointer; font-size:1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            Book Free Demo Class <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+</section>
+
+<!-- 12. Lead Capture Form -->
+<section id="leadform">
+    <div class="container lead-grid">
+        <div>
+            <span style="color:var(--primary-orange); font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Get Started</span>
+            <h2 style="font-size: 2.2rem; font-weight: 800; color: #0f172a; margin: 10px 0 16px;">Get Your Free Personal Career Roadmap</h2>
+            <p style="color: #64748b; font-size: 1.05rem; line-height: 1.7;">Talk to our senior career counselors in Dharamshala to find the best course path based on your background and goals.</p>
+            <ul style="margin-top: 24px; display:flex; flex-direction:column; gap:12px;">
+                <li style="display:flex; align-items:center; gap:10px; color:#334155; font-weight:600;"><i class="fa-solid fa-circle-check" style="color:var(--primary-orange);"></i> Free 1-on-1 career counselling session</li>
+                <li style="display:flex; align-items:center; gap:10px; color:#334155; font-weight:600;"><i class="fa-solid fa-circle-check" style="color:var(--primary-orange);"></i> Custom course & internship roadmap</li>
+                <li style="display:flex; align-items:center; gap:10px; color:#334155; font-weight:600;"><i class="fa-solid fa-circle-check" style="color:var(--primary-orange);"></i> Modern computer lab tour & demo class</li>
+            </ul>
+        </div>
+        
+        <div class="lead-card">
+            <h3 style="font-size:1.5rem; font-weight:700; color:#0f172a; margin-bottom:8px;">Book Demo / Request Callback</h3>
+            <p style="color:#64748b; font-size:0.9rem; margin-bottom:20px;">We'll reach out within 2 hours.</p>
+            
+            <form onsubmit="event.preventDefault(); openBox();">
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">FULL NAME</label>
+                    <input type="text" placeholder="Your Full Name" required style="width:100%; padding:12px 16px; border-radius:10px; border:1px solid #cbd5e1; outline:none;">
+                </div>
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">PHONE NUMBER</label>
+                    <input type="tel" placeholder="+91 00000 00000" required style="width:100%; padding:12px 16px; border-radius:10px; border:1px solid #cbd5e1; outline:none;">
+                </div>
+                <div style="margin-bottom:20px;">
+                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">SELECT COURSE INTEREST</label>
+                    <select required style="width:100%; padding:12px 16px; border-radius:10px; border:1px solid #cbd5e1; outline:none; background:#fff;">
+                        <option value="">Select a Course</option>
+                        <option>Full Stack Web Development</option>
+                        <option>UI/UX Design</option>
+                        <option>Graphic & Web Designing</option>
+                        <option>Python & Data Science</option>
+                        <option>Cyber Security & Hacking</option>
+                        <option>Digital Marketing</option>
+                        <option>DevOps & Cloud</option>
+                        <option>AutoCAD</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-view-course" style="width:100%; padding:14px; border:none; font-size:1rem; cursor:pointer;">
+                    Submit & Book Free Demo <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Scripts -->
 <script>
     function filterCourses() {
         const query = document.getElementById('courseSearchInput').value.toLowerCase().trim();
@@ -1236,5 +1653,138 @@
             }
         });
     }
+
+    // Counter Animation
+    document.addEventListener('DOMContentLoaded', function() {
+        var counters = document.querySelectorAll('#trustbar .num');
+        var counterObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                var target = parseInt(el.dataset.count, 10);
+                var suffix = el.dataset.suffix || '';
+                var duration = 1400;
+                var startTime = performance.now();
+                function updateCounter(now) {
+                    var progress = Math.min(1, (now - startTime) / duration);
+                    var eased = 1 - Math.pow(1 - progress, 3);
+                    var current = Math.round(target * eased);
+                    el.textContent = current + suffix;
+                    if (progress < 1) requestAnimationFrame(updateCounter);
+                }
+                requestAnimationFrame(updateCounter);
+                counterObserver.unobserve(el);
+            });
+        }, { threshold: 0.3 });
+        counters.forEach(function(c) { counterObserver.observe(c); });
+
+        // Stack Tools Marquee Data
+        var toolsData = [
+            ['fa-brands fa-html5', 'HTML5'], ['fa-brands fa-css3-alt', 'CSS3'], ['fa-brands fa-js', 'JavaScript'],
+            ['fa-brands fa-bootstrap', 'Bootstrap 5'], ['fa-solid fa-wind', 'Tailwind CSS'], ['fa-brands fa-react', 'React.js'],
+            ['fa-brands fa-node', 'Node.js'], ['fa-brands fa-php', 'PHP 8'], ['fa-brands fa-laravel', 'Laravel'],
+            ['fa-brands fa-python', 'Python'], ['fa-solid fa-database', 'MySQL'], ['fa-solid fa-leaf', 'MongoDB'],
+            ['fa-brands fa-git-alt', 'Git'], ['fa-brands fa-github', 'GitHub'], ['fa-brands fa-figma', 'Figma'],
+            ['fa-solid fa-film', 'Premiere Pro'], ['fa-solid fa-clapperboard', 'After Effects'], ['fa-solid fa-chart-column', 'Power BI'],
+            ['fa-solid fa-wand-magic-sparkles', 'AI Tools']
+        ];
+        var toolsTrack = document.getElementById('toolsTrack');
+        if (toolsTrack) {
+            var allTools = toolsData.concat(toolsData);
+            allTools.forEach(function(tool) {
+                toolsTrack.insertAdjacentHTML('beforeend',
+                    '<div class="tool-chip"><i class="' + tool[0] + '"></i>' + tool[1] + '</div>'
+                );
+            });
+        }
+
+        // Mentors Data
+        var mentorsData = [
+            { name: 'Nitin Kapoor', role: 'UI, Digital Marketing & Graphics', exp: 'Design & Marketing Lead', tags: ['UI Design', 'Digital Marketing', 'Graphic Design'], color: 'linear-gradient(135deg,#ff5532,#e2431f)' },
+            { name: 'Samar Kapoor', role: 'UI/UX & Video Editing', exp: 'Design & Media Lead', tags: ['UI/UX', 'Video Editing'], color: 'linear-gradient(135deg,#4b6bff,#3a4fd8)' },
+            { name: 'Aman Dogra', role: 'AutoCAD Mentor', exp: 'CAD & Drafting Specialist', tags: ['AutoCAD', '2D/3D Drafting'], color: 'linear-gradient(135deg,#18b47b,#0f9d67)' },
+            { name: 'Prayerna Awasthi', role: 'Communication & Interview Coach', exp: 'Soft Skills Coach', tags: ['Communication', 'Interview Prep'], color: 'linear-gradient(135deg,#e2431f,#ff8a68)' },
+            { name: 'Sanjeev Kapoor', role: 'Full Stack Development', exp: 'Full Stack Trainer', tags: ['React', 'Node.js', 'MongoDB'], color: 'linear-gradient(135deg,#ffb648,#e2431f)' },
+            { name: 'Vivek Rathord', role: 'Full Stack Development', exp: 'Full Stack Trainer', tags: ['React', 'Node.js', 'MongoDB'], color: 'linear-gradient(135deg,#ffb648,#e2431f)' },
+            { name: 'Sahil Sandhu', role: 'Full Stack & Cloud Development', exp: 'Full Stack & Cloud Lead', tags: ['React', 'Python', 'AWS'], color: 'linear-gradient(135deg,#8b5cf6,#5b3fd8)' },
+            { name: 'Anuj Thakur', role: 'Motion Graphics & Editing', exp: 'Motion Design Lead', tags: ['After Effects', 'Premiere Pro'], color: 'linear-gradient(135deg,#4b6bff,#18b47b)' }
+        ];
+        var mentorsGrid = document.getElementById('mentorsGrid');
+        if (mentorsGrid) {
+            mentorsData.forEach(function(m) {
+                var initials = m.name.split(' ').map(function(w) { return w[0]; }).join('').slice(0, 2);
+                var tagsHtml = m.tags.map(function(t) { return '<span>' + t + '</span>'; }).join('');
+                var html = '<div class="mentor-card">' +
+                    '<div class="mentor-avatar" style="background:' + m.color + '">' + initials + '</div>' +
+                    '<h4>' + m.name + '</h4><div class="role">' + m.role + '</div><div class="exp">' + m.exp + '</div>' +
+                    '<div class="mentor-tags">' + tagsHtml + '</div>' +
+                    '</div>';
+                mentorsGrid.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        // Testimonial Videos
+        var videoData = [
+            { name: 'Pallvi Sharma', videoId: 'pxlXyaw5Hag' },
+            { name: 'Shivani', videoId: '9xIhO56gEsY' }
+        ];
+        var testimonialsGrid = document.getElementById('testimonialsGrid');
+        if (testimonialsGrid) {
+            videoData.forEach(function(t) {
+                var html = '<div class="campus-card" style="padding:0; overflow:hidden; border-radius:16px; position:relative; cursor:pointer;" onclick="window.open(\'https://www.youtube.com/watch?v=' + t.videoId + '\', \'_blank\')">' +
+                    '<img src="https://img.youtube.com/vi/' + t.videoId + '/hqdefault.jpg" style="width:100%; aspect-ratio:16/9; object-fit:cover;">' +
+                    '<div style="padding:16px; background:#fff;">' +
+                    '<h4 style="font-size:16px; font-weight:700; margin:0; color:#0f172a;">' + t.name + '</h4>' +
+                    '<p style="font-size:12px; color:var(--primary-orange); margin-top:4px; font-weight:600;"><i class="fa-brands fa-youtube"></i> Watch Student Review</p>' +
+                    '</div></div>';
+                testimonialsGrid.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        // Timeline Fill Animation
+        var timelineFill = document.getElementById('timelineFill');
+        var tlItems = document.querySelectorAll('.tl-item');
+        var tlObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) entry.target.classList.add('in');
+            });
+        }, { threshold: 0.3 });
+        tlItems.forEach(function(item) { tlObserver.observe(item); });
+
+        function updateTimelineFill() {
+            var timelineEl = document.getElementById('timeline');
+            if (!timelineEl || !timelineFill) return;
+            var rect = timelineEl.getBoundingClientRect();
+            var vh = window.innerHeight;
+            var total = rect.height;
+            var progress = (vh * 0.75 - rect.top) / total;
+            progress = Math.max(0, Math.min(1, progress));
+            timelineFill.style.height = (progress * 100) + '%';
+        }
+        window.addEventListener('scroll', updateTimelineFill, { passive: true });
+        updateTimelineFill();
+
+        // Urgency Countdown Timer
+        var targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 5);
+        targetDate.setHours(23, 59, 59, 0);
+        function updateCountdown() {
+            var now = new Date();
+            var diff = targetDate - now;
+            if (diff < 0) diff = 0;
+            var d = document.getElementById('cd-d');
+            var h = document.getElementById('cd-h');
+            var m = document.getElementById('cd-m');
+            var s = document.getElementById('cd-s');
+            if (d && h && m && s) {
+                d.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                h.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+                m.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+                s.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+            }
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    });
 </script>
 @endsection
