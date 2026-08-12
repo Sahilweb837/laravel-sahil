@@ -11,6 +11,27 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // 0. Ensure users table has LMS columns (phone, role, status, avatar, firebase_uid)
+        if (Schema::hasTable('users')) {
+            Schema::table('users', function (Blueprint $table) {
+                if (!Schema::hasColumn('users', 'phone')) {
+                    $table->string('phone', 30)->nullable();
+                }
+                if (!Schema::hasColumn('users', 'firebase_uid')) {
+                    $table->string('firebase_uid')->nullable();
+                }
+                if (!Schema::hasColumn('users', 'role')) {
+                    $table->string('role', 30)->default('student');
+                }
+                if (!Schema::hasColumn('users', 'status')) {
+                    $table->string('status', 30)->default('active');
+                }
+                if (!Schema::hasColumn('users', 'avatar')) {
+                    $table->string('avatar')->nullable();
+                }
+            });
+        }
+
         // 1. User profiles table
         if (!Schema::hasTable('user_profiles')) {
             Schema::create('user_profiles', function (Blueprint $table) {

@@ -8,14 +8,47 @@ use App\Models\UserProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
 
 class OtpAuthController extends Controller
 {
+    /**
+     * Auto-ensure users table has required LMS columns (phone, role, status, avatar, firebase_uid)
+     */
+    private function ensureUserColumnsExist()
+    {
+        try {
+            if (Schema::hasTable('users')) {
+                Schema::table('users', function (Blueprint $table) {
+                    if (!Schema::hasColumn('users', 'phone')) {
+                        $table->string('phone', 30)->nullable();
+                    }
+                    if (!Schema::hasColumn('users', 'firebase_uid')) {
+                        $table->string('firebase_uid')->nullable();
+                    }
+                    if (!Schema::hasColumn('users', 'role')) {
+                        $table->string('role', 30)->default('student');
+                    }
+                    if (!Schema::hasColumn('users', 'status')) {
+                        $table->string('status', 30)->default('active');
+                    }
+                    if (!Schema::hasColumn('users', 'avatar')) {
+                        $table->string('avatar')->nullable();
+                    }
+                });
+            }
+        } catch (\Throwable $e) {
+            Log::warning("Could not auto-add columns to users table: " . $e->getMessage());
+        }
+    }
+
     /**
      * Show OTP Login & Registration View
      */
     public function showLogin()
     {
+        $this->ensureUserColumnsExist();
         return view('auth.login');
     }
 
@@ -24,6 +57,8 @@ class OtpAuthController extends Controller
      */
     public function verifyOtp(Request $request)
     {
+        $this->ensureUserColumnsExist();
+
         $request->validate([
             'phone' => 'required|string',
             'otp' => 'nullable|string',
@@ -36,65 +71,56 @@ class OtpAuthController extends Controller
             $phone = substr($phone, -10);
         }
 
-        // 1. DUMMY LOGIN OTP TESTING (Code: 123456 or 000000)
-        if ($request->otp === '123456' || $request->otp === '000000' || !$request->firebase_id_token) {
-            $user = User::firstOrCreate(
-                ['phone' => $phone],
-                [
-                    'name' => $request->name ?: 'Student ' . substr($phone, -4),
-                    'email' => 'student_' . $phone . '@netcoder.in',
-                    'role' => 'student',
-                    'status' => 'active',
-                    'avatar' => 'images/abhishek.png'
-                ]
-            );
+        try {
+            $userData = [
+                'name' => $request->name ?: 'Student ' . substr($phone, -4),
+                'email' => 'student_' . $phone . '@netcoder.in',
+            ];
 
-            // Ensure profile exists
-            UserProfile::firstOrCreate(
-                ['user_id' => $user->id],
-                ['is_complete' => 0]
-            );
+            if (Schema::hasColumn('users', 'phone')) {
+                $userData['phone'] = $phone;
+            }
+            if (Schema::hasColumn('users', 'role')) {
+                $userData['role'] = 'student';
+            }
+            if (Schema::hasColumn('users', 'status')) {
+                $userData['status'] = 'active';
+            }
+            if (Schema::hasColumn('users', 'avatar')) {
+                $userData['avatar'] = 'images/abhishek.png';
+            }
+
+            $user = User::where('email', $userData['email'])->first();
+            if (!$user && Schema::hasColumn('users', 'phone')) {
+                $user = User::where('phone', $phone)->first();
+            }
+
+            if (!$user) {
+                $user = User::create($userData);
+            }
+
+            if (Schema::hasTable('user_profiles')) {
+                try {
+                    UserProfile::firstOrCreate(
+                        ['user_id' => $user->id],
+                        ['is_complete' => 0]
+                    );
+                } catch (\Throwable $err) {}
+            }
 
             Auth::login($user, true);
 
             return response()->json([
                 'success' => true,
                 'message' => 'Logged in successfully!',
-                'redirect' => $user->isAdmin() ? url('/admin/dashboard') : ($user->isInstructor() ? url('/instructor/dashboard') : url('/student/dashboard'))
+                'redirect' => (method_exists($user, 'isAdmin') && $user->isAdmin()) ? url('/admin/dashboard') : url('/student/dashboard')
             ]);
-        }
-
-        // 2. FIREBASE ID TOKEN VERIFICATION (PRODUCTION)
-        try {
-            $user = User::firstOrCreate(
-                ['phone' => $phone],
-                [
-                    'name' => $request->name ?: 'User ' . substr($phone, -4),
-                    'email' => 'user_' . $phone . '@netcoder.in',
-                    'role' => 'student',
-                    'status' => 'active',
-                    'avatar' => 'images/abhishek.png'
-                ]
-            );
-
-            UserProfile::firstOrCreate(
-                ['user_id' => $user->id],
-                ['is_complete' => 0]
-            );
-
-            Auth::login($user, true);
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Firebase Auth verified successfully!',
-                'redirect' => url('/student/dashboard')
-            ]);
-        } catch (\Exception $e) {
-            Log::error("Firebase verification failed: " . $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error("OTP Login Exception: " . $e->getMessage());
             return response()->json([
                 'success' => false,
-                'message' => 'Authentication failed. Please try again.'
-            ], 422);
+                'message' => 'Login error: ' . $e->getMessage()
+            ], 500);
         }
     }
 
@@ -103,40 +129,59 @@ class OtpAuthController extends Controller
      */
     public function dummyLogin(Request $request)
     {
+        $this->ensureUserColumnsExist();
+
         $role = $request->get('role', 'student');
 
-        if ($role === 'admin') {
-            $user = User::where('role', 'admin')->first() ?: User::create([
-                'name' => 'System Admin',
-                'phone' => '9816732055',
-                'email' => 'admin@netcoder.in',
-                'role' => 'admin',
-                'status' => 'active',
-                'avatar' => 'images/logo.png'
-            ]);
-        } elseif ($role === 'instructor') {
-            $user = User::where('role', 'instructor')->first() ?: User::create([
-                'name' => 'Nitin Kapoor (Instructor)',
-                'phone' => '9876543210',
-                'email' => 'nitin@netcoder.in',
-                'role' => 'instructor',
-                'status' => 'active',
-                'avatar' => 'images/Saurabh.jpeg'
-            ]);
-        } else {
-            $user = User::where('role', 'student')->first() ?: User::create([
-                'name' => 'Sahil Sandhu (Student)',
-                'phone' => '9876543211',
-                'email' => 'sahil@netcoder.in',
-                'role' => 'student',
-                'status' => 'active',
-                'avatar' => 'images/abhishek.png'
-            ]);
+        try {
+            if ($role === 'admin') {
+                $email = 'admin@netcoder.in';
+                $name = 'System Admin';
+                $phone = '9816732055';
+            } elseif ($role === 'instructor') {
+                $email = 'nitin@netcoder.in';
+                $name = 'Nitin Kapoor (Instructor)';
+                $phone = '9876543210';
+            } else {
+                $email = 'sahil@netcoder.in';
+                $name = 'Sahil Sandhu (Student)';
+                $phone = '9876543211';
+            }
+
+            $user = User::where('email', $email)->first();
+
+            if (!$user && Schema::hasColumn('users', 'phone')) {
+                $user = User::where('phone', $phone)->first();
+            }
+
+            if (!$user) {
+                $createData = [
+                    'name' => $name,
+                    'email' => $email,
+                    'password' => bcrypt('password123'),
+                ];
+                if (Schema::hasColumn('users', 'phone')) {
+                    $createData['phone'] = $phone;
+                }
+                if (Schema::hasColumn('users', 'role')) {
+                    $createData['role'] = $role;
+                }
+                if (Schema::hasColumn('users', 'status')) {
+                    $createData['status'] = 'active';
+                }
+                if (Schema::hasColumn('users', 'avatar')) {
+                    $createData['avatar'] = 'images/logo.png';
+                }
+                $user = User::create($createData);
+            }
+
+            Auth::login($user, true);
+
+            return redirect('/student/dashboard')->with('success', 'Logged in as ' . ucfirst($role));
+        } catch (\Throwable $e) {
+            Log::error("Dummy Login Error: " . $e->getMessage());
+            return redirect('/')->with('error', 'Login error: ' . $e->getMessage());
         }
-
-        Auth::login($user, true);
-
-        return redirect()->intended('/student/dashboard')->with('success', 'Logged in as ' . ucfirst($role));
     }
 
     /**

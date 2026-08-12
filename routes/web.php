@@ -153,6 +153,10 @@ Route::middleware('admin.auth')->group(function () {
     Route::post('/admin/blog/update/{id}', [AdminBlogController::class, 'update']);
     Route::get('/admin/blog/delete/{id}', [AdminBlogController::class, 'destroy']);
     Route::get('/admin/blog/section/delete/{id}', [AdminBlogController::class, 'destroySection']);
+
+    // Admin Online Portal Course Management Routes
+    Route::post('/admin/course/store', [AdminBlogController::class, 'storeCourse']);
+    Route::get('/admin/course/delete/{id}', [AdminBlogController::class, 'destroyCourse']);
 });
 
 // Helper route to setup database tables directly via browser URL

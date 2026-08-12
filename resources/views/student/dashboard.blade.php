@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Student Dashboard - Netcoder Learning Platform')
+@section('title', 'Student Portal - Netcoder Learning Platform')
 
 @section('content')
 <style>
@@ -73,16 +73,39 @@
     @media (max-width: 980px) {
         .grid-dashboard { grid-template-columns: 1fr; }
     }
+    .course-portal-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+        margin-top: 15px;
+    }
+    .portal-course-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+        transition: 0.3s ease;
+    }
+    .portal-course-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        border-color: #ff5532;
+    }
+    .portal-course-thumb {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+    }
 </style>
 
 <div class="student-dashboard container">
     <!-- Header Banner -->
     <div class="dash-header">
         <div class="dash-user-info">
-            <img src="{{ asset($user->avatar ?? 'images/abhishek.png') }}" class="dash-avatar" alt="User Avatar">
+            <img src="{{ asset($user->avatar ?? 'images/abhishek.png') }}" class="dash-avatar" alt="User Avatar" loading="lazy">
             <div>
                 <h1 style="font-size:1.8rem; font-weight:800; margin:0;">Welcome back, {{ $user->name ?? 'Student' }}! 👋</h1>
-                <p style="color:#cbd5e1; margin:4px 0 0; font-size:0.95rem;">Track your enrolled courses, live interactive classes, and quiz attempts.</p>
+                <p style="color:#cbd5e1; margin:4px 0 0; font-size:0.95rem;">Logged in as active user. Access your enrolled courses & portal learning material.</p>
             </div>
         </div>
         <div>
@@ -91,7 +114,7 @@
     </div>
 
     <div class="grid-dashboard">
-        <!-- Main Column: Enrolled Courses -->
+        <!-- Main Column: Enrolled Courses & Portal Courses Added by Admin -->
         <div>
             <div class="dash-card">
                 <h2 class="dash-card-title"><i class="fa-solid fa-book-open-reader"></i> My Enrolled Courses</h2>
@@ -113,12 +136,34 @@
                     </div>
                     @endforeach
                 @else
-                    <div style="padding:30px; text-align:center; background:#f8fafc; border-radius:14px; border:1px dashed #cbd5e1;">
-                        <i class="fa-solid fa-graduation-cap" style="font-size:2.5rem; color:#ff5532; margin-bottom:12px;"></i>
-                        <h3 style="font-size:1.2rem; font-weight:700; color:#0f172a;">No Active Course Enrollment Yet</h3>
-                        <p style="color:#64748b; font-size:0.9rem; margin-bottom:16px;">Browse our 26+ On-Campus & Online Bootcamp courses to get started.</p>
-                        <a href="{{ url('/on-campus-courses') }}" class="btn-view-course" style="display:inline-block; max-width:240px;">Browse Courses <i class="fa-solid fa-arrow-right"></i></a>
+                    <div style="padding:20px; background:#f8fafc; border-radius:14px; border:1px dashed #cbd5e1; text-align:center;">
+                        <h4 style="font-size:1.05rem; font-weight:700; color:#0f172a; margin:0;">No Active Enrollment Yet</h4>
+                        <p style="color:#64748b; font-size:0.85rem; margin-top:4px;">Select any course below added by Admin to get started.</p>
                     </div>
+                @endif
+            </div>
+
+            <!-- Portal Online Courses Added by Admin -->
+            <div class="dash-card">
+                <h2 class="dash-card-title"><i class="fa-solid fa-laptop-code"></i> Platform Online Portal Courses (Managed by Admin)</h2>
+                
+                @if(isset($allCourses) && count($allCourses) > 0)
+                <div class="course-portal-grid">
+                    @foreach($allCourses as $c)
+                    <div class="portal-course-card">
+                        <img src="{{ asset($c->thumbnail ?: 'images/full-stact-development.png') }}" class="portal-course-thumb" alt="{{ $c->title }}" loading="lazy">
+                        <div style="padding:15px;">
+                            <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:6px; color:#0f172a;">{{ $c->title }}</h4>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                                <span style="font-weight:800; color:#ff5532; font-size:0.95rem;">₹{{ number_format($c->sale_price ?: $c->price) }}</span>
+                                <a href="{{ url('/on-campus-courses') }}" class="btn-view-course" style="padding:6px 12px; font-size:0.78rem;">Enroll Now <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+                @else
+                <p style="color:#64748b; font-size:0.9rem;">No extra courses published by admin yet.</p>
                 @endif
             </div>
 
@@ -142,7 +187,7 @@
                 <div style="padding:16px; background:#fff9f5; border:1px solid rgba(255,85,50,0.2); border-radius:12px; margin-bottom:15px;">
                     <span style="font-size:0.75rem; font-weight:700; color:#ff5532; text-transform:uppercase;">TODAY • 7:00 PM</span>
                     <h4 style="font-size:0.95rem; font-weight:700; margin:4px 0; color:#0f172a;">React.js Live Code Review</h4>
-                    <p style="font-size:0.82rem; color:#64748b; margin-bottom:10px;">Interactive doubt clearing with Nitin Kapoor.</p>
+                    <p style="font-size:0.82rem; color:#64748b; margin-bottom:10px;">Interactive doubt clearing session.</p>
                     <a href="https://meet.google.com" target="_blank" class="btn-view-course" style="display:block; text-align:center; font-size:0.85rem; padding:8px;">Join Live Class <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
             </div>
@@ -152,7 +197,7 @@
                 <div style="padding:16px; background:#f8fafc; border-radius:12px; border:1px solid #e2e8f0; text-align:center;">
                     <i class="fa-solid fa-award" style="font-size:2rem; color:#eab308; margin-bottom:8px;"></i>
                     <h4 style="font-size:0.92rem; font-weight:700; margin:0; color:#0f172a;">Training Certificate</h4>
-                    <p style="font-size:0.78rem; color:#64748b; margin-top:4px;">Available after completing 100% course syllabus & final quiz.</p>
+                    <p style="font-size:0.78rem; color:#64748b; margin-top:4px;">Available after completing 100% course syllabus.</p>
                 </div>
             </div>
         </div>
