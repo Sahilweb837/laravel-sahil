@@ -49,9 +49,353 @@
 @endverbatim
 </script>
 @endsection
-
 @section('content')
-<!-- TOOLS GRID -->
+<div class="side-menu" id="mobileMenu">
+
+        <div class="close-icon" id="closeMenu">✕</div>
+
+        <div class="side-links">
+
+            <a href="{{ url('/') }}">Home</a>
+            <a href="{{ url('/about') }}">About</a>
+
+            <div class="side-item course-campus">
+                <div class="menu-link">
+                    <i class="fa-solid fa-building-columns"></i>
+                    On-Campus Courses <span class="icon-arrow"></span>
+                </div>
+
+                <!-- side dropdom my all courses are not visible  -->
+                <div class="side-dropdown">
+
+                    <!-- COL 1 -->
+                    <div class="side-col">
+                        <h4>Design & Multimedia</h4>
+                        <a href="{{ url('/foundation-graphic') }}">Graphic Designing</a>
+                        <a href="{{ url('/web-designing') }}">Web Designing</a>
+                        <a href="{{ url('/ui-ux') }}">UI & UX Design</a>
+                        <a href="{{ url('/animation') }}">2D/3D Animation</a>
+                        <a href="{{ url('/motion-graphics') }}">Motion Graphics</a>
+                        <a href="{{ url('/graphic-and-web-designing') }}">Graphics & Web Designing</a>
+                        <a href="{{ url('/digital-content-creator') }}">Digital Content Creator</a>
+                        <a href="{{ url('/autocad') }}">Auto Cad</a>
+                    </div>
+
+                    <!-- COL 2 -->
+                    <div class="mega-col">
+                        <h4>CMS & Web Tech</h4>
+                        <a href="{{ url('/web-development') }}">Web Development</a>
+                        <a href="{{ url('/fullstack-web-development') }}">Full Stack Development</a>
+                        <a href="{{ url('/mern-stack') }}">MERN Stack</a>
+                        <a href="{{ url('/mean-stack') }}">MEAN Stack</a>
+                        <a href="{{ url('/php-training') }}">PHP Training</a>
+                        <a href="{{ url('/wordpress') }}">WordPress</a>
+                    </div>
+
+                    <!-- COL 3 -->
+                    <div class="mega-col">
+                        <h4>Professional Courses</h4>
+                        <a href="{{ url('/business-analytics') }}">Data Science & Business Analytics</a>
+                        <a href="{{ url('/data-science-machine-learning') }}">Data Science & Machine Learning</a>
+                        <a href="{{ url('/data-analytics') }}">Data Analytics</a>
+
+                        <a href="{{ url('/cyber-security') }}">Complete Cyber Security Course</a>
+                        <a href="{{ url('/ethical-hacking') }}">Ethical Hacking</a>
+                        <a href="{{ url('/software-engineering') }}">Software Engineering With Python</a>
+                    </div>
+
+                    <!-- COL 4 -->
+                    <div class="mega-col">
+                        <h4 class="bottomh4">Additional Courses</h4>
+                        <a href="{{ url('/system-design') }}">System Design & Operating Systems</a>
+                        <a href="{{ url('/data-structures') }}">Algorithm & Data Structures In Python</a>
+                        <a href="{{ url('/devops-course') }}">DevOps Course</a>
+
+
+                        <h4 class="mt">Digital Marketing</h4>
+                        <a href="{{ url('/digital-marketing') }}">Digital Marketing</a>
+                        <a href="{{ url('/social-media-marketing') }}">Social Media Marketing</a>
+                        <a href="{{ url('/seo-course') }}">SEO Course</a>
+                    </div>
+
+                </div>
+            </div>
+            <!-- ONLINE -->
+            <div class="side-item course-online">
+                <div class="side-title"><i class="fa-solid fa-laptop"></i>
+                    Online Courses<span class="icon-arrow"></span></div>
+                <div class="side-dropdown">
+
+                    <a href="web&app-online.php">Full Stack & Apps</a>
+                    <a href="digital-marketing-online.php">Digital Marketing</a>
+                    <a href="data-science-online.php">Data Science</a>
+                    <a href="data-analytics-online.php">Data Analytics</a>
+                    <a href="Ethical-hacking-online.php">Ethical Hacking</a>
+                </div>
+            </div>
+            <a href="Industrial-Training-&-Internship.php">Industrial Training</a>
+
+            <a href="{{ url('/gallery') }}">Gallery</a>
+            <a href="{{ url('/blog') }}">Blog</a>
+            <a href="{{ url('/career') }}">Career</a>
+
+            <a href="{{ url('/contact') }}">Contact</a>
+
+        </div>
+    </div>
+
+    <div class="course-single container">
+        <div>
+            <img src="{{ asset('images/cyber-security.png') }}" alt="Complete Cyber Security Course">
+        </div>
+        <div>
+            <h2><span>Complete Cyber Security Course</span></h2>
+            <p>Cyber Security is one of the most important technologies in today’s digital world as businesses focus on protecting data, networks, and online systems from cyber threats. Netcoder Technology’s Cyber Security Course in Dharamshala is designed for students, IT learners, and aspiring ethical hackers who want practical skills in cybersecurity and digital protection. Our program is ideal for learners searching for professional Cyber Security Training in Himachal Pradesh with practical learning experience.<br><br>
+
+The training covers <strong>Ethical Hacking, Network Security, Penetration Testing, Kali Linux, Cyber Defense, Web Application Security, Vulnerability Assessment, and Security Tools</strong> through practical assignments and live projects. Students gain hands-on experience with modern cybersecurity techniques used in the IT industry.<br><br>
+
+Through practical learning and industry-focused mentorship, learners understand how cyber attacks happen and how security professionals protect systems and digital infrastructure. Netcoder Technology’s Cyber Security Training in Himachal Pradesh helps students build technical confidence and career-ready skills for opportunities in cybersecurity, ethical hacking, and network security.
+            </p>
+            <a href="#"onclick="openBox()" class="color-btn">Book Demo class</a>
+        </div>
+    </div>
+    <!-- Course Outline -->
+    <div class="course-outline container">
+        <div class="headings">
+            <h2><span>Course outline</span></h2>
+            <small>This is our course outline you can check below</small>
+        </div>
+        <div class="col">
+            <!-- course outline main -->
+            <ul>
+                <li>
+                    <h4>1.</h4>
+                    <div>
+                        <h4>Certified Ethical Hacking</h4>
+                        <small>Training in ethical hacking is offered in this course, which covers subjects like malware threats, system hacking, network scanning, and footprinting. In addition to gaining useful penetration testing skills, participants study hacker methodologies. Students gain the ability to evaluate and improve network security through practical labs, which makes them invaluable resources in the field of cybersecurity.</small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>2.</h4>
+                    <div>
+                        <h4>CompTIA Security+ SY0-601</h4>
+                        <small>The CompTIA Security+ SY0-601 certification training is covered in this course, with an emphasis on risk management, network security, and cryptography. Participants learn how to apply security measures and respond to threats through hands-on labs, equipping them with the skills necessary to properly protect digital assets.</small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>3.</h4>
+                    <div>
+                        <h4>CISSP Training</h4>
+                        <small>Comprehensive instruction in information security, including topics like risk management and cryptography, is provided by this CISSP course. The ability to plan and oversee security programs is acquired by participants. Students gain knowledge about asset protection, threat detection, and compliance through hands-on labs. By preparing students for the CISSP certification exam, this program validates their advanced information security knowledge.</small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>4.</h4>
+                    <div>
+                        <h4>Certified Cloud Security Professional</h4>
+                        <small>Cloud security fundamentals including architecture, data security, and identity management are covered in this CCSP course. Participants acquire expertise in cloud environment security through hands-on labs. By preparing students for the CCSP certification exam, this program attests to their proficiency with cloud security.</small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>5.</h4>
+                    <div>
+                        <h4>Electives</h4>
+                        <small>Use our Cyber Security course electives to expand your knowledge. Select from specialized subjects like cloud security, digital forensics, advanced cryptography, and security compliance. These electives give you the in-depth knowledge and practical skills you need to address particular cyber security issues and further your professional development.</small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>6.</h4>
+                    <div>
+                        <h4>Certified Information Security Manager (CISM)</h4>
+                        <small>With our Certified Information Security Manager (CISM) course, you can further your career. This program covers risk management, incident response, and security program development with an emphasis on managing and governing enterprise information security. Acquire the knowledge and skills required to oversee and lead information security teams and coordinate security plans with corporate goals.</small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>7.</h4>
+                    <div>
+                        <h4>CompTIA Network+ </h4>
+                        <small>Use our CompTIA Network+ course to improve your networking abilities. Essential networking concepts, such as network configuration, management, and troubleshooting, are covered in this program. To enhance your IT networking career and get ready for the CompTIA Network+ certification, get practical experience with network devices, protocols, and security.</small>
+                    </div>
+                </li>
+                <!--  -->
+            </ul>
+                   <!-- brochure form -->
+            <div class="brochure-form">
+                <div class="form">
+                    <h4>Eligibility</h4>
+                    <p>12th , Equivalent and above</p>
+                </div>
+                <!--  -->
+                <form onsubmit="sendFormData(); return false;" class="form">
+                    <h4>Download Course Brochure</h4>
+                    <div>
+                        <div class="inputs">
+                            <label for="name">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M8 0C9.06087 0 10.0783 0.421427 10.8284 1.17157C11.5786 1.92172 12 2.93913 12 4C12 5.06087 11.5786 6.07828 10.8284 6.82843C10.0783 7.57857 9.06087 8 8 8C6.93913 8 5.92172 7.57857 5.17157 6.82843C4.42143 6.07828 4 5.06087 4 4C4 2.93913 4.42143 1.92172 5.17157 1.17157C5.92172 0.421427 6.93913 0 8 0ZM8 10C12.42 10 16 11.79 16 14V16H0V14C0 11.79 3.58 10 8 10Z"
+                                        fill="#ff5532" />
+                                    <defs>
+                                        <linearGradient id="paint0_linear_219_95" x1="8" y1="0" x2="8" y2="16"
+                                            gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#FF8552" />
+                                            <stop offset="1" stop-color="#FF4E4E" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+
+                            </label>
+                            <input type="text" name="name" id="name" placeholder="enter Your name"
+                                onfocus="this.placeholder = '' " onblur="this.placeholder = 'Enter Your Name'">
+                        </div>
+                        <!--  -->
+                        <div class="inputs">
+                            <label for="number"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M12.8205 15.9999C12.1233 15.9999 11.1438 15.7477 9.67704 14.9284C7.89346 13.9284 6.5139 13.0052 4.73996 11.2362C3.02961 9.52728 2.1973 8.42084 1.03242 6.30153C-0.283565 3.90864 -0.0592336 2.65434 0.191532 2.11827C0.490164 1.47754 0.930969 1.09432 1.50073 0.713963C1.82435 0.501973 2.16682 0.32025 2.52379 0.171099C2.55952 0.155742 2.59274 0.141099 2.62239 0.127884C2.79921 0.0482406 3.06712 -0.0721179 3.40648 0.056455C3.63295 0.141456 3.83513 0.315387 4.15163 0.627891C4.80069 1.2679 5.68766 2.69327 6.01486 3.39328C6.23455 3.86507 6.37994 4.1765 6.3803 4.52579C6.3803 4.93473 6.17454 5.25009 5.92485 5.59045C5.87805 5.65438 5.83161 5.71545 5.7866 5.77474C5.51476 6.13189 5.45511 6.2351 5.4944 6.41939C5.57406 6.78975 6.16811 7.89226 7.14438 8.8662C8.12065 9.84015 9.19159 10.3966 9.56345 10.4759C9.75563 10.5169 9.86101 10.4548 10.2297 10.1734C10.2825 10.133 10.3368 10.0912 10.3936 10.0494C10.7744 9.76622 11.0752 9.56586 11.4746 9.56586H11.4767C11.8243 9.56586 12.1218 9.71657 12.6148 9.96515C13.2578 10.2894 14.7263 11.1648 15.3703 11.8145C15.6836 12.1302 15.8583 12.3316 15.9437 12.5577C16.0723 12.898 15.9512 13.1648 15.8722 13.3434C15.859 13.373 15.8444 13.4055 15.829 13.4416C15.6787 13.7979 15.4958 14.1396 15.2828 14.4623C14.9031 15.0302 14.5184 15.4699 13.8761 15.7688C13.5463 15.9248 13.1854 16.0038 12.8205 15.9999Z"
+                                        fill="#ff5532" />
+                                    <defs>
+                                        <linearGradient id="paint0_linear_219_97" x1="8" y1="0" x2="8" y2="16"
+                                            gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#FF8552" />
+                                            <stop offset="1" stop-color="#FF4E4E" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </label>
+                            <input type="tel" name="number" id="number" placeholder="enter mobile number"
+                                onfocus="this.placeholder = '' " onblur="this.placeholder = 'Enter Mobile Number'">
+                        </div>
+                        <!--  -->
+                        <div class="inputs">
+                            <label for="email"><svg width="16" height="13" viewBox="0 0 16 13" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M16 2.828V10.4C16 11.0122 15.7661 11.6012 15.3462 12.0466C14.9262 12.492 14.3519 12.7601 13.7408 12.796L13.6 12.8H2.4C1.78783 12.8 1.19879 12.5661 0.753391 12.1462C0.307994 11.7262 0.039914 11.1519 0.00400009 10.5408L0 10.4V2.828L7.556 7.8656L7.6488 7.9184C7.75816 7.97184 7.87828 7.99961 8 7.99961C8.12172 7.99961 8.24184 7.97184 8.3512 7.9184L8.444 7.8656L16 2.828Z"
+                                        fill="#ff5532" />
+                                    <path
+                                        d="M13.6004 0C14.4644 0 15.222 0.456 15.6444 1.1416L8.00044 6.2376L0.356445 1.1416C0.557029 0.815814 0.832616 0.542721 1.16021 0.345106C1.48781 0.147491 1.85791 0.031085 2.23965 0.00559998L2.40045 0H13.6004Z"
+                                        fill="#ff5532" />
+                                    <defs>
+                                        <linearGradient id="paint0_linear_219_99" x1="8" y1="2.828" x2="8" y2="12.8"
+                                            gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#FF8552" />
+                                            <stop offset="1" stop-color="#FF4E4E" />
+                                        </linearGradient>
+                                        <linearGradient id="paint1_linear_219_99" x1="8.00045" y1="0" x2="8.00045"
+                                            y2="6.2376" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#FF8552" />
+                                            <stop offset="1" stop-color="#FF4E4E" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </label>
+                            <input type="email" name="email" id="email" placeholder="Enter Email Address"
+                                onfocus="this.placeholder = '' " onblur="this.placeholder = 'Enter Email Address'"
+                                autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email"
+                                style="text-transform: lowercase;" inputmode="email">
+
+
+                        </div>
+                        <button class="color-btn">Download Brochure</button>
+                    </div>
+                </form>
+
+                <div class="form learn-card">
+                    <h4>What You'll Learn</h4>
+                    <ol>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Understand network security and firewalls</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Identify vulnerabilities, threats, and attacks</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Learn data encryption and security standards</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Configure secure operating system environments</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Build a professional security administrator portfolio</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="form highlights-card">
+                    <h4>Course Highlights</h4>
+                    <div class="highlights-grid">
+                        <div class="highlight-item">
+                            <div class="highlight-icon-wrapper">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <div class="highlight-text-group">
+                                <div class="highlight-number">40+</div>
+                                <div class="highlight-label">Lessons</div>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon-wrapper">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div class="highlight-text-group">
+                                <div class="highlight-number">10+</div>
+                                <div class="highlight-label">Projects</div>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon-wrapper">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <div class="highlight-text-group">
+                                <div class="highlight-number">10+</div>
+                                <div class="highlight-label">Tools Covered</div>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon-wrapper">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div class="highlight-text-group">
+                                <div class="highlight-number">Certificate</div>
+                                <div class="highlight-label">Included</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- tools you learn -->
+    <div class="container tools-section">
+
+        <!-- Ambient Blur Lighting -->
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <!-- SECTION HEADER -->
+        <header class="tools-header">
+            <span class="section-tag">TOOLS & TECHNOLOGIES</span>
+            <h2>Software & Tools <span>You'll Master</span></h2>
+            <p>
+                Get hands-on experience with professional cybersecurity tools through real-world security projects at Netcoder Technology, Dharamshala.
+            </p>
+        </header>
+
+        <!-- TOOLS GRID -->
         <div class="tools-grid">
 
             <div class="tool-card">
@@ -670,5 +1014,4 @@
     </div>
 
           <!-- <PopUp Form Endded  -->
-  <!-- footer -->
 @endsection

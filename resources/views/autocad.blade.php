@@ -76,9 +76,561 @@
 @endverbatim
 </script>
 @endsection
-
 @section('content')
-<!-- TOOLS GRID -->
+<div class="side-menu" id="mobileMenu">
+
+        <div class="close-icon" id="closeMenu">✕</div>
+
+        <div class="side-links">
+
+            <a href="{{ url('/') }}">Home</a>
+            <a href="{{ url('/about') }}">About</a>
+
+            <div class="side-item course-campus">
+                <div class="menu-link">
+                    <i class="fa-solid fa-building-columns"></i>
+                    On-Campus Courses <span class="icon-arrow"></span>
+                </div>
+
+                <!-- side dropdom my all courses are not visible  -->
+                <div class="side-dropdown">
+
+                    <!-- COL 1 -->
+                    <div class="side-col">
+                        <h4>Design & Multimedia</h4>
+                        <a href="{{ url('/foundation-graphic') }}">Graphic Designing</a>
+                        <a href="{{ url('/web-designing') }}">Web Designing</a>
+                        <a href="{{ url('/ui-ux') }}">UI & UX Design</a>
+                        <a href="{{ url('/animation') }}">2D/3D Animation</a>
+                        <a href="{{ url('/motion-graphics') }}">Motion Graphics</a>
+                        <a href="{{ url('/graphic-and-web-designing') }}">Graphics & Web Designing</a>
+                        <a href="{{ url('/digital-content-creator') }}">Digital Content Creator</a>
+                        <a href="{{ url('/autocad') }}">Auto Cad</a>
+                    </div>
+
+                    <!-- COL 2 -->
+                    <div class="mega-col">
+                        <h4>CMS & Web Tech</h4>
+                        <a href="{{ url('/web-development') }}">Web Development</a>
+                        <a href="{{ url('/fullstack-web-development') }}">Full Stack Development</a>
+                        <a href="{{ url('/mern-stack') }}">MERN Stack</a>
+                        <a href="{{ url('/mean-stack') }}">MEAN Stack</a>
+                        <a href="{{ url('/php-training') }}">PHP Training</a>
+                        <a href="{{ url('/wordpress') }}">WordPress</a>
+                    </div>
+
+                    <!-- COL 3 -->
+                    <div class="mega-col">
+                        <h4>Professional Courses</h4>
+                        <a href="{{ url('/business-analytics') }}">Data Science & Business Analytics</a>
+                        <a href="{{ url('/data-science-machine-learning') }}">Data Science & Machine Learning</a>
+                                <a href="{{ url('/data-analytics') }}">Data Analytics</a>
+
+                        <a href="{{ url('/cyber-security') }}">Complete Cyber Security Course</a>
+                        <a href="{{ url('/ethical-hacking') }}">Ethical Hacking</a>
+                        <a href="{{ url('/software-engineering') }}">Software Engineering With Python</a>
+                    </div>
+
+                    <!-- COL 4 -->
+                    <div class="mega-col">
+                        <h4 class="bottomh4">Additional Courses</h4>
+                        <a href="{{ url('/system-design') }}">System Design & Operating Systems</a>
+                        <a href="{{ url('/data-structures') }}">Algorithm & Data Structures In Python</a>
+                        <a href="{{ url('/devops-course') }}">DevOps Course</a>
+
+
+                        <h4 class="mt">Digital Marketing</h4>
+                        <a href="{{ url('/digital-marketing') }}">Digital Marketing</a>
+                        <a href="{{ url('/social-media-marketing') }}">Social Media Marketing</a>
+                        <a href="{{ url('/seo-course') }}">SEO Course</a>
+                    </div>
+
+                </div>
+            </div>
+            <!-- ONLINE -->
+            <div class="side-item course-online">
+                <div class="side-title"><i class="fa-solid fa-laptop"></i>
+                    Online Courses<span class="icon-arrow"></span></div>
+                <div class="side-dropdown">
+
+                    <a href="#">Full Stack & Apps</a>
+                    <a href="digital-marketing-online.php">Digital Marketing</a>
+                    <a href="data-science-online.php">Data Science</a>
+                    <a href="data-analytics-online.php">Data Analytics</a>
+                    <a href="Ethical-hacking-online.php">Ethical Hacking</a>
+                </div>
+            </div>
+            <a href="Industrial-Training-&-Internship.php">Industrial Training</a>
+
+            <a href="{{ url('/gallery') }}">Gallery</a>
+            <a href="{{ url('/blog') }}">Blog</a>
+            <a href="{{ url('/career') }}">Career</a>
+
+            <a href="{{ url('/contact') }}">Contact</a>
+
+        </div>
+    </div>
+
+    <div class="course-single container">
+        <div>
+            <img src="{{ asset('images/auto-cad.png') }}" alt="Auto CAD">
+        </div>
+        <div>
+            <h1><span>AutoCAD Course & Training in Dharamshala</span></h1>
+            <p>Learn professional 2D and 3D drafting skills with Netcoder Technology’s AutoCAD Course in Dharamshala. This practical training program is designed for students, engineers, architects, interior designers, and mechanical engineering learners who want to build expertise in computer-aided design and technical drafting.
+
+The course covers AutoCAD fundamentals, 2D drafting, 3D modeling, floor planning, dimensioning, rendering, and technical drawing techniques through hands-on projects and real-world practice. With expert mentorship and practical learning, students gain the confidence to work on architectural, civil, interior, and mechanical design projects professionally.</p>
+            <a href="#" onclick="openBox()" class="color-btn">Book Demo class</a>
+        </div>
+    </div>
+    <!-- Course Outline -->
+    <div class="course-outline container">
+        <div class="headings">
+            <h2><span>Course outline</span></h2>
+            <small>This is our course outline you can check below</small>
+        </div>
+        <div class="col">
+            <!-- course outline main -->
+            <ul>
+                <li>
+                    <h4>1.</h4>
+                    <div>
+                        <h4>Getting Started With Autocad</h4>
+                        <small>Getting started with AutoCAD involves installing the software, familiarizing yourself
+                            with the user interface and basic tools, and beginning to create simple 2D or 3D drawings.
+                            This typically includes learning how to navigate the workspace, draw basic shapes, apply
+                            dimensions, and use editing commands to modify objects. As you progress, you can explore
+                            more advanced features and techniques to enhance your design skills and productivity with
+                            AutoCAD.</small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>2.</h4>
+                    <div>
+                        <h4>Basic Drawing & Edititng Commands</h4>
+                        <small>Basic drawing commands in AutoCAD include tools for creating geometric shapes such as
+                            lines, circles, arcs, rectangles, and polygons. Editing commands allow users to modify these
+                            objects by moving, rotating, scaling, stretching, copying, and mirroring them. Additionally,
+                            commands for trimming, extending, filleting, chamfering, and offsetting are used to refine
+                            and adjust the geometry of objects in drawings.</small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>3.</h4>
+                    <div>
+                        <h4>Project- Creating A Simple Project</h4>
+                        <small>Creating a simple drawing in AutoCAD involves starting a new project, setting up drawing
+                            parameters like units and scale, drawing basic shapes using commands like Line, Circle, and
+                            Rectangle, and then editing and refining those shapes using commands like Move, Rotate, and
+                            Trim. </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>4.</h4>
+                    <div>
+                        <h4>Drawing Precision in Autocad</h4>
+                        <small>AutoCAD offers precise drawing capabilities, allowing users to create and manipulate
+                            objects with high accuracy. It provides tools for specifying exact dimensions, angles, and
+                            positions of objects, ensuring that designs meet precise requirements. This precision is
+                            crucial for creating detailed technical drawings and ensures consistency and accuracy in
+                            design work.</small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>5.</h4>
+                    <div>
+                        <h4>Making Changes IN Your Drawing</h4>
+                        <small>
+                            Making changes in your drawing in AutoCAD involves using editing commands to modify existing
+                            objects. These commands enable you to move, rotate, scale, stretch, trim, extend, or modify
+                            the properties of objects, such as their color or thickness.</small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>6.</h4>
+                    <div>
+                        <h4>Organizing Your Drawing With Layers</h4>
+                        <small>Organizing your drawing with layers in AutoCAD involves structuring your design by
+                            grouping similar objects together on separate layers. Each layer can contain specific types
+                            of objects or elements, making it easier to control visibility, manage complexity, and make
+                            edits to the drawing. </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>7.</h4>
+                    <div>
+                        <h4>
+                            Advanced Object Types
+                        </h4>
+                        <small>AutoCAD Advanced Object Types refer to complex geometric entities beyond basic shapes
+                            like lines and circles. These include objects like splines, polylines, blocks, and hatches,
+                            which offer more advanced functionality and flexibility in design.</small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>8.</h4>
+                    <div>
+                        <h4>Getting Information From Your Drawing</h4>
+                        <small>In AutoCAD, getting information from your drawing involves using commands to retrieve
+                            data about objects, such as their properties, dimensions, and relationships.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <!--  -->
+                <li>
+                    <h4>9.</h4>
+                    <div>
+                        <h4>Advanced Editing Commands</h4>
+                        <small>AutoCAD Advanced Editing Commands are powerful tools for modifying and refining designs
+                            efficiently. These commands go beyond basic editing functions and include tools for complex
+                            operations such as arraying, mirroring, offsetting, filleting, chamfering, and trimming
+                            objects. Additionally, commands like JOIN, PEDIT, and SPLINE enable users to manipulate and
+                            edit complex geometric entities with precision.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>10.</h4>
+                    <div>
+                        <h4>Inserting Block</h4>
+                        <small>Inserting blocks in AutoCAD involves incorporating pre-defined groups of objects into
+                            your drawing. These blocks can represent anything from furniture symbols to complex
+                            architectural elements. Using the INSERT command, you can place blocks at specific locations
+                            in your drawing.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>11.</h4>
+                    <div>
+                        <h4>Setting Up A Layout</h4>
+                        <small>Setting up a layout in AutoCAD involves creating a drawing sheet with specific dimensions
+                            and settings for printing or presentation purposes. This includes defining the paper size,
+                            scale, and viewport arrangement. Layouts typically include title blocks, borders, and
+                            annotations to convey information about the drawing.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>12.</h4>
+                    <div>
+                        <h4>Text</h4>
+                        <small>Text in AutoCAD refers to the feature that allows users to add annotations, labels,
+                            dimensions, and other textual information to their drawings. It enables communication of
+                            important details, such as labels for components, dimensions for measurements, or notes for
+                            instructions. AutoCAD provides various text styles, sizes, fonts, and formatting options to
+                            customize the appearance of text within drawings.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>13.</h4>
+                    <div>
+                        <h4>Planning Drawing</h4>
+                        <small>In AutoCAD, a planning drawing is a type of technical illustration used to visualize and
+                            communicate architectural or engineering plans. It typically includes floor plans,
+                            elevations, sections, and other views that represent the spatial layout and design of a
+                            building or structure. Planning drawings serve as a blueprint for construction projects,
+                            guiding architects, engineers, and builders in the execution of their plans.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>14.</h4>
+                    <div>
+                        <h4>Hatching</h4>
+                        <small>Hatching in AutoCAD involves filling enclosed areas with patterns or solid colors to
+                            represent different materials, textures, or construction elements in a drawing. It's
+                            commonly used in architectural and engineering designs to indicate materials like concrete,
+                            brick, or wood, or to differentiate between areas like walls, floors, or roofs. Hatching
+                            enhances the clarity and readability of drawings by visually distinguishing between various
+                            elements and components.
+
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>15.</h4>
+                    <div>
+                        <h4>Elevation Drawing</h4>
+                        <small>An elevation drawing in AutoCAD provides a vertical representation of a building or
+                            structure, typically showing one side of the object as viewed from a specific viewpoint. It
+                            displays the vertical dimensions, proportions, and details of the exterior surfaces, such as
+                            walls, windows, doors, and architectural features.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>16.</h4>
+                    <div>
+                        <h4>Isometric View</h4>
+                        <small>An isometric view in AutoCAD is a three-dimensional representation of an object or scene
+                            where all three principal axes are equally foreshortened, creating a distorted but
+                            proportionate appearance. Unlike perspective views, where objects appear smaller as they
+                            recede into the distance, in an isometric view, objects retain their size regardless of
+                            their distance from the viewer.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>17.</h4>
+                    <div>
+                        <h4>Printing Your Drawing</h4>
+                        <small>Printing your drawing in AutoCAD involves generating a physical copy of your digital
+                            design on paper or other media. It typically requires setting up a layout with appropriate
+                            paper size, scale, and settings for printing. Once the layout is prepared, you can use the
+                            plot or print command to send the drawing to a printer or plotter device.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>18.</h4>
+                    <div>
+                        <h4>Getting Started With 3D</h4>
+                        <small>Getting started with 3D in AutoCAD involves transitioning from 2D drafting to creating
+                            three-dimensional models. This typically includes learning basic 3D modeling techniques such
+                            as extrusion, lofting, and revolving to create simple 3D shapes. Additionally, familiarizing
+                            yourself with navigation tools like Orbit, Pan, and Zoom is crucial for navigating and
+                            viewing your 3D models from different perspectives.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>19.</h4>
+                    <div>
+                        <h4>
+                            Creating Solid Models
+                        </h4>
+                        <small>Creating solid models in AutoCAD involves generating three-dimensional objects with
+                            volume and mass using a variety of modeling techniques. This includes extruding 2D shapes to
+                            add depth, revolving profiles around an axis to form solids, and performing Boolean
+                            operations such as union, subtraction, and intersection to combine or modify existing
+                            solids.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>20.</h4>
+                    <div>
+                        <h4>
+                            Mesh Modeling
+                        </h4>
+                        <small>Mesh modeling in AutoCAD involves creating three-dimensional objects using a network of
+                            interconnected vertices, edges, and faces. It allows for the creation of complex organic
+                            shapes or irregular geometries by manipulating the vertices and edges of the mesh.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+                <li>
+                    <h4>21.</h4>
+                    <div>
+                        <h4>
+                            Rendering And Animating Designs
+                        </h4>
+                        <small>Rendering and animating designs in AutoCAD involves creating photorealistic
+                            visualizations and dynamic presentations of your 3D models. Rendering generates high-quality
+                            images by simulating the behavior of light and materials in a scene, producing realistic
+                            shadows, reflections, and textures. Animation involves creating sequences of images or
+                            videos to demonstrate the functionality or assembly process of a design.
+                        </small>
+                    </div>
+                </li>
+                <!--  -->
+
+
+
+            </ul>
+            <!-- brochure form -->
+            <div class="brochure-form">
+                <div class="form">
+                    <h4>Eligibility</h4>
+                    <p>12th , Equivalent and Above (1 year, 6 months & 3 monts course)</p>
+                </div>
+                <!--  -->
+                <form onsubmit="sendFormData(); return false;" class="form">
+                    <h4>Download Course Brochure</h4>
+                    <div>
+                        <div class="inputs">
+                            <label for="name">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M8 0C9.06087 0 10.0783 0.421427 10.8284 1.17157C11.5786 1.92172 12 2.93913 12 4C12 5.06087 11.5786 6.07828 10.8284 6.82843C10.0783 7.57857 9.06087 8 8 8C6.93913 8 5.92172 7.57857 5.17157 6.82843C4.42143 6.07828 4 5.06087 4 4C4 2.93913 4.42143 1.92172 5.17157 1.17157C5.92172 0.421427 6.93913 0 8 0ZM8 10C12.42 10 16 11.79 16 14V16H0V14C0 11.79 3.58 10 8 10Z"
+                                        fill="#ff5532" />
+                                    <defs>
+                                        <linearGradient id="paint0_linear_219_95" x1="8" y1="0" x2="8" y2="16"
+                                            gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#FF8552" />
+                                            <stop offset="1" stop-color="#FF4E4E" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+
+                            </label>
+                            <input type="text" name="name" id="name" placeholder="enter Your name"
+                                onfocus="this.placeholder = '' " onblur="this.placeholder = 'Enter Your Name'">
+                        </div>
+                        <!--  -->
+                        <div class="inputs">
+                            <label for="number"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M12.8205 15.9999C12.1233 15.9999 11.1438 15.7477 9.67704 14.9284C7.89346 13.9284 6.5139 13.0052 4.73996 11.2362C3.02961 9.52728 2.1973 8.42084 1.03242 6.30153C-0.283565 3.90864 -0.0592336 2.65434 0.191532 2.11827C0.490164 1.47754 0.930969 1.09432 1.50073 0.713963C1.82435 0.501973 2.16682 0.32025 2.52379 0.171099C2.55952 0.155742 2.59274 0.141099 2.62239 0.127884C2.79921 0.0482406 3.06712 -0.0721179 3.40648 0.056455C3.63295 0.141456 3.83513 0.315387 4.15163 0.627891C4.80069 1.2679 5.68766 2.69327 6.01486 3.39328C6.23455 3.86507 6.37994 4.1765 6.3803 4.52579C6.3803 4.93473 6.17454 5.25009 5.92485 5.59045C5.87805 5.65438 5.83161 5.71545 5.7866 5.77474C5.51476 6.13189 5.45511 6.2351 5.4944 6.41939C5.57406 6.78975 6.16811 7.89226 7.14438 8.8662C8.12065 9.84015 9.19159 10.3966 9.56345 10.4759C9.75563 10.5169 9.86101 10.4548 10.2297 10.1734C10.2825 10.133 10.3368 10.0912 10.3936 10.0494C10.7744 9.76622 11.0752 9.56586 11.4746 9.56586H11.4767C11.8243 9.56586 12.1218 9.71657 12.6148 9.96515C13.2578 10.2894 14.7263 11.1648 15.3703 11.8145C15.6836 12.1302 15.8583 12.3316 15.9437 12.5577C16.0723 12.898 15.9512 13.1648 15.8722 13.3434C15.859 13.373 15.8444 13.4055 15.829 13.4416C15.6787 13.7979 15.4958 14.1396 15.2828 14.4623C14.9031 15.0302 14.5184 15.4699 13.8761 15.7688C13.5463 15.9248 13.1854 16.0038 12.8205 15.9999Z"
+                                        fill="#ff5532" />
+                                    <defs>
+                                        <linearGradient id="paint0_linear_219_97" x1="8" y1="0" x2="8" y2="16"
+                                            gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#FF8552" />
+                                            <stop offset="1" stop-color="#FF4E4E" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </label>
+                            <input type="tel" name="number" id="number" placeholder="enter mobile number"
+                                onfocus="this.placeholder = '' " onblur="this.placeholder = 'Enter Mobile Number'">
+                        </div>
+                        <!--  -->
+                        <div class="inputs">
+                            <label for="email"><svg width="16" height="13" viewBox="0 0 16 13" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M16 2.828V10.4C16 11.0122 15.7661 11.6012 15.3462 12.0466C14.9262 12.492 14.3519 12.7601 13.7408 12.796L13.6 12.8H2.4C1.78783 12.8 1.19879 12.5661 0.753391 12.1462C0.307994 11.7262 0.039914 11.1519 0.00400009 10.5408L0 10.4V2.828L7.556 7.8656L7.6488 7.9184C7.75816 7.97184 7.87828 7.99961 8 7.99961C8.12172 7.99961 8.24184 7.97184 8.3512 7.9184L8.444 7.8656L16 2.828Z"
+                                        fill="#ff5532" />
+                                    <path
+                                        d="M13.6004 0C14.4644 0 15.222 0.456 15.6444 1.1416L8.00044 6.2376L0.356445 1.1416C0.557029 0.815814 0.832616 0.542721 1.16021 0.345106C1.48781 0.147491 1.85791 0.031085 2.23965 0.00559998L2.40045 0H13.6004Z"
+                                        fill="#ff5532" />
+                                    <defs>
+                                        <linearGradient id="paint0_linear_219_99" x1="8" y1="2.828" x2="8" y2="12.8"
+                                            gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#FF8552" />
+                                            <stop offset="1" stop-color="#FF4E4E" />
+                                        </linearGradient>
+                                        <linearGradient id="paint1_linear_219_99" x1="8.00045" y1="0" x2="8.00045"
+                                            y2="6.2376" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#FF8552" />
+                                            <stop offset="1" stop-color="#FF4E4E" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </label>
+                            <input type="email" name="email" id="email" placeholder="Enter Email Address"
+                                onfocus="this.placeholder = '' " onblur="this.placeholder = 'Enter Email Address'"
+                                autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email"
+                                style="text-transform: lowercase;" inputmode="email">
+
+
+                        </div>
+                        <button class="color-btn">Download Brochure</button>
+                    </div>
+                </form>
+
+                <div class="form learn-card">
+                    <h4>What You'll Learn</h4>
+                    <ol>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Master 2D drafting and 3D modeling tools</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Create precise architectural & engineering plans</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Understand layout standards and projections</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Build a professional AutoCAD design portfolio</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Prepare for real-world industry projects</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="form highlights-card">
+                    <h4>Course Highlights</h4>
+                    <div class="highlights-grid">
+                        <div class="highlight-item">
+                            <div class="highlight-icon-wrapper">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <div class="highlight-text-group">
+                                <div class="highlight-number">30+</div>
+                                <div class="highlight-label">Lessons</div>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon-wrapper">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div class="highlight-text-group">
+                                <div class="highlight-number">5+</div>
+                                <div class="highlight-label">Projects</div>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon-wrapper">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <div class="highlight-text-group">
+                                <div class="highlight-number">5+</div>
+                                <div class="highlight-label">Tools Covered</div>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon-wrapper">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div class="highlight-text-group">
+                                <div class="highlight-number">Certificate</div>
+                                <div class="highlight-label">Included</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- tools you learn -->
+    <div class="container tools-section">
+
+        <!-- Ambient Blur Lighting -->
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <!-- SECTION HEADER -->
+        <header class="tools-header">
+            <span class="section-tag">TOOLS & TECHNOLOGIES</span>
+            <h2>Software & Tools <span>You'll Master</span></h2>
+            <p>
+                Get hands-on experience with professional CAD and design tools through real-world drafting projects at Netcoder Technology, Dharamshala.
+            </p>
+        </header>
+
+        <!-- TOOLS GRID -->
         <div class="tools-grid">
 
             <div class="tool-card">
@@ -703,5 +1255,4 @@
     </div>
 
     <!-- <PopUp Form Endded  -->
-    <!-- footer -->
 @endsection
