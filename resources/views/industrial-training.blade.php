@@ -100,6 +100,98 @@
      "position": 3,
      "name": "Industrial Training & Internship",
      "item": "https://www.netcoder.in/Industrial-Training-&-Internship.php"
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Professional Industrial Training & Internship Program",
+  "description": "Industrial training and internship program for BCA, BBA, MCA, MBA, B.Tech, M.Tech, BE, and Polytechnic students with live projects and practical learning in modern IT technologies.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+@endverbatim
+</script>
+<script type="application/ld+json">
+@verbatim
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Which Students Can Join This Industrial Training Program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This program is designed for BCA, BBA, MCA, MBA, B.Tech, M.Tech, BE, and Polytechnic students who need practical industrial training and internship experience during their academic programs."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Do You Provide 4 Weeks, 6 Weeks & 6 Months Internship Programs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Netcoder Technology provides flexible industrial training and internship durations including 4 weeks, 6 weeks, and 6 months programs according to university and college requirements."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will Students Work On Live Industry Projects During Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students gain practical exposure through live projects, real-world assignments, and hands-on technical tasks related to modern IT and digital technologies."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Which Technologies & Domains Are Covered In The Internship?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The program includes practical training in Full Stack Development, Digital Marketing, Cyber Security, Data Analytics, Graphic & Web Designing, Python technologies, UI/UX Design, and more."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Why Is Industrial Training Important For IT & Technical Students?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Industrial training helps students improve practical skills, project experience, technical confidence, and industry understanding, making them more prepared for jobs, freelancing, and future career opportunities."
+      }
+    }
+
+  ]
+}
+@endverbatim
+</script>
+<script type="application/ld+json">
+@verbatim
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Industrial Training & Internship",
+     "item": "https://www.netcoder.in/Industrial-Training-&-Internship.php"
    }
  ]
 }
@@ -108,102 +200,7 @@
 @endsection
 
 @section('content')
-<!-- side menu -->
-    <div class="side-menu" id="mobileMenu">
-
-        <div class="close-icon" id="closeMenu">✕</div>
-
-        <div class="side-links">
-
-            <a href="{{ url('/') }}">Home</a>
-            <a href="{{ url('/about') }}">About</a>
-
-            <div class="side-item course-campus">
-                <div class="menu-link">
-                    <i class="fa-solid fa-building-columns"></i>
-                    On-Campus Courses <span class="icon-arrow"></span>
-                </div>
-
-                <!-- side dropdom my all courses are not visible  -->
-                <div class="side-dropdown">
-
-                    <!-- COL 1 -->
-                    <div class="side-col">
-                        <h4>Design & Multimedia</h4>
-                        <a href="{{ url('/foundation-graphic') }}">Graphic Designing</a>
-                        <a href="{{ url('/web-designing') }}">Web Designing</a>
-                        <a href="{{ url('/ui-ux') }}">UI & UX Design</a>
-                        <a href="{{ url('/animation') }}">2D/3D Animation</a>
-                        <a href="{{ url('/motion-graphics') }}">Motion Graphics</a>
-                        <a href="{{ url('/graphic-and-web-designing') }}">Graphics & Web Designing</a>
-                        <a href="{{ url('/digital-content-creator') }}">Digital Content Creator</a>
-                        <a href="{{ url('/autocad') }}">Auto Cad</a>
-                    </div>
-
-                    <!-- COL 2 -->
-                    <div class="mega-col">
-                        <h4>CMS & Web Tech</h4>
-                        <a href="{{ url('/web-development') }}">Web Development</a>
-                        <a href="{{ url('/fullstack-web-development') }}">Full Stack Development</a>
-                        <a href="{{ url('/mern-stack') }}">MERN Stack</a>
-                        <a href="{{ url('/mean-stack') }}">MEAN Stack</a>
-                        <a href="{{ url('/php-training') }}">PHP Training</a>
-                        <a href="{{ url('/wordpress') }}">WordPress</a>
-                    </div>
-
-                    <!-- COL 3 -->
-                    <div class="mega-col">
-                        <h4>Professional Courses</h4>
-                        <a href="{{ url('/business-analytics') }}">Data Science & Business Analytics</a>
-                        <a href="{{ url('/data-science-machine-learning') }}">Data Science & Machine Learning</a>
-                        <a href="{{ url('/data-analytics') }}">Data Analytics</a>
-
-                        <a href="{{ url('/cyber-security') }}">Complete Cyber Security Course</a>
-                        <a href="{{ url('/ethical-hacking') }}">Ethical Hacking</a>
-                        <a href="{{ url('/software-engineering') }}">Software Engineering With Python</a>
-                    </div>
-
-                    <!-- COL 4 -->
-                    <div class="mega-col">
-                        <h4 class="bottomh4">Additional Courses</h4>
-                        <a href="{{ url('/system-design') }}">System Design & Operating Systems</a>
-                        <a href="{{ url('/data-structures') }}">Algorithm & Data Structures In Python</a>
-                        <a href="{{ url('/devops-course') }}">DevOps Course</a>
-
-
-                        <h4 class="mt">Digital Marketing</h4>
-                        <a href="{{ url('/digital-marketing') }}">Digital Marketing</a>
-                        <a href="{{ url('/social-media-marketing') }}">Social Media Marketing</a>
-                        <a href="{{ url('/seo-course') }}">SEO Course</a>
-                    </div>
-
-                </div>
-            </div>
-            <!-- ONLINE -->
-            <div class="side-item course-online">
-                <div class="side-title"><i class="fa-solid fa-laptop"></i>
-                    Online Courses<span class="icon-arrow"></span></div>
-                <div class="side-dropdown">
-
-                    <a href="{{ url('/web-app-online') }}">Full Stack & Apps</a>
-                    <a href="{{ url('/digital-marketing-online') }}">Digital Marketing</a>
-                    <a href="{{ url('/data-science-online') }}">Data Science</a>
-                    <a href="{{ url('/data-analytics-online') }}">Data Analytics</a>
-                    <a href="{{ url('/ethical-hacking-online') }}">Ethical Hacking</a>
-                </div>
-            </div>
-            <a href="{{ url('/industrial-training') }}">Industrial Training</a>
-
-            <a href="{{ url('/gallery') }}">Gallery</a>
-            <a href="{{ url('/blog') }}">Blog</a>
-            <a href="{{ url('/career') }}">Career</a>
-
-            <a href="{{ url('/contact') }}">Contact</a>
-
-        </div>
-    </div>
-
-  <!-- hero section -->
+    <!-- hero section -->
     <section class="page-hero">
         <ul class="circles">
             <li></li>
@@ -217,49 +214,22 @@
             <li></li>
             <li></li>
         </ul>
-        <!--  -->
         <div class="page-title">
             <div>Training & Internships</div>
             <p>HOME / <b> Training & Internships</b></p>
         </div>
     </section>
-    <!-- who should join -->
-    <!-- <div class="container about about-2 section-height">
-        <div><img src="{{ asset('images/mission.png') }}" alt></div>
-        <div>
-            <h3>Who Should Join Our </h3>
-            <h2><span>Full Stack & App Development Course?</span></h2>
 
-            <p>This course is perfect for students, freshers, and working professionals who want to build a career in
-                software development.</p>
-
-            <p>If you're interested in creating websites, web apps, or mobile applications, this program will help you
-                gain practical coding skills and industry experience.</p>
-            HOW COURSE WORKS
-        </div>
-    </div> -->
-<section class="internship-section container">
-    <div class="wrapper">
-
-        <!-- Heading -->
-        <div class="section-heading">
-            <h2>
-                  <span>Professional  </span> Industrial Training & Internship Program
-            </h2>
-           <p class="intro-text mt-3">
-                    ndustrial training is an important step for students who want practical industry exposure before starting their professional careers. Netcoder Technology offers an industry-focused Industrial Training in Dharamshala specially designed for <strong>BCA, BBA, MCA, MBA, B.Tech, M.Tech, BE, and Polytechnic students</strong> looking for practical internship experience in modern IT and digital technologies. Our program is highly suitable for students searching for a professional Internship Program in Dharamshala with live project exposure and real-world technical learning.
-<br><br>
-We provide flexible <strong>4 Weeks, 6 Weeks & 6 Months Industrial Training </strong>in Himachal Pradesh according to university and college internship requirements. Students gain practical experience in <strong>Full Stack Web Development, Digital Marketing, Cyber Security, Data Science, AI & ML, Data Analytics, Graphic & Web Designing, UI/UX Design, Python technologies, </strong>and other modern IT domains through live projects and practical assignments. This program is ideal for learners searching for B.Tech Internship Training in Dharamshala, BCA Industrial Training, MCA Internship Program, and Polytechnic Internship Programs with industry-oriented mentorship.
-<br><br>
-Our internship training focuses on practical skill development, project experience, and real industry workflows that help students improve technical confidence and career readiness. Through our Live Project Training and Practical Industrial Training Program, students understand how modern businesses and IT companies work on real projects and technology solutions. Netcoder Technology’s IT Internship in Himachal Pradesh helps learners prepare for future jobs, freelancing opportunities, software development careers, digital marketing roles, and technical growth in today’s competitive industry environment.</p>
-              
-        </div>
-
-        <!-- Cards -->
-        <div class="card-grid">
-
-            <!-- Card 1 -->
-            <div class="intern-card">
+    <section class="internship-section container">
+        <div class="wrapper">
+            <div class="section-heading">
+                <h2><span>Professional </span> Industrial Training & Internship Program</h2>
+                <p class="intro-text mt-3">
+                    Industrial training is an important step for students who want practical industry exposure before starting their professional careers. Netcoder Technology offers an industry-focused Industrial Training in Dharamshala specially designed for <strong>BCA, BBA, MCA, MBA, B.Tech, M.Tech, BE, and Polytechnic students</strong> looking for practical internship experience in modern IT and digital technologies.
+                </p>
+            </div>
+            <div class="card-grid">
+                <div class="intern-card">
                 <div class="card-top">
                     <div class="icon-box">
                            <i class="fa-solid fa-code"></i>
