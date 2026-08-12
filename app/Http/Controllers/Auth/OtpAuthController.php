@@ -75,6 +75,7 @@ class OtpAuthController extends Controller
             $userData = [
                 'name' => $request->name ?: 'Student ' . substr($phone, -4),
                 'email' => 'student_' . $phone . '@netcoder.in',
+                'password' => bcrypt(\Illuminate\Support\Str::random(16)),
             ];
 
             if (Schema::hasColumn('users', 'phone')) {
