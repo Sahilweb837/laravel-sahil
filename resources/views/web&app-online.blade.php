@@ -5,9 +5,216 @@
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/web&app-online.php/">
 @endsection
+@section('schema')
+<script type="application/ld+json">
+@verbatim
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Full Stack & Native App Development Online Course",
+  "description": "Professional online training covering frontend development, backend development, APIs, database management, responsive web development, JavaScript technologies, and native mobile app development.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+@endverbatim
+</script>
+<script type="application/ld+json">
+@verbatim
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Who can join Full Stack & App Development course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This program is ideal for beginners, college students, and working professionals who want to build websites, web apps, and mobile applications from scratch."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Do I need coding experience before joining?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No prior experience is required. We start from basics like HTML, CSS, and JavaScript, then gradually move to advanced frameworks and backend development."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What technologies will I learn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You will learn frontend technologies like HTML, CSS, JavaScript, and React, backend development using Node.js and Express, databases like MongoDB/MySQL, and mobile app development basics."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I build real projects during the course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students work on real-world projects like portfolio websites, e-commerce applications, CRUD systems, and full-stack web applications for practical experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I get a certificate and placement support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students receive a completion certificate along with guidance for internships, resume building, and placement opportunities."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Do you provide live projects or internships?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, selected students get internship opportunities and work on live projects to gain practical industry experience in full stack and app development."
+      }
+    }
+
+  ]
+}
+@endverbatim
+</script>
+<script type="application/ld+json">
+@verbatim
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Online Courses",
+     "item": "https://www.netcoder.in/online-courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Full Stack & Native App Development Online Course",
+     "item": "https://www.netcoder.in/web&app-online.php"
+   }
+ ]
+}
+@endverbatim
+</script>
+@endsection
 
 @section('content')
-<!-- HERO -->
+<!-- side menu -->
+    <div class="side-menu" id="mobileMenu">
+
+        <div class="close-icon" id="closeMenu">✕</div>
+
+        <div class="side-links">
+
+            <a href="{{ url('/') }}">Home</a>
+            <a href="{{ url('/about') }}">About</a>
+
+            <div class="side-item course-campus">
+                <div class="menu-link">
+                    <i class="fa-solid fa-building-columns"></i>
+                    On-Campus Courses <span class="icon-arrow"></span>
+                </div>
+
+                <!-- side dropdom my all courses are not visible  -->
+                <div class="side-dropdown">
+
+                    <!-- COL 1 -->
+                    <div class="side-col">
+                        <h4>Design & Multimedia</h4>
+                        <a href="{{ url('/foundation-graphic') }}">Graphic Designing</a>
+                        <a href="{{ url('/web-designing') }}">Web Designing</a>
+                        <a href="{{ url('/ui-ux') }}">UI & UX Design</a>
+                        <a href="{{ url('/animation') }}">2D/3D Animation</a>
+                        <a href="{{ url('/motion-graphics') }}">Motion Graphics</a>
+                        <a href="{{ url('/graphic-and-web-designing') }}">Graphics & Web Designing</a>
+                        <a href="{{ url('/digital-content-creator') }}">Digital Content Creator</a>
+                        <a href="{{ url('/autocad') }}">Auto Cad</a>
+                    </div>
+
+                    <!-- COL 2 -->
+                    <div class="mega-col">
+                        <h4>CMS & Web Tech</h4>
+                        <a href="{{ url('/web-development') }}">Web Development</a>
+                        <a href="{{ url('/fullstack-web-development') }}">Full Stack Development</a>
+                        <a href="{{ url('/mern-stack') }}">MERN Stack</a>
+                        <a href="{{ url('/mean-stack') }}">MEAN Stack</a>
+                        <a href="{{ url('/php-training') }}">PHP Training</a>
+                        <a href="{{ url('/wordpress') }}">WordPress</a>
+                    </div>
+
+                    <!-- COL 3 -->
+                    <div class="mega-col">
+                        <h4>Professional Courses</h4>
+                        <a href="{{ url('/business-analytics') }}">Data Science & Business Analytics</a>
+                        <a href="{{ url('/data-science-machine-learning') }}">Data Science & Machine Learning</a>
+                        <a href="{{ url('/data-analytics') }}">Data Analytics</a>
+
+                        <a href="{{ url('/cyber-security') }}">Complete Cyber Security Course</a>
+                        <a href="{{ url('/ethical-hacking') }}">Ethical Hacking</a>
+                        <a href="{{ url('/software-engineering') }}">Software Engineering With Python</a>
+                    </div>
+
+                    <!-- COL 4 -->
+                    <div class="mega-col">
+                        <h4 class="bottomh4">Additional Courses</h4>
+                        <a href="{{ url('/system-design') }}">System Design & Operating Systems</a>
+                        <a href="{{ url('/data-structures') }}">Algorithm & Data Structures In Python</a>
+                        <a href="{{ url('/devops-course') }}">DevOps Course</a>
+
+
+                        <h4 class="mt">Digital Marketing</h4>
+                        <a href="{{ url('/digital-marketing') }}">Digital Marketing</a>
+                        <a href="{{ url('/social-media-marketing') }}">Social Media Marketing</a>
+                        <a href="{{ url('/seo-course') }}">SEO Course</a>
+                    </div>
+
+                </div>
+            </div>
+            <!-- ONLINE -->
+            <div class="side-item course-online">
+                <div class="side-title"><i class="fa-solid fa-laptop"></i>
+                    Online Courses<span class="icon-arrow"></span></div>
+                <div class="side-dropdown">
+
+                    <a href="{{ url('/web-app-online') }}">Full Stack & Apps</a>
+                    <a href="{{ url('/digital-marketing-online') }}">Digital Marketing</a>
+                    <a href="{{ url('/data-science-online') }}">Data Science</a>
+                    <a href="{{ url('/data-analytics-online') }}">Data Analytics</a>
+                    <a href="{{ url('/ethical-hacking-online') }}">Ethical Hacking</a>
+                </div>
+            </div>
+            <a href="{{ url('/industrial-training') }}">Industrial Training</a>
+
+            <a href="{{ url('/gallery') }}">Gallery</a>
+            <a href="{{ url('/blog') }}">Blog</a>
+            <a href="{{ url('/career') }}">Career</a>
+
+            <a href="{{ url('/contact') }}">Contact</a>
+
+        </div>
+    </div>
+
+
+
+    <!-- HERO -->
     <section class="hero-section-custom">
         <div class="container">
             <div class="row">
@@ -16,7 +223,7 @@
                     <div class="hero-image-box">
 
                         <div class="image-holder">
-                            <img src="{{ asset('images/') }}/full-stact-development.png" class="main-hero-img" alt="">
+                            <img src="{{ asset('images/full-stact-development.png') }}" class="main-hero-img" alt="">
                         </div>
 
                         <!-- FLOATING TAGS -->
@@ -43,19 +250,19 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
 
                         <ul>
                             <li>
-                                <img src="{{ asset('images/') }}/Group 643.svg">
+                                <img src="{{ asset('images/Group 643.svg') }}">
                                 20-Week Structured Developer Program
                             </li>
                             <li>
-                                <img src="{{ asset('images/') }}/Group 643.svg">
+                                <img src="{{ asset('images/Group 643.svg') }}">
                                 Build Real Websites & APIs
                             </li>
                             <li>
-                                <img src="{{ asset('images/') }}/Group 643.svg">
+                                <img src="{{ asset('images/Group 643.svg') }}">
                                 Mobile App Development Training
                             </li>
                             <li>
-                                <img src="{{ asset('images/') }}/Group 643.svg">
+                                <img src="{{ asset('images/Group 643.svg') }}">
                                 Internship & Placement Support
                             </li>
                         </ul>
@@ -75,7 +282,7 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
 
     <!-- who should join -->
     <!-- <div class="container about about-2 section-height">
-        <div><img src="{{ asset('images/') }}/mission.png" alt></div>
+        <div><img src="{{ asset('images/mission.png') }}" alt></div>
         <div>
             <h3>Who Should Join Our </h3>
             <h2><span>Full Stack & App Development Course?</span></h2>
@@ -168,7 +375,7 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
 </section>
 
     <div class="container break left">
-        <img src="{{ asset('images/') }}/which-course.png" alt="Need guidance">
+        <img src="{{ asset('images/which-course.png') }}" alt="Need guidance">
         <div>
             <h2>Ready To Build Real Web & Mobile Applications?</h2>
             <p>Join Netcoder Technology’s Online Full Stack & Native App Development program and learn how modern websites and mobile apps are designed, developed, and deployed using practical coding, live projects, and industry-focused online training.</p>
@@ -178,7 +385,7 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
 
 <!-- Not Sure -->
     <!-- <div class="container break mt-3">
-        <img src="{{ asset('images/') }}/query.png" alt="Have any query">
+        <img src="{{ asset('images/query.png') }}" alt="Have any query">
         <div>
             <h2>How Our Full Stack Course Works?</h2>
             <p>Learn step-by-step from basics to advanced development with hands-on projects, live sessions, and
@@ -817,201 +1024,6 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
 
         <div class="accordion-item">
             <div class="accordion-header">
-            <!-- Growth Track -->
-            <div class="track-card">
-                <h4 class="track-title">Growth Track</h4>
-
-                <p class="track-desc">
-                    Upskill in Full Stack & App Development for Freelancing, Startups & Career Growth
-                </p>
-
-                <p class="old-price">₹4,999 Per Month</p>
-
-                <h3 class="new-price">
-                    ₹2,999 Per Month
-                    <span class="tax">Inclusive of all taxes</span>
-                </h3>
-
-                <ul class="track-list">
-                    <li>20 Weeks Full Stack & App Development Program</li>
-                    <li>20+ Real-World Projects (Web + Mobile Apps)</li>
-                    <li>Community Access & Mentor Support</li>
-                </ul>
-
-                <div class="btn-wrap">
-                    <!-- <button class="color-btn">Read More</button> -->
-                </div>
-            </div>
-
-            <!-- Career Track -->
-            <div class="track-card">
-                <h4 class="track-title">Career Track</h4>
-
-                <p class="track-desc">
-                    Become Job-Ready Full Stack Developer with Placement Support
-                </p>
-
-                <p class="old-price">₹6,999 Per Month</p>
-
-                <h3 class="new-price">
-                    ₹3,999 Per Month
-                    <span class="tax">Inclusive of all taxes</span>
-                </h3>
-
-                <ul class="track-list">
-                    <li>20 Weeks Advanced Full Stack & App Development</li>
-                    <li>25+ Industry-Level Projects & Certification</li>
-                    <li>100% Placement Assistance & Career Support</li>
-                </ul>
-
-                <div class="btn-wrap">
-                    <!-- <button class="color-btn">Read More</button> -->
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-
-
-    <!-- Table -->
-    <div class="container my-5">
-        <h2 class="text-center fw-bold mb-4">Choose Your <span>Learning Track</span></h2>
-        <div class="online-page-table">
-            <div class="table-responsive">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Program Features</th>
-                            <th>Growth Track</th>
-                            <th>Career Track</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Primary Goal</td>
-                            <td>Upskill for Career, Freelancing, Business & Marketing Growth</td>
-                            <td>Land a Full-Time Digital Marketing Job</td>
-                        </tr>
-                        <tr>
-                            <td>Ideal For</td>
-                            <td>Students, Business Owners, Freelancers & Professionals</td>
-                            <td>Students, Job Seekers & Career Switchers</td>
-                        </tr>
-                        <tr>
-                            <td>Placement Support</td>
-                            <td>Guidance & Mentorship Support</td>
-                            <td>Dedicated Placement Team</td>
-                        </tr>
-                        <tr>
-                            <td>Job Guarantee</td>
-                            <td>Not Included</td>
-                            <td>Included</td>
-                        </tr>
-                        <tr>
-                            <td>Program Duration</td>
-                            <td><strong>20 Weeks</strong></td>
-                            <td><strong>20 Weeks</strong></td>
-                        </tr>
-                        <tr>
-                            <td>Hours of Learning</td>
-                            <td><strong>120+ Hours</strong></td>
-                            <td><strong>150+ Hours</strong></td>
-                        </tr>
-                        <tr>
-                            <td>1:1 Mock Interviews</td>
-                            <td>1 Mock Interviews</td>
-                            <td>2 Mock Interviews</td>
-                        </tr>
-                        <tr>
-                            <td>LOR from Company</td>
-                            <td>Not Applicable</td>
-                            <td><strong>Available</strong></td>
-                        </tr>
-                        <tr>
-                            <td>Learner Success Team</td>
-                            <td><strong>Included</strong></td>
-                            <td><strong>Included</strong></td>
-                        </tr>
-                        <tr>
-                            <td>Certification</td>
-                            <td><strong>Included</strong></td>
-                            <td><strong>Included</strong></td>
-                        </tr>
-                        <tr>
-                            <td>Program Fee</td>
-                            <td><strong>₹2,999 Per Month</strong></td>
-                            <td><strong>₹3,999 Per Month</strong></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- FAQs -->
-    <div class="accordion container">
-        <div class="headings">
-            <h2>Frequently Asked <span>Questions</span></h2>
-            <small>Find quick answers to the most common questions about our Full Stack & App Development training
-                program, curriculum, and career support.</small>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header active">
-                <h5>Who can join Full Stack & App Development course?</h5>
-            </div>
-            <div class="accordion-content show">
-                <p>This program is ideal for beginners, college students, and working professionals who want to build
-                    websites, web apps, and mobile applications from scratch.</p>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                <h5>Do I need coding experience before joining?</h5>
-            </div>
-            <div class="accordion-content">
-                <p>No prior experience is required. We start from basics like HTML, CSS, and JavaScript, then gradually
-                    move to advanced frameworks and backend development.</p>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                <h5>What technologies will I learn?</h5>
-            </div>
-            <div class="accordion-content">
-                <p>You will learn frontend (HTML, CSS, JavaScript, React), backend (Node.js, Express), databases
-                    (MongoDB/MySQL), and mobile app development basics.</p>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                <h5>Will I build real projects during the course?</h5>
-            </div>
-            <div class="accordion-content">
-                <p>Yes, you will work on real-world projects like portfolio websites, e-commerce apps, CRUD systems, and
-                    full-stack applications for hands-on experience.</p>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
-                <h5>Will I get a certificate and placement support?</h5>
-            </div>
-            <div class="accordion-content">
-                <p>Yes, you will receive a completion certificate and get guidance for internships, resume building, and
-                    job placement opportunities.</p>
-            </div>
-        </div>
-
-        <div class="accordion-item">
-            <div class="accordion-header">
                 <h5>Do you provide live projects or internships?</h5>
             </div>
             <div class="accordion-content">
@@ -1027,15 +1039,49 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
         <div class="headings container">
             <h2>Latest <span>Blogs</span></h2><small>Visit our blog to discover comprehensive information</small>
         </div>
-        <div class="blog-col">
-            @if (!empty($blogs) && count($blogs) > 0)
-                @foreach ($blogs as $blog)
-                    @include('partials.blog-card', ['blog' => $blog])
-                @endforeach
-            @else
+                <div class="blog-col">
+            <?php if (!empty($blogs)): ?>
+                <?php foreach ($blogs as $blog): ?>
+                <div class="blog-card">
+                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
+                        <?php if (!empty($blog['main_image'])): ?>
+                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>">
+                        <?php else: ?>
+                            <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
+                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;">
+                            </div>
+                        <?php endif; ?>
+                    </a>
+                    
+                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
+                        <h5><?php echo htmlspecialchars($blog['title']); ?></h5>
+                    </a>
+                    <div>
+                        <?php if (!empty($blog['tags'])): ?>
+                            <?php 
+                            $tags = explode(',', $blog['tags']);
+                            foreach ($tags as $tag): 
+                                $trimmedTag = trim($tag);
+                                if ($trimmedTag !== ''):
+                            ?>
+                                <small>#<?php echo htmlspecialchars($trimmedTag); ?></small>
+                            <?php 
+                                endif;
+                            endforeach;
+                            ?>
+                        <?php else: ?>
+                            <small>#Uncategorized</small>
+                        <?php endif; ?>
+                    </div>
+                </div>
+                <?php endforeach; ?>
+            <?php else: ?>
                 <p>No blogs found.</p>
-            @endif
+            <?php endif; ?>
         </div>
         <div class="button"><a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a></div>
     </div>
+
+    <!-- footer -->
+     <!-- footer -->
 @endsection
