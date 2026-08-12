@@ -381,16 +381,6 @@
             <a href="{{ url('/career') }}">Career</a>
 
             <a href="{{ url('/contact') }}">Contact</a>
-            @auth
-                @if(auth()->user()->isAdmin())
-                    <a href="{{ url('/admin/dashboard') }}" style="color:#6366f1; font-weight:700;"><i class="fa-solid fa-user-gear"></i> Admin Dashboard</a>
-                @else
-                    <a href="{{ url('/student/dashboard') }}" style="color:#10b981; font-weight:700;"><i class="fa-solid fa-user-graduate"></i> My Dashboard</a>
-                @endif
-            @else
-                <a href="{{ url('/auth/login') }}" style="color:#ff5532; font-weight:700;"><i class="fa-solid fa-user-plus"></i> Register / Login</a>
-            @endauth
-
         </div>
     </div>
 

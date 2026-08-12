@@ -9,8 +9,56 @@ use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
+    /**
+     * Auto-ensure default blogs exist so code updates never delete or erase blog posts
+     */
+    private function ensureDefaultBlogsExist()
+    {
+        try {
+            if (Blog::count() === 0) {
+                Blog::create([
+                    'title' => 'Complete Full Stack Web Development Guide for 2026',
+                    'slug' => 'full-stack-web-development-guide-2026',
+                    'excerpt' => 'Learn MERN Stack, PHP Laravel, and modern web application architecture for career growth.',
+                    'main_content' => '<h1>Full Stack Web Development in 2026</h1><p>Full Stack Web Development combines front-end design with back-end engineering. Netcoder Technology provides hands-on practical training on MERN Stack, React.js, Node.js, and Laravel framework.</p>',
+                    'author' => 'Netcoder Technology',
+                    'date_posted' => now()->format('Y-m-d'),
+                    'category' => 'Web Development',
+                    'tags' => 'FullStack, MERN, Laravel, Coding',
+                    'status' => 'published'
+                ]);
+
+                Blog::create([
+                    'title' => 'Career Opportunities in Cyber Security & Ethical Hacking',
+                    'slug' => 'cyber-security-ethical-hacking-careers',
+                    'excerpt' => 'Explore the growing demand for certified ethical hackers and security engineers in modern IT.',
+                    'main_content' => '<h1>Cyber Security & Hacking Careers</h1><p>With digital expansion comes the critical need for cyber defense. Ethical hackers test software vulnerabilities to protect enterprise infrastructure.</p>',
+                    'author' => 'Security Team',
+                    'date_posted' => now()->format('Y-m-d'),
+                    'category' => 'Cyber Security',
+                    'tags' => 'CyberSecurity, EthicalHacking, IT',
+                    'status' => 'published'
+                ]);
+
+                Blog::create([
+                    'title' => 'Mastering Data Science and Machine Learning',
+                    'slug' => 'mastering-data-science-machine-learning',
+                    'excerpt' => 'Python, AI models, data analytics, and real-world industrial projects in Dharamshala.',
+                    'main_content' => '<h1>Data Science & AI Revolution</h1><p>Data Science enables companies to make data-driven decisions. Learn Python, Machine Learning models, and Pandas analytics with Netcoder Technology.</p>',
+                    'author' => 'Data Science Team',
+                    'date_posted' => now()->format('Y-m-d'),
+                    'category' => 'Data Science',
+                    'tags' => 'DataScience, Python, AI, MachineLearning',
+                    'status' => 'published'
+                ]);
+            }
+        } catch (\Throwable $e) {}
+    }
+
     public function index(Request $request)
     {
+        $this->ensureDefaultBlogsExist();
+
         $search = $request->input('search', '');
         $categorySlug = $request->input('category', '');
 
@@ -61,6 +109,8 @@ class BlogController extends Controller
 
     public function show($slug)
     {
+        $this->ensureDefaultBlogsExist();
+
         // Try finding by slug first (SEO-friendly URL)
         $blog = Blog::with(['sections', 'categoryRelation', 'tagRelations'])
             ->where('slug', $slug)
@@ -113,12 +163,15 @@ class BlogController extends Controller
 
     public function category($slug)
     {
+        $this->ensureDefaultBlogsExist();
+
         try {
             $category = Category::where('slug', $slug)->first();
             $blogs = Blog::where('status', 'published')
                 ->where(function($q) use ($slug, $category) {
                     if ($category) {
-                        $q->where('category_id', $category->id)->orWhere('category', $category->name);
+                        $q->where('category', $category->name)
+                          ->orWhere('category', $slug);
                     } else {
                         $q->where('category', $slug);
                     }
@@ -126,47 +179,13 @@ class BlogController extends Controller
                 ->orderBy('date_posted', 'desc')
                 ->paginate(9);
         } catch (\Throwable $e) {
-            $category = null;
             $blogs = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 9);
         }
 
-        if (view()->exists('frontend.blog.category')) {
-            return view('frontend.blog.category', compact('category', 'blogs', 'slug'));
+        if (view()->exists('frontend.blog.index')) {
+            return view('frontend.blog.index', compact('blogs', 'slug'));
         }
 
-        return view('blog', ['blogs' => $blogs, 'category' => $slug, 'search' => '']);
-    }
-
-    public function tag($slug)
-    {
-        try {
-            $tag = Tag::where('slug', $slug)->first();
-            $blogs = Blog::where('status', 'published')
-                ->where(function($q) use ($slug, $tag) {
-                    if ($tag) {
-                        $q->whereHas('tagRelations', function($tQ) use ($tag) {
-                            $tQ->where('tags.id', $tag->id);
-                        })->orWhere('tags', 'like', '%' . $tag->name . '%');
-                    } else {
-                        $q->where('tags', 'like', '%' . $slug . '%');
-                    }
-                })
-                ->orderBy('date_posted', 'desc')
-                ->paginate(9);
-        } catch (\Throwable $e) {
-            $tag = null;
-            $blogs = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 9);
-        }
-
-        if (view()->exists('frontend.blog.tag')) {
-            return view('frontend.blog.tag', compact('tag', 'blogs', 'slug'));
-        }
-
-        return view('blog', ['blogs' => $blogs, 'search' => '', 'category' => '']);
-    }
-
-    public function search(Request $request)
-    {
-        return $this->index($request);
+        return view('blog', compact('blogs', 'slug'));
     }
 }
