@@ -78,7 +78,8 @@
                     <div class="hero-content-box">
                         <h5>Online Digital Marketing</h5>
                         <h2>Mentorship Training Program</h2>
-                        <p>Build practical digital marketing skills with Netcoder Technology’s Online Digital Marketing course. Learn SEO, social media marketing, Google Ads, Meta Ads, content marketing, branding, analytics, and performance marketing through live online classes, practical projects, and industry-focused mentorship from anywhere in India.
+                        <p>Build practical digital marketing skills with Netcoder Technology’s Online Digital Marketing course. Learn SEO, social media marketing, Google Ads, Meta Ads, content marketing, branding, analytics, and performance marketing through live online classes, practical projects, and industry-focused mentorship from anywhere in India.</p>
+
                         <ul>
                             <li>
                                 <img src="{{ asset('images/Group 643.svg') }}">
@@ -110,7 +111,6 @@
             </div>
         </div>
     </section>
-
     <!-- who should join -->
     <!-- <div class="container about about-2 section-height">
         <div><img src="{{ asset('images/mission.png') }}" alt></div>
