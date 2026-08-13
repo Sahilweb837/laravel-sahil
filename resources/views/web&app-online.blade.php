@@ -109,6 +109,107 @@
      "position": 3,
      "name": "Full Stack & Native App Development Online Course",
      "item": "https://www.netcoder.in/web&app-online.php"
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Full Stack & Native App Development Online Course",
+  "description": "Professional online training covering frontend development, backend development, APIs, database management, responsive web development, JavaScript technologies, and native mobile app development.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+@endverbatim
+</script>
+<script type="application/ld+json">
+@verbatim
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+
+    {
+      "@type": "Question",
+      "name": "Who can join Full Stack & App Development course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This program is ideal for beginners, college students, and working professionals who want to build websites, web apps, and mobile applications from scratch."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Do I need coding experience before joining?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No prior experience is required. We start from basics like HTML, CSS, and JavaScript, then gradually move to advanced frameworks and backend development."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "What technologies will I learn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You will learn frontend technologies like HTML, CSS, JavaScript, and React, backend development using Node.js and Express, databases like MongoDB/MySQL, and mobile app development basics."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I build real projects during the course?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students work on real-world projects like portfolio websites, e-commerce applications, CRUD systems, and full-stack web applications for practical experience."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Will I get a certificate and placement support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students receive a completion certificate along with guidance for internships, resume building, and placement opportunities."
+      }
+    },
+
+    {
+      "@type": "Question",
+      "name": "Do you provide live projects or internships?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, selected students get internship opportunities and work on live projects to gain practical industry experience in full stack and app development."
+      }
+    }
+
+  ]
+}
+@endverbatim
+</script>
+<script type="application/ld+json">
+@verbatim
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Online Courses",
+     "item": "https://www.netcoder.in/online-courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Full Stack & Native App Development Online Course",
+     "item": "https://www.netcoder.in/web&app-online.php"
    }
  ]
 }
@@ -117,110 +218,6 @@
 @endsection
 
 @section('content')
-<!-- side menu -->
-    <div class="side-menu" id="mobileMenu">
-
-        <div class="close-icon" id="closeMenu">✕</div>
-
-        <div class="side-links">
-
-            <a href="{{ url('/') }}">Home</a>
-            <a href="{{ url('/about') }}">About</a>
-
-            <div class="side-item course-campus">
-                <div class="menu-link">
-                    <i class="fa-solid fa-building-columns"></i>
-                    On-Campus Courses <span class="icon-arrow"></span>
-                </div>
-
-                <!-- side dropdom my all courses are not visible  -->
-                <div class="side-dropdown">
-
-                    <!-- COL 1 -->
-                    <div class="side-col">
-                        <h4>Design & Multimedia</h4>
-                        <a href="{{ url('/foundation-graphic') }}">Graphic Designing</a>
-                        <a href="{{ url('/web-designing') }}">Web Designing</a>
-                        <a href="{{ url('/ui-ux') }}">UI & UX Design</a>
-                        <a href="{{ url('/animation') }}">2D/3D Animation</a>
-                        <a href="{{ url('/motion-graphics') }}">Motion Graphics</a>
-                        <a href="{{ url('/graphic-and-web-designing') }}">Graphics & Web Designing</a>
-                        <a href="{{ url('/digital-content-creator') }}">Digital Content Creator</a>
-                        <a href="{{ url('/autocad') }}">Auto Cad</a>
-                    </div>
-
-                    <!-- COL 2 -->
-                    <div class="mega-col">
-                        <h4>CMS & Web Tech</h4>
-                        <a href="{{ url('/web-development') }}">Web Development</a>
-                        <a href="{{ url('/fullstack-web-development') }}">Full Stack Development</a>
-                        <a href="{{ url('/mern-stack') }}">MERN Stack</a>
-                        <a href="{{ url('/mean-stack') }}">MEAN Stack</a>
-                        <a href="{{ url('/php-training') }}">PHP Training</a>
-                        <a href="{{ url('/wordpress') }}">WordPress</a>
-                    </div>
-
-                    <!-- COL 3 -->
-                    <div class="mega-col">
-                        <h4>Professional Courses</h4>
-                        <a href="{{ url('/business-analytics') }}">Data Science & Business Analytics</a>
-                        <a href="{{ url('/data-science-machine-learning') }}">Data Science & Machine Learning</a>
-                        <a href="{{ url('/data-analytics') }}">Data Analytics</a>
-
-                        <a href="{{ url('/cyber-security') }}">Complete Cyber Security Course</a>
-                        <a href="{{ url('/ethical-hacking') }}">Ethical Hacking</a>
-                        <a href="{{ url('/software-engineering') }}">Software Engineering With Python</a>
-                    </div>
-
-                    <!-- COL 4 -->
-                    <div class="mega-col">
-                        <h4 class="bottomh4">Additional Courses</h4>
-                        <a href="{{ url('/system-design') }}">System Design & Operating Systems</a>
-                        <a href="{{ url('/data-structures') }}">Algorithm & Data Structures In Python</a>
-                        <a href="{{ url('/devops-course') }}">DevOps Course</a>
-
-
-                        <h4 class="mt">Digital Marketing</h4>
-                        <a href="{{ url('/digital-marketing') }}">Digital Marketing</a>
-                        <a href="{{ url('/social-media-marketing') }}">Social Media Marketing</a>
-                        <a href="{{ url('/seo-course') }}">SEO Course</a>
-                    </div>
-
-                </div>
-            </div>
-            <!-- ONLINE -->
-            <div class="side-item course-online">
-                <div class="side-title"><i class="fa-solid fa-laptop"></i>
-                    Online Courses<span class="icon-arrow"></span></div>
-                <div class="side-dropdown">
-
-                    <a href="{{ url('/web-app-online') }}">Full Stack & Apps</a>
-                    <a href="{{ url('/digital-marketing-online') }}">Digital Marketing</a>
-                    <a href="{{ url('/data-science-online') }}">Data Science</a>
-                    <a href="{{ url('/data-analytics-online') }}">Data Analytics</a>
-                    <a href="{{ url('/ethical-hacking-online') }}">Ethical Hacking</a>
-                </div>
-            </div>
-            <a href="{{ url('/industrial-training') }}">Industrial Training</a>
-
-            <a href="{{ url('/gallery') }}">Gallery</a>
-            <a href="{{ url('/blog') }}">Blog</a>
-            <a href="{{ url('/career') }}">Career</a>
-
-            <a href="{{ url('/contact') }}">Contact</a>
-
-        </div>
-    </div>
-
-
-
-    <!-- HERO -->
-    <section class="hero-section-custom">
-        <div class="container">
-            <div class="row">
-                <!-- IMAGE -->
-                <div class="col hero-image-box-wrapper">
-                    <div class="hero-image-box">
 
                         <div class="image-holder">
                             <img src="{{ asset('images/full-stact-development.png') }}" class="main-hero-img" alt="">

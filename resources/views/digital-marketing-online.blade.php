@@ -44,6 +44,42 @@
      "position": 3,
      "name": "Online Digital Marketing Course",
      "item": "https://www.netcoder.in/digital-marketing-online.php"
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Online Digital Marketing Training Program",
+  "description": "Professional online Digital Marketing training covering SEO, Google Ads, Meta Ads, social media marketing, branding, analytics, and performance marketing with practical learning.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+@endverbatim
+</script>
+<script type="application/ld+json">
+@verbatim
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Online Courses",
+     "item": "https://www.netcoder.in/online-courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Online Digital Marketing Course",
+     "item": "https://www.netcoder.in/digital-marketing-online.php"
    }
  ]
 }
@@ -52,108 +88,6 @@
 @endsection
 
 @section('content')
-<!-- side menu -->
-    <div class="side-menu" id="mobileMenu">
-
-        <div class="close-icon" id="closeMenu">✕</div>
-
-        <div class="side-links">
-
-            <a href="{{ url('/') }}">Home</a>
-            <a href="{{ url('/about') }}">About</a>
-
-            <div class="side-item course-campus">
-                <div class="menu-link">
-                    <i class="fa-solid fa-building-columns"></i>
-                    On-Campus Courses <span class="icon-arrow"></span>
-                </div>
-
-                <!-- side dropdom my all courses are not visible  -->
-                <div class="side-dropdown">
-
-                    <!-- COL 1 -->
-                    <div class="side-col">
-                        <h4>Design & Multimedia</h4>
-                        <a href="{{ url('/foundation-graphic') }}">Graphic Designing</a>
-                        <a href="{{ url('/web-designing') }}">Web Designing</a>
-                        <a href="{{ url('/ui-ux') }}">UI & UX Design</a>
-                        <a href="{{ url('/animation') }}">2D/3D Animation</a>
-                        <a href="{{ url('/motion-graphics') }}">Motion Graphics</a>
-                        <a href="{{ url('/graphic-and-web-designing') }}">Graphics & Web Designing</a>
-                        <a href="{{ url('/digital-content-creator') }}">Digital Content Creator</a>
-                        <a href="{{ url('/autocad') }}">Auto Cad</a>
-                    </div>
-
-                    <!-- COL 2 -->
-                    <div class="mega-col">
-                        <h4>CMS & Web Tech</h4>
-                        <a href="{{ url('/web-development') }}">Web Development</a>
-                        <a href="{{ url('/fullstack-web-development') }}">Full Stack Development</a>
-                        <a href="{{ url('/mern-stack') }}">MERN Stack</a>
-                        <a href="{{ url('/mean-stack') }}">MEAN Stack</a>
-                        <a href="{{ url('/php-training') }}">PHP Training</a>
-                        <a href="{{ url('/wordpress') }}">WordPress</a>
-                    </div>
-
-                    <!-- COL 3 -->
-                    <div class="mega-col">
-                        <h4>Professional Courses</h4>
-                        <a href="{{ url('/business-analytics') }}">Data Science & Business Analytics</a>
-                        <a href="{{ url('/data-science-machine-learning') }}">Data Science & Machine Learning</a>
-                        <a href="{{ url('/data-analytics') }}">Data Analytics</a>
-
-                        <a href="{{ url('/cyber-security') }}">Complete Cyber Security Course</a>
-                        <a href="{{ url('/ethical-hacking') }}">Ethical Hacking</a>
-                        <a href="{{ url('/software-engineering') }}">Software Engineering With Python</a>
-                    </div>
-
-                    <!-- COL 4 -->
-                    <div class="mega-col">
-                        <h4 class="bottomh4">Additional Courses</h4>
-                        <a href="{{ url('/system-design') }}">System Design & Operating Systems</a>
-                        <a href="{{ url('/data-structures') }}">Algorithm & Data Structures In Python</a>
-                        <a href="{{ url('/devops-course') }}">DevOps Course</a>
-
-
-                        <h4 class="mt">Digital Marketing</h4>
-                        <a href="{{ url('/digital-marketing') }}">Digital Marketing</a>
-                        <a href="{{ url('/social-media-marketing') }}">Social Media Marketing</a>
-                        <a href="{{ url('/seo-course') }}">SEO Course</a>
-                    </div>
-
-                </div>
-            </div>
-            <!-- ONLINE -->
-            <div class="side-item course-online">
-                <div class="side-title"><i class="fa-solid fa-laptop"></i>
-                    Online Courses<span class="icon-arrow"></span></div>
-                <div class="side-dropdown">
-
-                    <a href="{{ url('/web-app-online') }}">Full Stack & Apps</a>
-                    <a href="{{ url('/digital-marketing-online') }}">Digital Marketing</a>
-                    <a href="{{ url('/data-science-online') }}">Data Science</a>
-                    <a href="{{ url('/data-analytics-online') }}">Data Analytics</a>
-                    <a href="{{ url('/ethical-hacking-online') }}">Ethical Hacking</a>
-                </div>
-            </div>
-            <a href="{{ url('/industrial-training') }}">Industrial Training</a>
-
-            <a href="{{ url('/gallery') }}">Gallery</a>
-            <a href="{{ url('/blog') }}">Blog</a>
-            <a href="{{ url('/career') }}">Career</a>
-
-            <a href="{{ url('/contact') }}">Contact</a>
-
-        </div>
-    </div>
-
-    <!-- HERO -->
-    <section class="hero-section-custom">
-        <div class="container">
-            <div class="row">
-                <!-- IMAGE -->
-                <div class="col hero-image-box-wrapper">
-                    <div class="hero-image-box">
 
                         <div class="image-holder">
                             <img src="{{ asset('images/digital-marketing.png') }}" class="main-hero-img" alt="">
