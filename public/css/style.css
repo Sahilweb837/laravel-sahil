@@ -7626,3 +7626,153 @@ GENERAL SECTION STYLING
         max-height: 35px;
     }
 }
+
+/* ==========================================================================
+   ONLINE COURSE HERO CUSTOM STYLING (Netcoder 2026)
+   ========================================================================== */
+.hero-section-custom {
+    padding: 60px 0;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.hero-section-custom .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-section-custom .col {
+    flex: 1 1 450px;
+}
+
+.hero-image-box-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image-box {
+    position: relative;
+    max-width: 520px;
+    width: 100%;
+}
+
+.hero-image-box .image-holder {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.hero-image-box .main-hero-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Floating Tags */
+.floating-tag {
+    position: absolute;
+    padding: 8px 16px;
+    background: #ffffff;
+    color: var(--first-color);
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(255, 85, 50, 0.15);
+    z-index: 2;
+    animation: floatAnim 4s ease-in-out infinite alternate;
+}
+
+.floating-tag.tag1 { top: 10%; left: -10px; animation-delay: 0s; }
+.floating-tag.tag2 { top: 70%; left: -15px; animation-delay: 0.8s; }
+.floating-tag.tag3 { top: 5%; right: -10px; animation-delay: 1.5s; }
+.floating-tag.tag4 { top: 75%; right: -15px; animation-delay: 2.2s; }
+.floating-tag.tag5 { bottom: -15px; left: 40%; animation-delay: 2.8s; }
+
+@keyframes floatAnim {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-10px); }
+}
+
+.hero-content-box h5 {
+    color: var(--first-color);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.hero-content-box h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.hero-content-box p {
+    font-size: 0.95rem;
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.hero-content-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.hero-content-box ul li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.hero-content-box ul li img {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.hero-content-box .btn-group {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.hero-content-box .color-btn.outline {
+    background: transparent;
+    color: var(--first-color);
+    border: 2px solid var(--first-color);
+}
+
+.hero-content-box .color-btn.outline:hover {
+    background: var(--first-color);
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .hero-section-custom {
+        padding: 40px 0;
+    }
+    .hero-content-box h2 {
+        font-size: 1.75rem;
+    }
+    .floating-tag {
+        font-size: 0.75rem;
+        padding: 6px 12px;
+    }
+}

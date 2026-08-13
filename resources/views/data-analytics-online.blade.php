@@ -118,116 +118,6 @@
         "text": "Yes, Netcoder Technology provides certification, project guidance, portfolio support, interview preparation, and career assistance for learners."
       }
     }
-{
-  "@context": "https://schema.org",
-  "@type": "Course",
-  "name": "Online Data Analytics Training Program",
-  "description": "Professional online Data Analytics training covering Power BI, SQL, Excel, dashboard creation, reporting, and data visualization with practical learning.",
-  "provider": {
-    "@type": "Organization",
-    "name": "Netcoder Technology",
-    "sameAs": "https://www.netcoder.in/"
-  }
-}
-@endverbatim
-</script>
-<script type="application/ld+json">
-@verbatim
-{
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
-   {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://www.netcoder.in/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Online Courses",
-     "item": "https://www.netcoder.in/online-courses/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Online Data Analytics Course",
-     "item": "https://www.netcoder.in/data-analytics-online.php/"
-   }
- ]
-}
-@endverbatim
-</script>
-<script type="application/ld+json">
-@verbatim
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-
-    {
-      "@type": "Question",
-      "name": "How Are Online Data Analytics Classes Conducted?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Our online classes are conducted through live interactive sessions with expert mentors, practical demonstrations, assignments, and real-time doubt support to ensure an effective learning experience."
-      }
-    },
-
-    {
-      "@type": "Question",
-      "name": "Is This Online Course Beginner Friendly?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, this training program is designed for beginners, students, graduates, and working professionals who want to build practical skills in analytics, reporting, and data visualization."
-      }
-    },
-
-    {
-      "@type": "Question",
-      "name": "Which Analytics Tools Will I Learn?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The course covers Excel, Power BI, SQL, dashboard creation, reporting tools, and data visualization techniques used in modern analytics and business environments."
-      }
-    },
-
-    {
-      "@type": "Question",
-      "name": "Are Live Projects Included In Training?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, students work on practical assignments, case studies, dashboards, and real-world analytics projects to gain hands-on industry experience."
-      }
-    },
-
-    {
-      "@type": "Question",
-      "name": "Can I Access Recorded Sessions Later?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, recorded sessions and learning resources are provided so students can revise concepts and continue learning at their own pace."
-      }
-    },
-
-    {
-      "@type": "Question",
-      "name": "What Career Roles Can I Apply For?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "After completing the program, learners can explore opportunities such as Data Analyst, Business Analyst, Reporting Analyst, Dashboard Developer, and Analytics Associate."
-      }
-    },
-
-    {
-      "@type": "Question",
-      "name": "Do You Provide Certification & Career Support?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, Netcoder Technology provides certification, project guidance, portfolio support, interview preparation, and career assistance for learners."
-      }
-    }
 
   ]
 }
@@ -236,7 +126,13 @@
 @endsection
 
 @section('content')
-
+    <!-- HERO -->
+    <section class="hero-section-custom">
+        <div class="container">
+            <div class="row">
+                <!-- IMAGE -->
+                <div class="col hero-image-box-wrapper">
+                    <div class="hero-image-box">
                         <div class="image-holder">
                             <img src="{{ asset('images/Data analysis-pana.png') }}" class="main-hero-img" alt="">
                         </div>

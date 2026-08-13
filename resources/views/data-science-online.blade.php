@@ -44,42 +44,6 @@
      "position": 3,
      "name": "Online Data Science & AI Course",
      "item": "https://www.netcoder.in/data-science-online.php/"
-{
-  "@context": "https://schema.org",
-  "@type": "Course",
-  "name": "Online Data Science, Machine Learning & AI Training Program",
-  "description": "Professional online training covering Python, machine learning, artificial intelligence, Power BI, SQL, predictive analytics, and data visualization with practical learning.",
-  "provider": {
-    "@type": "Organization",
-    "name": "Netcoder Technology",
-    "sameAs": "https://www.netcoder.in/"
-  }
-}
-@endverbatim
-</script>
-<script type="application/ld+json">
-@verbatim
-{
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
-   {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://www.netcoder.in/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Online Courses",
-     "item": "https://www.netcoder.in/online-courses/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Online Data Science & AI Course",
-     "item": "https://www.netcoder.in/data-science-online.php/"
    }
  ]
 }
@@ -88,7 +52,13 @@
 @endsection
 
 @section('content')
-
+    <!-- HERO -->
+    <section class="hero-section-custom">
+        <div class="container">
+            <div class="row">
+                <!-- IMAGE -->
+                <div class="col hero-image-box-wrapper">
+                    <div class="hero-image-box">
                         <div class="image-holder">
                             <img src="{{ asset('images/DataScience-BusinessAnalytics.png') }}" class="main-hero-img" alt="">
                         </div>

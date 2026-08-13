@@ -44,42 +44,6 @@
      "position": 3,
      "name": "Online Digital Marketing Course",
      "item": "https://www.netcoder.in/digital-marketing-online.php"
-{
-  "@context": "https://schema.org",
-  "@type": "Course",
-  "name": "Online Digital Marketing Training Program",
-  "description": "Professional online Digital Marketing training covering SEO, Google Ads, Meta Ads, social media marketing, branding, analytics, and performance marketing with practical learning.",
-  "provider": {
-    "@type": "Organization",
-    "name": "Netcoder Technology",
-    "sameAs": "https://www.netcoder.in/"
-  }
-}
-@endverbatim
-</script>
-<script type="application/ld+json">
-@verbatim
-{
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
-   {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://www.netcoder.in/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Online Courses",
-     "item": "https://www.netcoder.in/online-courses/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Online Digital Marketing Course",
-     "item": "https://www.netcoder.in/digital-marketing-online.php"
    }
  ]
 }
@@ -88,7 +52,13 @@
 @endsection
 
 @section('content')
-
+    <!-- HERO -->
+    <section class="hero-section-custom">
+        <div class="container">
+            <div class="row">
+                <!-- IMAGE -->
+                <div class="col hero-image-box-wrapper">
+                    <div class="hero-image-box">
                         <div class="image-holder">
                             <img src="{{ asset('images/digital-marketing.png') }}" class="main-hero-img" alt="">
                         </div>

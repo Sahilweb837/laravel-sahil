@@ -214,19 +214,26 @@
 @endsection
 
 @section('content')
+  <!-- hero section -->
+  <section class="page-hero">
+    <ul class="circles">
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
       <li></li>
       <li></li>
       <li></li>
       <li></li>
       <li></li>
     </ul>
-    <!--  -->
     <div class="page-title">
       <div>ABOUT</div>
       <p>HOME / <b>ABOUT</b></p>
     </div>
   </section>
-  <!--  -->
+
   <div class="container about">
     <div>
       <h1><span>Netcoder Technology</span> Empowering Future Digital Careers with Industry-Focused Learning</h1>
@@ -237,24 +244,21 @@
         Beyond training, we also provide professional IT and digital services for businesses and startups, including website development, UI/UX design, branding, social media management, content creation, and digital marketing solutions. With a strong focus on practical learning, innovation, internships, and placement support, Netcoder Technology continues to empower learners and businesses in the evolving digital industry.
       </p>
     </div>
-    <!--  -->
     <div>
       <img src="{{ asset('images/about.png') }}" alt>
     </div>
   </div>
-  <!--  -->
+
   <div class="container about about-2">
     <div>
       <img src="{{ asset('images/mission.png') }}" alt>
     </div>
-    <!--  -->
     <div>
       <h2>Our <span>mission</span></h2>
-      <p>Our mission is to empower students, professionals, and aspiring creators with practical digital skills, industry-focused learning, and real-world experience that prepares them for the future of technology and innovation. Through <strong>professional IT training, online mentorship, and creative digital solutions, </strong>Netcoder Technology aims to bridge the gap betwee</p>
+      <p>Our mission is to empower students, professionals, and aspiring creators with practical digital skills, industry-focused learning, and real-world experience that prepares them for the future of technology and innovation. Through <strong>professional IT training, online mentorship, and creative digital solutions, </strong>Netcoder Technology aims to bridge the gap between academic learning and industry expectations.</p>
     </div>
-    <!--  -->
   </div>
-  <!--  -->
+
   <div class="container about">
     <div class="creative-future">
       <h2>Building Future <span>Ready Skills Through Practical Learning</span></h2>

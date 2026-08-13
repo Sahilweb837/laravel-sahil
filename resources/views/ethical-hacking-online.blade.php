@@ -44,42 +44,6 @@
      "position": 3,
      "name": "Online Ethical Hacking Course",
      "item": "https://www.netcoder.in/Ethical-hacking-online.php"
-{
-  "@context": "https://schema.org",
-  "@type": "Course",
-  "name": "Online Ethical Hacking & Cyber Security Training Program",
-  "description": "Professional online Ethical Hacking and Cyber Security training covering penetration testing, Linux, vulnerability assessment, network security, and cyber defense with practical labs.",
-  "provider": {
-    "@type": "Organization",
-    "name": "Netcoder Technology",
-    "sameAs": "https://www.netcoder.in/"
-  }
-}
-@endverbatim
-</script>
-<script type="application/ld+json">
-@verbatim
-{
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
-   {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://www.netcoder.in/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Online Courses",
-     "item": "https://www.netcoder.in/online-courses/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Online Ethical Hacking Course",
-     "item": "https://www.netcoder.in/Ethical-hacking-online.php"
    }
  ]
 }
@@ -88,16 +52,22 @@
 @endsection
 
 @section('content')
-
+    <!-- HERO -->
+    <section class="hero-section-custom">
+        <div class="container">
+            <div class="row">
+                <!-- IMAGE -->
+                <div class="col hero-image-box-wrapper">
+                    <div class="hero-image-box">
                         <div class="image-holder">
                             <img src="{{ asset('images/Cyber attack-pana.png') }}" class="main-hero-img" alt="">
                         </div>
 
                         <!-- FLOATING TAGS -->
-                        <div class="floating-tag tag1">Kali Linux </div>
-                        <div class="floating-tag tag2">Pen Testing </div>
-                        <div class="floating-tag tag3">Networking </div>
-                        <div class="floating-tag tag4">Google Ads </div>
+                        <div class="floating-tag tag1">Kali Linux</div>
+                        <div class="floating-tag tag2">Pen Testing</div>
+                        <div class="floating-tag tag3">Networking</div>
+                        <div class="floating-tag tag4">Google Ads</div>
                         <div class="floating-tag tag5">Exploits </div>
 
                     </div>

@@ -71,44 +71,6 @@
         "@type": "Answer",
         "text": "Yes, students receive a completion certificate along with guidance for internships, resume building, and placement opportunities."
       }
-    },
-
-    {
-      "@type": "Question",
-      "name": "Do you provide live projects or internships?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, selected students get internship opportunities and work on live projects to gain practical industry experience in full stack and app development."
-      }
-    }
-
-  ]
-}
-@endverbatim
-</script>
-<script type="application/ld+json">
-@verbatim
-{
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
-   {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://www.netcoder.in/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Online Courses",
-     "item": "https://www.netcoder.in/online-courses/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Full Stack & Native App Development Online Course",
-     "item": "https://www.netcoder.in/web&app-online.php"
 {
   "@context": "https://schema.org",
   "@type": "Course",
@@ -218,7 +180,13 @@
 @endsection
 
 @section('content')
-
+    <!-- HERO -->
+    <section class="hero-section-custom">
+        <div class="container">
+            <div class="row">
+                <!-- IMAGE -->
+                <div class="col hero-image-box-wrapper">
+                    <div class="hero-image-box">
                         <div class="image-holder">
                             <img src="{{ asset('images/full-stact-development.png') }}" class="main-hero-img" alt="">
                         </div>
