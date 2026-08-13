@@ -7,6 +7,13 @@
     <link rel="canonical" href="https://www.netcoder.in/career/">
 @endsection
 @section('content')
+    <!-- Banner Section start -->
+    <section class="page-hero">
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
             <li></li>
             <li></li>
             <li></li>
@@ -14,7 +21,6 @@
             <li></li>
             <li></li>
         </ul>
-        <!--  -->
         <div class="page-title">
             <div>CAREER</div>
             <p>HOME / <b>CAREER</b></p>

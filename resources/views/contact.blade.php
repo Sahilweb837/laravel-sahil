@@ -6,6 +6,13 @@
     <link rel="canonical" href="https://www.netcoder.in/contact/">
 @endsection
 @section('content')
+    <!-- hero section -->
+    <section class="page-hero">
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
             <li></li>
             <li></li>
             <li></li>
