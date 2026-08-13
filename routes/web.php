@@ -64,8 +64,8 @@ Route::get('/privacy-policy', function () { return view('privacy-policy'); });
 Route::get('/industrial-training', function () { return view('industrial-training'); });
 
 // On-Campus Courses
-Route::get('/on-campus', function () { return view('on-campus-courses'); });
-Route::get('/on-campus-courses', function () { return view('on-campus-courses'); });
+Route::get('/on-campus', function () { return redirect('/'); });
+Route::get('/on-campus-courses', function () { return redirect('/'); });
 Route::get('/foundation-graphic', function () { return view('foundation-graphic'); });
 Route::get('/web-designing', function () { return view('web-designing'); });
 Route::get('/ui-ux', function () { return view('ui-ux'); });

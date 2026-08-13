@@ -202,7 +202,7 @@
                 <div class="menu-item">
                     <div class="menu-link">
                         <i class="fa-solid fa-building-columns"></i>
-                        <a href="{{ url('/on-campus-courses') }}" style="color: inherit; text-decoration: none;">On-Campus Courses</a> <span class="icon-arrow"></span>
+                        On-Campus Courses <span class="icon-arrow"></span>
                     </div>
 
                     <div class="mega-box">
@@ -293,23 +293,24 @@
 
     <!-- side menu -->
     <div class="side-menu" id="mobileMenu">
-
-        <div class="close-icon" id="closeMenu">✕</div>
+        <div class="side-header">
+            <a href="{{ url('/') }}" class="side-logo">
+                <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology">
+            </a>
+            <div class="close-icon" id="closeMenu">✕</div>
+        </div>
 
         <div class="side-links">
-
             <a href="{{ url('/') }}">Home</a>
             <a href="{{ url('/about') }}">About</a>
 
             <div class="side-item course-campus">
-                <div class="menu-link">
+                <div class="side-title">
                     <i class="fa-solid fa-building-columns"></i>
-                    <a href="{{ url('/on-campus-courses') }}" style="color: inherit; text-decoration: none;">On-Campus Courses</a> <span class="icon-arrow"></span>
+                    On-Campus Courses <span class="icon-arrow"></span>
                 </div>
 
-                <!-- side dropdom my all courses are not visible  -->
                 <div class="side-dropdown">
-
                     <!-- COL 1 -->
                     <div class="side-col">
                         <h4>Design & Multimedia</h4>
@@ -352,21 +353,21 @@
                         <a href="{{ url('/data-structures') }}">Algorithm & Data Structures In Python</a>
                         <a href="{{ url('/devops-course') }}">DevOps Course</a>
 
-
                         <h4 class="mt">Digital Marketing</h4>
                         <a href="{{ url('/digital-marketing') }}">Digital Marketing</a>
                         <a href="{{ url('/social-media-marketing') }}">Social Media Marketing</a>
                         <a href="{{ url('/seo-course') }}">SEO Course</a>
                     </div>
-
                 </div>
             </div>
+
             <!-- ONLINE -->
             <div class="side-item course-online">
-                <div class="side-title"><i class="fa-solid fa-laptop"></i>
-                    Online Courses<span class="icon-arrow"></span></div>
+                <div class="side-title">
+                    <i class="fa-solid fa-laptop"></i>
+                    Online Courses<span class="icon-arrow"></span>
+                </div>
                 <div class="side-dropdown">
-
                     <a href="{{ url('/web-app-online') }}">Full Stack & Apps</a>
                     <a href="{{ url('/digital-marketing-online') }}">Digital Marketing</a>
                     <a href="{{ url('/data-science-online') }}">Data Science</a>
@@ -374,13 +375,25 @@
                     <a href="{{ url('/ethical-hacking-online') }}">Ethical Hacking</a>
                 </div>
             </div>
-            <a href="{{ url('/industrial-training') }}">Industrial Training</a>
 
+            <a href="{{ url('/industrial-training') }}">Industrial Training</a>
             <a href="{{ url('/gallery') }}">Gallery</a>
             <a href="{{ url('/blog') }}">Blog</a>
             <a href="{{ url('/career') }}">Career</a>
-
             <a href="{{ url('/contact') }}">Contact</a>
+        </div>
+
+        <div class="side-footer">
+            <ul class="circles">
+                <li></li><li></li><li></li><li></li><li></li>
+                <li></li><li></li><li></li><li></li><li></li>
+            </ul>
+            <div class="side-contact-info">
+                <h5>Netcoder Technology</h5>
+                <p><i class="fa-solid fa-location-dot"></i> 1st Floor, above Gramin Bank, near Govt. ITI, Dari, Dharamshala (176057)</p>
+                <p><i class="fa-solid fa-phone"></i> +91 9816732055, 7590832055</p>
+                <p><i class="fa-solid fa-envelope"></i> info@netcoder.in</p>
+            </div>
         </div>
     </div>
 
@@ -462,10 +475,10 @@
     </footer>
 
     <!-- Firebase & Custom scripts -->
-    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-    <script defer src="{{ asset('js/DemoClass.js') }}"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="{{ asset('js/DemoClass.js') }}"></script>
     <script src="{{ asset('js/main.js') }}"></script>
 
     @yield('scripts')

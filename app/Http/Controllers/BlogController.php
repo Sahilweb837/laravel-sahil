@@ -95,16 +95,22 @@ class BlogController extends Controller
                                   ->select('category')
                                   ->get();
             }
+
+            $recentBlogs = Blog::where('status', 'published')
+                               ->orderBy('date_posted', 'desc')
+                               ->limit(5)
+                               ->get();
         } catch (\Throwable $e) {
             $blogs = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 9);
             $categories = collect();
+            $recentBlogs = collect();
         }
 
         if (view()->exists('frontend.blog.index')) {
-            return view('frontend.blog.index', compact('blogs', 'search', 'categorySlug', 'categories'));
+            return view('frontend.blog.index', compact('blogs', 'search', 'categorySlug', 'categories', 'recentBlogs'));
         }
 
-        return view('blog', compact('blogs', 'search', 'categorySlug', 'categories'));
+        return view('blog', compact('blogs', 'search', 'categorySlug', 'categories', 'recentBlogs'));
     }
 
     public function show($slug)

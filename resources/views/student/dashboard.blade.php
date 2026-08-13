@@ -141,7 +141,7 @@
                                 <h3 style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:0;">{{ $item->course->title ?? 'Course' }}</h3>
                                 <span style="font-size:0.8rem; color:#64748b;">Enrolled: {{ $item->enrolled_at ? $item->enrolled_at->format('M d, Y') : 'Active' }}</span>
                             </div>
-                            <a href="{{ url('/on-campus-courses') }}" class="btn-view-course" style="padding:8px 18px; font-size:0.85rem;">Access Course Lessons <i class="fa-solid fa-play"></i></a>
+                            <a href="{{ url('/fullstack-web-development') }}" class="btn-view-course" style="padding:8px 18px; font-size:0.85rem;">Access Course Lessons <i class="fa-solid fa-play"></i></a>
                         </div>
                         <div class="prog-bar-wrap">
                             <div class="prog-bar-fill" style="width: 60%;"></div>

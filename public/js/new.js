@@ -130,7 +130,7 @@ window.validateSlide2 = function () {
 };
 
 // ================= FIREBASE =================
- const firebaseConfig = {
+const firebaseConfig = {
   apiKey: "AIzaSyDhOFNMp-SpfKo28_Dse2mNpSYigxyTwxU",
   authDomain: "contactform-netcoder-website.firebaseapp.com",
   projectId: "contactform-netcoder-website",
@@ -140,8 +140,15 @@ window.validateSlide2 = function () {
   measurementId: "G-7HQZTWRZJ4"
 };
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
+function ensureFirebaseInitialized() {
+  if (typeof firebase === "undefined") return false;
+  if (!firebase.apps || !firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+  return true;
+}
+
+ensureFirebaseInitialized();
 
 // ================= AUTOMATED STATUS & WEBOTP HELPERS =================
 let contactWebOtpAbortController = null;
@@ -211,6 +218,7 @@ function startContactWebOTPListener() {
 // ================= SEND OTP =================
 window.sendOTP = function () {
   setError(otpErrorEl, "");
+  ensureFirebaseInitialized();
 
   const raw = document.getElementById("mobileNumber").value.trim();
   const clean = raw.replace(/\D/g, "");
