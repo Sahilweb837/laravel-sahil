@@ -5,17 +5,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const openMenu = document.getElementById("openMenu");
   const closeMenu = document.getElementById("closeMenu");
   const mobileMenu = document.getElementById("mobileMenu");
+  const sideOverlay = document.getElementById("sideOverlay");
+
+  function closeSidebar() {
+    if (mobileMenu) mobileMenu.classList.remove("active");
+    if (sideOverlay) sideOverlay.classList.remove("active");
+    document.body.style.overflow = "";
+  }
 
   if (openMenu && mobileMenu) {
     openMenu.addEventListener("click", () => {
       mobileMenu.classList.add("active");
+      if (sideOverlay) sideOverlay.classList.add("active");
+      document.body.style.overflow = "hidden";
     });
   }
 
   if (closeMenu && mobileMenu) {
-    closeMenu.addEventListener("click", () => {
-      mobileMenu.classList.remove("active");
-    });
+    closeMenu.addEventListener("click", closeSidebar);
+  }
+  if (sideOverlay) {
+    sideOverlay.addEventListener("click", closeSidebar);
   }
 
   // ================= MOBILE DROPDOWN (ACCORDION) =================

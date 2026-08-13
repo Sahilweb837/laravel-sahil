@@ -421,6 +421,8 @@
             </div>
         </div>
     </div>
+    <!-- side menu overlay backdrop -->
+    <div class="side-overlay" id="sideOverlay"></div>
 
     <!-- MAIN CONTENT -->
     @yield('content')

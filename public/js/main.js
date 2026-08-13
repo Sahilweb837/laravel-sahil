@@ -21,14 +21,37 @@ document.addEventListener("DOMContentLoaded", () => {
     const openMenu = document.getElementById("openMenu"); 
     const closeMenu = document.getElementById("closeMenu");
     const mobileMenu = document.getElementById("mobileMenu");
+    const sideOverlay = document.getElementById("sideOverlay");
 
-    if (openMenu && closeMenu && mobileMenu) {
-        openMenu.addEventListener("click", () => {
-            mobileMenu.classList.add("active");
-        });
+    function openMobileSidebar() {
+        if (mobileMenu) mobileMenu.classList.add("active");
+        if (sideOverlay) sideOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
 
-        closeMenu.addEventListener("click", () => {
-            mobileMenu.classList.remove("active");
+    function closeMobileSidebar() {
+        if (mobileMenu) mobileMenu.classList.remove("active");
+        if (sideOverlay) sideOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+    if (openMenu) {
+        openMenu.addEventListener("click", openMobileSidebar);
+    }
+    if (closeMenu) {
+        closeMenu.addEventListener("click", closeMobileSidebar);
+    }
+    if (sideOverlay) {
+        sideOverlay.addEventListener("click", closeMobileSidebar);
+    }
+
+    // Close menu when clicking links
+    if (mobileMenu) {
+        const navLinks = mobileMenu.querySelectorAll("a");
+        navLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                closeMobileSidebar();
+            });
         });
     }
 
@@ -37,7 +60,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     sideItems.forEach(item => {
         item.addEventListener("click", (e) => {
-
             // prevent closing when clicking links inside dropdown
             if (e.target.tagName === "A") return;
 
