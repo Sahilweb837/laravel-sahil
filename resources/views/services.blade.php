@@ -58,56 +58,6 @@
      "name": "Services",
      "item": "https://www.netcoder.in/services.html"
    }
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Netcoder Technology",
-  "image": "https://www.netcoder.in/images/logo.png",
-  "url": "https://www.netcoder.in/services.html",
-  "telephone": "+91-9816732055",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Near Govt. ITI, Above Gramin Bank Dari",
-    "addressLocality": "Dharamshala",
-    "postalCode": "176057",
-    "addressRegion": "Himachal Pradesh",
-    "addressCountry": "IN"
-  },
-  "description": "Professional IT and digital services including website development, UI/UX design, branding, SEO, social media management, and digital marketing solutions in Dharamshala.",
-  "areaServed": {
-    "@type": "Place",
-    "name": "Himachal Pradesh"
-  },
-  "serviceType": [
-    "Website Development",
-    "UI/UX Design",
-    "SEO Services",
-    "Digital Marketing",
-    "Branding",
-    "Graphic Design",
-    "Social Media Management"
-  ]
-}
-@endverbatim
-</script>
-<script type="application/ld+json">
-@verbatim
-{
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
-   {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://www.netcoder.in/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Services",
-     "item": "https://www.netcoder.in/services.html"
-   }
  ]
 }
 @endverbatim
@@ -115,6 +65,13 @@
 @endsection
 
 @section('content')
+    <!-- hero section -->
+    <section class="page-hero">
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
             <li></li>
             <li></li>
             <li></li>
