@@ -1045,7 +1045,6 @@ menuItems.forEach(item => {
 
 
 // timeline Of online courses
-
 const items = document.querySelectorAll(".timeline-item");
 const progress = document.querySelector(".timeline-progress");
 const timeline = document.querySelector(".timeline");
@@ -1053,7 +1052,7 @@ const timeline = document.querySelector(".timeline");
 let ticking = false;
 
 function updateTimeline() {
-    if (!progress || !timeline || items.length === 0) {
+    if (!progress || !timeline || !items || items.length === 0) {
         ticking = false;
         return;
     }
@@ -1107,6 +1106,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const header = container.querySelector(".milestone-header");
         const button = container.querySelector(".toggle-btn");
         const content = container.querySelector(".collapse");
+
+        if (!header || !button || !content) return;
 
         // Initial state
         content.style.maxHeight = "0px";
