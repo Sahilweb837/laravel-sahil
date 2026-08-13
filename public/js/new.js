@@ -6,13 +6,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeMenu = document.getElementById("closeMenu");
   const mobileMenu = document.getElementById("mobileMenu");
 
-  openMenu.addEventListener("click", () => {
-    mobileMenu.classList.add("active");
-  });
+  if (openMenu && mobileMenu) {
+    openMenu.addEventListener("click", () => {
+      mobileMenu.classList.add("active");
+    });
+  }
 
-  closeMenu.addEventListener("click", () => {
-    mobileMenu.classList.remove("active");
-  });
+  if (closeMenu && mobileMenu) {
+    closeMenu.addEventListener("click", () => {
+      mobileMenu.classList.remove("active");
+    });
+  }
 
   // ================= MOBILE DROPDOWN (ACCORDION) =================
   const sideItems = document.querySelectorAll(".side-item");
@@ -52,7 +56,7 @@ window.goToSlide = function (num) {
     const target = document.getElementById("slide" + num);
     if (target) target.classList.add("active");
     if (num !== 3) {
-      if (contactWebOtpAbortController) {
+      if (typeof contactWebOtpAbortController !== "undefined" && contactWebOtpAbortController) {
         contactWebOtpAbortController.abort();
         contactWebOtpAbortController = null;
       }
@@ -71,10 +75,10 @@ if (educationType) {
                 if (el) el.style.display = "none";
             });
 
-        if (this.value === "regular") document.getElementById("regularCoursesSection").style.display = "block";
-        if (this.value === "industrial") document.getElementById("industrialSection").style.display = "block";
-        if (this.value === "services") document.getElementById("servicesSection").style.display = "block";
-        if (this.value === "online") document.getElementById("onlineCoursesSection").style.display = "block";
+        if (this.value === "regular" && document.getElementById("regularCoursesSection")) document.getElementById("regularCoursesSection").style.display = "block";
+        if (this.value === "industrial" && document.getElementById("industrialSection")) document.getElementById("industrialSection").style.display = "block";
+        if (this.value === "services" && document.getElementById("servicesSection")) document.getElementById("servicesSection").style.display = "block";
+        if (this.value === "online" && document.getElementById("onlineCoursesSection")) document.getElementById("onlineCoursesSection").style.display = "block";
     });
 }
 
@@ -89,7 +93,8 @@ document.querySelectorAll(".service-btn").forEach(btn => {
 
 // ================= VALIDATE SLIDE 1 =================
 window.validateSlide1 = function () {
-    let type = educationType.value;
+    const eduType = document.getElementById("educationType");
+    let type = eduType ? eduType.value : "";
 
     if (!type) {
         alert("Please select type");

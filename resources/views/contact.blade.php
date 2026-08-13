@@ -5,6 +5,14 @@
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/contact/">
 @endsection
+
+@section('head')
+    <link rel="stylesheet" href="{{ asset('css/form.css') }}">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+@endsection
+
 @section('content')
     <!-- hero section -->
     <section class="page-hero">
@@ -349,4 +357,8 @@
     </div>
 
     <!-- footer -->
+@endsection
+
+@section('scripts')
+    <script src="{{ asset('js/new.js') }}"></script>
 @endsection
