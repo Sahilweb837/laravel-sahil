@@ -389,10 +389,35 @@
                 <li></li><li></li><li></li><li></li><li></li>
             </ul>
             <div class="side-contact-info">
-                <h5>Netcoder Technology</h5>
-                <p><i class="fa-solid fa-location-dot"></i> 1st Floor, above Gramin Bank, near Govt. ITI, Dari, Dharamshala (176057)</p>
-                <p><i class="fa-solid fa-phone"></i> +91 9816732055, 7590832055</p>
-                <p><i class="fa-solid fa-envelope"></i> info@netcoder.in</p>
+                <div class="side-contact-header">
+                    <span class="side-badge">GET IN TOUCH</span>
+                    <h5>Netcoder Technology</h5>
+                </div>
+                
+                <div class="contact-detail-item">
+                    <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="contact-text">
+                        <strong>Office Address:</strong><br>
+                        1st Floor, Above Gramin Bank, Near Govt. ITI, Dari, Dharamshala (H.P.) - 176057
+                    </div>
+                </div>
+
+                <div class="contact-detail-item">
+                    <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="contact-text">
+                        <strong>Phone / Mobile:</strong><br>
+                        <a href="tel:+919816732055">+91 98167 32055</a>, 
+                        <a href="tel:+917590832055">+91 75908 32055</a>
+                    </div>
+                </div>
+
+                <div class="contact-detail-item">
+                    <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="contact-text">
+                        <strong>Email Support:</strong><br>
+                        <a href="mailto:info@netcoder.in">info@netcoder.in</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
