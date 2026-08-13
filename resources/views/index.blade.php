@@ -631,7 +631,7 @@
                 <h5>What Makes Netcoder Different?</h5>
             </div>
             <div class="accordion-content show">
-                <p>Netcoder Technology focuses on practical learning, industry-oriented training, and real-world project experience. Our programs are designed to help students and professionals build job-ready skills that match current digital industry requirements..</p>
+                <p>Netcoder Technology focuses on practical learning, industry-oriented training, and real-world project experience. Our programs are designed to help students and professionals build job-ready skills that match current digital industry requirements.</p>
             </div>
         </div>
         <div class="accordion-item">

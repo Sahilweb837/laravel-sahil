@@ -1,10 +1,124 @@
 @extends('layouts.app')
 
 @section('title', 'Industrial Training & Internship in Dharamshala | Netcoder')
-@section('meta_description', 'Join Netcoder Technology’s Industrial Training & Internship program in Dharamshala for BCA, MCA, B.Tech, Polytechnic, MBA, and IT students with live projects.')
+@section('meta_description', 'Join Netcoder Technology’s Industrial Training & Internship program in Dharamshala for BCA, MCA, B.Tech, Polytechnic, MBA, and IT students with live projects and practical training.')
 
 @section('canonical')
-    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="canonical" href="https://www.netcoder.in/Industrial-Training-&-Internship.php">
+@endsection
+
+@section('schema')
+<!-- OPEN GRAPH TAGS -->
+<meta property="og:title" content="Industrial Training & Internship in Dharamshala" />
+<meta property="og:description" content="Professional industrial training and internship program for BCA, MCA, B.Tech, Polytechnic, and IT students with live project experience." />
+<meta property="og:image" content="https://www.netcoder.in/images/logo.png" />
+<meta property="og:url" content="https://www.netcoder.in/Industrial-Training-&-Internship.php" />
+<meta property="og:type" content="website" />
+
+<!-- TWITTER TAGS -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Industrial Training & Internship Program" />
+<meta name="twitter:description" content="Practical industrial training with live projects and internship experience for BCA, MCA, B.Tech, and Polytechnic students." />
+<meta name="twitter:image" content="https://www.netcoder.in/images/logo.png" />
+
+<!-- COURSE SCHEMA -->
+<script type="application/ld+json">
+@verbatim
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Professional Industrial Training & Internship Program",
+  "description": "Industrial training and internship program for BCA, BBA, MCA, MBA, B.Tech, M.Tech, BE, and Polytechnic students with live projects and practical learning in modern IT technologies.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netcoder Technology",
+    "sameAs": "https://www.netcoder.in/"
+  }
+}
+@endverbatim
+</script>
+
+<!-- FAQ SCHEMA -->
+<script type="application/ld+json">
+@verbatim
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which Students Can Join This Industrial Training Program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This program is designed for BCA, BBA, MCA, MBA, B.Tech, M.Tech, BE, and Polytechnic students who need practical industrial training and internship experience during their academic programs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do You Provide 4 Weeks, 6 Weeks & 6 Months Internship Programs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Netcoder Technology provides flexible industrial training and internship durations including 4 weeks, 6 weeks, and 6 months programs according to university and college requirements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will Students Work On Live Industry Projects During Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, students gain practical exposure through live projects, real-world assignments, and hands-on technical tasks related to modern IT and digital technologies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Technologies & Domains Are Covered In The Internship?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The program includes practical training in Full Stack Development, Digital Marketing, Cyber Security, Data Analytics, Graphic & Web Designing, Python technologies, UI/UX Design, and more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why Is Industrial Training Important For IT & Technical Students?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Industrial training helps students improve practical skills, project experience, technical confidence, and industry understanding, making them more prepared for jobs, freelancing, and future career opportunities."
+      }
+    }
+  ]
+}
+@endverbatim
+</script>
+
+<!-- BREADCRUMB SCHEMA -->
+<script type="application/ld+json">
+@verbatim
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+   {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.netcoder.in/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Courses",
+     "item": "https://www.netcoder.in/courses/"
+   },
+   {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Industrial Training & Internship",
+     "item": "https://www.netcoder.in/Industrial-Training-&-Internship.php"
+   }
+ ]
+}
+@endverbatim
+</script>
 @endsection
 
 @section('head')
@@ -83,12 +197,13 @@
 
     <section class="internship-section container">
         <div class="wrapper">
-            <div class="section-heading" style="text-align:center; max-width:800px; margin:0 auto 40px;">
+            <div class="section-heading" style="text-align:center; max-width:850px; margin:0 auto 40px;">
                 <h2 style="font-size:clamp(1.8rem, 3.5vw, 2.5rem); font-weight:800; color:#0f172a;">
                     <span>Professional </span> Industrial Training & Internship Program
                 </h2>
                 <p class="intro-text mt-3" style="color:#64748b; line-height:1.7;">
-                    Industrial training is an important step for students who want practical industry exposure before starting their professional careers. Netcoder Technology offers an industry-focused Industrial Training in Dharamshala specially designed for <strong>BCA, BBA, MCA, MBA, B.Tech, M.Tech, BE, and Polytechnic students</strong> looking for practical internship experience in modern IT and digital technologies.
+                    Industrial training is an important step for students who want practical industry exposure before starting their professional careers. Netcoder Technology offers an industry-focused Industrial Training in Dharamshala specially designed for <strong>BCA, BBA, MCA, MBA, B.Tech, M.Tech, BE, and Polytechnic students</strong> looking for practical internship experience in modern IT and digital technologies. Our program is highly suitable for students searching for a professional Internship Program in Dharamshala with live project exposure and real-world technical learning.<br><br>
+                    We provide flexible <strong>4 Weeks, 6 Weeks & 6 Months Industrial Training </strong>in Himachal Pradesh according to university and college internship requirements. Students gain practical experience in <strong>Full Stack Web Development, Digital Marketing, Cyber Security, Data Science, AI & ML, Data Analytics, Graphic & Web Designing, UI/UX Design, Python technologies, </strong>and other modern IT domains through live projects and practical assignments.
                 </p>
             </div>
 
@@ -141,6 +256,15 @@
         </div>
     </section>
 
+    <div class="container break left">
+        <img src="{{ asset('images/which-course.png') }}" alt="Need guidance">
+        <div>
+            <h2>Confused About The Right Career Path?</h2>
+            <p>Get expert guidance for choosing the right IT training, internship, or digital skill program. Netcoder Technology helps students and aspiring professionals build practical skills for real industry opportunities in Dharamshala and Himachal Pradesh.</p>
+            <a href="{{ url('/contact') }}" class="white-btn">Contact Us</a>
+        </div>
+    </div>
+
     <!-- Placed Alumni Swiper Slider Section -->
     <div class="container">
         <section class="placed-main">
@@ -186,6 +310,18 @@
                         <p>App Mechanic</p>
                     </div>
                     <div class="swiper-slide">
+                        <img src="{{ asset('images/Shivdeep.png') }}" alt="Shivdeep" loading="lazy" />
+                        <h2>Shivdeep Singh</h2>
+                        <h3>Sr.Port Engineer</h3>
+                        <p>Smith Enterprises At JNPT</p>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/Akhil.jpeg') }}" alt="Akhil" loading="lazy" />
+                        <h2>Akhil Katoch</h2>
+                        <h3>Full-Stack Developer</h3>
+                        <p>RichestSoft</p>
+                    </div>
+                    <div class="swiper-slide">
                         <img src="{{ asset('images/abhishek.png') }}" alt="Abhishek" loading="lazy" />
                         <h2>Abhishek Bhardwaj</h2>
                         <h3>Sr. Graphic Designer</h3>
@@ -197,12 +333,129 @@
                         <h3>UI/UX Designer</h3>
                         <p>Development Logics</p>
                     </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/manhor.jpeg') }}" alt="Manohar" loading="lazy" />
+                        <h2>Manohar Lal</h2>
+                        <h3>Full-Stack Developer</h3>
+                        <p>Cubix Technologies</p>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="{{ asset('images/rohit.png') }}" alt="Rohit Jaswal" loading="lazy" />
+                        <h2>Rohit Jaswal</h2>
+                        <h3>UI/UX Designer</h3>
+                        <p>The Vagabond</p>
+                    </div>
                 </div>
 
                 <div class="swiper-button-prev"></div>
                 <div class="swiper-button-next"></div>
             </div>
         </section>
+    </div>
+
+    <!-- Roadmap timeline section -->
+    <section class="timeline container">
+        <div class="timeline-line">
+            <div class="timeline-progress"></div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">1</div>
+            <div class="timeline-card">
+                <h3>Resume <span>Revamp</span></h3>
+                <p>Transform your resume into a powerful marketing tool that showcases your skills and achievements.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="circle">2</div>
+            <div class="timeline-card">
+                <h3>LinkedIn <span>Optimization</span></h3>
+                <p>Optimize your LinkedIn profile to attract recruiters and potential employers with a strong online presence.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="circle">3</div>
+            <div class="timeline-card">
+                <h3>Portfolio <span>Building</span></h3>
+                <p>Create a stunning portfolio demonstrating expertise with real-world projects and measurable results.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="circle">4</div>
+            <div class="timeline-card">
+                <h3>Pitch <span>Perfect</span></h3>
+                <p>Develop compelling elevator pitches and learn to articulate your value proposition with confidence.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="circle">5</div>
+            <div class="timeline-card">
+                <h3>Mock <span>Interviews</span></h3>
+                <p>Practice with industry experts through realistic mock interviews and receive personalized feedback.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs -->
+    <div class="accordion container">
+        <div class="headings">
+            <h2>Frequently Asked <span>Questions</span></h2>
+            <small>Explore different internship opportunities designed to give you practical experience, industry exposure, and career growth.</small>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header active">
+                <h5>Which Students Can Join This Industrial Training Program?</h5>
+            </div>
+            <div class="accordion-content show">
+                <p>This program is designed for BCA, BBA, MCA, MBA, B.Tech, M.Tech, BE, and Polytechnic students who need practical industrial training and internship experience during their academic programs.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Do You Provide 4 Weeks, 6 Weeks & 6 Months Internship Programs?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, Netcoder Technology provides flexible industrial training and internship durations including 4 weeks, 6 weeks, and 6 months programs according to university and college requirements.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Will Students Work On Live Industry Projects During Training?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, students gain practical exposure through live projects, real-world assignments, and hands-on technical tasks related to modern IT and digital technologies.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Which Technologies & Domains Are Covered In The Internship?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>The program includes practical training in Full Stack Development, Digital Marketing, Cyber Security, Data Analytics, Graphic & Web Designing, Python technologies, UI/UX Design, and more.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Why Is Industrial Training Important For IT & Technical Students?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Industrial training helps students improve practical skills, project experience, technical confidence, and industry understanding, making them more prepared for jobs, freelancing, and future career opportunities.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <h5>Will I receive a certificate after internship?</h5>
+            </div>
+            <div class="accordion-content">
+                <p>Yes, upon successful completion of the industrial training/internship program, you will receive an official course completion certificate and an internship experience letter.</p>
+            </div>
+        </div>
     </div>
 
     <!-- Swiper Bundle JS -->
