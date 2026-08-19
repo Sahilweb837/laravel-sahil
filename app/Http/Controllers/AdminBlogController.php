@@ -4,15 +4,65 @@ namespace App\Http\Controllers;
 
 use App\Models\Blog;
 use App\Models\BlogSection;
+use App\Models\Category;
 use App\Models\Course;
 use App\Models\CourseCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\File;
 
 class AdminBlogController extends Controller
 {
+    /**
+     * Path for storing local admin settings (e.g. OpenAI API Key)
+     */
+    private function getSettingsPath()
+    {
+        return storage_path('app/admin_settings.json');
+    }
+
+    /**
+     * Retrieve a setting value
+     */
+    private function getSetting($key, $default = null)
+    {
+        try {
+            $path = $this->getSettingsPath();
+            if (File::exists($path)) {
+                $data = json_decode(File::get($path), true);
+                return $data[$key] ?? $default;
+            }
+        } catch (\Throwable $e) {}
+        return env(strtoupper($key), $default);
+    }
+
+    /**
+     * Store a setting value
+     */
+    private function saveSetting($key, $value)
+    {
+        try {
+            $path = $this->getSettingsPath();
+            $data = [];
+            if (File::exists($path)) {
+                $data = json_decode(File::get($path), true) ?: [];
+            } else {
+                $dir = dirname($path);
+                if (!File::isDirectory($dir)) {
+                    File::makeDirectory($dir, 0755, true);
+                }
+            }
+            $data[$key] = $value;
+            File::put($path, json_encode($data, JSON_PRETTY_PRINT));
+            return true;
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
     public function index(Request $request)
     {
         $edit_blog = null;
@@ -25,11 +75,15 @@ class AdminBlogController extends Controller
         }
 
         try {
-            // Blog Stats
+            // Real-Time DB Analytics for Blogs
             $totalBlogs = Blog::count();
             $totalSections = BlogSection::count();
+            $totalViews = Blog::sum('views') ?: 0;
             $uniqueAuthors = Blog::distinct('author')->count('author');
             
+            // Top viewed blogs in DB
+            $topBlogs = Blog::orderBy('views', 'desc')->limit(6)->get();
+
             $tagsSet = [];
             $blogsWithTags = Blog::select('tags')->get();
             foreach ($blogsWithTags as $b) {
@@ -47,9 +101,12 @@ class AdminBlogController extends Controller
             // Blogs list
             $blogs = Blog::orderBy('id', 'desc')->get();
 
+            // Categories list
+            $categoriesList = Schema::hasTable('categories') ? Category::all() : collect();
+
             // All Courses list for Admin Course Manager
             $courses = Schema::hasTable('courses') ? Course::orderBy('id', 'desc')->get() : collect();
-            $categories = Schema::hasTable('course_categories') ? CourseCategory::all() : collect();
+            $courseCategories = Schema::hasTable('course_categories') ? CourseCategory::all() : collect();
 
             // LMS & DB Control Stats
             $dbStats = [
@@ -64,14 +121,21 @@ class AdminBlogController extends Controller
                 'db_name' => DB::connection()->getDatabaseName(),
             ];
 
+            // OpenAI API Key Status
+            $hasOpenAiKey = !empty($this->getSetting('openai_api_key')) || !empty(env('OPENAI_API_KEY'));
+
         } catch (\Throwable $e) {
             $totalBlogs = 0;
             $totalSections = 0;
+            $totalViews = 0;
             $uniqueAuthors = 0;
             $totalTags = 0;
+            $topBlogs = collect();
             $blogs = collect();
+            $categoriesList = collect();
             $courses = collect();
-            $categories = collect();
+            $courseCategories = collect();
+            $hasOpenAiKey = false;
             $dbStats = [
                 'users' => 0, 'courses' => 0, 'enrollments' => 0,
                 'quizzes' => 0, 'orders' => 0, 'payments' => 0, 'certificates' => 0,
@@ -79,7 +143,10 @@ class AdminBlogController extends Controller
             ];
         }
 
-        return view('admin.dashboard', compact('blogs', 'edit_blog', 'totalBlogs', 'totalSections', 'uniqueAuthors', 'totalTags', 'dbStats', 'courses', 'categories'));
+        return view('admin.dashboard', compact(
+            'blogs', 'edit_blog', 'totalBlogs', 'totalSections', 'totalViews', 'topBlogs',
+            'uniqueAuthors', 'totalTags', 'dbStats', 'courses', 'courseCategories', 'categoriesList', 'hasOpenAiKey'
+        ));
     }
 
     public function store(Request $request)
@@ -90,7 +157,7 @@ class AdminBlogController extends Controller
                 'excerpt' => 'required|string',
                 'content' => 'nullable|string',
                 'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
-                'video_url' => 'nullable|string',
+                'ai_generated_image' => 'nullable|string',
             ]);
 
             $imagePath = null;
@@ -99,17 +166,31 @@ class AdminBlogController extends Controller
                 $filename = time() . '_' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $file->getClientOriginalExtension();
                 $file->move(public_path('uploads/blogs'), $filename);
                 $imagePath = 'uploads/blogs/' . $filename;
+            } elseif ($request->filled('ai_generated_image')) {
+                $imagePath = $request->ai_generated_image;
+            }
+
+            $slug = $request->filled('slug') ? Str::slug($request->slug) : Str::slug($request->title);
+            // Ensure unique slug
+            if (Blog::where('slug', $slug)->exists()) {
+                $slug .= '-' . rand(100, 999);
             }
 
             $blog = Blog::create([
                 'title' => $request->title,
-                'slug' => Str::slug($request->title) . '-' . rand(100, 999),
+                'slug' => $slug,
                 'excerpt' => $request->excerpt,
                 'main_content' => $request->content ?: '',
                 'main_image' => $imagePath,
                 'author' => $request->author ?: 'Netcoder Admin',
-                'date_posted' => now()->format('Y-m-d'),
-                'status' => 'published',
+                'category' => $request->category ?: 'Technology',
+                'tags' => $request->tags ?: '',
+                'reading_time' => $request->reading_time ?: 4,
+                'meta_title' => $request->meta_title ?: $request->title,
+                'meta_description' => $request->meta_description ?: Str::limit(strip_tags($request->excerpt), 160),
+                'meta_keywords' => $request->meta_keywords ?: '',
+                'date_posted' => $request->date_posted ?: now()->format('Y-m-d'),
+                'status' => $request->status ?: 'published',
             ]);
 
             // Save rich dynamic sections (H1, H2, H3, Paragraphs, Images, Video URLs)
@@ -129,7 +210,6 @@ class AdminBlogController extends Controller
                             $sImagePath = 'uploads/blogs/' . $sFilename;
                         }
 
-                        // Store section title with heading tag if specified
                         $hTag = $request->section_heading_types[$index] ?? 'h2';
                         $formattedTitle = "<{$hTag}>" . htmlspecialchars($sTitle) . "</{$hTag}>";
 
@@ -167,13 +247,27 @@ class AdminBlogController extends Controller
                 $filename = time() . '_' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $file->getClientOriginalExtension();
                 $file->move(public_path('uploads/blogs'), $filename);
                 $imagePath = 'uploads/blogs/' . $filename;
+            } elseif ($request->filled('ai_generated_image')) {
+                $imagePath = $request->ai_generated_image;
             }
+
+            $slug = $request->filled('slug') ? Str::slug($request->slug) : $blog->slug;
 
             $blog->update([
                 'title' => $request->title,
+                'slug' => $slug ?: Str::slug($request->title),
                 'excerpt' => $request->excerpt,
                 'main_content' => $request->content ?: '',
                 'main_image' => $imagePath,
+                'author' => $request->author ?: $blog->author,
+                'category' => $request->category ?: $blog->category,
+                'tags' => $request->tags ?: $blog->tags,
+                'reading_time' => $request->reading_time ?: ($blog->reading_time ?? 4),
+                'meta_title' => $request->meta_title ?: $request->title,
+                'meta_description' => $request->meta_description ?: Str::limit(strip_tags($request->excerpt), 160),
+                'meta_keywords' => $request->meta_keywords ?: $blog->meta_keywords,
+                'date_posted' => $request->date_posted ?: $blog->date_posted,
+                'status' => $request->status ?: $blog->status,
             ]);
 
             return redirect('/admin/dashboard')->with('success', 'Blog article updated successfully!');
@@ -190,6 +284,208 @@ class AdminBlogController extends Controller
             return redirect('/admin/dashboard')->with('success', 'Blog article deleted successfully!');
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error deleting blog: ' . $e->getMessage());
+        }
+    }
+
+    public function destroySection($id)
+    {
+        try {
+            $section = BlogSection::findOrFail($id);
+            $section->delete();
+            return response()->json(['success' => true]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'error' => $e->getMessage()]);
+        }
+    }
+
+    /**
+     * API: Save OpenAI API Key
+     */
+    public function saveOpenAiKey(Request $request)
+    {
+        try {
+            $apiKey = trim($request->input('api_key', ''));
+            if (empty($apiKey)) {
+                return response()->json(['success' => false, 'message' => 'API Key cannot be empty.'], 422);
+            }
+
+            $this->saveSetting('openai_api_key', $apiKey);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'OpenAI API Key securely saved and configured!'
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * API: Generate Blog with ChatGPT / OpenAI
+     */
+    public function generateAiBlog(Request $request)
+    {
+        try {
+            $topic = trim($request->input('topic', ''));
+            $tone = $request->input('tone', 'Informative and Professional');
+            $customTitle = trim($request->input('custom_title', ''));
+            $passedKey = trim($request->input('api_key', ''));
+
+            if (empty($topic) && empty($customTitle)) {
+                return response()->json(['success' => false, 'message' => 'Please provide a topic or title for the blog article.'], 422);
+            }
+
+            $apiKey = $passedKey ?: ($this->getSetting('openai_api_key') ?: env('OPENAI_API_KEY'));
+
+            if (!empty($apiKey)) {
+                // Call OpenAI Chat Completions API
+                $prompt = "You are an expert technical blog writer and SEO specialist for Netcoder Technology (an IT training and software institute in Dharamshala). "
+                    . "Write a comprehensive, engaging, and in-depth blog post about: \"" . ($customTitle ?: $topic) . "\". "
+                    . "The tone should be {$tone}. "
+                    . "Return ONLY valid JSON (no markdown fences, no raw backticks around json) with the following exact keys:\n"
+                    . "- \"title\": SEO-optimized H1 title (e.g. 'Complete Guide to ...')\n"
+                    . "- \"slug\": URL-friendly slug (e.g. 'complete-guide-to-...')\n"
+                    . "- \"excerpt\": 2-3 engaging summary sentences\n"
+                    . "- \"content\": Full well-structured HTML body content with <h2>, <h3>, <p>, <ul>, <li>, <blockquote>, <pre><code> where helpful, and clear actionable takeaways. Do NOT include <html>, <body>, or <h1> tags in this content string.\n"
+                    . "- \"meta_title\": Search engine meta title under 60 characters\n"
+                    . "- \"meta_description\": Search engine meta description under 155 characters\n"
+                    . "- \"meta_keywords\": 5-8 comma-separated relevant keywords\n"
+                    . "- \"category\": Suggested category (e.g. Web Development, AI & Data Science, Cyber Security, Programming, Cloud)\n"
+                    . "- \"tags\": 4-6 comma-separated tags\n"
+                    . "- \"reading_time\": integer reading time in minutes (e.g. 4)";
+
+                $response = Http::withHeaders([
+                    'Authorization' => 'Bearer ' . $apiKey,
+                    'Content-Type' => 'application/json',
+                ])->timeout(45)->post('https://api.openai.com/v1/chat/completions', [
+                    'model' => 'gpt-4o-mini',
+                    'messages' => [
+                        ['role' => 'system', 'content' => 'You are an expert SEO blog author. Always respond in valid JSON format.'],
+                        ['role' => 'user', 'content' => $prompt]
+                    ],
+                    'temperature' => 0.7,
+                ]);
+
+                if ($response->successful()) {
+                    $resJson = $response->json();
+                    $rawText = $resJson['choices'][0]['message']['content'] ?? '';
+                    // Clean possible markdown code fence ```json ... ```
+                    $cleanedText = preg_replace('/^```(?:json)?\s*|\s*```$/m', '', trim($rawText));
+                    $parsed = json_decode($cleanedText, true);
+
+                    if (is_array($parsed) && !empty($parsed['title'])) {
+                        return response()->json([
+                            'success' => true,
+                            'source' => 'openai_api',
+                            'data' => $parsed
+                        ]);
+                    }
+                }
+            }
+
+            // High Quality Built-in Smart Fallback Generator (if OpenAI key not yet configured)
+            $safeTitle = $customTitle ?: ucwords($topic);
+            $slug = Str::slug($safeTitle);
+            $category = 'Web Development';
+            if (stripos($topic, 'python') !== false || stripos($topic, 'data') !== false || stripos($topic, 'ai') !== false) {
+                $category = 'Data Science & AI';
+            } elseif (stripos($topic, 'security') !== false || stripos($topic, 'hack') !== false) {
+                $category = 'Cyber Security';
+            }
+
+            $fallbackHtml = "<h2>Why {$safeTitle} Matters in 2026</h2>\n"
+                . "<p>The technology landscape is transforming rapidly. Mastering {$safeTitle} gives developers and tech enthusiasts a competitive advantage in modern software engineering and IT industries.</p>\n"
+                . "<blockquote>\"Continuous learning and hands-on practical implementation are the keys to staying ahead in modern computing.\"</blockquote>\n"
+                . "<h2>Key Core Concepts You Must Know</h2>\n"
+                . "<p>To build a solid foundation, focus on these essential building blocks:</p>\n"
+                . "<ul>\n"
+                . "  <li><strong>Fundamentals & Best Practices:</strong> Understanding architecture, clean coding standards, and system logic.</li>\n"
+                . "  <li><strong>Real-World Project Building:</strong> Transforming theoretical knowledge into working enterprise applications.</li>\n"
+                . "  <li><strong>Performance & Optimization:</strong> Ensuring scalability, fast rendering, and clean execution.</li>\n"
+                . "</ul>\n"
+                . "<h2>Step-by-Step Practical Implementation</h2>\n"
+                . "<p>Here is a recommended roadmap to get started with hands-on practice:</p>\n"
+                . "<pre><code>// Example initialization snippet\nconsole.log('Exploring {$safeTitle} with Netcoder Technology');</code></pre>\n"
+                . "<h2>Conclusion & Next Steps</h2>\n"
+                . "<p>Start building real-world projects today. For comprehensive guidance and industrial training with 100% placement support, explore courses at Netcoder Technology.</p>";
+
+            return response()->json([
+                'success' => true,
+                'source' => 'smart_generator',
+                'message' => empty($apiKey) ? 'Generated using Smart Generator template. Configure OpenAI API key for live GPT-4o-mini generation.' : 'Generated from template.',
+                'data' => [
+                    'title' => $safeTitle . ' - Complete Guide 2026',
+                    'slug' => $slug,
+                    'excerpt' => "Explore the ultimate practical guide to {$safeTitle}. Learn industry best practices, architecture concepts, and real-world implementation.",
+                    'content' => $fallbackHtml,
+                    'meta_title' => $safeTitle . ' Guide | Netcoder Technology',
+                    'meta_description' => "Learn {$safeTitle} with expert tips, real-world examples, and industrial best practices at Netcoder Technology.",
+                    'meta_keywords' => "{$safeTitle}, IT training, Netcoder Technology, coding, tech guide 2026",
+                    'category' => $category,
+                    'tags' => "{$safeTitle}, Tutorial, IT, Coding",
+                    'reading_time' => 4
+                ]
+            ]);
+
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'message' => 'AI Generation Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * API: Generate Image with DALL-E / OpenAI
+     */
+    public function generateAiImage(Request $request)
+    {
+        try {
+            $prompt = trim($request->input('prompt', ''));
+            $passedKey = trim($request->input('api_key', ''));
+
+            if (empty($prompt)) {
+                return response()->json(['success' => false, 'message' => 'Please provide an image prompt.'], 422);
+            }
+
+            $apiKey = $passedKey ?: ($this->getSetting('openai_api_key') ?: env('OPENAI_API_KEY'));
+
+            if (empty($apiKey)) {
+                return response()->json(['success' => false, 'message' => 'Please configure your OpenAI API Key first to generate DALL-E images.'], 400);
+            }
+
+            $response = Http::withHeaders([
+                'Authorization' => 'Bearer ' . $apiKey,
+                'Content-Type' => 'application/json',
+            ])->timeout(60)->post('https://api.openai.com/v1/images/generations', [
+                'model' => 'dall-e-3',
+                'prompt' => 'Modern high quality technology illustration banner: ' . $prompt . '. Vibrant clean colors, modern 3D tech aesthetic, professional corporate IT style, no distorted text.',
+                'n' => 1,
+                'size' => '1024x1024',
+                'quality' => 'standard',
+            ]);
+
+            if ($response->successful()) {
+                $imgUrl = $response->json()['data'][0]['url'] ?? null;
+                if ($imgUrl) {
+                    // Download and save locally
+                    $imgContents = Http::timeout(30)->get($imgUrl)->body();
+                    $filename = 'ai_blog_' . time() . '_' . Str::random(6) . '.png';
+                    $uploadDir = public_path('uploads/blogs');
+                    if (!File::isDirectory($uploadDir)) {
+                        File::makeDirectory($uploadDir, 0755, true);
+                    }
+                    File::put($uploadDir . '/' . $filename, $imgContents);
+                    $localPath = 'uploads/blogs/' . $filename;
+
+                    return response()->json([
+                        'success' => true,
+                        'image_url' => $localPath,
+                        'full_url' => asset($localPath)
+                    ]);
+                }
+            }
+
+            return response()->json(['success' => false, 'message' => 'DALL-E API call failed: ' . $response->body()], 400);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'message' => 'Image Generation Error: ' . $e->getMessage()], 500);
         }
     }
 

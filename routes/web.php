@@ -154,6 +154,11 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('/admin/blog/delete/{id}', [AdminBlogController::class, 'destroy']);
     Route::get('/admin/blog/section/delete/{id}', [AdminBlogController::class, 'destroySection']);
 
+    // AI Generation & Settings API Endpoints
+    Route::post('/admin/api/ai/generate-blog', [AdminBlogController::class, 'generateAiBlog']);
+    Route::post('/admin/api/ai/generate-image', [AdminBlogController::class, 'generateAiImage']);
+    Route::post('/admin/api/ai/save-key', [AdminBlogController::class, 'saveOpenAiKey']);
+
     // Admin Online Portal Course Management Routes
     Route::match(['get', 'post'], '/admin/course/store', [AdminBlogController::class, 'storeCourse']);
     Route::get('/admin/course/delete/{id}', [AdminBlogController::class, 'destroyCourse']);

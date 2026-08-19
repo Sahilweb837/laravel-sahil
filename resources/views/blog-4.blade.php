@@ -5,33 +5,47 @@
 
 @section('content')
 <main class="container">
-        <div class="blog-nav">
-            <ul>
+        <!-- Top Navigation & Breadcrumbs Bar -->
+        <div class="blog-nav-header-bar" style="margin-top: 120px;">
+            <ul class="blog-breadcrumb-trail" aria-label="Breadcrumb">
                 <li>
-                    <a href="{{ url('/') }}"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M9 21V13.6C9 13.0399 9 12.7599 9.109 12.546C9.20487 12.3578 9.35785 12.2049 9.54601 12.109C9.75993 12 10.04 12 10.6 12H13.4C13.9601 12 14.2401 12 14.454 12.109C14.6422 12.2049 14.7951 12.3578 14.891 12.546C15 12.7599 15 13.0399 15 13.6V21M2 9.5L11.04 2.72C11.3843 2.46181 11.5564 2.33271 11.7454 2.28294C11.9123 2.23902 12.0877 2.23902 12.2546 2.28295C12.4436 2.33271 12.6157 2.46181 12.96 2.72L22 9.5M4 8V17.8C4 18.9201 4 19.4802 4.21799 19.908C4.40974 20.2843 4.7157 20.5903 5.09202 20.782C5.51985 21 6.0799 21 7.2 21H16.8C17.9201 21 18.4802 21 18.908 20.782C19.2843 20.5903 19.5903 20.2843 19.782 19.908C20 19.4802 20 18.9201 20 17.8V8L13.92 3.44C13.2315 2.92361 12.8872 2.66542 12.5091 2.56589C12.1754 2.47804 11.8246 2.47804 11.4909 2.56589C11.1128 2.66542 10.7685 2.92361 10.08 3.44L4 8Z"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg></a>
+                    <a href="{{ url('/') }}" title="Home">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        <span>Home</span>
+                    </a>
                 </li>
-                <li>
-                    <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 17L11 12L6 7M13 17L18 12L13 7" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" />
+                <li class="crumb-sep">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
                 </li>
                 <li>
-                    <a href="{{ url('/blog') }}">BLOGS</a>
+                    <a href="{{ url('/blog') }}">
+                        <span>Blogs</span>
+                    </a>
                 </li>
-                <li>
-                    <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 17L11 12L6 7M13 17L18 12L13 7" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" />
+                <li class="crumb-sep">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
                 </li>
-                <li><a href="#">Top Programming Languages to Learn in 2025</a></li>
+                <li class="crumb-active" title="Top Programming Languages to Learn in 2025">
+                    Top Programming Languages
+                </li>
             </ul>
+
+            <a href="{{ url('/blog') }}" class="back-to-blogs-pill" id="backToBlogsTopBtn" title="Return to Blogs list">
+                <span class="btn-arrow-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </span>
+                <span>Back to Blogs</span>
+            </a>
         </div>
         <div class="main-blog">
             <div class="head">
@@ -126,6 +140,30 @@
                     </ul>
                     <i>Choosing the right language is not just about learning to code—it’s about preparing yourself for the opportunities ahead.</i>
                     </p>
+                </div>
+            </div>
+
+            <!-- Bottom Return Action Box -->
+            <div class="blog-bottom-return-box">
+                <div class="blog-bottom-return-text">
+                    <h4>Explore More Tech Insights</h4>
+                    <p>Discover tutorials, industry guides, and career roadmaps in our blog library.</p>
+                </div>
+                <div class="blog-bottom-return-actions">
+                    <a href="{{ url('/blog') }}" class="btn-return-primary" id="backToBlogsBottomBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span>Back to All Blogs</span>
+                    </a>
+                    <a href="{{ url('/') }}" class="btn-return-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        <span>Home</span>
+                    </a>
                 </div>
             </div>
     </main>

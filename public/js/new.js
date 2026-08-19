@@ -10,14 +10,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeSidebar() {
     if (mobileMenu) mobileMenu.classList.remove("active");
     if (sideOverlay) sideOverlay.classList.remove("active");
-    document.body.style.overflow = "";
   }
 
   if (openMenu && mobileMenu) {
     openMenu.addEventListener("click", () => {
       mobileMenu.classList.add("active");
       if (sideOverlay) sideOverlay.classList.add("active");
-      document.body.style.overflow = "hidden";
     });
   }
 
@@ -33,9 +31,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   sideItems.forEach(item => {
     item.addEventListener("click", (e) => {
-
-      // prevent closing when clicking links inside dropdown
-      if (e.target.tagName === "A") return;
+      // Allow all link clicks to navigate naturally
+      if (e.target.tagName === "A" || e.target.closest("a")) {
+        return;
+      }
 
       // close other dropdowns
       sideItems.forEach(other => {

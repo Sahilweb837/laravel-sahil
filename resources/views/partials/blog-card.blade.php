@@ -25,11 +25,8 @@
             @if(!empty($blogCategory))
                 <span class="category-badge">{{ $blogCategory }}</span>
             @endif
-            <span class="read-time">
-                <i class="fa-regular fa-clock"></i> {{ $blogReadTime }} min read
-            </span>
             <span class="read-time" style="margin-left: auto;">
-                <i class="fa-regular fa-eye"></i> {{ $blogViews }}
+                <i class="fa-regular fa-clock"></i> {{ $blogReadTime }} min read
             </span>
         </div>
 

@@ -26,13 +26,11 @@ document.addEventListener("DOMContentLoaded", () => {
     function openMobileSidebar() {
         if (mobileMenu) mobileMenu.classList.add("active");
         if (sideOverlay) sideOverlay.classList.add("active");
-        document.body.style.overflow = "hidden";
     }
 
     function closeMobileSidebar() {
         if (mobileMenu) mobileMenu.classList.remove("active");
         if (sideOverlay) sideOverlay.classList.remove("active");
-        document.body.style.overflow = "";
     }
 
     if (openMenu) {
@@ -45,23 +43,15 @@ document.addEventListener("DOMContentLoaded", () => {
         sideOverlay.addEventListener("click", closeMobileSidebar);
     }
 
-    // Close menu when clicking links
-    if (mobileMenu) {
-        const navLinks = mobileMenu.querySelectorAll("a");
-        navLinks.forEach(link => {
-            link.addEventListener("click", () => {
-                closeMobileSidebar();
-            });
-        });
-    }
-
     // ================= MOBILE DROPDOWN (ACCORDION) =================
     const sideItems = document.querySelectorAll(".side-item");
 
     sideItems.forEach(item => {
         item.addEventListener("click", (e) => {
-            // prevent closing when clicking links inside dropdown
-            if (e.target.tagName === "A") return;
+            // Allow all link clicks to navigate naturally
+            if (e.target.tagName === "A" || e.target.closest("a")) {
+                return;
+            }
 
             // close other dropdowns
             sideItems.forEach(other => {
