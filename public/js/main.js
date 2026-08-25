@@ -17,52 +17,57 @@ if (!initEmailJS()) {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ================= MOBILE MENU =================
+    document.querySelectorAll(".logo-track").forEach((track) => {
+        if (track.dataset.loopReady === "true") return;
+
+        const cards = Array.from(track.children);
+        cards.forEach((card) => track.appendChild(card.cloneNode(true)));
+        track.dataset.loopReady = "true";
+    });
+
+        // ================= MOBILE MENU =================
     const openMenu = document.getElementById("openMenu"); 
     const closeMenu = document.getElementById("closeMenu");
     const mobileMenu = document.getElementById("mobileMenu");
-    const sideOverlay = document.getElementById("sideOverlay");
+    const sideOverlay = document.getElementById("sideOverlay") || document.querySelector(".side-overlay");
 
-    function openMobileSidebar() {
+    function openSidebar() {
         if (mobileMenu) mobileMenu.classList.add("active");
         if (sideOverlay) sideOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
     }
 
-    function closeMobileSidebar() {
+    function closeSidebar() {
         if (mobileMenu) mobileMenu.classList.remove("active");
         if (sideOverlay) sideOverlay.classList.remove("active");
+        document.body.style.overflow = "";
     }
 
-    if (openMenu) {
-        openMenu.addEventListener("click", openMobileSidebar);
-    }
-    if (closeMenu) {
-        closeMenu.addEventListener("click", closeMobileSidebar);
-    }
-    if (sideOverlay) {
-        sideOverlay.addEventListener("click", closeMobileSidebar);
-    }
+    if (openMenu) openMenu.addEventListener("click", openSidebar);
+    if (closeMenu) closeMenu.addEventListener("click", closeSidebar);
+    if (sideOverlay) sideOverlay.addEventListener("click", closeSidebar);
 
     // ================= MOBILE DROPDOWN (ACCORDION) =================
     const sideItems = document.querySelectorAll(".side-item");
 
     sideItems.forEach(item => {
-        item.addEventListener("click", (e) => {
-            // Allow all link clicks to navigate naturally
-            if (e.target.tagName === "A" || e.target.closest("a")) {
-                return;
-            }
+        const titleEl = item.querySelector(".side-title") || item.querySelector(".menu-link");
+        if (titleEl) {
+            titleEl.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
 
-            // close other dropdowns
-            sideItems.forEach(other => {
-                if (other !== item) {
-                    other.classList.remove("active");
-                }
+                // close other dropdowns
+                sideItems.forEach(other => {
+                    if (other !== item) {
+                        other.classList.remove("active");
+                    }
+                });
+
+                // toggle current dropdown
+                item.classList.toggle("active");
             });
-
-            // toggle current dropdown
-            item.classList.toggle("active");
-        });
+        }
     });
 
 });
@@ -80,77 +85,75 @@ document.addEventListener("DOMContentLoaded", function () {
     const arrowBtns = document.querySelectorAll(".wrapper svg");
     const wrapper = document.querySelector(".wrapper");
 
-    if (carousel && wrapper) {
-        const firstCard = carousel.querySelector(".card");
-        const firstCardWidth = firstCard ? firstCard.offsetWidth : 0;
+    const firstCard = carousel ? carousel.querySelector(".card") : null;
+    const firstCardWidth = firstCard ? firstCard.offsetWidth : 0;
 
-        let isDragging = false,
-            startX,
-            startScrollLeft,
-            timeoutId;
+    let isDragging = false,
+        startX,
+        startScrollLeft,
+        timeoutId;
 
-        const dragStart = (e) => {
-            isDragging = true;
-            carousel.classList.add("dragging");
-            startX = e.pageX;
-            startScrollLeft = carousel.scrollLeft;
-        };
+    const dragStart = (e) => {
+        isDragging = true;
+        carousel.classList.add("dragging");
+        startX = e.pageX;
+        startScrollLeft = carousel.scrollLeft;
+    };
 
-        const dragging = (e) => {
-            if (!isDragging) return;
+    const dragging = (e) => {
+        if (!isDragging) return;
 
-            const newScrollLeft = startScrollLeft - (e.pageX - startX);
-
-
-            if (newScrollLeft <= 0 || newScrollLeft >=
-                carousel.scrollWidth - carousel.offsetWidth) {
+        const newScrollLeft = startScrollLeft - (e.pageX - startX);
 
 
-                isDragging = false;
-                return;
-            }
+        if (newScrollLeft <= 0 || newScrollLeft >=
+            carousel.scrollWidth - carousel.offsetWidth) {
 
 
-            carousel.scrollLeft = newScrollLeft;
-        };
-
-        const dragStop = () => {
             isDragging = false;
-            carousel.classList.remove("dragging");
-        };
-
-        const autoPlay = () => {
+            return;
+        }
 
 
-            if (window.innerWidth < 800) return;
+        carousel.scrollLeft = newScrollLeft;
+    };
+
+    const dragStop = () => {
+        isDragging = false;
+        carousel.classList.remove("dragging");
+    };
+
+    const autoPlay = () => {
 
 
-            const totalCardWidth = carousel.scrollWidth;
+        if (window.innerWidth < 800) return;
 
 
-            const maxScrollLeft = totalCardWidth - carousel.offsetWidth;
-
-            if (carousel.scrollLeft >= maxScrollLeft) return;
+        const totalCardWidth = carousel.scrollWidth;
 
 
-            timeoutId = setTimeout(() =>
-                carousel.scrollLeft += firstCardWidth, 2500);
-        };
+        const maxScrollLeft = totalCardWidth - carousel.offsetWidth;
 
-        carousel.addEventListener("mousedown", dragStart);
-        carousel.addEventListener("mousemove", dragging);
-        document.addEventListener("mouseup", dragStop);
-        wrapper.addEventListener("mouseenter", () =>
-            clearTimeout(timeoutId));
-        wrapper.addEventListener("mouseleave", autoPlay);
+        if (carousel.scrollLeft >= maxScrollLeft) return;
 
-        arrowBtns.forEach(btn => {
-            btn.addEventListener("click", () => {
-                carousel.scrollLeft += btn.id === "left" ?
-                    -firstCardWidth : firstCardWidth;
-            });
+
+        timeoutId = setTimeout(() =>
+            carousel.scrollLeft += firstCardWidth, 2500);
+    };
+
+    carousel.addEventListener("mousedown", dragStart);
+    carousel.addEventListener("mousemove", dragging);
+    document.addEventListener("mouseup", dragStop);
+    wrapper.addEventListener("mouseenter", () =>
+        clearTimeout(timeoutId));
+    wrapper.addEventListener("mouseleave", autoPlay);
+
+    arrowBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            carousel.scrollLeft += btn.id === "left" ?
+                -firstCardWidth : firstCardWidth;
         });
-    }
+    });
 });
 // slider js
 var slides = document.querySelectorAll('.slide');
@@ -192,10 +195,8 @@ const autoPlaySlider = () => {
     }, 3000); // change time here (3 sec)
 };
 
-// start autoplay only if there are slides
-if (slides.length > 0) {
-    autoPlaySlider();
-}
+// start autoplay
+autoPlaySlider();
 
 // pause on hover (optional but better UX)
 const sliderContainer = document.querySelector('.slider'); // parent of slides
@@ -209,6 +210,123 @@ if (sliderContainer) {
         autoPlaySlider();
     });
 }
+
+// ================= HOME CAREER HERO =================
+document.addEventListener("DOMContentLoaded", () => {
+    const home = document.querySelector(".index-page");
+    if (!home) return;
+
+    const heroSlides = home.querySelectorAll(".hero-slide");
+    const heroDots = home.querySelectorAll(".hero-dot");
+    const portfolioUrl = home.querySelector("#heroPortfolioUrl");
+    const careerWord = home.querySelector("#heroCareerWord");
+    const navbar = home.querySelector(".main-nav");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let currentIndex = 0;
+    let autoplayId;
+    let typewriterId;
+
+    function typeCareerWord(word) {
+        if (!careerWord) return;
+        window.clearTimeout(typewriterId);
+
+        if (reduceMotion) {
+            careerWord.textContent = word;
+            return;
+        }
+
+        careerWord.textContent = "";
+        let characterIndex = 0;
+        const typeNextCharacter = () => {
+            careerWord.textContent = word.slice(0, characterIndex + 1);
+            characterIndex += 1;
+            if (characterIndex < word.length) {
+                typewriterId = window.setTimeout(typeNextCharacter, 40);
+            }
+        };
+        typeNextCharacter();
+    }
+
+    function showHeroSlide(index) {
+        currentIndex = (index + heroSlides.length) % heroSlides.length;
+
+        heroSlides.forEach((slide, slideIndex) => {
+            slide.classList.toggle("is-active", slideIndex === currentIndex);
+        });
+
+        heroDots.forEach((dot, dotIndex) => {
+            const isActive = dotIndex === currentIndex;
+            dot.classList.toggle("is-active", isActive);
+            dot.setAttribute("aria-pressed", String(isActive));
+        });
+
+        const activeSlide = heroSlides[currentIndex];
+        if (portfolioUrl && activeSlide) {
+            portfolioUrl.innerHTML = '<i class="fa-solid fa-lock"></i> ' + activeSlide.dataset.url;
+        }
+        typeCareerWord(activeSlide?.dataset.headline || "Digital Career");
+    }
+
+    function stopHeroAutoplay() {
+        window.clearInterval(autoplayId);
+    }
+
+    function startHeroAutoplay() {
+        if (reduceMotion || heroSlides.length < 2) return;
+        stopHeroAutoplay();
+        autoplayId = window.setInterval(() => showHeroSlide(currentIndex + 1), 2800);
+    }
+
+    heroDots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+            showHeroSlide(index);
+            startHeroAutoplay();
+        });
+    });
+
+    const hero = home.querySelector("#hero");
+    if (hero) {
+        hero.addEventListener("mouseenter", stopHeroAutoplay);
+        hero.addEventListener("mouseleave", startHeroAutoplay);
+        hero.addEventListener("focusin", stopHeroAutoplay);
+        hero.addEventListener("focusout", startHeroAutoplay);
+    }
+
+    showHeroSlide(0);
+    startHeroAutoplay();
+
+    const counters = home.querySelectorAll(".trust-stat .num");
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const element = entry.target;
+            const target = Number(element.dataset.count);
+            const suffix = element.dataset.suffix || "";
+            const duration = reduceMotion ? 0 : 1200;
+            const start = performance.now();
+
+            function animateCounter(now) {
+                const progress = duration === 0 ? 1 : Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                element.textContent = Math.round(target * eased) + suffix;
+                if (progress < 1) window.requestAnimationFrame(animateCounter);
+            }
+
+            window.requestAnimationFrame(animateCounter);
+            observer.unobserve(element);
+        });
+    }, { threshold: 0.4 });
+
+    counters.forEach((counter) => counterObserver.observe(counter));
+});
+
+// ================= SHARED NAVBAR SCROLL STATE =================
+const sharedNavbar = document.querySelector(".main-nav");
+function updateSharedNavbar() {
+    if (sharedNavbar) sharedNavbar.classList.toggle("is-scrolled", window.scrollY > 24);
+}
+updateSharedNavbar();
+window.addEventListener("scroll", updateSharedNavbar, { passive: true });
 
 // FAQs
 const headers = document.querySelectorAll(".accordion-header");
@@ -1057,6 +1175,7 @@ menuItems.forEach(item => {
 
 
 // timeline Of online courses
+
 const items = document.querySelectorAll(".timeline-item");
 const progress = document.querySelector(".timeline-progress");
 const timeline = document.querySelector(".timeline");
@@ -1064,7 +1183,7 @@ const timeline = document.querySelector(".timeline");
 let ticking = false;
 
 function updateTimeline() {
-    if (!progress || !timeline || !items || items.length === 0) {
+    if (!progress || !timeline || items.length === 0) {
         ticking = false;
         return;
     }
@@ -1118,8 +1237,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const header = container.querySelector(".milestone-header");
         const button = container.querySelector(".toggle-btn");
         const content = container.querySelector(".collapse");
-
-        if (!header || !button || !content) return;
 
         // Initial state
         content.style.maxHeight = "0px";
@@ -1183,6 +1300,51 @@ function callAdvisor() {
         window.location.href = "tel:9816732055";
     }
 }
+
+document.querySelectorAll(".course-single").forEach((courseHero) => {
+    const courseContent = courseHero.children[1];
+    const demoButton = courseContent?.querySelector(".color-btn");
+
+    if (!courseContent || !demoButton || courseContent.querySelector(".advisor-btn")) {
+        return;
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "campus-hero-actions";
+    demoButton.parentNode.insertBefore(actions, demoButton);
+    actions.append(demoButton);
+
+    const advisorButton = document.createElement("button");
+    advisorButton.className = "color-btn outline advisor-btn";
+    advisorButton.type = "button";
+    advisorButton.textContent = "Talk to Advisor";
+    advisorButton.addEventListener("click", callAdvisor);
+    actions.append(advisorButton);
+
+    const sourceStats = document.querySelectorAll(".stats-grid .stat-card");
+    if (sourceStats.length && !courseContent.querySelector(".campus-hero-stats")) {
+        const heroStats = document.createElement("div");
+        heroStats.className = "campus-hero-stats";
+
+        Array.from(sourceStats).slice(0, 3).forEach((sourceStat) => {
+            const value = sourceStat.querySelector("h3")?.textContent.trim();
+            const label = sourceStat.querySelector("p")?.textContent.trim();
+
+            if (!value || !label) {
+                return;
+            }
+
+            const heroStat = document.createElement("div");
+            heroStat.className = "campus-hero-stat";
+            heroStat.innerHTML = `<strong>${value}</strong><span>${label}</span>`;
+            heroStats.append(heroStat);
+        });
+
+        if (heroStats.children.length) {
+            courseContent.append(heroStats);
+        }
+    }
+});
 
 // ---------------------------------------------------------------
 // brochure-form
@@ -1631,12 +1793,108 @@ if (brochureSubmitBtn) {
     });
 }
 
-
-
-
-
-
-
-
-
 // end
+
+// new css google reviews
+
+const ncSlider = document.querySelector('.nc-slider');
+const ncCards = document.querySelectorAll('.nc-card');
+
+let ncIndex = 0;
+
+function ncVisibleCards(){
+    if(window.innerWidth <= 767) return 1;
+    if(window.innerWidth <= 991) return 2;
+    return 3;
+}
+
+function ncSlide(){
+    if (!ncSlider || !ncCards.length) return;
+    const cardWidth = ncCards[0].offsetWidth + 24;
+    const maxIndex = ncCards.length - ncVisibleCards();
+
+    ncIndex++;
+
+    if(ncIndex > maxIndex){
+        ncIndex = 0;
+    }
+
+    ncSlider.style.transform =
+    `translateX(-${ncIndex * cardWidth}px)`;
+}
+
+if (ncSlider && ncCards.length) {
+    setInterval(ncSlide, 3500);
+}
+
+window.addEventListener('resize',()=>{
+    if (!ncSlider || !ncCards.length) return;
+    ncIndex = 0;
+    ncSlider.style.transform = 'translateX(0)';
+});
+
+// 
+// ----- 3. Success stories (video testimonials) -----
+    const testimonials = [
+      { name: "Pallvi Sharma", videoId: "pxlXyaw5Hag" },
+      { name: "Shivani", videoId: "9xIhO56gEsY" }
+    ];
+    const grid = document.getElementById('testimonialsGrid');
+    const playIcon = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+
+    testimonials.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'video-card';
+      card.innerHTML = `
+        <img src="https://img.youtube.com/vi/${t.videoId}/hqdefault.jpg" alt="${t.name} testimonial video thumbnail">
+        <div class="watch-row">
+          <div class="play-badge">${playIcon}</div>
+          <span class="watch-label">Watch video</span>
+        </div>
+        <div class="card-footer">
+          <p class="person-name">${t.name}</p>
+        </div>
+      `;
+      card.addEventListener('click', () => openPopup(t.videoId, t.name));
+      grid.appendChild(card);
+    });
+
+    // popup
+    const popupOverlay = document.getElementById('popupOverlay');
+    const popupBox = document.getElementById('popupBox');
+    const popupClose = document.getElementById('popupClose');
+
+    function openPopup(videoId, name) {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
+      iframe.title = name + ' testimonial video';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.onerror = () => showPopupError(name);
+
+      popupBox.querySelectorAll('iframe, .popup-msg').forEach(el => el.remove());
+      popupBox.appendChild(iframe);
+      popupOverlay.classList.add('open');
+    }
+
+    function showPopupError(name) {
+      popupBox.querySelectorAll('iframe').forEach(el => el.remove());
+      const msg = document.createElement('p');
+      msg.className = 'popup-msg';
+      msg.textContent = name + "'s video is currently unavailable.";
+      popupBox.appendChild(msg);
+    }
+
+    function closePopup() {
+      popupOverlay.classList.remove('open');
+      popupBox.querySelectorAll('iframe, .popup-msg').forEach(el => el.remove());
+    }
+
+    popupClose.addEventListener('click', closePopup);
+    popupOverlay.addEventListener('click', (e) => {
+      if (e.target === popupOverlay) closePopup();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePopup();
+    });

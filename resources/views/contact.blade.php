@@ -5,14 +5,8 @@
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/contact/">
 @endsection
-
-@section('head')
-    <link rel="stylesheet" href="{{ asset('css/form.css') }}">
-@endsection
-
 @section('content')
-    <!-- hero section -->
-    <section class="page-hero">
+<section class="page-hero">
         <ul class="circles">
             <li></li>
             <li></li>
@@ -352,10 +346,8 @@
             </div>
         </div>
     </div>
-
-    <!-- footer -->
 @endsection
 
 @section('scripts')
-    <script src="{{ asset('js/new.js') }}"></script>
+<script defer src="{{ asset('js/new.js') }}"></script>
 @endsection

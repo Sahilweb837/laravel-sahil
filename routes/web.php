@@ -361,5 +361,11 @@ Route::get('/{slug}', function($slug) {
             return redirect(url('/blog/' . $blog->slug), 301);
         }
     } catch (\Throwable $e) {}
-    abort(404);
+    return response()->view('errors.404', [], 404);
 });
+
+// Universal 404 Fallback Route
+Route::fallback(function () {
+    return response()->view('errors.404', [], 404);
+});
+

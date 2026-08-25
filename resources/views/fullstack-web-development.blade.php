@@ -623,7 +623,6 @@ With project-based learning, coding practice, and expert mentorship, this progra
                     <div class="logo-card"><img src="{{ asset('images/swiggy.webp') }}" alt="Swiggy"></div>
                     <div class="logo-card"><img src="{{ asset('images/Zomato-logo.png') }}" alt="Zomato"></div>
 
-
                     <div class="logo-card"><img src="{{ asset('images/samsung_logo.png') }}" alt="Samsung"></div>
                     <div class="logo-card"><img src="{{ asset('images/google_PNG1.png') }}" alt="Google"></div>
                     <div class="logo-card"><img src="{{ asset('images/apple-logo-logo-icons-31.png') }}" alt="Apple"></div>

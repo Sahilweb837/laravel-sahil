@@ -53,7 +53,7 @@
 @section('content')
 <div class="course-single container">
         <div>
-            <img src="{{ asset('images/graphic-designing.png') }}" alt="Graphic Designing">
+            <img src="{{ asset('images/Design Process-amico.svg') }}" alt="Graphic Designing">
         </div>
         <div>
             <h2><span>Foundation Graphic Design Training Program</span></h2>

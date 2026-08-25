@@ -71,69 +71,6 @@
         "@type": "Answer",
         "text": "Yes, students receive a completion certificate along with guidance for internships, resume building, and placement opportunities."
       }
-{
-  "@context": "https://schema.org",
-  "@type": "Course",
-  "name": "Full Stack & Native App Development Online Course",
-  "description": "Professional online training covering frontend development, backend development, APIs, database management, responsive web development, JavaScript technologies, and native mobile app development.",
-  "provider": {
-    "@type": "Organization",
-    "name": "Netcoder Technology",
-    "sameAs": "https://www.netcoder.in/"
-  }
-}
-@endverbatim
-</script>
-<script type="application/ld+json">
-@verbatim
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-
-    {
-      "@type": "Question",
-      "name": "Who can join Full Stack & App Development course?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "This program is ideal for beginners, college students, and working professionals who want to build websites, web apps, and mobile applications from scratch."
-      }
-    },
-
-    {
-      "@type": "Question",
-      "name": "Do I need coding experience before joining?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No prior experience is required. We start from basics like HTML, CSS, and JavaScript, then gradually move to advanced frameworks and backend development."
-      }
-    },
-
-    {
-      "@type": "Question",
-      "name": "What technologies will I learn?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You will learn frontend technologies like HTML, CSS, JavaScript, and React, backend development using Node.js and Express, databases like MongoDB/MySQL, and mobile app development basics."
-      }
-    },
-
-    {
-      "@type": "Question",
-      "name": "Will I build real projects during the course?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, students work on real-world projects like portfolio websites, e-commerce applications, CRUD systems, and full-stack web applications for practical experience."
-      }
-    },
-
-    {
-      "@type": "Question",
-      "name": "Will I get a certificate and placement support?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, students receive a completion certificate along with guidance for internships, resume building, and placement opportunities."
-      }
     },
 
     {
@@ -178,15 +115,14 @@
 @endverbatim
 </script>
 @endsection
-
 @section('content')
-    <!-- HERO -->
-    <section class="hero-section-custom">
+<section class="hero-section-custom">
         <div class="container">
             <div class="row">
                 <!-- IMAGE -->
                 <div class="col hero-image-box-wrapper">
                     <div class="hero-image-box">
+
                         <div class="image-holder">
                             <img src="{{ asset('images/full-stact-development.png') }}" class="main-hero-img" alt="">
                         </div>
@@ -1046,7 +982,10 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
         </div>
         <div class="button"><a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a></div>
     </div>
+@endsection
 
-    <!-- footer -->
-     <!-- footer -->
+@section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 @endsection

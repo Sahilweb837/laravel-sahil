@@ -5,36 +5,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const openMenu = document.getElementById("openMenu");
   const closeMenu = document.getElementById("closeMenu");
   const mobileMenu = document.getElementById("mobileMenu");
-  const sideOverlay = document.getElementById("sideOverlay");
 
-  function closeSidebar() {
-    if (mobileMenu) mobileMenu.classList.remove("active");
-    if (sideOverlay) sideOverlay.classList.remove("active");
-  }
+  openMenu.addEventListener("click", () => {
+    mobileMenu.classList.add("active");
+  });
 
-  if (openMenu && mobileMenu) {
-    openMenu.addEventListener("click", () => {
-      mobileMenu.classList.add("active");
-      if (sideOverlay) sideOverlay.classList.add("active");
-    });
-  }
-
-  if (closeMenu && mobileMenu) {
-    closeMenu.addEventListener("click", closeSidebar);
-  }
-  if (sideOverlay) {
-    sideOverlay.addEventListener("click", closeSidebar);
-  }
+  closeMenu.addEventListener("click", () => {
+    mobileMenu.classList.remove("active");
+  });
 
   // ================= MOBILE DROPDOWN (ACCORDION) =================
   const sideItems = document.querySelectorAll(".side-item");
 
   sideItems.forEach(item => {
     item.addEventListener("click", (e) => {
-      // Allow all link clicks to navigate naturally
-      if (e.target.tagName === "A" || e.target.closest("a")) {
-        return;
-      }
+
+      // prevent closing when clicking links inside dropdown
+      if (e.target.tagName === "A") return;
 
       // close other dropdowns
       sideItems.forEach(other => {
@@ -50,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-// ================= INITIALIZATION =================
+document.addEventListener("DOMContentLoaded", function () {
 
 // ================= GLOBAL =================
 let selectedService = "";
@@ -65,7 +52,7 @@ window.goToSlide = function (num) {
     const target = document.getElementById("slide" + num);
     if (target) target.classList.add("active");
     if (num !== 3) {
-      if (typeof contactWebOtpAbortController !== "undefined" && contactWebOtpAbortController) {
+      if (contactWebOtpAbortController) {
         contactWebOtpAbortController.abort();
         contactWebOtpAbortController = null;
       }
@@ -84,10 +71,10 @@ if (educationType) {
                 if (el) el.style.display = "none";
             });
 
-        if (this.value === "regular" && document.getElementById("regularCoursesSection")) document.getElementById("regularCoursesSection").style.display = "block";
-        if (this.value === "industrial" && document.getElementById("industrialSection")) document.getElementById("industrialSection").style.display = "block";
-        if (this.value === "services" && document.getElementById("servicesSection")) document.getElementById("servicesSection").style.display = "block";
-        if (this.value === "online" && document.getElementById("onlineCoursesSection")) document.getElementById("onlineCoursesSection").style.display = "block";
+        if (this.value === "regular") document.getElementById("regularCoursesSection").style.display = "block";
+        if (this.value === "industrial") document.getElementById("industrialSection").style.display = "block";
+        if (this.value === "services") document.getElementById("servicesSection").style.display = "block";
+        if (this.value === "online") document.getElementById("onlineCoursesSection").style.display = "block";
     });
 }
 
@@ -102,8 +89,7 @@ document.querySelectorAll(".service-btn").forEach(btn => {
 
 // ================= VALIDATE SLIDE 1 =================
 window.validateSlide1 = function () {
-    const eduType = document.getElementById("educationType");
-    let type = eduType ? eduType.value : "";
+    let type = educationType.value;
 
     if (!type) {
         alert("Please select type");
@@ -139,7 +125,7 @@ window.validateSlide2 = function () {
 };
 
 // ================= FIREBASE =================
-const firebaseConfig = {
+ const firebaseConfig = {
   apiKey: "AIzaSyDhOFNMp-SpfKo28_Dse2mNpSYigxyTwxU",
   authDomain: "contactform-netcoder-website.firebaseapp.com",
   projectId: "contactform-netcoder-website",
@@ -149,15 +135,8 @@ const firebaseConfig = {
   measurementId: "G-7HQZTWRZJ4"
 };
 
-function ensureFirebaseInitialized() {
-  if (typeof firebase === "undefined") return false;
-  if (!firebase.apps || !firebase.apps.length) {
-    firebase.initializeApp(firebaseConfig);
-  }
-  return true;
-}
-
-ensureFirebaseInitialized();
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
 
 // ================= AUTOMATED STATUS & WEBOTP HELPERS =================
 let contactWebOtpAbortController = null;
@@ -227,7 +206,6 @@ function startContactWebOTPListener() {
 // ================= SEND OTP =================
 window.sendOTP = function () {
   setError(otpErrorEl, "");
-  ensureFirebaseInitialized();
 
   const raw = document.getElementById("mobileNumber").value.trim();
   const clean = raw.replace(/\D/g, "");
@@ -387,7 +365,7 @@ window.verifyOTP = function () {
 emailjs.init("arbtZPAg8iH0kJRCt");
 
 // ================= OTP INPUTS SETUP =================
-verifyBtn = document.getElementById("verifyBtn");
+const verifyBtn = document.getElementById("verifyBtn");
 if (verifyBtn) {
   verifyBtn.style.display = "none";
 }
@@ -437,7 +415,7 @@ otpInputs.forEach((input, index) => {
     });
 });
 
-// ================= END INITIALIZATION =================
+});
 
 function startRedirect() {
   let time = 5;
@@ -455,9 +433,9 @@ function startRedirect() {
   }, 1000);
 }
 // ===== Buttons & helpers =====
-var sendBtn = document.getElementById("sendBtn");
-var verifyBtn = document.getElementById("verifyBtn");
-var otpErrorEl = document.getElementById("otpError");
+const sendBtn = document.getElementById("sendBtn");
+const verifyBtn = document.getElementById("verifyBtn");
+const otpErrorEl = document.getElementById("otpError");
 
 function setLoading(btn, isLoading, text = "") {
   if (!btn) return;

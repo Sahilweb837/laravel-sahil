@@ -3,6 +3,13 @@
 @section('title', 'Privacy Policy | Netcoder Technology - Your Data Protection Matters')
 @section('meta_description', 'Read the Privacy Policy of Netcoder Technology to understand how we protect your personal information and data. Learn about our data collection practices, user rights, and commitment to information security.')
 @section('content')
+<section class="page-hero">
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
             <li></li>
             <li></li>
             <li></li>
@@ -112,5 +119,4 @@
             </ul>
         </div>
     </div>
-    <!-- footer -->
 @endsection

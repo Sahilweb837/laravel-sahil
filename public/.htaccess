@@ -5,6 +5,14 @@
 
     RewriteEngine On
 
+    # Block sensitive file extensions
+    <FilesMatch "\.(env|sql|git|log|bak|config|md|yml|yaml|json|lock)$">
+        Require all denied
+    </FilesMatch>
+
+    # Block access to hidden files/directories
+    RewriteRule (^\.|/\.) - [F]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

@@ -1,10 +1,10 @@
 const fs = require('fs');
 const path = require('path');
 
-const htmlDir = 'c:\\all bacups\\collab\\netcoder-2026';
-const bladeDir = 'c:\\all bacups\\collab\\laravel-sahil\\resources\\views';
+const htmlDir = path.resolve(__dirname, '..', 'netcoder-2026');
+const bladeDir = path.resolve(__dirname, 'resources', 'views');
 
-const mapping = {
+const onCampusMapping = {
     "foundation-graphic.html": "foundation-graphic.blade.php",
     "web-designing.html": "web-designing.blade.php",
     "ui&ux.html": "ui-ux.blade.php",
@@ -60,18 +60,26 @@ const urlReplacements = [
     [/href=["']system-design\.html["']/g, "href=\"{{ url('/system-design') }}\""],
     [/href=["']data-structures\.html["']/g, "href=\"{{ url('/data-structures') }}\""],
     [/href=["']devops-course\.html["']/g, "href=\"{{ url('/devops-course') }}\""],
+    [/href=["']web&app-online\.php["']/g, "href=\"{{ url('/web-app-online') }}\""],
+    [/href=["']digital-marketing-online\.php["']/g, "href=\"{{ url('/digital-marketing-online') }}\""],
+    [/href=["']data-science-online\.php["']/g, "href=\"{{ url('/data-science-online') }}\""],
+    [/href=["']data-analytics-online\.php["']/g, "href=\"{{ url('/data-analytics-online') }}\""],
+    [/href=["']Ethical-hacking-online\.php["']/g, "href=\"{{ url('/ethical-hacking-online') }}\""],
+    [/href=["']Industrial-Training-&-Internship\.php["']/g, "href=\"{{ url('/industrial-training') }}\""],
     [/href=["']contact\.html["']/g, "href=\"{{ url('/contact') }}\""],
     [/href=["']about\.html["']/g, "href=\"{{ url('/about') }}\""],
     [/href=["']index\.php["']/g, "href=\"{{ url('/') }}\""],
+    [/href=["']index\.html["']/g, "href=\"{{ url('/') }}\""],
     [/href=["']services\.html["']/g, "href=\"{{ url('/services') }}\""],
     [/href=["']gallery\.html["']/g, "href=\"{{ url('/gallery') }}\""],
     [/href=["']blog\.php["']/g, "href=\"{{ url('/blog') }}\""],
-    [/href=["']career\.html["']/g, "href=\"{{ url('/career') }}\""]
+    [/href=["']career\.html["']/g, "href=\"{{ url('/career') }}\""],
+    [/href=["']privacy-policy\.html["']/g, "href=\"{{ url('/privacy-policy') }}\""]
 ];
 
 let convertedCount = 0;
 
-for (const [htmlName, bladeName] of Object.entries(mapping)) {
+for (const [htmlName, bladeName] of Object.entries(onCampusMapping)) {
     const htmlPath = path.join(htmlDir, htmlName);
     const bladePath = path.join(bladeDir, bladeName);
 
@@ -113,7 +121,7 @@ for (const [htmlName, bladeName] of Object.entries(mapping)) {
         }
     }
 
-    // Body content extraction: START PRECISELY AT course-single container
+    // Body extraction
     let bodyPart = content;
     const startIndex = content.indexOf('class="course-single');
     if (startIndex !== -1) {
@@ -158,7 +166,6 @@ for (const [htmlName, bladeName] of Object.entries(mapping)) {
 
     fs.writeFileSync(bladePath, bladeCode, 'utf8');
     convertedCount++;
-    console.log(`Updated Blade file: ${bladeName} from ${htmlName}`);
 }
 
-console.log(`\nSuccessfully re-converted all ${convertedCount} course blade views!`);
+console.log(`Successfully converted all ${convertedCount} course blade views!`);

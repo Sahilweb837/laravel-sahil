@@ -547,14 +547,8 @@ The course covers AutoCAD fundamentals, 2D drafting, 3D modeling, floor planning
                 <p>2D & 3D Drafting</p>
             </div>
 
-            <div class="tool-card">
-                <div class="app-avatar ai-theme">
-                    <i class="fa-solid fa-building"></i>
-                </div>
-                <h3>Revit</h3>
-                <p>BIM Modeling</p>
-            </div>
-
+           
+<!-- 
             <div class="tool-card">
                 <div class="app-avatar id-theme">
                     <i class="fa-solid fa-cube"></i>
@@ -601,7 +595,7 @@ The course covers AutoCAD fundamentals, 2D drafting, 3D modeling, floor planning
                 </div>
                 <h3>V-Ray</h3>
                 <p>Rendering & Visualization</p>
-            </div>
+            </div> -->
 
             <div class="tool-card">
                 <div class="app-avatar canva-theme">

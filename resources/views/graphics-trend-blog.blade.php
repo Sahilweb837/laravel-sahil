@@ -1,51 +1,35 @@
 @extends('layouts.app')
 
 @section('title', 'Top Graphic Design Trends to Watch in 2025 | Netcoder Technology')
-@section('meta_description', 'Netcoder Technology is a leading training institute.')
-
 @section('content')
 <main class="container">
-        <!-- Top Navigation & Breadcrumbs Bar -->
-        <div class="blog-nav-header-bar" style="margin-top: 120px;">
-            <ul class="blog-breadcrumb-trail" aria-label="Breadcrumb">
+        <div class="blog-nav">
+            <ul>
                 <li>
-                    <a href="{{ url('/') }}" title="Home">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                        </svg>
-                        <span>Home</span>
-                    </a>
+                    <a href="{{ url('/') }}"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M9 21V13.6C9 13.0399 9 12.7599 9.109 12.546C9.20487 12.3578 9.35785 12.2049 9.54601 12.109C9.75993 12 10.04 12 10.6 12H13.4C13.9601 12 14.2401 12 14.454 12.109C14.6422 12.2049 14.7951 12.3578 14.891 12.546C15 12.7599 15 13.0399 15 13.6V21M2 9.5L11.04 2.72C11.3843 2.46181 11.5564 2.33271 11.7454 2.28294C11.9123 2.23902 12.0877 2.23902 12.2546 2.28295C12.4436 2.33271 12.6157 2.46181 12.96 2.72L22 9.5M4 8V17.8C4 18.9201 4 19.4802 4.21799 19.908C4.40974 20.2843 4.7157 20.5903 5.09202 20.782C5.51985 21 6.0799 21 7.2 21H16.8C17.9201 21 18.4802 21 18.908 20.782C19.2843 20.5903 19.5903 20.2843 19.782 19.908C20 19.4802 20 18.9201 20 17.8V8L13.92 3.44C13.2315 2.92361 12.8872 2.66542 12.5091 2.56589C12.1754 2.47804 11.8246 2.47804 11.4909 2.56589C11.1128 2.66542 10.7685 2.92361 10.08 3.44L4 8Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></a>
                 </li>
-                <li class="crumb-sep">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="9 18 15 12 9 6"></polyline>
+                <li>
+                    <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 17L11 12L6 7M13 17L18 12L13 7" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
                     </svg>
                 </li>
                 <li>
-                    <a href="{{ url('/blog') }}">
-                        <span>Blogs</span>
-                    </a>
+                    <a href="{{ url('/blog') }}">BLOGS</a>
                 </li>
-                <li class="crumb-sep">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="9 18 15 12 9 6"></polyline>
+                <li>
+                    <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 17L11 12L6 7M13 17L18 12L13 7" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
                     </svg>
                 </li>
-                <li class="crumb-active" title="Top Graphic Design Trends to Watch in 2025">
-                    Graphic Design Trends
-                </li>
+                <li><a href="#">Top Graphic Design Trends to Watch in 2025 | Netcoder Technology</a></li>
             </ul>
-
-            <a href="{{ url('/blog') }}" class="back-to-blogs-pill" id="backToBlogsTopBtn" title="Return to Blogs list">
-                <span class="btn-arrow-icon">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="19" y1="12" x2="5" y2="12"></line>
-                        <polyline points="12 19 5 12 12 5"></polyline>
-                    </svg>
-                </span>
-                <span>Back to Blogs</span>
-            </a>
         </div>
         <div class="main-blog">
             <div class="head">
@@ -54,7 +38,7 @@
             <!--  -->
             <!--  -->
             <div class="blog-img">
-                <img src="{{ asset('images/') }}/trend-blog.jpg" alt="">
+                <img src="{{ asset('images/trend-blog.jpg') }}" alt="">
             </div>
             <div class="head">
             <p>The world of graphic design is constantly evolving, with new trends emerging each year to meet the
@@ -71,7 +55,7 @@
             <div class="blog-info">
                 <div>
                     <h3>1. AI-Driven Design</h3>
-                    <img src="{{ asset('images/') }}/AI-Driven Design.jpg" alt="AI-Driven Design">
+                    <img src="{{ asset('images/AI-Driven Design.jpg') }}" alt="AI-Driven Design">
                     <p>
                         Artificial Intelligence (AI) has been steadily influencing various industries, and in 2025,
                         AI-driven design will continue to gain momentum. AI tools can assist in automating certain
@@ -86,7 +70,7 @@
                 <!--  -->
                 <div>
                     <h3>2. Minimalism Paired with Bold Typography</h3>
-                    <img src="{{ asset('images/') }}/minimal-typography.jpg" alt="Minimal Web Design">
+                    <img src="{{ asset('images/minimal-typography.jpg') }}" alt="Minimal Web Design">
                     <p>Minimalism has long been a dominant force in graphic design, and in 2025, it will continue to
                         thrive. However, this year, minimalism is evolving with the inclusion of bold and expressive
                         typography. This trend is about striking a balance between clean, simple layouts and
@@ -99,7 +83,7 @@
                 <!--  -->
                 <div>
                     <h3>3. Motion Graphics and Animation</h3>
-                    <img src="{{ asset('images/') }}/motion-graphic-animation.jpg" alt="Motion graphics and animation">
+                    <img src="{{ asset('images/motion-graphic-animation.jpg') }}" alt="Motion graphics and animation">
                     <p>Static designs are evolving into more dynamic visuals through the rise of motion graphics and
                         animations. In 2025, the use of animated elements will grow across platforms, especially in web
                         design, social media, and marketing. Motion graphics can bring life to an otherwise static
@@ -111,7 +95,7 @@
                 <!--  -->
                 <div>
                     <h3>4. 3D and Immersive Design</h3>
-                    <img src="{{ asset('images/') }}/3d-design.jpg" alt="3D and Immersive Design">
+                    <img src="{{ asset('images/3d-design.jpg') }}" alt="3D and Immersive Design">
                     <p>3D design is becoming increasingly popular across digital platforms, and in 2025, this trend will
                         take center stage. Thanks to advances in technology, creating realistic 3D visuals is now more
                         accessible than ever. 3D elements add depth, dimension, and an immersive experience that static
@@ -124,7 +108,7 @@
                 <!--  -->
                 <div>
                     <h3>5. Retro and Nostalgia-Inspired Design</h3>
-                    <img src="{{ asset('images/') }}/retro-design.jpg" alt="Retro and Nostalgia-Inspired Design">
+                    <img src="{{ asset('images/retro-design.jpg') }}" alt="Retro and Nostalgia-Inspired Design">
                     <p>Nostalgia continues to play a significant role in graphic design trends, and in 2025,
                         retro-inspired aesthetics will remain popular. Designers are drawing inspiration from the '80s,
                         '90s, and early 2000s, incorporating neon colors, pixelated graphics, and bold geometric shapes
@@ -137,7 +121,7 @@
                 <!--  -->
                 <div>
                     <h3>6. Eco-Friendly and Sustainable Design</h3>
-                    <img src="{{ asset('images/') }}/Eco-Friendly-Design.jpg" alt="Eco-Friendly and Sustainable Design">
+                    <img src="{{ asset('images/Eco-Friendly-Design.jpg') }}" alt="Eco-Friendly and Sustainable Design">
                     <p>Sustainability is no longer just a trend; it's becoming a key principle in design. In 2025,
                         eco-friendly designs will be a significant focus for brands and designers alike. This includes
                         using earthy tones, recycled textures, and nature-inspired elements in digital and print
@@ -152,7 +136,7 @@
                 <!--  -->
                 <div>
                     <h3>7. Custom Illustrations and Hand-Drawn Elements</h3>
-                    <img src="{{ asset('images/') }}/Custom-design.jpg" alt="Custom Illustrations and Hand-Drawn Elements">
+                    <img src="{{ asset('images/Custom-design.jpg') }}" alt="Custom Illustrations and Hand-Drawn Elements">
                     <p>Personalization is becoming increasingly important in graphic design, and custom illustrations
                         offer a way to stand out. In 2025, hand-drawn elements and bespoke illustrations will take
                         center stage, giving designs a unique, authentic feel. This trend allows designers to inject
@@ -164,7 +148,7 @@
                 <!--  -->
                 <div>
                     <h3>8. Gradients and Vibrant Colors</h3>
-                    <img src="{{ asset('images/') }}/Gradients-Vibrant-colors.jpg" alt="Gradients and Vibrant Colors">
+                    <img src="{{ asset('images/Gradients-Vibrant-colors.jpg') }}" alt="Gradients and Vibrant Colors">
                     <p>Gradients have made a strong comeback in recent years, and in 2025, they will continue to be a
                         major trend. Designers are moving away from flat colors in favor of vibrant, dynamic gradients
                         that add depth and energy to their work. Whether used as backgrounds, overlays, or within
@@ -177,7 +161,7 @@
                 <!--  -->
                 <div>
                     <h3>9. Mixed Media Collages</h3>
-                    <img src="{{ asset('images/') }}/Mixed-Media.jpg" alt="Mixed Media Collages">
+                    <img src="{{ asset('images/Mixed-Media.jpg') }}" alt="Mixed Media Collages">
                     <p>In 2025, designers will experiment with mixed media collages, blending photography,
                         illustrations, textures, and typography into cohesive compositions. This trend offers a creative
                         and playful way to tell stories and express ideas visually. Mixed media designs can evoke a
@@ -198,30 +182,6 @@
                         Whether you're passionate about creating 3D graphics, mastering AI tools, or exploring custom
                         illustrations, our courses cover it all. Enroll in <a href="{{ url('/foundation-graphic') }}">Netcoder Technology’s Graphic Design Course</a>
                         today and start creating designs that lead the future!</p>
-                </div>
-            </div>
-
-            <!-- Bottom Return Action Box -->
-            <div class="blog-bottom-return-box">
-                <div class="blog-bottom-return-text">
-                    <h4>Explore More Tech Insights</h4>
-                    <p>Discover tutorials, industry guides, and career roadmaps in our blog library.</p>
-                </div>
-                <div class="blog-bottom-return-actions">
-                    <a href="{{ url('/blog') }}" class="btn-return-primary" id="backToBlogsBottomBtn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
-                        </svg>
-                        <span>Back to All Blogs</span>
-                    </a>
-                    <a href="{{ url('/') }}" class="btn-return-secondary">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                        </svg>
-                        <span>Home</span>
-                    </a>
                 </div>
             </div>
     </main>

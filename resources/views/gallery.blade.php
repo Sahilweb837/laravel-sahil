@@ -5,10 +5,8 @@
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/gallery/">
 @endsection
-
 @section('content')
-    <!-- hero section -->
-    <section class="page-hero">
+<section class="page-hero">
         <ul class="circles">
             <li></li>
             <li></li>
@@ -24,7 +22,7 @@
         <!--  -->
         <div class="page-title">
             <div>GALLERY</div>
-            <p>HOME / <b>GALLERY</b></p>
+            <p>HOME / <b>Gallery</b></p>
         </div>
     </section>
     <!--  -->
@@ -60,4 +58,8 @@
             <img src="{{ asset('images/06.jpg') }}">
         </div>
     </div>
+
+</body>
+
+</html>
 @endsection

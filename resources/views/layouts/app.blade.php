@@ -113,6 +113,9 @@
         integrity="sha512-i1b/nzkVo97VN5WbEtaPebBG8REvjWeqNclJ6AItj7msdVcaveKrlIIByDpvjk5nwHjXkIqGZscVxOrTb9tsMA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
+    <!-- Security & Anti-Inspection Suite -->
+    <script src="{{ asset('js/security.js') }}"></script>
+
     <!-- font awesome kit -->
     <script src="https://kit.fontawesome.com/d77f9101f7.js" crossorigin="anonymous"></script>
 
@@ -179,7 +182,7 @@
             src="https://www.facebook.com/tr?id=1269010997308189&ev=PageView&noscript=1" /></noscript> 
     <!-- End Meta Pixel Code -->
 </head>
-<body>
+<body class="{{ request()->is('/') ? 'index-page' : '' }} @yield('body_class')">
     <!-- Messenger Chat plugin Code -->
     <div id="fb-root"></div>
     <!-- Google Tag Manager (noscript) -->
@@ -325,7 +328,7 @@
                     </div>
 
                     <!-- COL 2 -->
-                    <div class="mega-col">
+                    <div class="side-col">
                         <h4>CMS & Web Tech</h4>
                         <a href="{{ url('/web-development') }}">Web Development</a>
                         <a href="{{ url('/fullstack-web-development') }}">Full Stack Development</a>
@@ -336,7 +339,7 @@
                     </div>
 
                     <!-- COL 3 -->
-                    <div class="mega-col">
+                    <div class="side-col">
                         <h4>Professional Courses</h4>
                         <a href="{{ url('/business-analytics') }}">Data Science & Business Analytics</a>
                         <a href="{{ url('/data-science-machine-learning') }}">Data Science & Machine Learning</a>
@@ -347,7 +350,7 @@
                     </div>
 
                     <!-- COL 4 -->
-                    <div class="mega-col">
+                    <div class="side-col">
                         <h4 class="bottomh4">Additional Courses</h4>
                         <a href="{{ url('/system-design') }}">System Design & Operating Systems</a>
                         <a href="{{ url('/data-structures') }}">Algorithm & Data Structures In Python</a>
@@ -365,7 +368,7 @@
             <div class="side-item course-online">
                 <div class="side-title">
                     <i class="fa-solid fa-laptop"></i>
-                    Online Courses<span class="icon-arrow"></span>
+                    Online Courses <span class="icon-arrow"></span>
                 </div>
                 <div class="side-dropdown">
                     <a href="{{ url('/web-app-online') }}">Full Stack & Apps</a>
@@ -384,40 +387,17 @@
         </div>
 
         <div class="side-footer">
-            <ul class="circles">
-                <li></li><li></li><li></li><li></li><li></li>
-                <li></li><li></li><li></li><li></li><li></li>
-            </ul>
             <div class="side-contact-info">
-                <div class="side-contact-header">
-                    <span class="side-badge">GET IN TOUCH</span>
-                    <h5>Netcoder Technology</h5>
-                </div>
-                
-                <div class="contact-detail-item">
-                    <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-                    <div class="contact-text">
-                        <strong>Office Address:</strong><br>
-                        1st Floor, Above Gramin Bank, Near Govt. ITI, Dari, Dharamshala (H.P.) - 176057
+                <a href="https://maps.google.com/?q=Netcoder+Technology+1st+Floor+above+Gramin+Bank+Dari+Dharamshala" target="_blank" rel="noopener noreferrer" class="side-address-link" title="Open Office Location on Google Maps">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-location-dot"></i>
                     </div>
-                </div>
-
-                <div class="contact-detail-item">
-                    <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
                     <div class="contact-text">
-                        <strong>Phone / Mobile:</strong><br>
-                        <a href="tel:+919816732055">+91 98167 32055</a>, 
-                        <a href="tel:+917590832055">+91 75908 32055</a>
+                        <strong>Office Location:</strong>
+                        <span>1st Floor, Above Gramin Bank, Dari, Dharamshala (H.P.) - 176057</span>
                     </div>
-                </div>
-
-                <div class="contact-detail-item">
-                    <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-                    <div class="contact-text">
-                        <strong>Email Support:</strong><br>
-                        <a href="mailto:info@netcoder.in">info@netcoder.in</a>
-                    </div>
-                </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square address-external-icon"></i>
+                </a>
             </div>
         </div>
     </div>

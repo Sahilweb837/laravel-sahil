@@ -1,20 +1,16 @@
 @extends('layouts.app')
 
 @section('title', 'Best IT Training Institute in Dharamshala | Netcoder Technology')
-@section('meta_description', 'Netcoder Technology is a leading EdTech and IT services company in Dharamshala offering training in Data Science, AI, Cyber Security, Full Stack Development, Digital Marketing, UI/UX, Animation, and AutoCAD with practical learning and placement support.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/">
 @endsection
-
 @section('schema')
-<!-- FAQ's schema markup -->
 <script type="application/ld+json">
 @verbatim
 {
-  "@@context": "https://schema.org",
+  "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {
       "@type": "Question",
       "name": "What Makes Netcoder Different?",
       "acceptedAnswer": {
@@ -58,77 +54,138 @@
 }
 @endverbatim
 </script>
+<script type="application/ld+json">
+@verbatim
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who can join Netcoder’s training programs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our training programs are open to fresh graduates, college students, and working professionals who want to start or advance their career in IT, design, and digital domains. We welcome learners from all backgrounds and skill levels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need prior experience to join?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No prior experience is required. Our courses are designed for both beginners and advanced learners. We start from the basics and gradually move to advanced concepts, ensuring every student can keep up comfortably."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I get a certificate after completing training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, upon successful completion of the training, students receive an industry-recognized certificate from Netcoder Technology. This certificate validates your skills and boosts your career opportunities."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Netcoder offer internships?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we offer internship opportunities with real-world projects to help students gain practical industry exposure. Internships provide hands-on experience that strengthens your portfolio and makes you job-ready."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Netcoder provide workshops or seminars?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We regularly conduct workshops, seminars, and masterclasses on trending technologies, career guidance, and industry practices. These sessions are led by industry experts to give students insights beyond the classroom."
+      }
+    }
+  ]
+}
+@endverbatim
+</script>
 @endsection
-
 @section('content')
-<!-- hero section -->
-    <section class="hero-carousel">
-        <ul class="circles">
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-        </ul>
-        <div class="img-slider container">
-            <div class="slide active">
-                <div class="info">
-                    <h2>Become Job-Ready with Web and Design Skills That Shape the Digital Future</h2>
-                    <p>Get hands-on training in web and graphic design, preparing you for creative roles in the industry.</p>
-                    <div class="cta">
-                        <a href="#" class="white-btn" onclick="openBox()">Book Demo Class</a>
-                        <a href="{{ url('/contact') }}" class="outline-btn">Contact us</a>
+<section id="hero" aria-label="Netcoder career programs">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow"> Career-focused learning</span>
+                <h1>Turn Your Potential Into a <em><span id="heroCareerWord">Digital Career</span></em></h1>
+                <p class="sub">Learn from industry mentors through practical training, live projects, internships,
+                    portfolio building, and placement preparation at Netcoder Technology.</p>
+                <div class="hero-ctas">
+                    <a href="#" class="btn btn-primary" onclick="openBox(); return false;">Book Demo class <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="https://wa.me/917590832055?text=Hi%20Netcoder%2C%20I%20want%20to%20book%20free%20career%20counselling"
+                        target="_blank" rel="noopener" class="btn btn-ghost">Free Career Counselling</a>
+                </div>
+                <div class="avatar-proof">
+                    <div class="avatar-stack">
+                        <img src="{{ asset('images/abhishek.png') }}" alt="Netcoder student" loading="lazy">
+                        <img src="{{ asset('images/aditiya.jpg') }}" alt="Netcoder student" loading="lazy">
+                        <img src="{{ asset('images/akshay.png') }}" alt="Netcoder student" loading="lazy">
+                        <img src="{{ asset('images/harshit.jpeg') }}" alt="Netcoder student" loading="lazy">
+                    </div>
+                    <div class="ap-text">
+                        <b>500+ learners trained</b>
+                        <span><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> Practical, mentor-led learning</span>
                     </div>
                 </div>
-            </div>
-            <div class="slide">
-                <div class="info">
-                    <h2>Multimedia Mastery for the Digital Age &minus; Be Job-Ready in a Visual World</h2>
-                    <p>Prepare for creative careers with hands-on multimedia training in video and animation.</p>
-                    <div class="cta">
-                        <a href="#" class="white-btn" onclick="openBox()">Book Demo Class</a>
-                        <a href="{{ url('/contact') }}" class="outline-btn">Contact us</a>
-                    </div>
+                <div class="trust-row">
+                    <div class="trust-item"><i class="fa-solid fa-diagram-project"></i> Live client projects</div>
+                    <div class="trust-item"><i class="fa-solid fa-chalkboard-user"></i> Expert mentors</div>
+                    <div class="trust-item"><i class="fa-solid fa-briefcase"></i> Internship support</div>
                 </div>
             </div>
-            <div class="slide">
-                <div class="info">
-                    <h2>Data Science & AI Skills &minus; Your Fast track to a Job in Tomorrow’s Tech Landscape</h2>
-                    <p>Master AI and data science essentials to secure a job in the future of technology.</p>
-                    <div class="cta">
-                        <a href="#" class="white-btn" onclick="openBox()">Book Demo Class</a>
-                        <a href="{{ url('/contact') }}" class="outline-btn">Contact us</a>
+
+            <div class="hero-visual">
+                <div class="browser-mock">
+                    <div class="browser-topbar">
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        <div class="browser-url" id="heroPortfolioUrl"><i class="fa-solid fa-lock"></i> netcoder.in/programs/full-stack</div>
+                    </div>
+                    <div class="hero-slider" aria-live="polite">
+                        <article class="hero-slide is-active" data-url="netcoder.in/programs/full-stack" data-headline="Digital Career">
+                            <div class="hero-slide-image"><img src="{{ asset('images/full-stact-development.png') }}" alt="Full Stack Development training" loading="lazy"></div>
+                            <div class="hero-slide-content"><span class="slide-kicker">Web Technologies</span><h2>Full Stack Web Development</h2><p>Build responsive products with front-end, back-end, databases, and deployment skills.</p><div class="slide-meta"><span><i class="fa-solid fa-code"></i> MERN & PHP</span><span><i class="fa-solid fa-laptop-code"></i> Live projects</span></div></div>
+                        </article>
+                        <article class="hero-slide" data-url="netcoder.in/programs/data-science-ai" data-headline="Data Scientist">
+                            <div class="hero-slide-image"><img src="{{ asset('images/DataScience-BusinessAnalytics.png') }}" alt="Data Science and AI training" loading="lazy"></div>
+                            <div class="hero-slide-content"><span class="slide-kicker">Future-ready skills</span><h2>Data Science &amp; AI</h2><p>Turn real datasets into confident decisions with Python, analytics, machine learning, and AI.</p><div class="slide-meta"><span><i class="fa-solid fa-chart-line"></i> Portfolio-ready</span><span><i class="fa-solid fa-user-tie"></i> Mentor guidance</span></div></div>
+                        </article>
+                        <article class="hero-slide" data-url="netcoder.in/programs/digital-design" data-headline="Digital Designer">
+                            <div class="hero-slide-image"><img src="{{ asset('images/creative-design-solutions.png') }}" alt="Digital design training" loading="lazy"></div>
+                            <div class="hero-slide-content"><span class="slide-kicker">Design &amp; multimedia</span><h2>Design, UI/UX &amp; Digital Media</h2><p>Shape ideas into polished visual work across branding, interfaces, motion, and content.</p><div class="slide-meta"><span><i class="fa-solid fa-pen-nib"></i> Creative tools</span><span><i class="fa-solid fa-briefcase"></i> Career support</span></div></div>
+                        </article>
+                    </div>
+                    <div class="hero-slider-dots" aria-label="Choose a career program">
+                        <button class="hero-dot is-active" type="button" aria-label="Show Full Stack Web Development" aria-pressed="true"></button>
+                        <button class="hero-dot" type="button" aria-label="Show Data Science and AI" aria-pressed="false"></button>
+                        <button class="hero-dot" type="button" aria-label="Show Design, UI/UX and Digital Media" aria-pressed="false"></button>
                     </div>
                 </div>
-            </div>
-            <div class="slide">
-                <div class="info">
-                    <h2>Cyber Security Training – Defend The Digital World</h2>
-                    <p>Hands-on ethical hacking & cyber defense to secure your dream job.</p>
-                    <div class="cta">
-                        <a href="#" class="white-btn" onclick="openBox()">Book Demo Class</a>
-                        <a href="{{ url('/contact') }}" class="outline-btn">Contact us</a>
-                    </div>
-                </div>
-            </div>
-            <div class="navigation">
-                <div class="btn active"></div>
-                <div class="btn"></div>
-                <div class="btn"></div>
-                <div class="btn"></div>
+                <div class="float-chip chip-offer"><div class="ico"><i class="fa-solid fa-certificate"></i></div><div class="txt"><b>Industry-ready</b><span>Projects that prove your skills</span></div></div>
+                <div class="float-chip chip-mentor"><div class="ico"><i class="fa-solid fa-people-group"></i></div><div class="txt"><b>1:1 mentorship</b><span>Guidance when you need it</span></div></div>
+                <div class="float-chip chip-progress"><div class="ico"><i class="fa-solid fa-chart-line"></i></div><div class="txt"><b>Career support</b><span>Portfolio to interview prep</span></div></div>
             </div>
         </div>
     </section>
 
+    <!-- trust bar -->
+    <section id="trustbar" aria-label="Netcoder outcomes">
+        <div class="container trust-grid">
+            <div class="trust-stat"><div class="num" data-count="500" data-suffix="+">0</div><div class="lbl">Students trained</div></div>
+            <div class="trust-stat"><div class="num" data-count="50" data-suffix="+">0</div><div class="lbl">Projects delivered</div></div>
+            <div class="trust-stat"><div class="num" data-count="120" data-suffix="+">0</div><div class="lbl">Internship placements</div></div>
+            <div class="trust-stat"><div class="num" data-count="10" data-suffix="+">0</div><div class="lbl">Industry mentors</div></div>
+            <div class="trust-stat"><div class="num" data-count="300" data-suffix="+">0</div><div class="lbl">Portfolios built</div></div>
+            <div class="trust-stat"><div class="num" data-count="100" data-suffix="%">0</div><div class="lbl">Placement support</div></div>
+        </div>
+    </section>
+
     <!-- banner ends -->
-    <div class="container multi-hp">
+    <!-- <div class="container multi-hp">
         <div>
-            <img src="{{ asset('images/') }}/Multimedia.png" alt>
+            <img src="{{ asset('images/Multimedia.png') }}" alt>
         </div>
         <div>
             <h1><span>Netcoder Technology</span> - An EdTech Company Empowering Future Digital Careers</h1>
@@ -138,11 +195,104 @@
 
                 As an EdTech-driven learning platform, Netcoder Technology combines technology, creativity, and innovation to provide engaging and career-focused education. Along with professional training, we support learners with internship opportunities, portfolio development, career guidance, and placement assistance—helping them confidently step into the digital workforce of tomorrow.</p>
         </div>
-        <!--  -->
-    </div>
+       
+    </div> -->
     <!--  -->
-    <div class="container break">
-        <img src="{{ asset('images/') }}/query.png" alt="Have any query">
+
+
+  
+    <!-- Hiring Partners -->
+    <section class="hiring-section">
+
+        <div class="containers">
+
+            <div class="section-header">
+                <div class="section-badge">
+                    Student Placements
+                </div>
+
+                <h2>
+                    Where Our Students Are Placed
+                </h2>
+
+                <p>
+                    Our students have successfully launched their careers with growing technology companies, digital
+                    agencies, and innovative startups across different industries.
+                </p>
+            </div>
+
+            <!-- ROW 1 -->
+
+            <div class="logo-row row-1">
+                <div class="logo-track">
+
+                    <div class="logo-card"><img src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic"></div>
+                    <div class="logo-card"><img src="{{ asset('images/social_gtm.avif') }}" alt="Social GTM"></div>
+                    <div class="logo-card"><img src="{{ asset('images/cubix_technology_logo.png') }}" alt="Cubix Technology"></div>
+                    <div class="logo-card"><img src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics"></div>
+                    <div class="logo-card"><img src="{{ asset('images/richest_soft_logo.svg') }}" alt="Richest Soft"></div>
+                    <div class="logo-card"><img src="{{ asset('images/social_Simba.png') }}" alt="Social Simba"></div>
+                    <div class="logo-card"><img src="{{ asset('images/revcatylist_logo.png') }}" alt="Social Simba"></div>
+
+                    <div class="logo-card"><img src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic"></div>
+                    <div class="logo-card"><img src="{{ asset('images/social_gtm.avif') }}" alt="Social GTM"></div>
+                    <div class="logo-card"><img src="{{ asset('images/cubix_technology_logo.png') }}" alt="Cubix Technology"></div>
+                    <div class="logo-card"><img src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics"></div>
+                    <div class="logo-card"><img src="{{ asset('images/richest_soft_logo.svg') }}" alt="Richest Soft"></div>
+
+                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions">
+                    </div>
+                    <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech"></div>
+                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies"></div>
+
+                </div>
+            </div>
+
+            <!-- ROW 2 -->
+
+            <div class="logo-row row-2">
+                <div class="logo-track">
+
+                    <div class="logo-card"><img src="{{ asset('images/vagabond_logo.png') }}" alt="Vagabond"></div>
+                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions">
+                    </div>
+                    <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech"></div>
+                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies"></div>
+                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies">
+                    </div>
+
+                    <div class="logo-card"><img src="{{ asset('images/vagabond_logo.png') }}" alt="Vagabond"></div>
+                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions">
+                    </div>
+                    <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech"></div>
+                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies"></div>
+                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies">
+                    </div>
+                    <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech"></div>
+                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies"></div>
+                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies">
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+    <!--  -->
+    <!-- success stories -->
+    <div class="testimonials-wrap container">
+        <span class="section-eyebrow">Success Stories</span>
+        <h2 class="section-title">Hear it from our students</h2>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+        <div class="more-wrap">
+            <a class="color-btn" href="https://www.youtube.com/@netcodertechnology/videos" target="_blank"
+                rel="noopener">View more testimonials</a>
+        </div>
+    </div>
+
+    <div class="container break" id="career-guidance-cta">
+        <img src="{{ asset('images/query.png') }}" alt="Have any query">
         <div>
             <h2> Need Guidance for the Right Career Path?</h2>
             <p>Netcoder Technology helps students and professionals explore future-ready learning opportunities with expert guidance, practical training, and career-focused support. Connect with our team to learn about admissions, training programs, internships, and placement assistance designed for today’s digital industry.</p>
@@ -228,11 +378,11 @@
     </div>
     <!-- popular courses -->
 
-    <div class="headings container">
+    <div class="headings container" id="popular-programs-heading">
         <h2><span>Explore Our </span> Career-Focused IT Programs</h2>
         <small>Netcoder Technology offers career-focused training programs in Dharamshala designed for students, graduates, and professionals looking to build future-ready digital skills. Explore industry-oriented learning in Full Stack Web Development, Data Science & AI, Data Analytics, Cyber Security, Digital Marketing, Graphic Design, UI/UX Design, Animation, and Content Creation with practical training and real-world projects.</small>
     </div>
-    <div class="main-card container">
+    <div class="main-card container" id="popular-programs">
         <div class="wrapper">
             <div class="navigations">
                 <svg id="left" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -406,7 +556,7 @@
 
     <!-- who can join  -->
 
-    <div class="join container">
+    <div class="join container" id="who-can-join">
         <div class="headings container">
             <h2><span>Who can join</span> our courses?</h2>
             <small>Our programs are open to students, graduates, working professionals, and entrepreneurs. Whether
@@ -435,8 +585,8 @@
     <!--  -->
     <!--  join end  -->
     <!--  -->
-    <div class="container break left">
-        <img src="{{ asset('images/') }}/which-course.png" alt="Need guidance for course or services">
+    <div class="container break left" id="career-direction-cta">
+        <img src="{{ asset('images/which-course.png') }}" alt="Need guidance for course or services">
         <div>
             <h2>Confused About the Right Career Direction?</h2>
             <p>
@@ -502,7 +652,7 @@
     </section>
     <!-- end -->
     <!-- why choose us -->
-    <div class="headings container">
+    <div class="headings container" id="why-netcoder-heading">
         <h2>Why Choose<br><span>Netcoder Technology for Training & Digital Solutions?</span></h2>
         <small>At Netcoder Technology, we combine professional education with real-world innovation to help students, professionals, and businesses grow in today’s digital landscape. As a leading EdTech and IT solutions company in Dharamshala, Himachal Pradesh, we focus on practical learning, industry relevance, and technology-driven growth that creates real career and business impact.</small>
     </div>
@@ -616,10 +766,66 @@
         </div>
         <!--  -->
         <div>
-            <img src="{{ asset('images/') }}/why-us.png" alt="Why Choose Us">
+            <img src="{{ asset('images/why-us.png') }}" alt="Why Choose Us">
         </div>
     </div>
     <!-- why choose us end -->
+    <!-- internship experience -->
+    <section class="nc-internship-section" id="nc-internship">
+        <div class="container">
+            <div class="nc-section-heading">
+                <div>
+                    <span class="nc-eyebrow">Applied experience</span>
+                    <h2>Learn Today. <strong>Work Ready Tomorrow.</strong></h2>
+                </div>
+                <p>Build the habits, confidence, and practical experience employers look for before your first full-time role.</p>
+            </div>
+
+            <div class="nc-internship-grid">
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                    <div><h3>Real Company Projects</h3><p>Work on practical briefs that reflect the goals and constraints of real businesses.</p></div>
+                </article>
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                    <div><h3>Team Collaboration</h3><p>Learn to share ownership, communicate clearly, and deliver work with a team.</p></div>
+                </article>
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                    <div><h3>Client Communication</h3><p>Practice presenting your work, receiving feedback, and improving your solutions.</p></div>
+                </article>
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-arrows-spin" aria-hidden="true"></i>
+                    <div><h3>Agile Workflow</h3><p>Experience sprints, stand-ups, task boards, and deadlines used by digital teams.</p></div>
+                </article>
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-industry" aria-hidden="true"></i>
+                    <div><h3>Industry Exposure</h3><p>Leave with meaningful project experience you can explain in interviews and your portfolio.</p></div>
+                </article>
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                    <div><h3>Internship Certificate</h3><p>Receive documentation of the skills and project work you completed with Netcoder.</p></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+ 
+
+    <!-- career roadmap -->
+    <section class="timeline nc-home-roadmap" id="nc-roadmap">
+        <h2 class="nc-roadmap-title"><span>Netcoder Career Roadmap</span></h2>
+        <p class="nc-roadmap-intro">A practical path from choosing the right program to building skills, projects, and confidence for the digital industry.</p>
+        <div class="timeline-line"><div class="timeline-progress"></div></div>
+
+        <div class="timeline-item"><div class="circle">1</div><div class="timeline-card"><h3>Discover Your <span>Career Track</span></h3><p>Explore Full Stack Development, Data Science and AI, Cyber Security, Digital Marketing, UI/UX, and creative programs with guidance from our counsellors.</p></div></div>
+        <div class="timeline-item"><div class="circle">2</div><div class="timeline-card"><h3>Build Your <span>Foundation</span></h3><p>Learn the core tools, concepts, and workflows needed for your chosen path through structured classes and mentor-led practice.</p></div></div>
+        <div class="timeline-item"><div class="circle">3</div><div class="timeline-card"><h3>Practice with <span>Live Projects</span></h3><p>Apply your learning to practical assignments and real-world projects that turn concepts into work you can confidently explain.</p></div></div>
+        <div class="timeline-item"><div class="circle">4</div><div class="timeline-card"><h3>Grow through <span>Internship Experience</span></h3><p>Collaborate with teams, follow professional workflows, communicate your ideas, and build verifiable industry exposure.</p></div></div>
+        <div class="timeline-item"><div class="circle">5</div><div class="timeline-card"><h3>Shape Your <span>Portfolio</span></h3><p>Present your strongest projects with a polished portfolio, resume, GitHub profile, or creative showcase built around your goals.</p></div></div>
+        <div class="timeline-item"><div class="circle">6</div><div class="timeline-card"><h3>Prepare for Your <span>Career Launch</span></h3><p>Get interview preparation, communication guidance, career counselling, and placement support as you take your next step.</p></div></div>
+    </section>
+
     <!-- FAQs -->
     <div class="accordion container">
         <div class="headings">
@@ -631,7 +837,7 @@
                 <h5>What Makes Netcoder Different?</h5>
             </div>
             <div class="accordion-content show">
-                <p>Netcoder Technology focuses on practical learning, industry-oriented training, and real-world project experience. Our programs are designed to help students and professionals build job-ready skills that match current digital industry requirements.</p>
+                <p>Netcoder Technology focuses on practical learning, industry-oriented training, and real-world project experience. Our programs are designed to help students and professionals build job-ready skills that match current digital industry requirements..</p>
             </div>
         </div>
         <div class="accordion-item">
@@ -677,105 +883,35 @@
                 inspired.</small>
         </div>
         <div class="blog-col">
-                  @if (!empty($blogs) && count($blogs) > 0)
-                @foreach ($blogs as $blog)
-                    @include('partials.blog-card', ['blog' => $blog])
-                @endforeach
-            @else
-                <!-- Fallback to static cards if database is empty -->
                 <div class="blog-card">
-                    <div class="blog-image-wrapper">
-                        <a href="{{ url('/typography-blog') }}">
-                            <img src="{{ asset('images/typography-blog.png') }}" alt="Typography Branding">
-                        </a>
-                    </div>
-                    <div class="blog-card-content">
-                        <div class="blog-card-header">
-                            <span class="category-badge">Designing</span>
-                            <span class="read-time">
-                                <i class="fa-regular fa-clock"></i> 5 min read
-                            </span>
-                        </div>
-                        <h5>
-                            <a href="{{ url('/typography-blog') }}">How can typography be used effectively in branding and social media graphics?</a>
-                        </h5>
-                        <p class="blog-excerpt">
-                            Learn the essential rules of typography in branding, social media graphics, and digital communication to stand out.
-                        </p>
-                        <div class="blog-meta-footer">
-                            <div class="author-info">
-                                <div class="author-avatar">A</div>
-                                <span class="author-name">Admin</span>
-                            </div>
-                            <span class="post-date">
-                                <i class="fa-regular fa-calendar-days"></i> Jan 12, 2026
-                            </span>
-                        </div>
+                    <img src="{{ asset('images/typography-blog.png') }}" alt>
+                    <a href="typography-blog.php">
+                        <h5>How can typography be used effectively in branding and social media graphics?</h5>
+                    </a>
+                    <div>
+                        <small>#Graphic Designing</small> <small>#Web Designing</small> <small>#UX & UI Designing</small>
                     </div>
                 </div>
                 <!--  -->
                 <div class="blog-card">
-                    <div class="blog-image-wrapper">
-                        <a href="{{ url('/graphics-trend-blog') }}">
-                            <img src="{{ asset('images/trends.png') }}" alt="Graphic Design Trends">
-                        </a>
-                    </div>
-                    <div class="blog-card-content">
-                        <div class="blog-card-header">
-                            <span class="category-badge">Design Trends</span>
-                            <span class="read-time">
-                                <i class="fa-regular fa-clock"></i> 6 min read
-                            </span>
-                        </div>
-                        <h5>
-                            <a href="{{ url('/graphics-trend-blog') }}">Top Graphic Design Trends to Watch in 2025</a>
-                        </h5>
-                        <p class="blog-excerpt">
-                            Stay ahead of the curve by exploring the emerging visual, color, and typographical trends shaping graphic design.
-                        </p>
-                        <div class="blog-meta-footer">
-                            <div class="author-info">
-                                <div class="author-avatar">A</div>
-                                <span class="author-name">Admin</span>
-                            </div>
-                            <span class="post-date">
-                                <i class="fa-regular fa-calendar-days"></i> Feb 18, 2026
-                            </span>
-                        </div>
+                    <img src="{{ asset('images/trends.png') }}" alt>
+                    <a href="graphics-trend-blog.php">
+                        <h5>Top Graphic Design Trends to Watch in 2025</h5>
+                    </a>
+                    <div>
+                        <small>#Graphic Designing</small> <small>#2025 trending</small> <small>#UX & UI Designing</small>
                     </div>
                 </div>
                 <!--  -->
                 <div class="blog-card">
-                    <div class="blog-image-wrapper">
-                        <a href="{{ url('/web-dev-blog') }}">
-                            <img src="{{ asset('images/web-blog.png') }}" alt="AI Web Dev">
-                        </a>
-                    </div>
-                    <div class="blog-card-content">
-                        <div class="blog-card-header">
-                            <span class="category-badge">Technology</span>
-                            <span class="read-time">
-                                <i class="fa-regular fa-clock"></i> 7 min read
-                            </span>
-                        </div>
-                        <h5>
-                            <a href="{{ url('/web-dev-blog') }}">How is Artificial Intelligence (AI) shaping the future of web development?</a>
-                        </h5>
-                        <p class="blog-excerpt">
-                            Analyze the profound impact of AI, automated coding assistants, and modern frameworks on visual page layout designs.
-                        </p>
-                        <div class="blog-meta-footer">
-                            <div class="author-info">
-                                <div class="author-avatar">A</div>
-                                <span class="author-name">Admin</span>
-                            </div>
-                            <span class="post-date">
-                                <i class="fa-regular fa-calendar-days"></i> Mar 24, 2026
-                            </span>
-                        </div>
+                    <img src="{{ asset('images/web-blog.png') }}" alt>
+                    <a href="web-dev-blog.php">
+                        <h5>How is Artificial Intelligence (AI) shaping the future of web development?</h5>
+                    </a>
+                    <div>
+                        <small>#Web Development</small> <small>#Web Designing</small> <small>#AI</small>
                     </div>
                 </div>
-            @endif
         </div>
         <div class="button">
             <a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a>
@@ -816,7 +952,7 @@
                 <!--  -->
                 <div>
                     <label for="email">Email</label>
-                    <input type="email" name="email" id="email" placeholder="your&#64;gmail.com">
+                    <input type="email" name="email" id="email" placeholder="your@gmail.com">
                 </div>
                 <!--  -->
                 <div>
@@ -883,7 +1019,7 @@
         <div class="otp split-layout">
             <button class="close-btn" id="closeOtpBtn">&times;</button>
             <div class="otp-left">
-                <img src="{{ asset('images/') }}/otp-illustration.png" alt="OTP Security Illustration">
+                <img src="{{ asset('images/otp-illustration.png') }}" alt="OTP Security Illustration">
             </div>
             <div class="otp-right">
                 <form action onsubmit="return false;">
@@ -1222,4 +1358,38 @@
 
 
     <!-- <PopUp Form Endded  -->
+@endsection
+
+@section('scripts')
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const body = document.body;
+        const trustbar = document.getElementById("trustbar");
+        const flow = [
+            document.getElementById("popular-programs-heading"),
+            document.getElementById("popular-programs"),
+            document.getElementById("who-can-join"),
+            document.querySelector(".mentorship-section"),
+            document.getElementById("why-netcoder-heading"),
+            document.querySelector(".why-us"),
+            document.getElementById("nc-internship"),
+            document.getElementById("nc-roadmap"),
+            document.querySelector(".hiring-section"),
+            document.querySelector(".testimonials-wrap"),
+            document.getElementById("career-guidance-cta"),
+            document.querySelector(".nc-services-section"),
+            document.getElementById("career-direction-cta"),
+            document.querySelector(".accordion"),
+            document.querySelector(".blogs")
+        ];
+
+        if (!trustbar || flow.some(section => !section)) return;
+
+        let insertionPoint = trustbar;
+        flow.forEach(section => {
+            body.insertBefore(section, insertionPoint.nextElementSibling);
+            insertionPoint = section;
+        });
+    });
+</script>
 @endsection

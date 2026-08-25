@@ -1,14 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Careers at Netcoder Technology | Job Opportunities in
-        Dharamshala')
+@section('title', 'Netcoder Technology')
 @section('meta_description', 'Discover Netcoder Technology, a premier IT training institute in Dharamshala. Learn about our mission to empower students with essential tech skills, expert instruction, and real-world experience for a successful career in IT.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/career/">
 @endsection
 @section('content')
-    <!-- Banner Section start -->
-    <section class="page-hero">
+<section class="page-hero">
         <ul class="circles">
             <li></li>
             <li></li>
@@ -21,6 +19,7 @@
             <li></li>
             <li></li>
         </ul>
+        <!--  -->
         <div class="page-title">
             <div>CAREER</div>
             <p>HOME / <b>CAREER</b></p>
@@ -224,6 +223,33 @@
     </div>
 
     <!-- Optimhire end -->
+@endsection
 
-    <!-- footer -->
+@section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+                var swiper = new Swiper(".mySwiper", {
+                    slidesPerView: 1,
+                    spaceBetween: 10,
+                    centeredSlides: true,
+                    autoplay: {
+                        delay: 1500,
+                        disableOnInteraction: false,
+                    },
+                    breakpoints: {
+                        640: {
+                            slidesPerView: 2,
+                            spaceBetween: 20,
+                        },
+                        768: {
+                            slidesPerView: 4,
+                            spaceBetween: 40,
+                        },
+                        1024: {
+                            slidesPerView: 6,
+                            spaceBetween: 50,
+                        },
+                    },
+                });
+            </script>
 @endsection

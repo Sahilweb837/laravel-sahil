@@ -107,115 +107,14 @@
         "@type": "Answer",
         "text": "Our vision is to become a leading hub for IT education in Himachal Pradesh by producing skilled professionals who can contribute to technology-driven growth in India and abroad."
       }
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Netcoder Technology",
-  "url": "https://www.netcoder.in/",
-  "logo": "https://www.netcoder.in/images/logo.png",
-  "description": "Netcoder Technology is a career-focused EdTech and IT training company in Dharamshala offering professional learning programs and digital services.",
-  "founder": {
-    "@type": "Person",
-    "name": "Nitin Kapoor"
-  }
-}
-@endverbatim
-</script>
-<script type="application/ld+json">
-@verbatim
-{
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
-   {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://www.netcoder.in/"
-   },
-   {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "About",
-     "item": "https://www.netcoder.in/about/"
-   }
- ]
-}
-@endverbatim
-</script>
-<script type="application/ld+json">
-@verbatim
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-   {
-     "@type": "Question",
-     "name": "When Was Netcoder Founded?",
-     "acceptedAnswer": {
-       "@type": "Answer",
-       "text": "Netcoder Technology was established in 2016 with the vision of creating practical, industry-focused learning opportunities for students and professionals."
-     }
-   }
- ]
-}
-@endverbatim
-</script>
-<script type="application/ld+json">
-@verbatim
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Who started Netcoder Technology?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Netcoder Technology was founded by Nitin Kapoor with the aim of creating a platform where students can learn practical IT skills and prepare for future careers in the digital industry."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What values does Netcoder focus on?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We believe in innovation, creativity, and hands-on learning. Our focus is on providing students with skills that are practical, relevant, and aligned with industry requirements."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does Netcoder support its students beyond training?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Apart from classroom learning, we guide students through career counseling, workshops, and professional grooming sessions to build confidence and prepare them for interviews."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What kind of learning environment does Netcoder provide?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We offer a supportive and interactive environment where students can learn at their own pace, engage in discussions, and work on live projects that simulate real-world challenges."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is Netcoder’s long-term vision?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Our vision is to become a leading hub for IT education in Himachal Pradesh by producing skilled professionals who can contribute to technology-driven growth in India and abroad."
-      }
     }
   ]
 }
 @endverbatim
 </script>
 @endsection
-
 @section('content')
-  <!-- hero section -->
-  <section class="page-hero">
+<section class="page-hero">
     <ul class="circles">
       <li></li>
       <li></li>
@@ -228,12 +127,13 @@
       <li></li>
       <li></li>
     </ul>
+    <!--  -->
     <div class="page-title">
       <div>ABOUT</div>
       <p>HOME / <b>ABOUT</b></p>
     </div>
   </section>
-
+  <!--  -->
   <div class="container about">
     <div>
       <h1><span>Netcoder Technology</span> Empowering Future Digital Careers with Industry-Focused Learning</h1>
@@ -244,21 +144,24 @@
         Beyond training, we also provide professional IT and digital services for businesses and startups, including website development, UI/UX design, branding, social media management, content creation, and digital marketing solutions. With a strong focus on practical learning, innovation, internships, and placement support, Netcoder Technology continues to empower learners and businesses in the evolving digital industry.
       </p>
     </div>
+    <!--  -->
     <div>
       <img src="{{ asset('images/about.png') }}" alt>
     </div>
   </div>
-
+  <!--  -->
   <div class="container about about-2">
     <div>
       <img src="{{ asset('images/mission.png') }}" alt>
     </div>
+    <!--  -->
     <div>
       <h2>Our <span>mission</span></h2>
-      <p>Our mission is to empower students, professionals, and aspiring creators with practical digital skills, industry-focused learning, and real-world experience that prepares them for the future of technology and innovation. Through <strong>professional IT training, online mentorship, and creative digital solutions, </strong>Netcoder Technology aims to bridge the gap between academic learning and industry expectations.</p>
+      <p>Our mission is to empower students, professionals, and aspiring creators with practical digital skills, industry-focused learning, and real-world experience that prepares them for the future of technology and innovation. Through <strong>professional IT training, online mentorship, and creative digital solutions, </strong>Netcoder Technology aims to bridge the gap betwee</p>
     </div>
+    <!--  -->
   </div>
-
+  <!--  -->
   <div class="container about">
     <div class="creative-future">
       <h2>Building Future <span>Ready Skills Through Practical Learning</span></h2>
@@ -384,5 +287,4 @@
       </div>
     </div>
   </div>
-  <!-- footer -->
 @endsection
