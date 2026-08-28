@@ -1,0 +1,501 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Blog;
+use App\Models\BlogSection;
+use App\Models\Category;
+use App\Models\Tag;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
+
+class BlogBackupService
+{
+    /**
+     * Directory path where blog backups are stored
+     */
+    public static function getBackupDirectory(): string
+    {
+        $dir = storage_path('app/backups/blogs');
+        if (!File::isDirectory($dir)) {
+            File::makeDirectory($dir, 0755, true);
+        }
+        return $dir;
+    }
+
+    /**
+     * Create an automated or manual SQL and JSON backup of all blog tables
+     *
+     * @param string $trigger 'auto_publish'|'auto_update'|'auto_delete'|'daily_auto'|'manual'
+     * @param string|null $note Custom note or blog title
+     * @return array
+     */
+    public static function createBackup(string $trigger = 'manual', ?string $note = null): array
+    {
+        try {
+            $dir = self::getBackupDirectory();
+            $timestamp = now()->format('Y-m-d_H-i-s');
+            $cleanTrigger = Str::slug($trigger);
+            $baseName = "blog_backup_{$timestamp}_{$cleanTrigger}";
+            $sqlFilename = "{$baseName}.sql";
+            $jsonFilename = "{$baseName}.json";
+
+            $sqlPath = $dir . DIRECTORY_SEPARATOR . $sqlFilename;
+            $jsonPath = $dir . DIRECTORY_SEPARATOR . $jsonFilename;
+
+            // 1. Gather all blog data
+            $categories = Schema::hasTable('categories') ? DB::table('categories')->get()->map(fn($r) => (array)$r)->toArray() : [];
+            $tags = Schema::hasTable('tags') ? DB::table('tags')->get()->map(fn($r) => (array)$r)->toArray() : [];
+            $blogs = Schema::hasTable('blogs') ? DB::table('blogs')->get()->map(fn($r) => (array)$r)->toArray() : [];
+            $blogSections = Schema::hasTable('blog_sections') ? DB::table('blog_sections')->get()->map(fn($r) => (array)$r)->toArray() : [];
+            $blogTags = Schema::hasTable('blog_tag') ? DB::table('blog_tag')->get()->map(fn($r) => (array)$r)->toArray() : [];
+
+            $totalBlogs = count($blogs);
+            $totalSections = count($blogSections);
+
+            // 2. Generate JSON Snapshot
+            $backupData = [
+                'metadata' => [
+                    'version' => '1.0',
+                    'timestamp' => now()->toIso8601String(),
+                    'formatted_date' => now()->format('M d, Y h:i A'),
+                    'trigger' => $trigger,
+                    'note' => $note,
+                    'total_blogs' => $totalBlogs,
+                    'total_sections' => $totalSections,
+                    'total_categories' => count($categories),
+                    'total_tags' => count($tags),
+                    'php_version' => PHP_VERSION,
+                    'db_driver' => DB::connection()->getDriverName(),
+                ],
+                'data' => [
+                    'categories' => $categories,
+                    'tags' => $tags,
+                    'blogs' => $blogs,
+                    'blog_sections' => $blogSections,
+                    'blog_tag' => $blogTags,
+                ]
+            ];
+
+            File::put($jsonPath, json_encode($backupData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+
+            // 3. Generate SQL Dump File
+            $sqlContent = "-- ========================================================\n";
+            $sqlContent .= "-- NETCODER BLOG SYSTEM SQL BACKUP\n";
+            $sqlContent .= "-- Generated at: " . now()->format('Y-m-d H:i:s') . "\n";
+            $sqlContent .= "-- Trigger: {$trigger}\n";
+            if ($note) {
+                $sqlContent .= "-- Note: " . str_replace("\n", " ", $note) . "\n";
+            }
+            $sqlContent .= "-- Total Blogs: {$totalBlogs} | Sections: {$totalSections}\n";
+            $sqlContent .= "-- ========================================================\n\n";
+
+            // Helper to build SQL insert statements
+            $sqlContent .= self::buildTableSql('categories', $categories);
+            $sqlContent .= self::buildTableSql('tags', $tags);
+            $sqlContent .= self::buildTableSql('blogs', $blogs);
+            $sqlContent .= self::buildTableSql('blog_sections', $blogSections);
+            $sqlContent .= self::buildTableSql('blog_tag', $blogTags);
+
+            File::put($sqlPath, $sqlContent);
+
+            return [
+                'success' => true,
+                'sql_filename' => $sqlFilename,
+                'json_filename' => $jsonFilename,
+                'total_blogs' => $totalBlogs,
+                'total_sections' => $totalSections,
+                'file_size' => self::formatBytes(filesize($sqlPath)),
+                'created_at' => now()->format('M d, Y h:i A'),
+                'message' => "Backup successfully created! {$totalBlogs} blogs and {$totalSections} sections saved."
+            ];
+        } catch (\Throwable $e) {
+            return [
+                'success' => false,
+                'message' => 'Error creating backup: ' . $e->getMessage()
+            ];
+        }
+    }
+
+    /**
+     * Check if today's automated daily backup exists; if not, create it
+     */
+    public static function ensureDailyBackup(): void
+    {
+        try {
+            $dir = self::getBackupDirectory();
+            $todayPrefix = "blog_backup_" . now()->format('Y-m-d');
+            $files = File::files($dir);
+
+            $alreadyDoneToday = false;
+            foreach ($files as $file) {
+                if (Str::startsWith($file->getFilename(), $todayPrefix)) {
+                    $alreadyDoneToday = true;
+                    break;
+                }
+            }
+
+            if (!$alreadyDoneToday && Schema::hasTable('blogs') && DB::table('blogs')->count() > 0) {
+                self::createBackup('daily_auto', 'Automated Daily System Backup');
+            }
+        } catch (\Throwable $e) {}
+    }
+
+    /**
+     * Restore blogs, sections, categories, and tags from a backup file (SQL or JSON)
+     *
+     * @param string $filename
+     * @return array
+     */
+    public static function restoreBackup(string $filename): array
+    {
+        try {
+            $dir = self::getBackupDirectory();
+            $filePath = $dir . DIRECTORY_SEPARATOR . basename($filename);
+
+            if (!File::exists($filePath)) {
+                return ['success' => false, 'message' => "Backup file '{$filename}' not found."];
+            }
+
+            $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
+
+            if ($extension === 'json') {
+                return self::restoreFromJson($filePath);
+            } elseif ($extension === 'sql') {
+                // Check if matching JSON exists for higher fidelity
+                $jsonPartner = preg_replace('/\.sql$/i', '.json', $filePath);
+                if (File::exists($jsonPartner)) {
+                    return self::restoreFromJson($jsonPartner);
+                }
+                return self::restoreFromSql($filePath);
+            } else {
+                return ['success' => false, 'message' => 'Unsupported backup format. Please select a .sql or .json backup file.'];
+            }
+        } catch (\Throwable $e) {
+            return ['success' => false, 'message' => 'Restore failed: ' . $e->getMessage()];
+        }
+    }
+
+    /**
+     * Restore from JSON data safely inside a database transaction
+     */
+    public static function restoreFromJson(string $filePath): array
+    {
+        $content = File::get($filePath);
+        $json = json_decode($content, true);
+
+        if (!is_array($json) || !isset($json['data'])) {
+            return ['success' => false, 'message' => 'Invalid JSON backup format.'];
+        }
+
+        $data = $json['data'];
+        $categories = $data['categories'] ?? [];
+        $tags = $data['tags'] ?? [];
+        $blogs = $data['blogs'] ?? [];
+        $blogSections = $data['blog_sections'] ?? [];
+        $blogTag = $data['blog_tag'] ?? [];
+
+        DB::beginTransaction();
+        try {
+            // Temporarily disable foreign keys if MySQL or SQLite
+            self::disableForeignKeys();
+
+            // Clear existing blog tables
+            if (Schema::hasTable('blog_sections')) DB::table('blog_sections')->truncate();
+            if (Schema::hasTable('blog_tag')) DB::table('blog_tag')->truncate();
+            if (Schema::hasTable('blogs')) DB::table('blogs')->truncate();
+
+            // Restore Categories (upsert)
+            if (Schema::hasTable('categories') && !empty($categories)) {
+                foreach ($categories as $cat) {
+                    $cat = (array)$cat;
+                    DB::table('categories')->updateOrInsert(['id' => $cat['id']], $cat);
+                }
+            }
+
+            // Restore Tags (upsert)
+            if (Schema::hasTable('tags') && !empty($tags)) {
+                foreach ($tags as $t) {
+                    $t = (array)$t;
+                    DB::table('tags')->updateOrInsert(['id' => $t['id']], $t);
+                }
+            }
+
+            // Restore Blogs
+            if (Schema::hasTable('blogs') && !empty($blogs)) {
+                foreach ($blogs as $b) {
+                    $b = (array)$b;
+                    DB::table('blogs')->insert($b);
+                }
+            }
+
+            // Restore Blog Sections
+            if (Schema::hasTable('blog_sections') && !empty($blogSections)) {
+                foreach ($blogSections as $sec) {
+                    $sec = (array)$sec;
+                    DB::table('blog_sections')->insert($sec);
+                }
+            }
+
+            // Restore Blog Tags Pivot
+            if (Schema::hasTable('blog_tag') && !empty($blogTag)) {
+                foreach ($blogTag as $bt) {
+                    $bt = (array)$bt;
+                    DB::table('blog_tag')->insert($bt);
+                }
+            }
+
+            self::enableForeignKeys();
+            DB::commit();
+
+            return [
+                'success' => true,
+                'total_blogs' => count($blogs),
+                'total_sections' => count($blogSections),
+                'message' => "Successfully restored " . count($blogs) . " blogs and " . count($blogSections) . " sections from backup!"
+            ];
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            self::enableForeignKeys();
+            return ['success' => false, 'message' => 'Restore failed during DB transaction: ' . $e->getMessage()];
+        }
+    }
+
+    /**
+     * Restore from raw SQL file
+     */
+    public static function restoreFromSql(string $filePath): array
+    {
+        $sql = File::get($filePath);
+        if (empty(trim($sql))) {
+            return ['success' => false, 'message' => 'SQL backup file is empty.'];
+        }
+
+        DB::beginTransaction();
+        try {
+            self::disableForeignKeys();
+
+            // Clear tables
+            if (Schema::hasTable('blog_sections')) DB::table('blog_sections')->truncate();
+            if (Schema::hasTable('blog_tag')) DB::table('blog_tag')->truncate();
+            if (Schema::hasTable('blogs')) DB::table('blogs')->truncate();
+
+            // Split and run SQL statements
+            $statements = array_filter(
+                array_map('trim', explode(";\n", $sql)),
+                fn($s) => !empty($s) && !Str::startsWith($s, '--')
+            );
+
+            foreach ($statements as $stmt) {
+                if (!empty($stmt)) {
+                    DB::unprepared($stmt);
+                }
+            }
+
+            self::enableForeignKeys();
+            DB::commit();
+
+            $restoredCount = DB::table('blogs')->count();
+            return [
+                'success' => true,
+                'total_blogs' => $restoredCount,
+                'message' => "Successfully restored {$restoredCount} blogs from SQL backup!"
+            ];
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            self::enableForeignKeys();
+            return ['success' => false, 'message' => 'SQL execution error: ' . $e->getMessage()];
+        }
+    }
+
+    /**
+     * Get list of all available backups
+     */
+    public static function listBackups(): array
+    {
+        $dir = self::getBackupDirectory();
+        $files = File::files($dir);
+        $backups = [];
+
+        // Group by base name so SQL and JSON represent one backup entry
+        $grouped = [];
+        foreach ($files as $file) {
+            $name = $file->getFilename();
+            $ext = strtolower($file->getExtension());
+            if (!in_array($ext, ['sql', 'json'])) continue;
+
+            $base = preg_replace('/\.(sql|json)$/i', '', $name);
+            if (!isset($grouped[$base])) {
+                $grouped[$base] = [
+                    'base_name' => $base,
+                    'sql_file' => null,
+                    'json_file' => null,
+                    'size_bytes' => 0,
+                    'mtime' => $file->getMTime(),
+                ];
+            }
+            if ($ext === 'sql') {
+                $grouped[$base]['sql_file'] = $name;
+                $grouped[$base]['size_bytes'] += $file->getSize();
+            } elseif ($ext === 'json') {
+                $grouped[$base]['json_file'] = $name;
+                $grouped[$base]['size_bytes'] += $file->getSize();
+            }
+        }
+
+        // Sort latest first
+        uasort($grouped, fn($a, $b) => $b['mtime'] <=> $a['mtime']);
+
+        foreach ($grouped as $b) {
+            $primaryFilename = $b['sql_file'] ?: $b['json_file'];
+            $meta = self::extractBackupMetadata($dir, $b);
+
+            $backups[] = [
+                'base_name' => $b['base_name'],
+                'filename' => $primaryFilename,
+                'sql_file' => $b['sql_file'],
+                'json_file' => $b['json_file'],
+                'file_size' => self::formatBytes($b['size_bytes']),
+                'mtime' => $b['mtime'],
+                'formatted_date' => date('M d, Y h:i A', $b['mtime']),
+                'trigger' => $meta['trigger'] ?? 'manual',
+                'trigger_label' => self::formatTriggerLabel($meta['trigger'] ?? 'manual'),
+                'total_blogs' => $meta['total_blogs'] ?? 'N/A',
+                'total_sections' => $meta['total_sections'] ?? 'N/A',
+                'note' => $meta['note'] ?? null,
+            ];
+        }
+
+        return $backups;
+    }
+
+    /**
+     * Delete backup file(s)
+     */
+    public static function deleteBackup(string $filename): bool
+    {
+        $dir = self::getBackupDirectory();
+        $base = preg_replace('/\.(sql|json)$/i', '', basename($filename));
+
+        $sqlPath = $dir . DIRECTORY_SEPARATOR . $base . '.sql';
+        $jsonPath = $dir . DIRECTORY_SEPARATOR . $base . '.json';
+
+        $deleted = false;
+        if (File::exists($sqlPath)) {
+            File::delete($sqlPath);
+            $deleted = true;
+        }
+        if (File::exists($jsonPath)) {
+            File::delete($jsonPath);
+            $deleted = true;
+        }
+
+        return $deleted;
+    }
+
+    /**
+     * Helper: Disable DB foreign keys
+     */
+    private static function disableForeignKeys(): void
+    {
+        $driver = DB::connection()->getDriverName();
+        if ($driver === 'mysql') {
+            DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        } elseif ($driver === 'sqlite') {
+            DB::statement('PRAGMA foreign_keys = OFF;');
+        }
+    }
+
+    /**
+     * Helper: Enable DB foreign keys
+     */
+    private static function enableForeignKeys(): void
+    {
+        $driver = DB::connection()->getDriverName();
+        if ($driver === 'mysql') {
+            DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        } elseif ($driver === 'sqlite') {
+            DB::statement('PRAGMA foreign_keys = ON;');
+        }
+    }
+
+    /**
+     * Helper: Build table INSERT statements in SQL format
+     */
+    private static function buildTableSql(string $tableName, array $rows): string
+    {
+        if (empty($rows)) {
+            return "-- Table {$tableName}: (0 rows)\n\n";
+        }
+
+        $sql = "-- Table: {$tableName} (" . count($rows) . " rows)\n";
+        foreach ($rows as $row) {
+            $cols = array_keys($row);
+            $escapedCols = array_map(fn($c) => "`{$c}`", $cols);
+            $escapedVals = array_map(function ($val) {
+                if (is_null($val)) return 'NULL';
+                if (is_numeric($val) && !is_string($val)) return $val;
+                return "'" . addslashes((string)$val) . "'";
+            }, array_values($row));
+
+            $sql .= "INSERT INTO `{$tableName}` (" . implode(', ', $escapedCols) . ") VALUES (" . implode(', ', $escapedVals) . ");\n";
+        }
+        $sql .= "\n";
+        return $sql;
+    }
+
+    /**
+     * Helper: Extract metadata from JSON partner file if available
+     */
+    private static function extractBackupMetadata(string $dir, array $group): array
+    {
+        if (!empty($group['json_file'])) {
+            $jsonPath = $dir . DIRECTORY_SEPARATOR . $group['json_file'];
+            if (File::exists($jsonPath)) {
+                try {
+                    $json = json_decode(File::get($jsonPath), true);
+                    return $json['metadata'] ?? [];
+                } catch (\Throwable $e) {}
+            }
+        }
+
+        // Infer from base name
+        $parts = explode('_', $group['base_name']);
+        $trigger = end($parts) ?: 'manual';
+        return [
+            'trigger' => $trigger,
+            'total_blogs' => '?',
+            'total_sections' => '?'
+        ];
+    }
+
+    /**
+     * Helper: Friendly Trigger Label
+     */
+    public static function formatTriggerLabel(string $trigger): string
+    {
+        return match ($trigger) {
+            'auto_publish' => 'Auto (Blog Publish)',
+            'auto_update'  => 'Auto (Blog Edit)',
+            'auto_delete'  => 'Auto (Blog Delete)',
+            'daily_auto'   => 'Daily Auto Backup',
+            'manual'       => 'Manual Snapshot',
+            default        => ucwords(str_replace('_', ' ', $trigger))
+        };
+    }
+
+    /**
+     * Helper: Format bytes to human readable size
+     */
+    public static function formatBytes(int $bytes, int $precision = 2): string
+    {
+        $units = ['B', 'KB', 'MB', 'GB'];
+        $bytes = max($bytes, 0);
+        $pow = floor(($bytes ? log($bytes) : 0) / log(1024));
+        $pow = min($pow, count($units) - 1);
+        $bytes /= (1 << (10 * $pow));
+        return round($bytes, $precision) . ' ' . $units[$pow];
+    }
+}

@@ -258,6 +258,12 @@
                 </div>
             </li>
             <li>
+                <div onclick="switchTab('backupTab')" class="menu-link" id="btnBackupTab">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Blog Backups & Restore</span>
+                </div>
+            </li>
+            <li>
                 <a href="{{ url('/blog') }}" class="menu-link" target="_blank">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     <span>View Live Website</span>
@@ -331,6 +337,13 @@
                 <div class="stat-details">
                     <h3>{{ $dbStats['users'] ?? 0 }}</h3>
                     <p>Registered Students</p>
+                </div>
+            </div>
+            <div class="stat-card" onclick="switchTab('backupTab')" style="cursor:pointer;">
+                <div class="stat-icon stat-indigo"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <div class="stat-details">
+                    <h3>{{ count($backups ?? []) }}</h3>
+                    <p>SQL & JSON Backups</p>
                 </div>
             </div>
         </div>
@@ -710,6 +723,103 @@
             </div>
         </div>
 
+        <!-- TAB 5: Blog Backups & 1-Click Restore -->
+        <div id="backupTabSection" style="display:none;">
+            <div class="panel">
+                <div class="panel-header" style="flex-wrap:wrap; gap:14px;">
+                    <h2>
+                        <i class="fa-solid fa-clock-rotate-left" style="color:var(--primary-color);"></i>
+                        <span>Blog Database Backups & 1-Click Restore</span>
+                    </h2>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button type="button" onclick="openCreateBackupModal()" class="btn-publish" style="padding:10px 18px; font-size:0.88rem;">
+                            <i class="fa-solid fa-plus-circle"></i> <span>Create Instant Backup</span>
+                        </button>
+                        <button type="button" onclick="openUploadBackupModal()" class="btn-action-top">
+                            <i class="fa-solid fa-cloud-arrow-up" style="color:#6366f1;"></i> <span>Upload & Restore File</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:14px; padding:16px 20px; margin-bottom:24px; display:flex; align-items:flex-start; gap:14px;">
+                    <i class="fa-solid fa-shield-halved" style="font-size:1.4rem; color:#2563eb; margin-top:2px;"></i>
+                    <div style="font-size:0.88rem; color:#1e40af; line-height:1.6;">
+                        <strong>Automated Protection Active:</strong> Backups are automatically generated whenever a blog article is <strong>published, updated, or deleted</strong>, as well as daily. Click <strong>Restore</strong> on any snapshot to restore all blogs and sections safely.
+                    </div>
+                </div>
+
+                <div class="blogs-table-card">
+                    <div style="padding:16px 20px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <h4 style="font-size:0.95rem; font-weight:700; margin:0; color:#0f172a;">
+                            <i class="fa-solid fa-file-lines" style="color:var(--primary-color);"></i> Available Blog Snapshots ({{ count($backups ?? []) }})
+                        </h4>
+                        <span style="font-size:0.8rem; color:#64748b;">Storage Path: <code>storage/app/backups/blogs/</code></span>
+                    </div>
+
+                    @if(isset($backups) && count($backups) > 0)
+                        @foreach($backups as $bk)
+                            <div class="blog-row-item" style="padding:18px 20px;">
+                                <div style="flex:1; min-width:260px;">
+                                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap;">
+                                        <h4 style="font-size:0.98rem; font-weight:700; margin:0; color:#0f172a;">{{ $bk['formatted_date'] }}</h4>
+                                        <span class="category-badge" style="font-size:0.72rem; padding:2px 8px; {{ str_contains($bk['trigger'], 'publish') ? 'background:#dcfce7; color:#166534; border-color:#bbf7d0;' : (str_contains($bk['trigger'], 'update') ? 'background:#fef3c7; color:#92400e; border-color:#fde68a;' : 'background:#f1f5f9; color:#475569; border-color:#cbd5e1;') }}">
+                                            {{ $bk['trigger_label'] }}
+                                        </span>
+                                    </div>
+                                    <div style="display:flex; gap:14px; font-size:0.8rem; color:#64748b; flex-wrap:wrap;">
+                                        <span><i class="fa-solid fa-database"></i> <strong>{{ $bk['total_blogs'] }}</strong> Articles</span>
+                                        @if($bk['total_sections'] !== 'N/A')
+                                            <span><i class="fa-solid fa-layer-group"></i> <strong>{{ $bk['total_sections'] }}</strong> Sections</span>
+                                        @endif
+                                        <span><i class="fa-solid fa-hard-drive"></i> {{ $bk['file_size'] }}</span>
+                                        <span><i class="fa-solid fa-code"></i> SQL + JSON</span>
+                                    </div>
+                                    @if(!empty($bk['note']))
+                                        <p style="font-size:0.78rem; color:#64748b; margin:6px 0 0; font-style:italic;">
+                                            Note: {{ $bk['note'] }}
+                                        </p>
+                                    @endif
+                                </div>
+
+                                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                    <!-- 1-Click Restore Action Form -->
+                                    <form method="POST" action="{{ url('/admin/blog/backup/restore/' . $bk['filename']) }}" onsubmit="return confirm('RESTORE CONFIRMATION:\n\nAre you sure you want to restore blogs from snapshot ({{ $bk['formatted_date'] }})?\n\nThis will safely restore all blog articles and rich sections.');">
+                                        @csrf
+                                        <button type="submit" class="tb-btn" style="background:#dcfce7; color:#15803d; border-color:#bbf7d0; font-weight:700; padding:8px 14px;" title="Restore blogs from this backup">
+                                            <i class="fa-solid fa-rotate-left"></i> Restore Now
+                                        </button>
+                                    </form>
+
+                                    <!-- Download SQL -->
+                                    <a href="{{ url('/admin/blog/backup/download/' . $bk['filename']) }}" class="tb-btn" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe; padding:8px 12px;" title="Download SQL Dump">
+                                        <i class="fa-solid fa-download"></i> SQL
+                                    </a>
+
+                                    <!-- Delete Snapshot -->
+                                    <a href="{{ url('/admin/blog/backup/delete/' . $bk['filename']) }}" class="tb-btn" style="background:#fef2f2; color:#dc2626; border-color:#fecaca; padding:8px 12px;" onclick="return confirm('Permanently delete this backup snapshot?');" title="Delete Backup">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        @endforeach
+                    @else
+                        <div style="text-align:center; padding:50px 20px; color:#64748b;">
+                            <i class="fa-solid fa-clock-rotate-left" style="font-size:2.5rem; color:#cbd5e1; margin-bottom:14px;"></i>
+                            <h4 style="color:#0f172a; font-weight:700; margin-bottom:6px;">No Backups Generated Yet</h4>
+                            <p style="font-size:0.88rem; margin-bottom:20px;">Click below to create your first instant blog backup snapshot.</p>
+                            <form method="POST" action="{{ url('/admin/blog/backup/create') }}">
+                                @csrf
+                                <input type="hidden" name="note" value="Initial Baseline Backup">
+                                <button type="submit" class="btn-publish" style="padding:10px 20px;">
+                                    <i class="fa-solid fa-floppy-disk"></i> Create Initial Backup Now
+                                </button>
+                            </form>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <!-- MODAL 1: ChatGPT AI Blog Creator -->
@@ -779,6 +889,68 @@
                     <i class="fa-solid fa-floppy-disk"></i> <span>Save & Activate Key</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Create Instant Backup Snapshot -->
+    <div class="admin-modal-overlay" id="createBackupModal">
+        <div class="admin-modal-box">
+            <form method="POST" action="{{ url('/admin/blog/backup/create') }}">
+                @csrf
+                <div class="modal-head">
+                    <h3 style="display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-floppy-disk" style="color:var(--primary-color);"></i>
+                        <span>Create Instant Blog Backup</span>
+                    </h3>
+                    <button type="button" onclick="closeCreateBackupModal()" style="background:none; border:none; font-size:1.2rem; cursor:pointer; color:#64748b;">✕</button>
+                </div>
+                <div class="modal-body">
+                    <p style="font-size:0.86rem; color:#64748b; margin-bottom:16px;">
+                        This will generate a complete SQL and JSON backup of all published articles, rich sections, categories, and tags stored safely in <code>storage/app/backups/blogs/</code>.
+                    </p>
+                    <div class="form-group">
+                        <label>Backup Description / Note (Optional)</label>
+                        <input type="text" name="note" class="form-control" placeholder="e.g. Pre-deployment backup before code update" value="Manual snapshot from Admin Panel">
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" onclick="closeCreateBackupModal()" class="tb-btn" style="padding:10px 18px;">Cancel</button>
+                    <button type="submit" class="btn-publish">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> <span>Generate Backup Now</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Upload & Restore Backup File -->
+    <div class="admin-modal-overlay" id="uploadBackupModal">
+        <div class="admin-modal-box">
+            <form method="POST" action="{{ url('/admin/blog/backup/upload-restore') }}" enctype="multipart/form-data" onsubmit="return confirm('RESTORE WARNING:\n\nRestoring from an uploaded file will replace the current blogs and sections with the uploaded data.\n\nContinue?');">
+                @csrf
+                <div class="modal-head">
+                    <h3 style="display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-cloud-arrow-up" style="color:#6366f1;"></i>
+                        <span>Upload & Restore Backup File</span>
+                    </h3>
+                    <button type="button" onclick="closeUploadBackupModal()" style="background:none; border:none; font-size:1.2rem; cursor:pointer; color:#64748b;">✕</button>
+                </div>
+                <div class="modal-body">
+                    <p style="font-size:0.86rem; color:#64748b; margin-bottom:16px;">
+                        Upload a previously saved <code>.sql</code> or <code>.json</code> blog backup file to restore all articles onto this server.
+                    </p>
+                    <div class="form-group">
+                        <label>Select Backup File (.sql or .json) *</label>
+                        <input type="file" name="backup_file" class="form-control" accept=".sql,.json" required style="padding:10px;">
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" onclick="closeUploadBackupModal()" class="tb-btn" style="padding:10px 18px;">Cancel</button>
+                    <button type="submit" class="btn-publish" style="background:var(--ai-gradient);">
+                        <i class="fa-solid fa-rotate-left"></i> <span>Upload & Restore</span>
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -985,11 +1157,13 @@
             document.getElementById('analyticsTabSection').style.display = (tabName === 'analyticsTab') ? 'block' : 'none';
             document.getElementById('courseTabSection').style.display = (tabName === 'courseTab') ? 'block' : 'none';
             document.getElementById('dbTabSection').style.display = (tabName === 'dbTab') ? 'block' : 'none';
+            document.getElementById('backupTabSection').style.display = (tabName === 'backupTab') ? 'block' : 'none';
 
             document.getElementById('btnCmsTab').classList.toggle('active', tabName === 'cmsTab');
             document.getElementById('btnAnalyticsTab').classList.toggle('active', tabName === 'analyticsTab');
             document.getElementById('btnCourseTab').classList.toggle('active', tabName === 'courseTab');
             document.getElementById('btnDbTab').classList.toggle('active', tabName === 'dbTab');
+            document.getElementById('btnBackupTab').classList.toggle('active', tabName === 'backupTab');
         }
 
         // --- Modal Handlers ---
@@ -1010,6 +1184,20 @@
         }
         function closeKeyModal() {
             document.getElementById('apiKeyModal').style.display = 'none';
+        }
+
+        function openCreateBackupModal() {
+            document.getElementById('createBackupModal').style.display = 'flex';
+        }
+        function closeCreateBackupModal() {
+            document.getElementById('createBackupModal').style.display = 'none';
+        }
+
+        function openUploadBackupModal() {
+            document.getElementById('uploadBackupModal').style.display = 'flex';
+        }
+        function closeUploadBackupModal() {
+            document.getElementById('uploadBackupModal').style.display = 'none';
         }
 
         // --- Save OpenAI Key Action ---
@@ -1186,9 +1374,20 @@
             }
         }
 
-        // Initial trigger on load to populate live preview
+        // Initial trigger on load to populate live preview and handle hash tab
         document.addEventListener("DOMContentLoaded", function() {
             updateLivePreview();
+
+            const hash = window.location.hash;
+            if (hash === '#backupTabSection' || hash === '#backupTab') {
+                switchTab('backupTab');
+            } else if (hash === '#analyticsTabSection' || hash === '#analyticsTab') {
+                switchTab('analyticsTab');
+            } else if (hash === '#courseTabSection' || hash === '#courseTab') {
+                switchTab('courseTab');
+            } else if (hash === '#dbTabSection' || hash === '#dbTab') {
+                switchTab('dbTab');
+            }
         });
     </script>
 </body>

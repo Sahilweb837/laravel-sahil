@@ -883,35 +883,16 @@
                 inspired.</small>
         </div>
         <div class="blog-col">
-                <div class="blog-card">
-                    <img src="{{ asset('images/typography-blog.png') }}" alt>
-                    <a href="typography-blog.php">
-                        <h5>How can typography be used effectively in branding and social media graphics?</h5>
-                    </a>
-                    <div>
-                        <small>#Graphic Designing</small> <small>#Web Designing</small> <small>#UX & UI Designing</small>
-                    </div>
+            @if(isset($blogs) && count($blogs) > 0)
+                @foreach($blogs as $blog)
+                    @include('partials.blog-card', ['blog' => $blog])
+                @endforeach
+            @else
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px; background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0;">
+                    <p style="color: #64748b; font-size: 1rem; margin: 0 0 14px;">Explore our tech articles, guides and IT tutorials.</p>
+                    <a href="{{ url('/blog') }}" class="color-btn" style="text-decoration: none;">Visit Blog Portal</a>
                 </div>
-                <!--  -->
-                <div class="blog-card">
-                    <img src="{{ asset('images/trends.png') }}" alt>
-                    <a href="graphics-trend-blog.php">
-                        <h5>Top Graphic Design Trends to Watch in 2025</h5>
-                    </a>
-                    <div>
-                        <small>#Graphic Designing</small> <small>#2025 trending</small> <small>#UX & UI Designing</small>
-                    </div>
-                </div>
-                <!--  -->
-                <div class="blog-card">
-                    <img src="{{ asset('images/web-blog.png') }}" alt>
-                    <a href="web-dev-blog.php">
-                        <h5>How is Artificial Intelligence (AI) shaping the future of web development?</h5>
-                    </a>
-                    <div>
-                        <small>#Web Development</small> <small>#Web Designing</small> <small>#AI</small>
-                    </div>
-                </div>
+            @endif
         </div>
         <div class="button">
             <a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a>

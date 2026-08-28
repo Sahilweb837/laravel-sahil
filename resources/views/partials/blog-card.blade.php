@@ -1,22 +1,19 @@
 @php
     $blogSlug = is_object($blog) ? ($blog->slug ?: $blog->id) : ($blog['slug'] ?? $blog['id'] ?? '');
     $blogTitle = is_object($blog) ? $blog->title : ($blog['title'] ?? '');
-    $blogImage = is_object($blog) ? $blog->main_image : ($blog['main_image'] ?? '');
+    $blogImageUrl = is_object($blog) && method_exists($blog, 'getImageUrlAttribute') 
+        ? $blog->image_url 
+        : (is_object($blog) && !empty($blog->main_image) ? asset($blog->main_image) : asset('images/web-dev-blog.jpg'));
     $blogExcerpt = is_object($blog) ? $blog->excerpt : ($blog['excerpt'] ?? '');
-    $blogAuthor = is_object($blog) ? $blog->author : ($blog['author'] ?? 'Admin');
-    $blogDate = is_object($blog) ? $blog->date_posted : ($blog['date_posted'] ?? '');
-    $blogReadTime = is_object($blog) ? ($blog->reading_time ?? 3) : 3;
-    $blogViews = is_object($blog) ? ($blog->views ?? 0) : 0;
-    $blogCategory = is_object($blog) ? ($blog->category ?: 'General') : ($blog['category'] ?? 'General');
+    $blogAuthor = is_object($blog) ? ($blog->author ?: 'Netcoder Team') : ($blog['author'] ?? 'Netcoder Team');
+    $blogDate = is_object($blog) ? $blog->formatted_date : (isset($blog['date_posted']) ? \Carbon\Carbon::parse($blog['date_posted'])->format('M d, Y') : now()->format('M d, Y'));
+    $blogReadTime = is_object($blog) ? ($blog->reading_time ?? 4) : ($blog['reading_time'] ?? 4);
+    $blogCategory = is_object($blog) ? ($blog->category ?: 'Technology') : ($blog['category'] ?? 'Technology');
 @endphp
 <div class="blog-card">
     <div class="blog-image-wrapper">
-        <a href="{{ url('/blog/' . $blogSlug) }}">
-            @if (!empty($blogImage))
-                <img src="{{ asset($blogImage) }}" alt="{{ $blogTitle }}" loading="lazy">
-            @else
-                <img src="{{ asset('images/default-blog.jpg') }}" alt="{{ $blogTitle }}" loading="lazy">
-            @endif
+        <a href="{{ url('/blog/' . $blogSlug) }}" title="{{ $blogTitle }}">
+            <img src="{{ $blogImageUrl }}" alt="{{ $blogTitle }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';">
         </a>
     </div>
     
@@ -31,14 +28,14 @@
         </div>
 
         <h5>
-            <a href="{{ url('/blog/' . $blogSlug) }}">
+            <a href="{{ url('/blog/' . $blogSlug) }}" title="{{ $blogTitle }}">
                 {{ $blogTitle }}
             </a>
         </h5>
         
         @if (!empty($blogExcerpt))
             <p class="blog-excerpt">
-                {{ \Illuminate\Support\Str::limit($blogExcerpt, 120) }}
+                {{ \Illuminate\Support\Str::limit(strip_tags($blogExcerpt), 130) }}
             </p>
         @endif
         
@@ -47,10 +44,10 @@
                 <div class="author-avatar">
                     {{ strtoupper(substr($blogAuthor, 0, 1)) }}
                 </div>
-                <span class="author-name">{{ $blogAuthor }}</span>
+                <span class="author-name" title="{{ $blogAuthor }}">{{ $blogAuthor }}</span>
             </div>
             <span class="post-date">
-                <i class="fa-regular fa-calendar-days"></i> {{ !empty($blogDate) ? \Carbon\Carbon::parse($blogDate)->format('M d, Y') : '' }}
+                <i class="fa-regular fa-calendar-days"></i> {{ $blogDate }}
             </span>
         </div>
     </div>

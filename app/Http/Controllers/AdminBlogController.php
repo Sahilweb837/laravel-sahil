@@ -7,6 +7,7 @@ use App\Models\BlogSection;
 use App\Models\Category;
 use App\Models\Course;
 use App\Models\CourseCategory;
+use App\Services\BlogBackupService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
@@ -65,6 +66,9 @@ class AdminBlogController extends Controller
 
     public function index(Request $request)
     {
+        // Run automated daily backup check
+        BlogBackupService::ensureDailyBackup();
+
         $edit_blog = null;
         try {
             if ($request->has('edit_id')) {
@@ -124,6 +128,9 @@ class AdminBlogController extends Controller
             // OpenAI API Key Status
             $hasOpenAiKey = !empty($this->getSetting('openai_api_key')) || !empty(env('OPENAI_API_KEY'));
 
+            // Backups List
+            $backups = BlogBackupService::listBackups();
+
         } catch (\Throwable $e) {
             $totalBlogs = 0;
             $totalSections = 0;
@@ -136,6 +143,7 @@ class AdminBlogController extends Controller
             $courses = collect();
             $courseCategories = collect();
             $hasOpenAiKey = false;
+            $backups = [];
             $dbStats = [
                 'users' => 0, 'courses' => 0, 'enrollments' => 0,
                 'quizzes' => 0, 'orders' => 0, 'payments' => 0, 'certificates' => 0,
@@ -145,9 +153,10 @@ class AdminBlogController extends Controller
 
         return view('admin.dashboard', compact(
             'blogs', 'edit_blog', 'totalBlogs', 'totalSections', 'totalViews', 'topBlogs',
-            'uniqueAuthors', 'totalTags', 'dbStats', 'courses', 'courseCategories', 'categoriesList', 'hasOpenAiKey'
+            'uniqueAuthors', 'totalTags', 'dbStats', 'courses', 'courseCategories', 'categoriesList', 'hasOpenAiKey', 'backups'
         ));
     }
+
 
     public function store(Request $request)
     {
@@ -160,11 +169,16 @@ class AdminBlogController extends Controller
                 'ai_generated_image' => 'nullable|string',
             ]);
 
+            $uploadDir = public_path('uploads/blogs');
+            if (!File::isDirectory($uploadDir)) {
+                File::makeDirectory($uploadDir, 0755, true);
+            }
+
             $imagePath = null;
             if ($request->hasFile('image')) {
                 $file = $request->file('image');
                 $filename = time() . '_' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('uploads/blogs'), $filename);
+                $file->move($uploadDir, $filename);
                 $imagePath = 'uploads/blogs/' . $filename;
             } elseif ($request->filled('ai_generated_image')) {
                 $imagePath = $request->ai_generated_image;
@@ -206,7 +220,7 @@ class AdminBlogController extends Controller
                         if (isset($images[$index]) && $images[$index]->isValid()) {
                             $sFile = $images[$index];
                             $sFilename = time() . '_sec_' . $index . '_' . Str::slug(pathinfo($sFile->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $sFile->getClientOriginalExtension();
-                            $sFile->move(public_path('uploads/blogs'), $sFilename);
+                            $sFile->move($uploadDir, $sFilename);
                             $sImagePath = 'uploads/blogs/' . $sFilename;
                         }
 
@@ -223,7 +237,10 @@ class AdminBlogController extends Controller
                 }
             }
 
-            return redirect('/admin/dashboard')->with('success', 'Rich Blog Article published successfully!');
+            // Automated backup creation on blog publish
+            BlogBackupService::createBackup('auto_publish', "Blog Published: " . $blog->title);
+
+            return redirect('/admin/dashboard')->with('success', 'Rich Blog Article published & automated backup created successfully!');
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error creating blog: ' . $e->getMessage());
         }
@@ -241,11 +258,16 @@ class AdminBlogController extends Controller
                 'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
             ]);
 
+            $uploadDir = public_path('uploads/blogs');
+            if (!File::isDirectory($uploadDir)) {
+                File::makeDirectory($uploadDir, 0755, true);
+            }
+
             $imagePath = $blog->main_image;
             if ($request->hasFile('image')) {
                 $file = $request->file('image');
                 $filename = time() . '_' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('uploads/blogs'), $filename);
+                $file->move($uploadDir, $filename);
                 $imagePath = 'uploads/blogs/' . $filename;
             } elseif ($request->filled('ai_generated_image')) {
                 $imagePath = $request->ai_generated_image;
@@ -270,7 +292,10 @@ class AdminBlogController extends Controller
                 'status' => $request->status ?: $blog->status,
             ]);
 
-            return redirect('/admin/dashboard')->with('success', 'Blog article updated successfully!');
+            // Automated backup creation on blog update
+            BlogBackupService::createBackup('auto_update', "Blog Updated: " . $blog->title);
+
+            return redirect('/admin/dashboard')->with('success', 'Blog article updated & automated backup saved successfully!');
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error updating blog: ' . $e->getMessage());
         }
@@ -280,7 +305,12 @@ class AdminBlogController extends Controller
     {
         try {
             $blog = Blog::findOrFail($id);
+            $blogTitle = $blog->title;
             $blog->delete();
+
+            // Automated backup on blog deletion
+            BlogBackupService::createBackup('auto_delete', "Blog Deleted: " . $blogTitle);
+
             return redirect('/admin/dashboard')->with('success', 'Blog article deleted successfully!');
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error deleting blog: ' . $e->getMessage());
@@ -297,6 +327,107 @@ class AdminBlogController extends Controller
             return response()->json(['success' => false, 'error' => $e->getMessage()]);
         }
     }
+
+    /**
+     * Backup Action: Create Instant Manual Backup
+     */
+    public function createBackup(Request $request)
+    {
+        try {
+            $note = $request->input('note', 'Manual snapshot from Admin Panel');
+            $res = BlogBackupService::createBackup('manual', $note);
+
+            if ($res['success']) {
+                return redirect('/admin/dashboard#backupTabSection')->with('success', $res['message']);
+            }
+            return redirect('/admin/dashboard#backupTabSection')->with('error', $res['message']);
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard#backupTabSection')->with('error', 'Backup failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Backup Action: Restore from an existing backup file
+     */
+    public function restoreBackup(Request $request, $filename)
+    {
+        try {
+            $res = BlogBackupService::restoreBackup($filename);
+            if ($res['success']) {
+                return redirect('/admin/dashboard#backupTabSection')->with('success', $res['message']);
+            }
+            return redirect('/admin/dashboard#backupTabSection')->with('error', $res['message']);
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard#backupTabSection')->with('error', 'Restore failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Backup Action: Upload a custom SQL or JSON backup file and restore
+     */
+    public function uploadAndRestoreBackup(Request $request)
+    {
+        try {
+            $request->validate([
+                'backup_file' => 'required|file|max:51200'
+            ]);
+
+            $file = $request->file('backup_file');
+            $ext = strtolower($file->getClientOriginalExtension());
+
+            if (!in_array($ext, ['sql', 'json'])) {
+                return redirect('/admin/dashboard#backupTabSection')->with('error', 'Invalid file type. Please upload a .sql or .json backup file.');
+            }
+
+            $dir = BlogBackupService::getBackupDirectory();
+            $filename = 'uploaded_' . time() . '_' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $ext;
+            $file->move($dir, $filename);
+
+            $res = BlogBackupService::restoreBackup($filename);
+            if ($res['success']) {
+                return redirect('/admin/dashboard#backupTabSection')->with('success', 'Backup uploaded & restored successfully! ' . $res['message']);
+            }
+            return redirect('/admin/dashboard#backupTabSection')->with('error', 'Restore from uploaded file failed: ' . $res['message']);
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard#backupTabSection')->with('error', 'Upload failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Backup Action: Download backup file
+     */
+    public function downloadBackup($filename)
+    {
+        try {
+            $dir = BlogBackupService::getBackupDirectory();
+            $filePath = $dir . DIRECTORY_SEPARATOR . basename($filename);
+
+            if (!File::exists($filePath)) {
+                return redirect('/admin/dashboard#backupTabSection')->with('error', 'Backup file not found.');
+            }
+
+            return response()->download($filePath);
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard#backupTabSection')->with('error', 'Download error: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Backup Action: Delete backup file
+     */
+    public function deleteBackup($filename)
+    {
+        try {
+            $deleted = BlogBackupService::deleteBackup($filename);
+            if ($deleted) {
+                return redirect('/admin/dashboard#backupTabSection')->with('success', 'Backup snapshot removed successfully.');
+            }
+            return redirect('/admin/dashboard#backupTabSection')->with('error', 'Could not delete backup file.');
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard#backupTabSection')->with('error', 'Delete error: ' . $e->getMessage());
+        }
+    }
+
 
     /**
      * API: Save OpenAI API Key
