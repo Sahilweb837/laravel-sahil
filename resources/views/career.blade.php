@@ -5,6 +5,10 @@
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/career/">
 @endsection
+
+@section('styles')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+@endsection
 @section('content')
 <section class="page-hero">
         <ul class="circles">
@@ -105,7 +109,7 @@
         </div>
         <!--  -->
         <div>
-            <img src="{{ asset('images/future.png') }}" alt>
+            <img src="{{ asset('images/future.png') }}" alt loading="lazy" decoding="async">
         </div>
     </div>
     <!-- creative future end -->
@@ -129,73 +133,73 @@
                 <div class="swiper-wrapper">
                     <!-- All Alumni Cards -->
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/aditiya.jpg') }}" alt="aditiya" />
+                        <img src="{{ asset('images/aditiya.jpg') }}" alt="aditiya" / loading="lazy" decoding="async">
                         <h2>Aditiya Thakur</h2>
                         <h3>Full-Stack Developer</h3>
                         <p>Signore Technologies Pvt. Ltd.</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/akshay.png') }}" alt="Akshay" />
+                        <img src="{{ asset('images/akshay.png') }}" alt="Akshay" / loading="lazy" decoding="async">
                         <h2>Akshay Bhardwaj</h2>
                         <h3>Graphic Designer</h3>
                         <p>Swiftedge Solutions Pvt.Ltd.</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/sunil.png') }}" alt="sunil" />
+                        <img src="{{ asset('images/sunil.png') }}" alt="sunil" / loading="lazy" decoding="async">
                         <h2>Sunil</h2>
                         <h3>Graphic Designer</h3>
                         <p>Social Gtm</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/sapna.jpg') }}" alt="Sapna" />
+                        <img src="{{ asset('images/sapna.jpg') }}" alt="Sapna" / loading="lazy" decoding="async">
                         <h2>Sapna</h2>
                         <h3>Front-End Developer</h3>
                         <p>Unmetered Technologies LLP</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/Manju.jpeg') }}" alt="manju" />
+                        <img src="{{ asset('images/Manju.jpeg') }}" alt="manju" / loading="lazy" decoding="async">
                         <h2>Manju</h2>
                         <h3>Graphic Designer</h3>
                         <p>Cube Infotech</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/Saurabh.jpeg') }}" alt="Saurabh" />
+                        <img src="{{ asset('images/Saurabh.jpeg') }}" alt="Saurabh" / loading="lazy" decoding="async">
                         <h2>Saurabh Guleria</h2>
                         <h3>UI/UX Designer</h3>
                         <p>App Mechanic</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/Shivdeep.png') }}" alt="Shivdeep" />
+                        <img src="{{ asset('images/Shivdeep.png') }}" alt="Shivdeep" / loading="lazy" decoding="async">
                         <h2>Shivdeep Singh</h2>
                         <h3>Sr.Port Engineer</h3>
                         <p>Smith Enterprises At JNPT</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/Akhil.jpeg') }}" alt="Akhil" />
+                        <img src="{{ asset('images/Akhil.jpeg') }}" alt="Akhil" / loading="lazy" decoding="async">
                         <h2>Akhil Katoch</h2>
                         <h3>Full-Stack Developer</h3>
                         <p>RichestSoft</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/abhishek.png') }}" alt="abhishek" />
+                        <img src="{{ asset('images/abhishek.png') }}" alt="abhishek" / loading="lazy" decoding="async">
                         <h2>Abhishek Bhardwaj</h2>
                         <h3>Sr. Graphic Designer</h3>
                         <p>Social Simba</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/harshit.jpeg') }}" alt="Harshit" />
+                        <img src="{{ asset('images/harshit.jpeg') }}" alt="Harshit" / loading="lazy" decoding="async">
                         <h2>Harshit Awasthi</h2>
                         <h3>UI/UX Designer</h3>
                         <p>Development Logics</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/manhor.jpeg') }}" alt="Manohar" />
+                        <img src="{{ asset('images/manhor.jpeg') }}" alt="Manohar" / loading="lazy" decoding="async">
                         <h2>Manohar Lal</h2>
                         <h3>Full-Stack Developer</h3>
                         <p>Cubix Technologies</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/rohit.png') }}" alt="Rohit Jaswal" />
+                        <img src="{{ asset('images/rohit.png') }}" alt="Rohit Jaswal" / loading="lazy" decoding="async">
                         <h2>Rohit Jaswal</h2>
                         <h3>UI/UX Designer</h3>
                         <p>The Vagabond</p>
@@ -228,28 +232,39 @@
 @section('scripts')
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-                var swiper = new Swiper(".mySwiper", {
-                    slidesPerView: 1,
-                    spaceBetween: 10,
-                    centeredSlides: true,
-                    autoplay: {
-                        delay: 1500,
-                        disableOnInteraction: false,
-                    },
-                    breakpoints: {
-                        640: {
-                            slidesPerView: 2,
-                            spaceBetween: 20,
-                        },
-                        768: {
-                            slidesPerView: 4,
-                            spaceBetween: 40,
-                        },
-                        1024: {
-                            slidesPerView: 6,
-                            spaceBetween: 50,
-                        },
-                    },
-                });
-            </script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 10,
+            loop: true,
+            autoplay: {
+                delay: 1500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 4,
+                    spaceBetween: 40,
+                },
+                1024: {
+                    slidesPerView: 6,
+                    spaceBetween: 50,
+                },
+            },
+        });
+    });
+</script>
 @endsection

@@ -102,11 +102,11 @@
     <!-- Header Banner -->
     <div class="dash-header">
         <div class="dash-user-info">
-            <img src="{{ asset($user->avatar ?? 'images/abhishek.png') }}" class="dash-avatar" alt="User Avatar" loading="lazy">
+            <img src="{{ asset($user->avatar ?? 'images/abhishek.png') }}" class="dash-avatar" alt="User Avatar" loading="lazy" decoding="async">
             <div>
                 <h1 style="font-size:1.8rem; font-weight:800; margin:0;">Welcome, {{ $user->name ?? 'Student' }}! 👋</h1>
                 <p style="color:#cbd5e1; margin:4px 0 0; font-size:0.95rem;">
-                    Mobile: <strong>{{ $user->phone ?? 'Registered' }}</strong> | Email: <strong>{{ $user->email }}</strong>
+                    Mobile: <strong>{{ $user->phone ?? 'Registered' }}</strong> | Email: <strong>{{ $user->email ?? 'student@example.com' }}</strong>
                 </p>
             </div>
         </div>
@@ -165,7 +165,7 @@
                 <div class="course-portal-grid">
                     @foreach($allCourses as $c)
                     <div class="portal-course-card">
-                        <img src="{{ asset($c->thumbnail ?: 'images/full-stact-development.png') }}" class="portal-course-thumb" alt="{{ $c->title }}" loading="lazy">
+                        <img src="{{ asset($c->thumbnail ?: 'images/full-stact-development.png') }}" class="portal-course-thumb" alt="{{ $c->title }}" loading="lazy" decoding="async">
                         <div style="padding:15px;">
                             <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:6px; color:#0f172a;">{{ $c->title }}</h4>
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
@@ -208,7 +208,7 @@
                     @csrf
                     <div style="margin-bottom:12px;">
                         <label style="font-size:11px; font-weight:700; color:#64748b; display:block; margin-bottom:4px;">FULL NAME</label>
-                        <input type="text" name="name" value="{{ $user->name }}" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.9rem;">
+                        <input type="text" name="name" value="{{ $user->name ?? 'Student' }}" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.9rem;">
                     </div>
                     <div style="margin-bottom:12px;">
                         <label style="font-size:11px; font-weight:700; color:#64748b; display:block; margin-bottom:4px;">QUALIFICATION</label>

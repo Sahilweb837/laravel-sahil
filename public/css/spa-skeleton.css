@@ -1,0 +1,501 @@
+/* ==========================================================================
+   WHITE & ORANGE SKELETON LOADING & SPA TRANSITIONS
+   Theme: Crisp White Background & Cards with Brand Orange (#ff5532) Shimmer
+   ========================================================================== */
+
+/* Top SPA Orange Progress Bar */
+.spa-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #ff7b5a 0%, #ff5532 50%, #ff3b11 100%);
+    box-shadow: 0 0 12px rgba(255, 85, 50, 0.8), 0 0 5px rgba(255, 85, 50, 0.5);
+    z-index: 9999999;
+    pointer-events: none;
+    transition: width 0.3s cubic-bezier(0.1, 0.9, 0.2, 1), opacity 0.3s ease;
+    opacity: 0;
+}
+
+.spa-progress-bar.active {
+    opacity: 1;
+}
+
+/* SPA Page Container Transitions */
+.spa-page-container {
+    min-height: 70vh;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.spa-page-container.spa-loading {
+    opacity: 0.95;
+}
+
+/* ==========================================================================
+   WHITE & ORANGE SHIMMER ANIMATION
+   ========================================================================== */
+@keyframes orangeSkeletonShimmer {
+    0% {
+        background-position: -250% 0;
+    }
+    100% {
+        background-position: 250% 0;
+    }
+}
+
+.sk-shimmer,
+.sk-box,
+.sk-circle,
+.sk-line,
+.sk-pill,
+.sk-banner,
+.sk-avatar,
+.sk-btn,
+.sk-thumb {
+    background: linear-gradient(
+        90deg,
+        #f4f5f7 0%,
+        #fff1ec 30%,
+        #ffd7ca 50%,
+        #fff1ec 70%,
+        #f4f5f7 100%
+    ) !important;
+    background-size: 250% 100% !important;
+    animation: orangeSkeletonShimmer 1.5s ease-in-out infinite !important;
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   FULL-PAGE SKELETON PRELOADER (1s on initial load & page transitions)
+   ========================================================================== */
+#nc-skeleton-preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 999998;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    opacity: 1;
+    visibility: visible;
+}
+
+#nc-skeleton-preloader.sk-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Skeleton Layout Container */
+.sk-page-layout {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px 24px 80px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    background: #ffffff;
+}
+
+/* 1. Header Skeleton */
+.sk-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0 24px;
+    border-bottom: 1px solid rgba(255, 85, 50, 0.1);
+}
+
+.sk-header-logo {
+    width: 160px;
+    height: 42px;
+    border-radius: 8px;
+}
+
+.sk-header-nav {
+    display: flex;
+    gap: 22px;
+}
+
+.sk-header-nav .sk-pill {
+    width: 95px;
+    height: 24px;
+    border-radius: 20px;
+}
+
+.sk-header-btn {
+    width: 110px;
+    height: 38px;
+    border-radius: 25px;
+}
+
+@media (max-width: 860px) {
+    .sk-header-nav {
+        display: none;
+    }
+}
+
+/* 2. Hero Section Skeleton (Matches actual Hero layout) */
+.sk-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+}
+
+@media (max-width: 992px) {
+    .sk-hero-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sk-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sk-eyebrow {
+    width: 180px;
+    height: 28px;
+    border-radius: 20px;
+}
+
+.sk-title-line-1 {
+    width: 92%;
+    height: 48px;
+    border-radius: 12px;
+}
+
+.sk-title-line-2 {
+    width: 75%;
+    height: 48px;
+    border-radius: 12px;
+}
+
+.sk-sub-1 {
+    width: 100%;
+    height: 18px;
+    margin-top: 6px;
+}
+
+.sk-sub-2 {
+    width: 85%;
+    height: 18px;
+}
+
+.sk-cta-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.sk-cta-btn-primary {
+    width: 160px;
+    height: 46px;
+    border-radius: 25px;
+}
+
+.sk-cta-btn-ghost {
+    width: 180px;
+    height: 46px;
+    border-radius: 25px;
+}
+
+.sk-avatar-proof {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.sk-avatar-stack {
+    display: flex;
+}
+
+.sk-avatar-stack .sk-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin-right: -12px;
+    border: 2px solid #ffffff;
+}
+
+.sk-proof-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sk-trust-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.sk-trust-chip {
+    width: 140px;
+    height: 32px;
+    border-radius: 20px;
+}
+
+/* Hero Right: Browser Mockup Skeleton */
+.sk-browser-mock {
+    background: #ffffff;
+    border: 1.5px solid rgba(255, 85, 50, 0.15);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 12px 35px rgba(255, 85, 50, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sk-browser-dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.sk-browser-dots .sk-circle {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.sk-browser-banner {
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+}
+
+.sk-browser-kicker {
+    width: 110px;
+    height: 20px;
+    border-radius: 12px;
+}
+
+.sk-browser-heading {
+    width: 80%;
+    height: 26px;
+    border-radius: 8px;
+}
+
+.sk-browser-tags {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.sk-browser-tag {
+    width: 120px;
+    height: 28px;
+    border-radius: 16px;
+}
+
+/* 3. Stats / Trust Bar Skeleton */
+.sk-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+    padding: 24px;
+    background: #fff8f5;
+    border: 1px solid rgba(255, 85, 50, 0.14);
+    border-radius: 16px;
+}
+
+.sk-stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+}
+
+.sk-stat-num {
+    width: 65px;
+    height: 36px;
+    border-radius: 8px;
+}
+
+.sk-stat-label {
+    width: 90px;
+    height: 16px;
+    border-radius: 6px;
+}
+
+/* 4. Section Heading Center Skeleton */
+.sk-section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.sk-section-badge {
+    width: 140px;
+    height: 26px;
+    border-radius: 20px;
+}
+
+.sk-section-title {
+    width: 50%;
+    max-width: 440px;
+    height: 38px;
+    border-radius: 10px;
+}
+
+.sk-section-desc {
+    width: 65%;
+    max-width: 580px;
+    height: 18px;
+    border-radius: 6px;
+}
+
+/* 5. Course Cards Grid Skeleton */
+.sk-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 28px;
+}
+
+.sk-course-card {
+    background: #ffffff;
+    border: 1px solid rgba(255, 85, 50, 0.12);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.sk-card-image {
+    width: 100%;
+    height: 180px;
+    border-radius: 12px;
+}
+
+.sk-card-badge {
+    width: 90px;
+    height: 24px;
+    border-radius: 14px;
+}
+
+.sk-card-title {
+    width: 85%;
+    height: 22px;
+    border-radius: 6px;
+}
+
+.sk-card-desc-1 {
+    width: 100%;
+    height: 14px;
+}
+
+.sk-card-desc-2 {
+    width: 75%;
+    height: 14px;
+}
+
+.sk-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #f3f3f3;
+}
+
+.sk-card-btn {
+    width: 110px;
+    height: 36px;
+    border-radius: 20px;
+}
+
+/* 6. Alumni / Placed Students Slider Skeleton */
+.sk-alumni-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 20px;
+}
+
+.sk-alumni-card {
+    background: #ffffff;
+    border: 1px solid rgba(255, 85, 50, 0.12);
+    border-radius: 16px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.sk-alumni-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.sk-alumni-name {
+    width: 90px;
+    height: 18px;
+    border-radius: 6px;
+}
+
+.sk-alumni-role {
+    width: 75px;
+    height: 14px;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   IMAGE SKELETON LAZY LOADING
+   ========================================================================== */
+img.nc-lazy {
+    opacity: 0;
+    transition: opacity 0.35s ease, filter 0.35s ease;
+    filter: blur(4px);
+}
+
+img.nc-lazy.nc-loaded {
+    opacity: 1;
+    filter: blur(0);
+}
+
+.nc-img-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: #fff8f5;
+}
+
+.nc-img-skeleton::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        #f5f6f8 0%,
+        #fff1ec 30%,
+        #ffd7ca 50%,
+        #fff1ec 70%,
+        #f5f6f8 100%
+    );
+    background-size: 250% 100%;
+    animation: orangeSkeletonShimmer 1.5s ease-in-out infinite;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+}
+
+.nc-img-skeleton.loaded::before {
+    opacity: 0;
+    pointer-events: none;
+}

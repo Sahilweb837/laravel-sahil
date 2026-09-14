@@ -141,19 +141,21 @@ document.addEventListener("DOMContentLoaded", function () {
             carousel.scrollLeft += firstCardWidth, 2500);
     };
 
-    carousel.addEventListener("mousedown", dragStart);
-    carousel.addEventListener("mousemove", dragging);
-    document.addEventListener("mouseup", dragStop);
-    wrapper.addEventListener("mouseenter", () =>
-        clearTimeout(timeoutId));
-    wrapper.addEventListener("mouseleave", autoPlay);
+    if (carousel && wrapper) {
+        carousel.addEventListener("mousedown", dragStart);
+        carousel.addEventListener("mousemove", dragging);
+        document.addEventListener("mouseup", dragStop);
+        wrapper.addEventListener("mouseenter", () =>
+            clearTimeout(timeoutId));
+        wrapper.addEventListener("mouseleave", autoPlay);
 
-    arrowBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-            carousel.scrollLeft += btn.id === "left" ?
-                -firstCardWidth : firstCardWidth;
+        arrowBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                carousel.scrollLeft += btn.id === "left" ?
+                    -firstCardWidth : firstCardWidth;
+            });
         });
-    });
+    }
 });
 // slider js
 var slides = document.querySelectorAll('.slide');
@@ -1314,11 +1316,18 @@ document.querySelectorAll(".course-single").forEach((courseHero) => {
     demoButton.parentNode.insertBefore(actions, demoButton);
     actions.append(demoButton);
 
+    const isServicesPage = Boolean(document.querySelector(".services"));
     const advisorButton = document.createElement("button");
     advisorButton.className = "color-btn outline advisor-btn";
     advisorButton.type = "button";
-    advisorButton.textContent = "Talk to Advisor";
-    advisorButton.addEventListener("click", callAdvisor);
+    advisorButton.textContent = isServicesPage ? "Schedule an appointment" : "Talk to Advisor";
+    advisorButton.addEventListener("click", () => {
+        if (isServicesPage && typeof window.openServiceModal === "function") {
+            window.openServiceModal();
+        } else {
+            callAdvisor();
+        }
+    });
     actions.append(advisorButton);
 
     const sourceStats = document.querySelectorAll(".stats-grid .stat-card");
@@ -1835,36 +1844,22 @@ window.addEventListener('resize',()=>{
 
 // 
 // ----- 3. Success stories (video testimonials) -----
+(function() {
     const testimonials = [
       { name: "Pallvi Sharma", videoId: "pxlXyaw5Hag" },
       { name: "Shivani", videoId: "9xIhO56gEsY" }
     ];
     const grid = document.getElementById('testimonialsGrid');
-    const playIcon = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
-
-    testimonials.forEach(t => {
-      const card = document.createElement('div');
-      card.className = 'video-card';
-      card.innerHTML = `
-        <img src="https://img.youtube.com/vi/${t.videoId}/hqdefault.jpg" alt="${t.name} testimonial video thumbnail">
-        <div class="watch-row">
-          <div class="play-badge">${playIcon}</div>
-          <span class="watch-label">Watch video</span>
-        </div>
-        <div class="card-footer">
-          <p class="person-name">${t.name}</p>
-        </div>
-      `;
-      card.addEventListener('click', () => openPopup(t.videoId, t.name));
-      grid.appendChild(card);
-    });
-
-    // popup
     const popupOverlay = document.getElementById('popupOverlay');
     const popupBox = document.getElementById('popupBox');
     const popupClose = document.getElementById('popupClose');
 
+    if (!grid) return; // not on a page with testimonials
+
+    const playIcon = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+
     function openPopup(videoId, name) {
+      if (!popupOverlay || !popupBox) return;
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
       iframe.title = name + ' testimonial video';
@@ -1879,6 +1874,7 @@ window.addEventListener('resize',()=>{
     }
 
     function showPopupError(name) {
+      if (!popupBox) return;
       popupBox.querySelectorAll('iframe').forEach(el => el.remove());
       const msg = document.createElement('p');
       msg.className = 'popup-msg';
@@ -1887,14 +1883,33 @@ window.addEventListener('resize',()=>{
     }
 
     function closePopup() {
+      if (!popupOverlay || !popupBox) return;
       popupOverlay.classList.remove('open');
       popupBox.querySelectorAll('iframe, .popup-msg').forEach(el => el.remove());
     }
 
-    popupClose.addEventListener('click', closePopup);
-    popupOverlay.addEventListener('click', (e) => {
+    testimonials.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'video-card';
+      card.innerHTML = `
+        <img src="https://img.youtube.com/vi/${t.videoId}/hqdefault.jpg" alt="${t.name} testimonial video thumbnail" loading="lazy" decoding="async">
+        <div class="watch-row">
+          <div class="play-badge">${playIcon}</div>
+          <span class="watch-label">Watch video</span>
+        </div>
+        <div class="card-footer">
+          <p class="person-name">${t.name}</p>
+        </div>
+      `;
+      card.addEventListener('click', () => openPopup(t.videoId, t.name));
+      grid.appendChild(card);
+    });
+
+    if (popupClose) popupClose.addEventListener('click', closePopup);
+    if (popupOverlay) popupOverlay.addEventListener('click', (e) => {
       if (e.target === popupOverlay) closePopup();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closePopup();
     });
+}());

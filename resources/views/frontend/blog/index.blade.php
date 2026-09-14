@@ -125,7 +125,7 @@
                             <div class="recent-post-item">
                                 <div class="recent-post-thumb">
                                     <a href="{{ url('/blog/' . $recSlug) }}">
-                                        <img src="{{ $recImgUrl }}" alt="{{ $recTitle }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';">
+                                        <img src="{{ $recImgUrl }}" alt="{{ $recTitle }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';" decoding="async">
                                     </a>
                                 </div>
                                 <div>

@@ -47,7 +47,7 @@
             <!--  -->
             <!--  -->
             <div class="blog-img">
-                <img src="{{ asset('images/blog5-1.jpg') }}" alt="">
+                <img src="{{ asset('images/blog5-1.jpg') }}" alt="" loading="lazy" decoding="async">
             </div>
             <!--  -->
             <div class="blog-info">
@@ -89,7 +89,7 @@
                 <!--  -->
             </div>
             <div class="blog-img">
-                <img src="{{ asset('images/blog5-2.jpg') }}" alt="">
+                <img src="{{ asset('images/blog5-2.jpg') }}" alt="" loading="lazy" decoding="async">
             </div>
             <div class="blog-info">
                 <h2>How to Stay <span>Safe Online</span> in 2025</h2>

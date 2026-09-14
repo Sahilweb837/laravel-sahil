@@ -43,7 +43,7 @@
             <!--  -->
             <!--  -->
             <div class="blog-img">
-                <img src="{{ asset('images/blog-4.jpg') }}" alt="">
+                <img src="{{ asset('images/blog-4.jpg') }}" alt="" loading="lazy" decoding="async">
             </div>
             <!--  -->
             <div class="blog-info">

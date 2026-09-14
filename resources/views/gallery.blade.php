@@ -28,34 +28,34 @@
     <!--  -->
     <div class="container gallery-card">
         <div>
-            <img src="{{ asset('images/netcoder classroom.jpg') }}">
+            <img src="{{ asset('images/netcoder classroom.jpg') }}" loading="lazy" decoding="async">
         </div>
         <div>
-            <img src="{{ asset('images/netcoder lab.jpg') }}">
+            <img src="{{ asset('images/netcoder lab.jpg') }}" loading="lazy" decoding="async">
         </div>
         <div>
-            <img src="{{ asset('images/Event-Netcoder.jpg') }}">
+            <img src="{{ asset('images/Event-Netcoder.jpg') }}" loading="lazy" decoding="async">
         </div>
         <div>
-            <img src="{{ asset('images/Award- netcoder.jpg') }}">
+            <img src="{{ asset('images/Award- netcoder.jpg') }}" loading="lazy" decoding="async">
         </div>
         <div>
-            <img src="{{ asset('images/img-NT.jpg') }}">
+            <img src="{{ asset('images/img-NT.jpg') }}" loading="lazy" decoding="async">
         </div>
         <div>
-            <img src="{{ asset('images/Int-Netcoder.jpg') }}">
+            <img src="{{ asset('images/Int-Netcoder.jpg') }}" loading="lazy" decoding="async">
         </div>
         <div>
-            <img src="{{ asset('images/Internship- Netcoder.png') }}">
+            <img src="{{ asset('images/Internship- Netcoder.png') }}" loading="lazy" decoding="async">
         </div>
         <div>
-            <img src="{{ asset('images/Internship-Students.jpg') }}">
+            <img src="{{ asset('images/Internship-Students.jpg') }}" loading="lazy" decoding="async">
         </div>
         <div>
-            <img src="{{ asset('images/Workshop-Netcoder.jpg') }}">
+            <img src="{{ asset('images/Workshop-Netcoder.jpg') }}" loading="lazy" decoding="async">
         </div>
         <div>
-            <img src="{{ asset('images/06.jpg') }}">
+            <img src="{{ asset('images/06.jpg') }}" loading="lazy" decoding="async">
         </div>
     </div>
 

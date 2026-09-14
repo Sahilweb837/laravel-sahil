@@ -1,0 +1,648 @@
+/**
+ * Netcoder Technology - Ultra-Fast SPA Navigation & Skeleton Loader Engine
+ * 
+ * Features:
+ * 1. Single Page Application (SPA) navigation without full browser reload
+ * 2. Top Brand-Orange (#ff5532) Progress Bar
+ * 3. Content-Accurate White & Orange Skeleton Loading Screen (Visible for 1s on load & page switch)
+ * 4. Hover Pre-fetching for 0ms instantaneous page loads
+ * 5. Automatic component & script re-initialization (Swiper sliders, accordions, video popups, demo modal)
+ * 6. Browser Back/Forward history (popstate) support
+ */
+
+(function () {
+    'use strict';
+
+    // In-memory HTML cache for instantaneous navigation
+    const pageCache = new Map();
+    let currentUrl = window.location.href;
+    let isNavigating = false;
+    let prefetchTimeout = null;
+
+    // Elements
+    let progressBar = null;
+    let spaContainer = null;
+
+    // Get or create the top orange progress bar
+    function getProgressBar() {
+        if (!progressBar) {
+            progressBar = document.getElementById('spa-progress-bar');
+            if (!progressBar) {
+                progressBar = document.createElement('div');
+                progressBar.id = 'spa-progress-bar';
+                progressBar.className = 'spa-progress-bar';
+                document.body.prepend(progressBar);
+            }
+        }
+        return progressBar;
+    }
+
+    // Top progress bar controls
+    function startProgress() {
+        const bar = getProgressBar();
+        bar.style.transition = 'none';
+        bar.style.width = '0%';
+        bar.style.opacity = '1';
+        bar.classList.add('active');
+
+        // Force reflow
+        void bar.offsetWidth;
+
+        bar.style.transition = 'width 0.4s cubic-bezier(0.1, 0.9, 0.2, 1)';
+        bar.style.width = '75%';
+    }
+
+    function finishProgress() {
+        const bar = getProgressBar();
+        bar.style.transition = 'width 0.2s ease, opacity 0.3s ease 0.15s';
+        bar.style.width = '100%';
+        bar.style.opacity = '0';
+
+        setTimeout(() => {
+            bar.classList.remove('active');
+            bar.style.width = '0%';
+        }, 400);
+    }
+
+    // Content-Accurate White & Orange Skeleton HTML Generator
+    function getOrangeSkeletonHtml() {
+        return `
+            <div class="sk-page-layout">
+                <!-- 1. Header Skeleton -->
+                <div class="sk-header">
+                    <div class="sk-header-logo sk-box"></div>
+                    <div class="sk-header-nav">
+                        <div class="sk-pill"></div>
+                        <div class="sk-pill"></div>
+                        <div class="sk-pill"></div>
+                        <div class="sk-pill"></div>
+                    </div>
+                    <div class="sk-header-btn sk-btn"></div>
+                </div>
+
+                <!-- 2. Hero Section Skeleton -->
+                <div class="sk-hero-grid">
+                    <div class="sk-hero-copy">
+                        <div class="sk-eyebrow sk-pill"></div>
+                        <div class="sk-title-line-1 sk-line"></div>
+                        <div class="sk-title-line-2 sk-line"></div>
+                        <div class="sk-sub-1 sk-line"></div>
+                        <div class="sk-sub-2 sk-line"></div>
+                        <div class="sk-cta-row">
+                            <div class="sk-cta-btn-primary sk-btn"></div>
+                            <div class="sk-cta-btn-ghost sk-btn"></div>
+                        </div>
+                        <div class="sk-avatar-proof">
+                            <div class="sk-avatar-stack">
+                                <div class="sk-circle"></div>
+                                <div class="sk-circle"></div>
+                                <div class="sk-circle"></div>
+                                <div class="sk-circle"></div>
+                            </div>
+                            <div class="sk-proof-text">
+                                <div class="sk-line" style="width: 140px; height: 16px;"></div>
+                                <div class="sk-line" style="width: 180px; height: 12px;"></div>
+                            </div>
+                        </div>
+                        <div class="sk-trust-chips">
+                            <div class="sk-trust-chip sk-pill"></div>
+                            <div class="sk-trust-chip sk-pill"></div>
+                            <div class="sk-trust-chip sk-pill"></div>
+                        </div>
+                    </div>
+
+                    <div class="sk-browser-mock">
+                        <div class="sk-browser-dots">
+                            <div class="sk-circle"></div>
+                            <div class="sk-circle"></div>
+                            <div class="sk-circle"></div>
+                        </div>
+                        <div class="sk-browser-banner sk-thumb"></div>
+                        <div class="sk-browser-kicker sk-pill"></div>
+                        <div class="sk-browser-heading sk-line"></div>
+                        <div class="sk-browser-tags">
+                            <div class="sk-browser-tag sk-pill"></div>
+                            <div class="sk-browser-tag sk-pill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Stats / Trust Bar Skeleton -->
+                <div class="sk-stats-grid">
+                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
+                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
+                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
+                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
+                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
+                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
+                </div>
+
+                <!-- 4. Section Heading Center Skeleton -->
+                <div class="sk-section-header">
+                    <div class="sk-section-badge sk-pill"></div>
+                    <div class="sk-section-title sk-line"></div>
+                    <div class="sk-section-desc sk-line"></div>
+                </div>
+
+                <!-- 5. Course Cards Grid Skeleton -->
+                <div class="sk-cards-grid">
+                    <div class="sk-course-card">
+                        <div class="sk-card-image sk-thumb"></div>
+                        <div class="sk-card-badge sk-pill"></div>
+                        <div class="sk-card-title sk-line"></div>
+                        <div class="sk-card-desc-1 sk-line"></div>
+                        <div class="sk-card-desc-2 sk-line"></div>
+                        <div class="sk-card-footer">
+                            <div class="sk-line" style="width: 80px; height: 18px;"></div>
+                            <div class="sk-card-btn sk-btn"></div>
+                        </div>
+                    </div>
+                    <div class="sk-course-card">
+                        <div class="sk-card-image sk-thumb"></div>
+                        <div class="sk-card-badge sk-pill"></div>
+                        <div class="sk-card-title sk-line"></div>
+                        <div class="sk-card-desc-1 sk-line"></div>
+                        <div class="sk-card-desc-2 sk-line"></div>
+                        <div class="sk-card-footer">
+                            <div class="sk-line" style="width: 80px; height: 18px;"></div>
+                            <div class="sk-card-btn sk-btn"></div>
+                        </div>
+                    </div>
+                    <div class="sk-course-card">
+                        <div class="sk-card-image sk-thumb"></div>
+                        <div class="sk-card-badge sk-pill"></div>
+                        <div class="sk-card-title sk-line"></div>
+                        <div class="sk-card-desc-1 sk-line"></div>
+                        <div class="sk-card-desc-2 sk-line"></div>
+                        <div class="sk-card-footer">
+                            <div class="sk-line" style="width: 80px; height: 18px;"></div>
+                            <div class="sk-card-btn sk-btn"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Alumni / Placed Students Slider Skeleton -->
+                <div class="sk-alumni-row">
+                    <div class="sk-alumni-card"><div class="sk-alumni-avatar sk-circle"></div><div class="sk-alumni-name sk-line"></div><div class="sk-alumni-role sk-line"></div></div>
+                    <div class="sk-alumni-card"><div class="sk-alumni-avatar sk-circle"></div><div class="sk-alumni-name sk-line"></div><div class="sk-alumni-role sk-line"></div></div>
+                    <div class="sk-alumni-card"><div class="sk-alumni-avatar sk-circle"></div><div class="sk-alumni-name sk-line"></div><div class="sk-alumni-role sk-line"></div></div>
+                    <div class="sk-alumni-card"><div class="sk-alumni-avatar sk-circle"></div><div class="sk-alumni-name sk-line"></div><div class="sk-alumni-role sk-line"></div></div>
+                </div>
+            </div>
+        `;
+    }
+
+    // Check if a URL should be handled by SPA
+    function isSpaLink(anchor) {
+        if (!anchor || anchor.tagName !== 'A') return false;
+        const href = anchor.getAttribute('href');
+        if (!href) return false;
+
+        // Ignore hash anchors, mailto, tel, javascript
+        if (href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) {
+            return false;
+        }
+
+        // Ignore target="_blank" or download
+        if (anchor.target === '_blank' || anchor.hasAttribute('download')) {
+            return false;
+        }
+
+        // Resolve absolute URL
+        let url;
+        try {
+            url = new URL(href, window.location.origin);
+        } catch (e) {
+            return false;
+        }
+
+        // Must match same origin
+        if (url.origin !== window.location.origin) return false;
+
+        // Skip admin and cache paths
+        const pathname = url.pathname;
+        if (pathname.startsWith('/admin') || pathname === '/clear-cache' || pathname === '/view-show-blade') {
+            return false;
+        }
+
+        // Skip static file assets (.pdf, .zip, .png, etc.)
+        if (/\.(pdf|zip|jpg|jpeg|png|gif|svg|webp|mp4|css|js)$/i.test(pathname)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    // Prefetch a page HTML into cache
+    async function prefetchUrl(url) {
+        if (pageCache.has(url)) return;
+        try {
+            const res = await fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                priority: 'low'
+            });
+            if (res.ok) {
+                const html = await res.text();
+                pageCache.set(url, html);
+            }
+        } catch (err) {
+            // Ignore background prefetch errors
+        }
+    }
+
+    // Navigate to a target URL via SPA (Shows skeleton for 1s)
+    async function navigateTo(targetUrl, pushState = true) {
+        if (isNavigating) return;
+        if (targetUrl === window.location.href && !targetUrl.includes('#')) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        isNavigating = true;
+        startProgress();
+
+        spaContainer = document.getElementById('spa-container');
+        const preloader = document.getElementById('nc-skeleton-preloader');
+
+        // Show White & Orange Skeleton screen immediately
+        if (preloader) {
+            preloader.classList.remove('sk-hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        } else if (spaContainer) {
+            spaContainer.classList.add('spa-loading');
+            spaContainer.innerHTML = getOrangeSkeletonHtml();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        // 1-second display timer for skeleton loading as requested
+        const minDelayPromise = new Promise(resolve => setTimeout(resolve, 1000));
+
+        // Background fetch promise
+        const fetchPromise = (async () => {
+            let html = pageCache.get(targetUrl);
+            if (!html) {
+                const response = await fetch(targetUrl, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Network response not ok');
+                }
+                html = await response.text();
+                pageCache.set(targetUrl, html);
+            }
+            return html;
+        })();
+
+        try {
+            // Wait for BOTH the 1s skeleton animation and the network HTML
+            const [_, html] = await Promise.all([minDelayPromise, fetchPromise]);
+
+            // Parse incoming document
+            const parser = new DOMParser();
+            const newDoc = parser.parseFromString(html, 'text/html');
+            const newSpaContainer = newDoc.getElementById('spa-container');
+
+            if (!newSpaContainer) {
+                // Fallback to standard page load if structure is different
+                window.location.href = targetUrl;
+                return;
+            }
+
+            // Update page title & meta
+            document.title = newDoc.title;
+            updateMetaTags(newDoc);
+
+            // Update active menu states
+            updateActiveNavLinks(targetUrl);
+
+            // Close mobile menu if open
+            closeMobileMenu();
+
+            // Load any new stylesheets from <head>
+            loadNewStylesheets(newDoc);
+
+            // Replace SPA content
+            if (spaContainer) {
+                spaContainer.classList.remove('spa-loading');
+                spaContainer.innerHTML = newSpaContainer.innerHTML;
+            }
+
+            // Update URL in browser history
+            if (pushState) {
+                history.pushState({ url: targetUrl }, '', targetUrl);
+            }
+            currentUrl = targetUrl;
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            // Execute scripts inside the new page
+            executeIncomingScripts(newDoc);
+
+            // Re-initialize all interactive components
+            window.initPageComponents();
+
+            // Smoothly hide preloader
+            if (preloader) {
+                preloader.classList.add('sk-hidden');
+            }
+
+            // Dispatch global SPA navigated event
+            document.dispatchEvent(new CustomEvent('spa:navigated', { detail: { url: targetUrl } }));
+
+        } catch (err) {
+            console.error('SPA navigation fallback:', err);
+            window.location.href = targetUrl;
+        } finally {
+            if (preloader) {
+                preloader.classList.add('sk-hidden');
+            }
+            isNavigating = false;
+            finishProgress();
+        }
+    }
+
+    // Update meta tags from new document
+    function updateMetaTags(newDoc) {
+        const newDesc = newDoc.querySelector('meta[name="description"]');
+        const currDesc = document.querySelector('meta[name="description"]');
+        if (newDesc && currDesc) {
+            currDesc.setAttribute('content', newDesc.getAttribute('content'));
+        }
+
+        const newCanonical = newDoc.querySelector('link[rel="canonical"]');
+        let currCanonical = document.querySelector('link[rel="canonical"]');
+        if (newCanonical) {
+            if (!currCanonical) {
+                currCanonical = document.createElement('link');
+                currCanonical.setAttribute('rel', 'canonical');
+                document.head.appendChild(currCanonical);
+            }
+            currCanonical.setAttribute('href', newCanonical.getAttribute('href'));
+        }
+
+        document.body.className = newDoc.body.className;
+    }
+
+    // Highlight active link in header and mobile drawer
+    function updateActiveNavLinks(targetUrl) {
+        const urlObj = new URL(targetUrl, window.location.origin);
+        const path = urlObj.pathname.replace(/\/$/, '') || '/';
+
+        document.querySelectorAll('.main-nav a').forEach(link => {
+            const linkHref = link.getAttribute('href');
+            if (!linkHref) return;
+            try {
+                const linkPath = new URL(linkHref, window.location.origin).pathname.replace(/\/$/, '') || '/';
+                if (linkPath === path) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            } catch (e) {}
+        });
+
+        document.querySelectorAll('.side-links a').forEach(link => {
+            const linkHref = link.getAttribute('href');
+            if (!linkHref) return;
+            try {
+                const linkPath = new URL(linkHref, window.location.origin).pathname.replace(/\/$/, '') || '/';
+                if (linkPath === path) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            } catch (e) {}
+        });
+    }
+
+    // Close mobile drawer
+    function closeMobileMenu() {
+        const mobileMenu = document.getElementById('mobileMenu');
+        const sideOverlay = document.getElementById('sideOverlay') || document.querySelector('.side-overlay');
+        if (mobileMenu) mobileMenu.classList.remove('active');
+        if (sideOverlay) sideOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Load any new <link rel="stylesheet"> from new page <head>
+    function loadNewStylesheets(newDoc) {
+        const existingHrefs = new Set(
+            Array.from(document.querySelectorAll('link[rel="stylesheet"]')).map(l => l.getAttribute('href'))
+        );
+
+        newDoc.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && !existingHrefs.has(href)) {
+                const newLink = document.createElement('link');
+                newLink.rel = 'stylesheet';
+                newLink.href = href;
+                document.head.appendChild(newLink);
+            }
+        });
+    }
+
+    // Execute scripts belonging to the new page
+    function executeIncomingScripts(newDoc) {
+        const scripts = Array.from(newDoc.querySelectorAll('#spa-container script, body script'));
+        
+        scripts.forEach(oldScript => {
+            const src = oldScript.getAttribute('src');
+            if (src && (
+                src.includes('firebase') || 
+                src.includes('emailjs') || 
+                src.includes('main.js') || 
+                src.includes('DemoClass.js') || 
+                src.includes('spa-router.js')
+            )) {
+                return;
+            }
+
+            const newScript = document.createElement('script');
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            newScript.textContent = oldScript.textContent;
+            document.body.appendChild(newScript);
+        });
+    }
+
+    // Global component re-initializer
+    window.initPageComponents = function () {
+        // 1. Re-initialize Swipers if present on the page
+        if (typeof Swiper !== 'undefined') {
+            document.querySelectorAll('.mySwiper').forEach(el => {
+                if (el.swiper) {
+                    try { el.swiper.destroy(true, true); } catch (e) {}
+                }
+                new Swiper(el, {
+                    slidesPerView: 1,
+                    spaceBetween: 10,
+                    loop: true,
+                    autoplay: {
+                        delay: 1800,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: true,
+                    },
+                    pagination: {
+                        el: el.querySelector('.swiper-pagination') || '.swiper-pagination',
+                        clickable: true,
+                    },
+                    navigation: {
+                        nextEl: el.querySelector('.swiper-button-next') || '.swiper-button-next',
+                        prevEl: el.querySelector('.swiper-button-prev') || '.swiper-button-prev',
+                    },
+                    breakpoints: {
+                        640: { slidesPerView: 2, spaceBetween: 20 },
+                        768: { slidesPerView: 4, spaceBetween: 35 },
+                        1024: { slidesPerView: 6, spaceBetween: 40 },
+                    },
+                });
+            });
+        }
+
+        // 2. Re-initialize Tab switching for why-hub (Homepage)
+        const hub = document.querySelector('.nc-why-hub');
+        if (hub) {
+            const buttons = hub.querySelectorAll('.nc-why-hub-toggle-btn');
+            const panels = hub.querySelectorAll('.nc-why-hub-panel');
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const target = button.dataset.target;
+                    buttons.forEach(entry => {
+                        const active = entry === button;
+                        entry.classList.toggle('is-active', active);
+                        entry.setAttribute('aria-selected', active ? 'true' : 'false');
+                    });
+                    panels.forEach(panel => {
+                        const active = panel.id === target;
+                        panel.classList.toggle('is-active', active);
+                        panel.hidden = !active;
+                    });
+                });
+            });
+        }
+
+        // 3. Image Lazy Loading with White & Orange Skeleton Shimmer
+        initLazyImages();
+
+        // 4. Logo track clone loop check
+        document.querySelectorAll(".logo-track").forEach((track) => {
+            if (track.dataset.loopReady === "true") return;
+            const cards = Array.from(track.children);
+            cards.forEach((card) => track.appendChild(card.cloneNode(true)));
+            track.dataset.loopReady = "true";
+        });
+    };
+
+    // Image Lazy Loading & Skeleton Fade-In
+    function initLazyImages() {
+        const images = document.querySelectorAll('img[loading="lazy"]:not([data-lazy-bound])');
+        
+        images.forEach(img => {
+            img.setAttribute('data-lazy-bound', 'true');
+
+            if (img.complete && img.naturalWidth > 0) {
+                img.classList.add('nc-loaded');
+                return;
+            }
+
+            img.classList.add('nc-lazy');
+
+            img.addEventListener('load', () => {
+                img.classList.remove('nc-lazy');
+                img.classList.add('nc-loaded');
+                const parent = img.closest('.nc-img-skeleton');
+                if (parent) parent.classList.add('loaded');
+            }, { once: true });
+
+            img.addEventListener('error', () => {
+                img.classList.remove('nc-lazy');
+                const parent = img.closest('.nc-img-skeleton');
+                if (parent) parent.classList.add('loaded');
+            }, { once: true });
+        });
+    }
+
+    // Click event interceptor
+    document.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+
+        const anchor = e.target.closest('a');
+        if (!anchor) return;
+
+        if (isSpaLink(anchor)) {
+            e.preventDefault();
+            const targetUrl = anchor.href;
+            navigateTo(targetUrl, true);
+        }
+    });
+
+    // Hover & touch prefetch on links for 0ms instant clicks
+    document.addEventListener('mouseover', function (e) {
+        const anchor = e.target.closest('a');
+        if (!anchor || !isSpaLink(anchor)) return;
+
+        if (prefetchTimeout) clearTimeout(prefetchTimeout);
+        prefetchTimeout = setTimeout(() => {
+            prefetchUrl(anchor.href);
+        }, 65);
+    });
+
+    document.addEventListener('touchstart', function (e) {
+        const anchor = e.target.closest('a');
+        if (!anchor || !isSpaLink(anchor)) return;
+        prefetchUrl(anchor.href);
+    }, { passive: true });
+
+    // Handle browser Back / Forward buttons
+    window.addEventListener('popstate', function (e) {
+        navigateTo(window.location.href, false);
+    });
+
+    // Accordion Event Delegation (Works across all pages forever without rebinding!)
+    document.addEventListener('click', function (e) {
+        const header = e.target.closest('.accordion-header');
+        if (!header) return;
+
+        const openItem = document.querySelector('.accordion-header.active');
+        if (openItem && openItem !== header) {
+            openItem.classList.remove('active');
+            if (openItem.nextElementSibling) {
+                openItem.nextElementSibling.style.maxHeight = null;
+                openItem.nextElementSibling.classList.remove('show');
+            }
+        }
+
+        header.classList.toggle('active');
+        const content = header.nextElementSibling;
+        if (content) {
+            if (header.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                content.classList.add('show');
+            } else {
+                content.style.maxHeight = null;
+                content.classList.remove('show');
+            }
+        }
+    });
+
+    // Initial page load setup: Show White & Orange skeleton for exactly 1 second!
+    document.addEventListener('DOMContentLoaded', function () {
+        // Cache current initial page HTML
+        pageCache.set(window.location.href, document.documentElement.outerHTML);
+
+        // Run initial component setup
+        window.initPageComponents();
+
+        // 1-second display timer on initial page load
+        const preloader = document.getElementById('nc-skeleton-preloader');
+        if (preloader) {
+            setTimeout(function () {
+                preloader.classList.add('sk-hidden');
+            }, 1000); // 1s visible as requested
+        }
+    });
+
+})();

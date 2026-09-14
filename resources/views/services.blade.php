@@ -3,8 +3,9 @@
 @section('title', 'IT & Digital Services in Dharamshala | Netcoder Technology')
 @section('meta_description', 'Explore professional IT and digital services by Netcoder Technology in Dharamshala including website development, UI/UX design, branding, graphic design, social media management, SEO, and digital marketing solutions.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/">
+    <link rel="canonical" href="https://www.netcoder.in/services">
 @endsection
+
 @section('schema')
 <script type="application/ld+json">
 @verbatim
@@ -63,28 +64,21 @@
 @endverbatim
 </script>
 @endsection
+
 @section('content')
-<section class="page-hero">
-        <ul class="circles">
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-        </ul>
-        <!--  -->
-        <div class="page-title">
-            <div>SERVICES</div>
-            <p>HOME / <b>SERVICES</b></p>
+<div class="course-single">
+        <div>
+            <img src="{{ asset('images/digital-solutions.png') }}" alt="Digital services and website solutions" loading="lazy" decoding="async">
         </div>
-    </section>
-    <!--  -->
-    <div class="services container">
+        <div>
+            <h2><span>Professional IT &amp; Digital Services</span> for modern businesses</h2>
+            <p>We help businesses build, launch and grow online with complete digital solutions. Our services include <strong>website development, website maintenance, SEO, graphic design, UI/UX design, social media marketing, content creation, digital marketing and app development.</strong></p>
+            <p>From a new website or mobile application to stronger search visibility and consistent brand communication, our team delivers practical solutions designed around your goals.</p>
+            <button type="button" class="color-btn" onclick="openServiceModal()" style="border:none; cursor:pointer;">Start a Project</button>
+        </div>
+    </div>
+    <!-- services -->
+    <div class="services container" id="service-offerings">
         <div class="heading">
             <h2>CREATIVE DESIGN SOLUTIONS</h2>
             <p>Our <strong>Creative Design Solutions</strong> encompass branding, UI/UX, and graphic design, ensuring a
@@ -156,7 +150,7 @@
                 <!--  -->
             </div>
             <div class="col">
-                <img src="{{ asset('images/creative-design-solutions.png') }}" alt="">
+                <img src="{{ asset('images/creative-design-solutions.png') }}" alt="" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
@@ -277,7 +271,7 @@
                 </ul>
             </div>
             <div class="col">
-                <img src="{{ asset('images/development.png') }}" alt="">
+                <img src="{{ asset('images/development.png') }}" alt="" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
@@ -358,12 +352,931 @@
                 <!--  -->
             </div>
             <div class="col">
-                <img src="{{ asset('images/digital-solutions.png') }}" alt="">
+                <img src="{{ asset('images/digital-solutions.png') }}" alt="" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
-@endsection
 
-@section('scripts')
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js" integrity="sha512-ykZ1QQr0Jy/4ZkvKuqWn4iF3lqPZyij9iRv6sGqLRdTPkY69YX6+7wvVGmsdBbiIfN/8OdsI7HABjvEok6ZJnw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <section class="services-results" aria-labelledby="services-results-title">
+        <div class="services-results-inner">
+            <div class="services-results-heading">
+                <p class="services-results-eyebrow">Built for measurable growth</p>
+                <h2 id="services-results-title">Turn digital attention into <span>real business results.</span></h2>
+                <p>Being online is only the beginning. We combine strategy, design, technology, and marketing to help your business get discovered, earn trust, and turn visitors into customers.</p>
+            </div>
+
+            <div class="services-results-grid">
+                <article class="services-result-card">
+                    <div class="services-result-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
+                    <p class="services-result-number">0 <span>to</span> 1,000+</p>
+                    <h3>More people discover your business</h3>
+                    <p>Build a stronger online presence with search-friendly websites, content, SEO, and campaigns that bring the right audience to you.</p>
+                </article>
+                <article class="services-result-card services-result-card-highlight">
+                    <div class="services-result-icon"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></div>
+                    <p class="services-result-number">More <span>sales</span></p>
+                    <h3>Turn visitors into customers</h3>
+                    <p>Create clearer journeys, faster experiences, and persuasive content that makes it easier for people to enquire, buy, or book.</p>
+                </article>
+                <article class="services-result-card">
+                    <div class="services-result-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+                    <p class="services-result-number">Online <span>growth</span></p>
+                    <h3>Make your business ready for the next step</h3>
+                    <p>Use a polished brand, dependable technology, and ongoing digital support to grow your income and compete with confidence.</p>
+                </article>
+            </div>
+
+            <div class="services-results-note">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <p><strong>One partner for the whole journey.</strong> From your first website to long-term digital growth, we keep your goals at the centre of every decision.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- service delivery roadmap -->
+    <section class="timeline nc-home-roadmap" id="nc-roadmap" aria-labelledby="services-roadmap-title">
+        <h2 class="nc-roadmap-title" id="services-roadmap-title"><span>Our Service Delivery Roadmap</span></h2>
+        <p class="nc-roadmap-intro">A clear, collaborative process that turns your business goals into a polished digital presence and measurable growth.</p>
+        <div class="timeline-line" aria-hidden="true">
+            <div class="timeline-progress"></div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">1</div>
+            <div class="timeline-card">
+                <h3>Understand Your <span>Business Goals</span></h3>
+                <p>We learn about your business, audience, priorities, and challenges to define the right digital direction for your project.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="circle">2</div>
+            <div class="timeline-card">
+                <h3>Shape Your <span>Digital Strategy</span></h3>
+                <p>We plan the website, app, branding, SEO, or marketing approach around clear objectives, useful content, and a practical delivery roadmap.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="circle">3</div>
+            <div class="timeline-card">
+                <h3>Design Your <span>Brand Experience</span></h3>
+                <p>Our team creates the visual identity, user experience, layouts, graphics, and content direction that make your brand easy to recognize and trust.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="circle">4</div>
+            <div class="timeline-card">
+                <h3>Build with <span>Modern Technology</span></h3>
+                <p>We develop responsive websites, web applications, e-commerce platforms, and mobile solutions with performance, usability, and scalability in mind.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="circle">5</div>
+            <div class="timeline-card">
+                <h3>Launch with <span>Confidence</span></h3>
+                <p>Before launch, we test the experience across devices, refine the details, connect the required tools, and prepare your digital solution for real users.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="circle">6</div>
+            <div class="timeline-card">
+                <h3>Grow through <span>Ongoing Support</span></h3>
+                <p>After launch, we support maintenance, SEO, social media, content, campaign improvements, and future updates that keep your business moving forward.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container break" id="services-partnership-cta">
+        <img src="{{ asset('images/query.png') }}" alt="Start a digital partnership with Netcoder Technology" loading="lazy" decoding="async">
+        <div>
+            <h2>Ready to make an impact?</h2>
+            <p>Partner with Netcoder Technology to drive meaningful change and achieve your business and technology goals.</p>
+            <button type="button" class="white-btn" onclick="openServiceModal()" style="margin-top: 14px; cursor: pointer; border: none;">Request Free Consultation</button>
+        </div>
+    </div>
+
+        <!-- FAQs -->
+<div class="accordion container">
+  <div class="headings">
+    <h2>Frequently Asked <span>Questions</span></h2>
+    <small>
+      Find answers about our IT services, web development, digital marketing, software solutions,
+      UI/UX design, training programs, and business technology services at Netcoder Technology.
+    </small>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header active">
+      <h5>What Services Does Netcoder Technology Provide?</h5>
+    </div>
+    <div class="accordion-content show">
+      <p>
+        Netcoder Technology offers Web Development, E-Commerce Solutions, Digital Marketing,
+        UI/UX Design, Graphic Design, Software Development, Mobile App Solutions,
+        IT Consulting, and Professional Training Programs.
+      </p>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <h5>Do You Develop Custom Websites For Businesses?</h5>
+    </div>
+    <div class="accordion-content">
+      <p>
+        Yes, we create custom business websites, corporate websites, portfolio websites,
+        e-commerce platforms, educational portals, and responsive web applications tailored
+        to your requirements.
+      </p>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <h5>Can You Help Improve My Business's Online Presence?</h5>
+    </div>
+    <div class="accordion-content">
+      <p>
+        Absolutely. Our digital marketing services include SEO, Social Media Marketing,
+        Content Strategy, Brand Promotion, and Online Advertising to help businesses
+        reach more customers and grow online.
+      </p>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <h5>Do You Offer UI/UX And Graphic Design Services?</h5>
+    </div>
+    <div class="accordion-content">
+      <p>
+        Yes, our creative team designs modern user interfaces, website layouts,
+        mobile app designs, branding materials, logos, social media creatives,
+        and marketing graphics that enhance user experience and brand identity.
+      </p>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <h5>Do You Provide Training Along With IT Services?</h5>
+    </div>
+    <div class="accordion-content">
+      <p>
+        Yes, Netcoder Technology combines professional IT services with industry-focused
+        training programs in Web Development, Digital Marketing, Data Science,
+        Cyber Security, AI, UI/UX Design, and other technology domains.
+      </p>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <h5>Why Choose Netcoder Technology For Digital Solutions?</h5>
+    </div>
+    <div class="accordion-content">
+      <p>
+        We focus on innovation, quality, practical expertise, and client satisfaction.
+        Our team delivers scalable solutions, modern technologies, professional support,
+        and results-driven strategies that help businesses succeed in the digital world.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SERVICES CONTACT-STYLED POPUP MODAL ================= -->
+    <style>
+        .service-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(8px);
+            z-index: 999999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+            animation: svcModalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes svcModalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .service-modal-overlay .contact-form-container {
+            margin: 0 auto;
+            position: relative;
+            max-width: 580px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            animation: svcModalPop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes svcModalPop {
+            from { transform: scale(0.95) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .service-modal-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            border: none;
+            color: #475569;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .service-modal-close:hover {
+            background: #fee2e2;
+            color: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        .svc-otp-status {
+            margin: 12px 0;
+            font-size: 13px;
+            font-weight: 500;
+            color: #0284c7;
+            text-align: center;
+            min-height: 22px;
+        }
+
+        .svc-otp-status.error {
+            color: #ef4444;
+        }
+
+        .svc-otp-status.success {
+            color: #16a34a;
+        }
+
+        .svc-wa-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #25D366;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: transform 0.2s, background 0.2s;
+            margin-top: 15px;
+        }
+
+        .svc-wa-btn:hover {
+            background: #1eb954;
+            transform: translateY(-2px);
+            color: #ffffff;
+        }
+
+        /* OTP Spinner */
+        .otp-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: svcSpin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        @keyframes svcSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* OTP digit verified/verifying states */
+        #serviceInquiryModal .otp-input.verified {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+            color: #16a34a;
+        }
+
+        #serviceInquiryModal .otp-input.verifying {
+            border-color: #f59e0b;
+            background-color: #fffbeb;
+            animation: svcPulse 0.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes svcPulse {
+            from { opacity: 1; }
+            to { opacity: 0.5; }
+        }
+    </style>
+
+    <div class="service-modal-overlay" id="serviceInquiryModal" role="dialog" aria-modal="true" aria-labelledby="svcModalTitle">
+        <div class="contact-form-container">
+            <button type="button" class="service-modal-close" onclick="closeServiceModal()" aria-label="Close modal">&times;</button>
+            
+            <div class="form-slides">
+                <!-- Slide 1: Service Selection -->
+                <div class="form-slide active" id="svcSlide1">
+                    <br>
+                    <h3 class="slide-title" id="svcModalTitle">Start Your Project With Netcoder</h3>
+                    <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">
+                        Tell us what you need and our lead tech architect will prepare a tailored proposal within 24 hours.
+                    </p>
+
+                    <div class="form-group">
+                        <label class="form-label" for="svc_service">Select Required Service *</label>
+                        <select class="form-select" id="svc_service" required>
+                            <option value="">Choose a service</option>
+                            <option value="Custom Web Development">Custom Web Development</option>
+                            <option value="UI & UX Design">UI & UX Design</option>
+                            <option value="Branding & Graphic Design">Branding & Graphic Design</option>
+                            <option value="SEO & Digital Marketing">SEO & Digital Marketing</option>
+                            <option value="Mobile App Development">Mobile App Development</option>
+                            <option value="E-Commerce Solutions">E-Commerce Solutions</option>
+                            <option value="Website Maintenance & Support">Website Maintenance & Support</option>
+                            <option value="Corporate / IT Training">Corporate / IT Training</option>
+                        </select>
+                        <div class="error-message" id="svcServiceError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="svc_budget">Estimated Budget Tier</label>
+                        <select class="form-select" id="svc_budget">
+                            <option value="₹15,000 - ₹35,000 (Starter Tier)">₹15,000 - ₹35,000 (Starter Tier)</option>
+                            <option value="₹35,000 - ₹75,000 (Growth Tier)" selected>₹35,000 - ₹75,000 (Growth Tier)</option>
+                            <option value="₹75,000 - ₹1.5 Lakhs (Scale / Enterprise)">₹75,000 - ₹1.5 Lakhs (Scale / Enterprise)</option>
+                            <option value="₹1.5 Lakhs+ (Custom Architecture)">₹1.5 Lakhs+ (Custom Architecture)</option>
+                        </select>
+                    </div>
+
+                    <div class="progress-indicators">
+                        <span class="indicator active"></span>
+                        <span class="indicator"></span>
+                        <span class="indicator"></span>
+                        <span class="indicator"></span>
+                    </div>
+
+                    <button type="button" class="form-btn continue-btn-form" onclick="validateSvcSlide1()">Continue</button>
+                </div>
+
+                <!-- Slide 2: Personal & Project Details -->
+                <div class="form-slide" id="svcSlide2">
+                    <h3 class="slide-title">Tell Us About Yourself</h3>
+
+                    <div class="form-group">
+                        <label class="form-label" for="svc_name">Full Name *</label>
+                        <input type="text" class="form-input" id="svc_name" placeholder="Enter your full name">
+                        <div class="error-message" id="svcNameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="svc_number">Mobile Number *</label>
+                        <input type="tel" class="form-input" id="svc_number" placeholder="10-digit mobile number" maxlength="10">
+                        <div class="error-message" id="svcNumberError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="svc_email">Email Address *</label>
+                        <input type="email" class="form-input" id="svc_email" placeholder="Enter your email address">
+                        <div class="error-message" id="svcEmailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="svc_message">Project Details / Scope (Optional)</label>
+                        <textarea class="form-input" id="svc_message" rows="3" placeholder="Briefly describe your requirements or timeline..."></textarea>
+                    </div>
+
+                    <div class="progress-indicators">
+                        <span class="indicator"></span>
+                        <span class="indicator active"></span>
+                        <span class="indicator"></span>
+                        <span class="indicator"></span>
+                    </div>
+
+                    <div class="form-navigation">
+                        <button type="button" class="form-btn btn-secondary" onclick="goToSvcSlide(1)">Back</button>
+                        <button type="button" class="form-btn submit-btn-form" id="svcSendOtpBtn" onclick="validateSvcSlide2()">Send Verification OTP</button>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Real Firebase SMS OTP Verification -->
+                <div class="form-slide" id="svcSlide3">
+                    <div class="otp-container">
+                        <h3 class="slide-title">Verify Mobile Number</h3>
+                        <p id="svcOtpPhonePrompt" style="color: #64748b; font-size: 14px; text-align: center; margin-bottom: 15px;">
+                            We sent a 6-digit verification code to your phone.
+                        </p>
+
+                        <div class="otp-inputs" id="svcOtpInputs">
+                            <input type="text" class="otp-input svc-otp-digit" maxlength="1" inputmode="numeric" data-idx="0">
+                            <input type="text" class="otp-input svc-otp-digit" maxlength="1" inputmode="numeric" data-idx="1" disabled>
+                            <input type="text" class="otp-input svc-otp-digit" maxlength="1" inputmode="numeric" data-idx="2" disabled>
+                            <input type="text" class="otp-input svc-otp-digit" maxlength="1" inputmode="numeric" data-idx="3" disabled>
+                            <input type="text" class="otp-input svc-otp-digit" maxlength="1" inputmode="numeric" data-idx="4" disabled>
+                            <input type="text" class="otp-input svc-otp-digit" maxlength="1" inputmode="numeric" data-idx="5" disabled>
+                        </div>
+
+                        <div class="svc-otp-status" id="svcOtpStatus">Waiting for code entry...</div>
+                        <div class="error-message" id="svcOtpError"></div>
+
+                        <div id="svc-recaptcha-container"></div>
+
+                        <button type="button" id="svcVerifyBtn" class="form-btn otp-btn-verify" style="display: block; width: 100%; margin-top: 15px;" onclick="verifySvcOtp()">
+                            Verify OTP &amp; Submit Request
+                        </button>
+
+                        <p style="margin-top: 14px; font-size: 13px; text-align: center; color: #64748b;">
+                            <span id="svcResendWrap">Didn't receive OTP? <a href="javascript:void(0)" onclick="resendSvcOtp()" style="color: #ff5532; font-weight: 600;">Resend</a></span>
+                            <span id="svcTimerWrap" style="display: none;">Resend in <b id="svcTimer">30</b>s</span>
+                        </p>
+
+                        <div class="progress-indicators" style="margin-top: 25px;">
+                            <span class="indicator"></span>
+                            <span class="indicator"></span>
+                            <span class="indicator active"></span>
+                            <span class="indicator"></span>
+                        </div>
+
+                        <div class="form-navigation" style="margin-top: 20px;">
+                            <button type="button" class="form-btn btn-secondary" onclick="goToSvcSlide(2)">Back</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: Success Message -->
+                <div class="form-slide" id="svcSlide4">
+                    <div class="success-message">
+                        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="40" cy="40" r="40" fill="#27ae60" fill-opacity="0.1" />
+                            <path d="M30 40L37.5 47.5L50 32.5" stroke="#27ae60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <h4>Proposal Request Received!</h4>
+                        <p>Thank you, <strong id="svcSuccessName"></strong>! Your project brief has been forwarded directly to our technology team.</p>
+                        <p style="color: #64748b; font-size: 14px; margin-top: 8px;">Our lead architect will contact you within 24 hours.</p>
+
+                        <div style="margin-top: 20px;">
+                            <a id="svcWhatsappLink" href="https://wa.me/919816732055" target="_blank" class="svc-wa-btn">
+                                <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i> Connect On WhatsApp Now
+                            </a>
+                        </div>
+
+                        <div style="margin-top: 25px;">
+                            <button type="button" class="form-btn btn-secondary" onclick="closeServiceModal()">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase & EmailJS Logic for Services Modal -->
+    <script>
+    (function () {
+        let confirmationResult = null;
+        let isAutoVerifying = false;
+        let svcWebOtpAbortController = null;
+        let resendTimerInterval = null;
+
+        // Firebase config (Same active credentials as contact page)
+        const firebaseConfig = {
+            apiKey: "AIzaSyDhOFNMp-SpfKo28_Dse2mNpSYigxyTwxU",
+            authDomain: "contactform-netcoder-website.firebaseapp.com",
+            projectId: "contactform-netcoder-website",
+            storageBucket: "contactform-netcoder-website.firebasestorage.app",
+            messagingSenderId: "121917397761",
+            appId: "1:121917397761:web:2d75b1a46fd02f4d211900",
+            measurementId: "G-7HQZTWRZJ4"
+        };
+
+        let svcAuthApp = null;
+        function getSvcAuth() {
+            if (!svcAuthApp && window.firebase) {
+                try {
+                    svcAuthApp = firebase.initializeApp(firebaseConfig, "svcAuthApp");
+                } catch(e) {
+                    svcAuthApp = firebase.app("svcAuthApp") || firebase.app();
+                }
+            }
+            return svcAuthApp ? svcAuthApp.auth() : (window.firebase ? firebase.auth() : null);
+        }
+
+        window.openServiceModal = function (prefilledService) {
+            const modal = document.getElementById("serviceInquiryModal");
+            if (!modal) return;
+            modal.style.display = "flex";
+            document.body.style.overflow = "hidden";
+
+            goToSvcSlide(1);
+
+            if (prefilledService) {
+                const sel = document.getElementById("svc_service");
+                if (sel) {
+                    for (let i = 0; i < sel.options.length; i++) {
+                        if (sel.options[i].value.toLowerCase().includes(prefilledService.toLowerCase()) ||
+                            prefilledService.toLowerCase().includes(sel.options[i].value.toLowerCase())) {
+                            sel.selectedIndex = i;
+                            break;
+                        }
+                    }
+                }
+            }
+        };
+
+        window.closeServiceModal = function () {
+            const modal = document.getElementById("serviceInquiryModal");
+            if (modal) modal.style.display = "none";
+            document.body.style.overflow = "";
+            if (svcWebOtpAbortController) {
+                svcWebOtpAbortController.abort();
+                svcWebOtpAbortController = null;
+            }
+            if (resendTimerInterval) {
+                clearInterval(resendTimerInterval);
+            }
+        };
+
+        window.goToSvcSlide = function (num) {
+            document.querySelectorAll("#serviceInquiryModal .form-slide").forEach(s => s.classList.remove("active"));
+            const target = document.getElementById("svcSlide" + num);
+            if (target) target.classList.add("active");
+            if (num !== 3 && svcWebOtpAbortController) {
+                svcWebOtpAbortController.abort();
+                svcWebOtpAbortController = null;
+            }
+        };
+
+        // Close on backdrop click
+        document.addEventListener("click", function (e) {
+            const modal = document.getElementById("serviceInquiryModal");
+            if (modal && e.target === modal) {
+                closeServiceModal();
+            }
+        });
+
+        // Slide 1 validation
+        window.validateSvcSlide1 = function () {
+            const service = document.getElementById("svc_service").value;
+            const errEl = document.getElementById("svcServiceError");
+            if (!service) {
+                if (errEl) errEl.textContent = "Please select the service you require.";
+                return;
+            }
+            if (errEl) errEl.textContent = "";
+            goToSvcSlide(2);
+        };
+
+        // Slide 2 validation and OTP dispatch
+        window.validateSvcSlide2 = function () {
+            const name = document.getElementById("svc_name").value.trim();
+            const number = document.getElementById("svc_number").value.trim().replace(/\D/g, "");
+            const email = document.getElementById("svc_email").value.trim();
+
+            const nameErr = document.getElementById("svcNameError");
+            const numberErr = document.getElementById("svcNumberError");
+            const emailErr = document.getElementById("svcEmailError");
+
+            let hasError = false;
+
+            if (!name || name.length < 2) {
+                if (nameErr) nameErr.textContent = "Please enter your full name.";
+                hasError = true;
+            } else if (nameErr) nameErr.textContent = "";
+
+            if (!/^[6-9]\d{9}$/.test(number)) {
+                if (numberErr) numberErr.textContent = "Please enter a valid 10-digit mobile number.";
+                hasError = true;
+            } else if (numberErr) numberErr.textContent = "";
+
+            if (!/^\S+@\S+\.\S+$/.test(email)) {
+                if (emailErr) emailErr.textContent = "Please enter a valid email address.";
+                hasError = true;
+            } else if (emailErr) emailErr.textContent = "";
+
+            if (hasError) return;
+
+            // Send real Firebase phone OTP
+            sendSvcOtp(number);
+        };
+
+        function sendSvcOtp(phoneDigits) {
+            const btn = document.getElementById("svcSendOtpBtn");
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="otp-spinner"></span> Sending OTP...';
+
+            const auth = getSvcAuth();
+            if (!auth) {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+                alert("Authentication service is loading. Please try again.");
+                return;
+            }
+
+            if (!window.svcRecaptchaVerifier) {
+                window.svcRecaptchaVerifier = new firebase.auth.RecaptchaVerifier("svc-recaptcha-container", {
+                    size: "invisible"
+                });
+            }
+
+            const fullPhone = "+91" + phoneDigits;
+
+            auth.signInWithPhoneNumber(fullPhone, window.svcRecaptchaVerifier)
+                .then(function (result) {
+                    confirmationResult = result;
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+
+                    goToSvcSlide(3);
+
+                    const prompt = document.getElementById("svcOtpPhonePrompt");
+                    if (prompt) prompt.textContent = "We sent a 6-digit verification code to +91 " + phoneDigits + ".";
+
+                    const status = document.getElementById("svcOtpStatus");
+                    if (status) {
+                        status.className = "svc-otp-status";
+                        status.textContent = "Waiting for code entry...";
+                    }
+
+                    resetOtpInputs();
+                    startSvcTimer(30);
+                    startSvcWebOtpListener();
+                })
+                .catch(function (err) {
+                    console.error("Firebase phoneAuth error:", err);
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                    if (window.svcRecaptchaVerifier) {
+                        try { window.svcRecaptchaVerifier.clear(); } catch(e) {}
+                        window.svcRecaptchaVerifier = null;
+                    }
+                    const numberErr = document.getElementById("svcNumberError");
+                    if (numberErr) numberErr.textContent = err.message || "Failed to send OTP. Please check your number.";
+                });
+        }
+
+        function resetOtpInputs() {
+            const digits = document.querySelectorAll(".svc-otp-digit");
+            digits.forEach((d, idx) => {
+                d.value = "";
+                d.disabled = idx !== 0;
+                d.classList.remove("filled", "verified", "verifying");
+            });
+            isAutoVerifying = false;
+            setTimeout(() => {
+                if (digits[0]) digits[0].focus();
+            }, 100);
+        }
+
+        // Auto-advance & Automatic 6-digit Verification
+        // Use getter so we always get the live DOM elements (not a stale snapshot)
+        function getSvcOtpDigits() {
+            return document.querySelectorAll(".svc-otp-digit");
+        }
+        // For backward-compat within the IIFE scope, keep otpDigits as a reference
+        const otpDigits = document.querySelectorAll(".svc-otp-digit");
+
+        // Attach events via delegation on the container instead of direct binding
+        // This ensures it works even if the modal is re-rendered
+        document.addEventListener('input', function(e) {
+            if (!e.target.classList.contains('svc-otp-digit')) return;
+            const input = e.target;
+            const allDigits = getSvcOtpDigits();
+            const idx = Array.from(allDigits).indexOf(input);
+            if (idx === -1) return;
+
+            if (input.value.length > 1) input.value = input.value.slice(-1);
+            if (!/^\d$/.test(input.value)) {
+                input.value = '';
+                return;
+            }
+            input.classList.add('filled');
+
+            if (idx < allDigits.length - 1) {
+                allDigits[idx + 1].disabled = false;
+                allDigits[idx + 1].focus();
+            }
+            checkAndAutoVerifySvc();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (!e.target.classList.contains('svc-otp-digit')) return;
+            if (e.key === 'Backspace') {
+                const input = e.target;
+                const allDigits = getSvcOtpDigits();
+                const idx = Array.from(allDigits).indexOf(input);
+                if (!input.value && idx > 0) allDigits[idx - 1].focus();
+                input.value = '';
+                input.classList.remove('filled', 'verified', 'verifying');
+            }
+        });
+
+        document.addEventListener('paste', function(e) {
+            if (!e.target.classList.contains('svc-otp-digit')) return;
+            e.preventDefault();
+            const pasted = (e.clipboardData || window.clipboardData).getData('text').trim().replace(/\D/g, '');
+            if (pasted.length === 6) {
+                const allDigits = getSvcOtpDigits();
+                allDigits.forEach((d, i) => {
+                    d.disabled = false;
+                    d.value = pasted[i] || '';
+                    d.classList.add('filled');
+                });
+                const last = allDigits[5];
+                if (last) last.focus();
+                checkAndAutoVerifySvc();
+            }
+        });
+
+        function checkAndAutoVerifySvc() {
+            const allDigits = getSvcOtpDigits();
+            let code = "";
+            allDigits.forEach(d => code += d.value.trim());
+
+            if (code.length === 6 && !isAutoVerifying) {
+                isAutoVerifying = true;
+                const status = document.getElementById("svcOtpStatus");
+                if (status) {
+                    status.className = "svc-otp-status";
+                    status.innerHTML = '<span class="otp-spinner"></span> Auto-verifying OTP...';
+                }
+                getSvcOtpDigits().forEach(d => d.classList.add("verifying"));
+                setTimeout(() => {
+                    verifySvcOtp();
+                }, 300);
+            }
+        }
+
+        window.verifySvcOtp = function () {
+            const allDigits = getSvcOtpDigits();
+            let code = "";
+            allDigits.forEach(d => code += d.value.trim());
+
+            const status = document.getElementById("svcOtpStatus");
+            const errEl = document.getElementById("svcOtpError");
+            const btn = document.getElementById("svcVerifyBtn");
+
+            if (code.length !== 6) {
+                if (errEl) errEl.textContent = "Please enter the complete 6-digit code.";
+                isAutoVerifying = false;
+                return;
+            }
+
+            if (errEl) errEl.textContent = "";
+            btn.disabled = true;
+            btn.innerHTML = '<span class="otp-spinner"></span> Verifying...';
+
+            if (!confirmationResult) {
+                if (errEl) errEl.textContent = "Please request an OTP first.";
+                btn.disabled = false;
+                btn.innerHTML = "Verify OTP & Submit Request";
+                isAutoVerifying = false;
+                return;
+            }
+
+            confirmationResult.confirm(code)
+                .then(function () {
+                    btn.disabled = false;
+                    btn.innerHTML = "Verify OTP & Submit Request";
+                    if (status) {
+                        status.className = "svc-otp-status success";
+                        status.innerHTML = '<span style="color:#16a34a">✓ OTP Verified Successfully!</span>';
+                    }
+                    getSvcOtpDigits().forEach(d => {
+                        d.classList.remove("verifying");
+                        d.classList.add("verified");
+                    });
+
+                    if (svcWebOtpAbortController) {
+                        svcWebOtpAbortController.abort();
+                        svcWebOtpAbortController = null;
+                    }
+
+                    setTimeout(() => {
+                        finalizeSvcSubmission();
+                    }, 800);
+                })
+                .catch(function (err) {
+                    console.error("OTP verification error:", err);
+                    btn.disabled = false;
+                    btn.innerHTML = "Verify OTP & Submit Request";
+                    isAutoVerifying = false;
+                    getSvcOtpDigits().forEach(d => d.classList.remove("verifying"));
+                    if (status) {
+                        status.className = "svc-otp-status error";
+                        status.textContent = "Incorrect verification code. Please try again.";
+                    }
+                    if (errEl) errEl.textContent = "Invalid code. Please re-enter.";
+                });
+        };
+
+        function startSvcWebOtpListener() {
+            if (!('OTPCredential' in window)) return;
+            if (svcWebOtpAbortController) svcWebOtpAbortController.abort();
+            svcWebOtpAbortController = new AbortController();
+
+            navigator.credentials.get({
+                otp: { transport: ['sms'] },
+                signal: svcWebOtpAbortController.signal
+            }).then(otp => {
+                if (otp && otp.code && otp.code.length === 6) {
+                    otpDigits.forEach((inp, i) => {
+                        inp.disabled = false;
+                        inp.value = otp.code[i] || "";
+                        inp.classList.add("filled");
+                    });
+                    const status = document.getElementById("svcOtpStatus");
+                    if (status) {
+                        status.className = "svc-otp-status";
+                        status.innerHTML = '<span class="otp-spinner"></span> Auto-filling from SMS...';
+                    }
+                    checkAndAutoVerifySvc();
+                }
+            }).catch(() => {});
+        }
+
+        function startSvcTimer(seconds) {
+            if (resendTimerInterval) clearInterval(resendTimerInterval);
+            let remaining = seconds;
+            const resendWrap = document.getElementById("svcResendWrap");
+            const timerWrap = document.getElementById("svcTimerWrap");
+            const timerEl = document.getElementById("svcTimer");
+
+            if (resendWrap) resendWrap.style.display = "none";
+            if (timerWrap) timerWrap.style.display = "inline";
+
+            resendTimerInterval = setInterval(() => {
+                remaining--;
+                if (timerEl) timerEl.textContent = remaining;
+                if (remaining <= 0) {
+                    clearInterval(resendTimerInterval);
+                    if (resendWrap) resendWrap.style.display = "inline";
+                    if (timerWrap) timerWrap.style.display = "none";
+                }
+            }, 1000);
+        }
+
+        window.resendSvcOtp = function () {
+            const number = document.getElementById("svc_number").value.trim().replace(/\D/g, "");
+            if (/^[6-9]\d{9}$/.test(number)) {
+                sendSvcOtp(number);
+            }
+        };
+
+        function finalizeSvcSubmission() {
+            const name = document.getElementById("svc_name").value.trim();
+            const number = document.getElementById("svc_number").value.trim();
+            const email = document.getElementById("svc_email").value.trim();
+            const service = document.getElementById("svc_service").value;
+            const budget = document.getElementById("svc_budget").value;
+            const message = document.getElementById("svc_message").value.trim();
+
+            // Send via EmailJS (Contact form templates)
+            if (typeof emailjs !== 'undefined') {
+                emailjs.send("service_xukw6z4", "template_ny7v7la", {
+                    name: name,
+                    number: number,
+                    email: email,
+                    course: "Service Proposal: " + service + " (" + budget + ")",
+                    address: "Website Services Consultation",
+                    message: message || "Service inquiry submitted from services page"
+                }).catch(function () {
+                    emailjs.send("service_fall03r", "template_xlpq3cw", {
+                        name: name,
+                        phone: number,
+                        email: email,
+                        type: "services",
+                        service: service,
+                        address: budget,
+                        message: message || "Services Consultation"
+                    });
+                });
+            }
+
+            // Show Slide 4 Success
+            goToSvcSlide(4);
+            const succName = document.getElementById("svcSuccessName");
+            if (succName) succName.textContent = name;
+
+            const waMsg = encodeURIComponent("Hi Netcoder, I just requested a proposal for " + service + ". My name is " + name + " (" + number + ").");
+            const waLink = document.getElementById("svcWhatsappLink");
+            if (waLink) {
+                waLink.href = "https://wa.me/919816732055?text=" + waMsg;
+            }
+        }
+    })();
+    </script>
+
 @endsection

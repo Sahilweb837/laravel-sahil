@@ -731,7 +731,7 @@
                             @endif
 
                             @if(!empty($sec->section_image))
-                                <img src="{{ asset($sec->section_image) }}" alt="Section visual" class="section-image" loading="lazy">
+                                <img src="{{ asset($sec->section_image) }}" alt="Section visual" class="section-image" loading="lazy" decoding="async">
                             @endif
                         </div>
                     @endforeach
@@ -837,7 +837,7 @@
                             $rDate = is_object($rec) ? $rec->date_posted : ($rec['date_posted'] ?? '');
                         @endphp
                         <a href="{{ url('/blog/' . $rSlug) }}" class="rec-item">
-                            <img src="{{ !empty($rImg) ? asset($rImg) : asset('images/default-blog.jpg') }}" alt="{{ $rTitle }}" class="rec-img" loading="lazy">
+                            <img src="{{ !empty($rImg) ? asset($rImg) : asset('images/default-blog.jpg') }}" alt="{{ $rTitle }}" class="rec-img" loading="lazy" decoding="async">
                             <div class="rec-info">
                                 <h5>{{ \Illuminate\Support\Str::limit($rTitle, 48) }}</h5>
                                 <span class="rec-date"><i class="fa-regular fa-calendar"></i> {{ !empty($rDate) ? \Carbon\Carbon::parse($rDate)->format('M d, Y') : '' }}</span>

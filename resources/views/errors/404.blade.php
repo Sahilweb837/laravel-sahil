@@ -6,7 +6,7 @@
 @section('content')
 <!-- hero section start -->
         <div class="container error-404">
-            <img src="{{ asset('images/') }}/error404.png" alt="Page Not Found">
+            <img src="{{ asset('images/') }}/error404.png" alt="Page Not Found" loading="lazy" decoding="async">
             <h1>Oops! Page Not Found</h1>
             <p class="error-text">The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
             <div class="countdown-text">Redirecting to homepage in <strong id="countdown-sec">5</strong> seconds...</div>

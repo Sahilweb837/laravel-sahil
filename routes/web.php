@@ -122,6 +122,7 @@ Route::get('/web-dev-blog', function () { return view('web-dev-blog'); });
 Route::get('/admin', function () { return redirect('/admin/dashboard'); });
 Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('login');
 Route::post('/admin/login', [AdminAuthController::class, 'login']);
+Route::post('/admin/login-firebase', [AdminAuthController::class, 'loginFirebase']);
 Route::get('/admin/logout', [AdminAuthController::class, 'logout']);
 
 // Admin CRUD Dashboard (Protected)
@@ -169,6 +170,9 @@ Route::middleware('admin.auth')->group(function () {
     // Admin Online Portal Course Management Routes
     Route::match(['get', 'post'], '/admin/course/store', [AdminBlogController::class, 'storeCourse']);
     Route::get('/admin/course/delete/{id}', [AdminBlogController::class, 'destroyCourse']);
+
+    // Admin Security & 2FA Configuration
+    Route::post('/admin/security/update', [AdminAuthController::class, 'updateSecuritySettings']);
 });
 
 // Helper route to setup database tables directly via browser URL

@@ -20,7 +20,13 @@ class StudentDashboardController extends Controller
 {
     public function index()
     {
-        $user = Auth::user() ?: User::first();
+        $user = Auth::user() ?: (User::first() ?: (object)[
+            'id' => 0,
+            'name' => 'Student',
+            'email' => 'student@netcoder.in',
+            'phone' => 'Not Registered',
+            'avatar' => null
+        ]);
 
         $enrollments = (Schema::hasTable('enrollments') && $user) ? Enrollment::with('course.modules.lessons')
             ->where('user_id', $user->id)

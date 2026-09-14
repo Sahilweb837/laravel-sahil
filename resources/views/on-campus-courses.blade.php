@@ -1509,17 +1509,17 @@
 
         <div class="logo-row row-1">
             <div class="logo-track">
-                <div class="logo-card"><img src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic"></div>
-                <div class="logo-card"><img src="{{ asset('images/social_gtm.avif') }}" alt="Social GTM"></div>
-                <div class="logo-card"><img src="{{ asset('images/cubix_technology_logo.png') }}" alt="Cubix Technology"></div>
-                <div class="logo-card"><img src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics"></div>
-                <div class="logo-card"><img src="{{ asset('images/richest_soft_logo.svg') }}" alt="Richest Soft"></div>
-                <div class="logo-card"><img src="{{ asset('images/social_Simba.png') }}" alt="Social Simba"></div>
-                <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions"></div>
-                <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech"></div>
-                <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies"></div>
-                <div class="logo-card"><img src="{{ asset('images/vagabond_logo.png') }}" alt="Vagabond"></div>
-                <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore"></div>
+                <div class="logo-card"><img src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic" loading="lazy" decoding="async"></div>
+                <div class="logo-card"><img src="{{ asset('images/social_gtm.avif') }}" alt="Social GTM" loading="lazy" decoding="async"></div>
+                <div class="logo-card"><img src="{{ asset('images/cubix_technology_logo.png') }}" alt="Cubix Technology" loading="lazy" decoding="async"></div>
+                <div class="logo-card"><img src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics" loading="lazy" decoding="async"></div>
+                <div class="logo-card"><img src="{{ asset('images/richest_soft_logo.svg') }}" alt="Richest Soft" loading="lazy" decoding="async"></div>
+                <div class="logo-card"><img src="{{ asset('images/social_Simba.png') }}" alt="Social Simba" loading="lazy" decoding="async"></div>
+                <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async"></div>
+                <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech" loading="lazy" decoding="async"></div>
+                <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
+                <div class="logo-card"><img src="{{ asset('images/vagabond_logo.png') }}" alt="Vagabond" loading="lazy" decoding="async"></div>
+                <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore" loading="lazy" decoding="async"></div>
             </div>
         </div>
     </div>
@@ -1732,7 +1732,7 @@
         if (testimonialsGrid) {
             videoData.forEach(function(t) {
                 var html = '<div class="campus-card" style="padding:0; overflow:hidden; border-radius:16px; position:relative; cursor:pointer;" onclick="window.open(\'https://www.youtube.com/watch?v=' + t.videoId + '\', \'_blank\')">' +
-                    '<img src="https://img.youtube.com/vi/' + t.videoId + '/hqdefault.jpg" style="width:100%; aspect-ratio:16/9; object-fit:cover;">' +
+                    '<img src="https://img.youtube.com/vi/' + t.videoId + '/hqdefault.jpg" style="width:100%; aspect-ratio:16/9; object-fit:cover;" loading="lazy" decoding="async">' +
                     '<div style="padding:16px; background:#fff;">' +
                     '<h4 style="font-size:16px; font-weight:700; margin:0; color:#0f172a;">' + t.name + '</h4>' +
                     '<p style="font-size:12px; color:var(--primary-orange); margin-top:4px; font-weight:600;"><i class="fa-brands fa-youtube"></i> Watch Student Review</p>' +

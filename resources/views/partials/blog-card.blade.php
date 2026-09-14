@@ -13,7 +13,7 @@
 <div class="blog-card">
     <div class="blog-image-wrapper">
         <a href="{{ url('/blog/' . $blogSlug) }}" title="{{ $blogTitle }}">
-            <img src="{{ $blogImageUrl }}" alt="{{ $blogTitle }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';">
+            <img src="{{ $blogImageUrl }}" alt="{{ $blogTitle }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';" decoding="async">
         </a>
     </div>
     

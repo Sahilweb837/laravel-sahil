@@ -106,6 +106,11 @@
 @endverbatim
 </script>
 @endsection
+
+@section('styles')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+@endsection
+
 @section('content')
 <section class="page-hero">
         <ul class="circles">
@@ -128,7 +133,7 @@
     </section>
     <!-- who should join -->
     <!-- <div class="container about about-2 section-height">
-        <div><img src="{{ asset('images/mission.png') }}" alt></div>
+        <div><img src="{{ asset('images/mission.png') }}" alt loading="lazy" decoding="async"></div>
         <div>
             <h3>Who Should Join Our </h3>
             <h2><span>Full Stack & App Development Course?</span></h2>
@@ -235,7 +240,7 @@ Our internship training focuses on practical skill development, project experien
 </section>
 
     <div class="container break left">
-        <img src="{{ asset('images/which-course.png') }}" alt="Need guidance">
+        <img src="{{ asset('images/which-course.png') }}" alt="Need guidance" loading="lazy" decoding="async">
         <div>
             <h2>Confused About The Right Career Path?</h2>
             <p>Get expert guidance for choosing the right IT training, internship, or digital skill program. Netcoder Technology helps students and aspiring professionals build practical skills for real industry opportunities in Dharamshala and Himachal Pradesh.</p>
@@ -245,7 +250,7 @@ Our internship training focuses on practical skill development, project experien
 
 <!-- Not Sure -->
     <!-- <div class="container break mt-3">
-        <img src="{{ asset('images/query.png') }}" alt="Have any query">
+        <img src="{{ asset('images/query.png') }}" alt="Have any query" loading="lazy" decoding="async">
         <div>
             <h2>How Our Full Stack Course Works?</h2>
             <p>Learn step-by-step from basics to advanced development with hands-on projects, live sessions, and
@@ -266,73 +271,73 @@ Our internship training focuses on practical skill development, project experien
                 <div class="swiper-wrapper">
                     <!-- All Alumni Cards -->
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/aditiya.jpg') }}" alt="aditiya" />
+                        <img src="{{ asset('images/aditiya.jpg') }}" alt="aditiya" loading="lazy" decoding="async" />
                         <h2>Aditiya Thakur</h2>
                         <h3>Full-Stack Developer</h3>
                         <p>Signore Technologies Pvt. Ltd.</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/akshay.png') }}" alt="Akshay" />
+                        <img src="{{ asset('images/akshay.png') }}" alt="Akshay" loading="lazy" decoding="async" />
                         <h2>Akshay Bhardwaj</h2>
                         <h3>Graphic Designer</h3>
                         <p>Swiftedge Solutions Pvt.Ltd.</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/sunil.png') }}" alt="sunil" />
+                        <img src="{{ asset('images/sunil.png') }}" alt="sunil" loading="lazy" decoding="async" />
                         <h2>Sunil</h2>
                         <h3>Graphic Designer</h3>
                         <p>Social Gtm</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/sapna.jpg') }}" alt="Sapna" />
+                        <img src="{{ asset('images/sapna.jpg') }}" alt="Sapna" loading="lazy" decoding="async" />
                         <h2>Sapna</h2>
                         <h3>Front-End Developer</h3>
                         <p>Unmetered Technologies LLP</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/Manju.jpeg') }}" alt="manju" />
+                        <img src="{{ asset('images/Manju.jpeg') }}" alt="manju" loading="lazy" decoding="async" />
                         <h2>Manju</h2>
                         <h3>Graphic Designer</h3>
                         <p>Cube Infotech</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/Saurabh.jpeg') }}" alt="Saurabh" />
+                        <img src="{{ asset('images/Saurabh.jpeg') }}" alt="Saurabh" loading="lazy" decoding="async" />
                         <h2>Saurabh Guleria</h2>
                         <h3>UI/UX Designer</h3>
                         <p>App Mechanic</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/Shivdeep.png') }}" alt="Shivdeep" />
+                        <img src="{{ asset('images/Shivdeep.png') }}" alt="Shivdeep" loading="lazy" decoding="async" />
                         <h2>Shivdeep Singh</h2>
                         <h3>Sr.Port Engineer</h3>
                         <p>Smith Enterprises At JNPT</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/Akhil.jpeg') }}" alt="Akhil" />
+                        <img src="{{ asset('images/Akhil.jpeg') }}" alt="Akhil" loading="lazy" decoding="async" />
                         <h2>Akhil Katoch</h2>
                         <h3>Full-Stack Developer</h3>
                         <p>RichestSoft</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/abhishek.png') }}" alt="abhishek" />
+                        <img src="{{ asset('images/abhishek.png') }}" alt="abhishek" loading="lazy" decoding="async" />
                         <h2>Abhishek Bhardwaj</h2>
                         <h3>Sr. Graphic Designer</h3>
                         <p>Social Simba</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/harshit.jpeg') }}" alt="Harshit" />
+                        <img src="{{ asset('images/harshit.jpeg') }}" alt="Harshit" loading="lazy" decoding="async" />
                         <h2>Harshit Awasthi</h2>
                         <h3>UI/UX Designer</h3>
                         <p>Development Logics</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/manhor.jpeg') }}" alt="Manohar" />
+                        <img src="{{ asset('images/manhor.jpeg') }}" alt="Manohar" loading="lazy" decoding="async" />
                         <h2>Manohar Lal</h2>
                         <h3>Full-Stack Developer</h3>
                         <p>Cubix Technologies</p>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('images/rohit.png') }}" alt="Rohit Jaswal" />
+                        <img src="{{ asset('images/rohit.png') }}" alt="Rohit Jaswal" loading="lazy" decoding="async" />
                         <h2>Rohit Jaswal</h2>
                         <h3>UI/UX Designer</h3>
                         <p>The Vagabond</p>
@@ -488,10 +493,10 @@ Our internship training focuses on practical skill development, project experien
                 <div class="blog-card">
                     <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
                         <?php if (!empty($blog['main_image'])): ?>
-                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>">
+                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>" loading="lazy" decoding="async">
                         <?php else: ?>
                             <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;">
+                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;" loading="lazy" decoding="async">
                             </div>
                         <?php endif; ?>
                     </a>
@@ -529,28 +534,35 @@ Our internship training focuses on practical skill development, project experien
 @section('scripts')
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-                var swiper = new Swiper(".mySwiper", {
-                    slidesPerView: 1,
-                    spaceBetween: 10,
-                    centeredSlides: true,
-                    autoplay: {
-                        delay: 1500,
-                        disableOnInteraction: false,
-                    },
-                    breakpoints: {
-                        640: {
-                            slidesPerView: 2,
-                            spaceBetween: 20,
-                        },
-                        768: {
-                            slidesPerView: 4,
-                            spaceBetween: 40,
-                        },
-                        1024: {
-                            slidesPerView: 6,
-                            spaceBetween: 50,
-                        },
-                    },
-                });
-            </script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 10,
+            loop: true,
+            autoplay: {
+                delay: 1500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                768: {
+                    slidesPerView: 4,
+                    spaceBetween: 40,
+                },
+                1024: {
+                    slidesPerView: 6,
+                    spaceBetween: 50,
+                },
+            },
+        });
+    });
+</script>
 @endsection

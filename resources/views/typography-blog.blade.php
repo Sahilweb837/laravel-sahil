@@ -42,7 +42,7 @@
             <!--  -->
             <!--  -->
             <div class="blog-img">
-                <img src="{{ asset('images/typography.png') }}" alt="">
+                <img src="{{ asset('images/typography.png') }}" alt="" loading="lazy" decoding="async">
             </div>
             <!--  -->
             <div class="blog-info">

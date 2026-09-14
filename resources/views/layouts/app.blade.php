@@ -109,12 +109,11 @@
     <!-- css -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/form.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/spa-skeleton.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap-grid.min.css"
         integrity="sha512-i1b/nzkVo97VN5WbEtaPebBG8REvjWeqNclJ6AItj7msdVcaveKrlIIByDpvjk5nwHjXkIqGZscVxOrTb9tsMA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <!-- Security & Anti-Inspection Suite -->
-    <script src="{{ asset('js/security.js') }}"></script>
+    @yield('styles')
 
     <!-- font awesome kit -->
     <script src="https://kit.fontawesome.com/d77f9101f7.js" crossorigin="anonymous"></script>
@@ -179,10 +178,13 @@
         fbq('track', 'PageView');
     </script>
     <noscript><img height="1" width="1" style="display:none"
-            src="https://www.facebook.com/tr?id=1269010997308189&ev=PageView&noscript=1" /></noscript> 
+            src="https://www.facebook.com/tr?id=1269010997308189&ev=PageView&noscript=1" / loading="lazy" decoding="async"></noscript> 
     <!-- End Meta Pixel Code -->
 </head>
 <body class="{{ request()->is('/') ? 'index-page' : '' }} @yield('body_class')">
+    <!-- Top Orange SPA Progress Bar -->
+    <div id="spa-progress-bar" class="spa-progress-bar"></div>
+    @include('partials.skeleton-preloader')
     <!-- Messenger Chat plugin Code -->
     <div id="fb-root"></div>
     <!-- Google Tag Manager (noscript) -->
@@ -195,7 +197,7 @@
             <!-- LOGO -->
             <div class="brand-logo">
                 <a href="{{ url('/') }}">
-                    <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology">
+                    <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" loading="lazy" decoding="async">
                 </a>
             </div>
 
@@ -298,7 +300,7 @@
     <div class="side-menu" id="mobileMenu">
         <div class="side-header">
             <a href="{{ url('/') }}" class="side-logo">
-                <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology">
+                <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" loading="lazy" decoding="async">
             </a>
             <div class="close-icon" id="closeMenu">✕</div>
         </div>
@@ -404,8 +406,10 @@
     <!-- side menu overlay backdrop -->
     <div class="side-overlay" id="sideOverlay"></div>
 
-    <!-- MAIN CONTENT -->
-    @yield('content')
+    <!-- MAIN CONTENT (SPA CONTAINER) -->
+    <main id="spa-container" class="spa-page-container">
+        @yield('content')
+    </main>
 
     <!-- footer -->
     <footer>
@@ -481,12 +485,28 @@
         </div>
     </footer>
 
+    @include('partials.demo-modal')
+
     <!-- Firebase & Custom scripts -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script>
+        // Initialize Firebase app once — must run after SDK scripts, before DemoClass.js
+        if (typeof firebase !== 'undefined' && !firebase.apps.length) {
+            firebase.initializeApp({
+                apiKey: "AIzaSyDGkRvVSuIZiqvqSwFhAg0bHpsPCEzXIpk",
+                authDomain: "contactform-netcoder-website.firebaseapp.com",
+                projectId: "contactform-netcoder-website",
+                storageBucket: "contactform-netcoder-website.appspot.com",
+                messagingSenderId: "757573073513",
+                appId: "1:757573073513:web:b19b7d6d64ae32ea0c2891"
+            });
+        }
+    </script>
     <script src="{{ asset('js/DemoClass.js') }}"></script>
     <script src="{{ asset('js/main.js') }}"></script>
+    <script src="{{ asset('js/spa-router.js') }}"></script>
 
     @yield('scripts')
 </body>

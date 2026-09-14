@@ -59,7 +59,7 @@
                     <div class="hero-image-box">
 
                         <div class="image-holder">
-                            <img src="{{ asset('images/digital-marketing.png') }}" class="main-hero-img" alt="">
+                            <img src="{{ asset('images/digital-marketing.png') }}" class="main-hero-img" alt="" loading="lazy" decoding="async">
                         </div>
 
                         <!-- FLOATING TAGS -->
@@ -80,19 +80,19 @@
                         <p>Build practical digital marketing skills with Netcoder Technology’s Online Digital Marketing course. Learn SEO, social media marketing, Google Ads, Meta Ads, content marketing, branding, analytics, and performance marketing through live online classes, practical projects, and industry-focused mentorship from anywhere in India.
                         <ul>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}">
+                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
                                 12-Week Structured Program
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}">
+                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
                                 Personal 1-on-1 Mentorship
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}">
+                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
                                 Real Client Projects
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}">
+                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
                                 Job Placement Support
                             </li>
                         </ul>
@@ -112,7 +112,7 @@
 
     <!-- who should join -->
     <!-- <div class="container about about-2 section-height">
-        <div><img src="{{ asset('images/mission.png') }}" alt></div>
+        <div><img src="{{ asset('images/mission.png') }}" alt loading="lazy" decoding="async"></div>
         <div>
             <h3>Who Should Join Our </h3>
             <h2><span>Digital Marketing Course?</span></h2>
@@ -202,7 +202,7 @@
     </section>
 
     <div class="container break left">
-        <img src="{{ asset('images/which-course.png') }}" alt="Need guidance">
+        <img src="{{ asset('images/which-course.png') }}" alt="Need guidance" loading="lazy" decoding="async">
         <div>
             <h2>Confused About How To Start In Digital Marketing?</h2>
             <p>Our Online Digital Marketing Mentorship Program is designed to guide beginners and aspiring marketers through practical SEO, content marketing, social media, and online growth strategies step by step.</p>
@@ -212,7 +212,7 @@
 
     <!-- Not Sure -->
     <!-- <div class="container break mt-3">
-        <img src="{{ asset('images/query.png') }}" alt="Have any query">
+        <img src="{{ asset('images/query.png') }}" alt="Have any query" loading="lazy" decoding="async">
         <div>
             <h2>How Our Full Stack Course Works?</h2>
             <p>Learn step-by-step from basics to advanced development with hands-on projects, live sessions, and
@@ -875,10 +875,10 @@
                 <div class="blog-card">
                     <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
                         <?php if (!empty($blog['main_image'])): ?>
-                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>">
+                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>" loading="lazy" decoding="async">
                         <?php else: ?>
                             <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;">
+                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;" loading="lazy" decoding="async">
                             </div>
                         <?php endif; ?>
                     </a>

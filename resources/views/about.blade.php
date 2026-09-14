@@ -146,13 +146,13 @@
     </div>
     <!--  -->
     <div>
-      <img src="{{ asset('images/about.png') }}" alt>
+      <img src="{{ asset('images/about.png') }}" alt loading="lazy" decoding="async">
     </div>
   </div>
   <!--  -->
   <div class="container about about-2">
     <div>
-      <img src="{{ asset('images/mission.png') }}" alt>
+      <img src="{{ asset('images/mission.png') }}" alt loading="lazy" decoding="async">
     </div>
     <!--  -->
     <div>
@@ -237,7 +237,7 @@
     </div>
     <!--  -->
     <div>
-      <img src="{{ asset('images/future.png') }}" alt>
+      <img src="{{ asset('images/future.png') }}" alt loading="lazy" decoding="async">
     </div>
   </div>
   <!-- FAQs -->

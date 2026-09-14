@@ -9,8 +9,65 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Quill Visual Rich Text Editor CSS & JS -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
     
     <style>
+        /* Quill Snow Custom Enhancements */
+        .ql-toolbar.ql-snow {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 12px 12px 0 0;
+            padding: 10px 12px;
+        }
+        .ql-container.ql-snow {
+            border: 1px solid #cbd5e1 !important;
+            border-top: none !important;
+            border-radius: 0 0 12px 12px;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 0.95rem;
+            background: #ffffff;
+            min-height: 290px;
+        }
+        .ql-editor {
+            min-height: 290px;
+            line-height: 1.75;
+            color: #1e293b;
+        }
+        .ql-editor p { margin-bottom: 14px; }
+        .ql-editor h1, .ql-editor h2, .ql-editor h3 {
+            font-family: 'Outfit', sans-serif;
+            margin-top: 18px;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+        .editor-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .editor-tools-extra {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .badge-wordcount {
+            background: #fff8f5;
+            border: 1px solid rgba(255, 85, 50, 0.25);
+            color: #c2410c;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
         :root {
             --bg-color: #f8fafc;
             --sidebar-bg: #ffffff;
@@ -229,7 +286,7 @@
     <!-- Sidebar Layout -->
     <div class="sidebar">
         <div class="sidebar-brand">
-            <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="admin-brand-logo-img" loading="lazy">
+            <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="admin-brand-logo-img" loading="lazy" decoding="async">
         </div>
 
         <ul class="sidebar-menu">
@@ -264,18 +321,32 @@
                 </div>
             </li>
             <li>
+                <div onclick="switchTab('securityTab')" class="menu-link" id="btnSecurityTab">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Security & 2FA</span>
+                </div>
+            </li>
+            <li>
                 <a href="{{ url('/blog') }}" class="menu-link" target="_blank">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     <span>View Live Website</span>
                 </a>
             </li>
+            <li>
+                <a href="{{ url('/admin/logout') }}" class="menu-link" style="color:#ef4444;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </a>
+            </li>
         </ul>
 
         <div class="sidebar-profile">
-            <div class="profile-avatar">A</div>
-            <div class="profile-info">
-                <h4 style="font-size:0.85rem; font-weight:700;">Administrator</h4>
-                <p style="font-size:0.75rem; color:#64748b;">DB Real-Time Active</p>
+            <div class="profile-avatar">{{ strtoupper(substr(session('admin_username', 'Admin'), 0, 1)) }}</div>
+            <div class="profile-info" style="overflow:hidden;">
+                <h4 style="font-size:0.85rem; font-weight:700; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">{{ session('admin_username', 'Administrator') }}</h4>
+                <p style="font-size:0.75rem; color:#64748b; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">
+                    {{ session('admin_email', 'Active Session') }}
+                </p>
             </div>
         </div>
     </div>
@@ -394,46 +465,34 @@
                             <textarea name="excerpt" id="excerpt" rows="2" class="form-control" required placeholder="A compelling 2-3 sentence overview that hooks readers..." oninput="updateLivePreview()">{{ $edit_blog ? $edit_blog->excerpt : '' }}</textarea>
                         </div>
 
-                        <!-- Core Content Body Paragraphs with Rich Formatting Toolbar -->
+                        <!-- Core Content Body with Advanced Quill WYSIWYG Editor -->
                         <div class="form-group">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
-                                <label for="content" style="margin-bottom:0;">Article Body Content (Formatting Toolbar) *</label>
-                                <span style="font-size:0.75rem; color:#64748b;">Supports H1-H3, Lists, Code, Quotes & Media</span>
+                            <div class="editor-top-bar">
+                                <label for="content" style="margin-bottom:0; font-weight:700; display:flex; align-items:center; gap:6px;">
+                                    <i class="fa-solid fa-pen-to-square" style="color:var(--primary-color);"></i> 
+                                    <span>Article Body Content (Full Text Tools) *</span>
+                                </label>
+                                <div class="editor-tools-extra">
+                                    <span class="badge-wordcount" id="editorWordCount"><i class="fa-solid fa-pen-nib"></i> 0 words</span>
+                                    <button type="button" class="tb-btn" onclick="insertCalloutBox()" title="Insert Pro Tip Box" style="padding:4px 9px; font-size:0.75rem;">
+                                        <i class="fa-solid fa-lightbulb" style="color:#f59e0b;"></i> Tip Box
+                                    </button>
+                                    <button type="button" class="tb-btn" onclick="insertCustomTable()" title="Insert Comparison Table" style="padding:4px 9px; font-size:0.75rem;">
+                                        <i class="fa-solid fa-table"></i> Table
+                                    </button>
+                                    <button type="button" class="tb-btn" onclick="toggleHtmlSource()" id="btnToggleHtml" style="padding:4px 9px; font-size:0.75rem;">
+                                        <i class="fa-solid fa-code"></i> HTML Source
+                                    </button>
+                                </div>
                             </div>
 
-                            <!-- Interactive Formatting Toolbar -->
-                            <div class="rich-toolbar-container">
-                                <select class="tb-select" onchange="insertSelectedHeading('content', this)">
-                                    <option value="">Headings</option>
-                                    <option value="h2">H2 (Section Header)</option>
-                                    <option value="h3">H3 (Subtopic)</option>
-                                    <option value="h1">H1 (Main Title)</option>
-                                    <option value="p">Paragraph</option>
-                                </select>
-                                
-                                <div class="tb-separator"></div>
-
-                                <button type="button" class="tb-btn" onclick="insertTag('content', 'b')" title="Bold"><b>B</b></button>
-                                <button type="button" class="tb-btn" onclick="insertTag('content', 'i')" title="Italic"><i>I</i></button>
-                                <button type="button" class="tb-btn" onclick="insertTag('content', 'u')" title="Underline"><u>U</u></button>
-                                <button type="button" class="tb-btn" onclick="insertTag('content', 's')" title="Strikethrough"><s>S</s></button>
-
-                                <div class="tb-separator"></div>
-
-                                <button type="button" class="tb-btn" onclick="insertList('content', 'ul')" title="Bullet Points"><i class="fa-solid fa-list-ul"></i></button>
-                                <button type="button" class="tb-btn" onclick="insertList('content', 'ol')" title="Numbered List"><i class="fa-solid fa-list-ol"></i></button>
-                                <button type="button" class="tb-btn" onclick="insertBlockquote('content')" title="Blockquote"><i class="fa-solid fa-quote-right"></i></button>
-                                <button type="button" class="tb-btn" onclick="insertCode('content')" title="Code Block"><i class="fa-solid fa-code"></i></button>
-
-                                <div class="tb-separator"></div>
-
-                                <button type="button" class="tb-btn" onclick="insertLink('content')" title="Insert Link"><i class="fa-solid fa-link"></i></button>
-                                <button type="button" class="tb-btn" onclick="insertTable('content')" title="Insert Table"><i class="fa-solid fa-table"></i></button>
-                                <button type="button" class="tb-btn" onclick="insertDivider('content')" title="Horizontal Divider"><i class="fa-solid fa-minus"></i></button>
-                                <button type="button" class="tb-btn" onclick="clearFormatting('content')" title="Clear Selection" style="color:#ef4444;"><i class="fa-solid fa-eraser"></i></button>
+                            <!-- Quill Visual Editor Container -->
+                            <div id="quillEditorContainer" style="background:#ffffff; border-radius:12px;">
+                                <div id="quillEditor">{!! $edit_blog ? $edit_blog->main_content : '' !!}</div>
                             </div>
 
-                            <textarea name="content" id="content" rows="10" class="form-control" style="border-radius:0 0 10px 10px; font-family:monospace; font-size:0.9rem;" placeholder="Type article content here or generate with ChatGPT..." oninput="updateLivePreview()">{{ $edit_blog ? $edit_blog->main_content : '' }}</textarea>
+                            <!-- Synchronized Form Textarea (Hidden by default, toggleable to Raw HTML) -->
+                            <textarea name="content" id="content" rows="12" class="form-control" style="display:none; font-family:monospace; font-size:0.88rem; border-radius:12px; margin-top:8px;" placeholder="HTML source code..." oninput="updateFromRawHtml()">{{ $edit_blog ? $edit_blog->main_content : '' }}</textarea>
                         </div>
 
                         <!-- Featured Cover Image & AI DALL-E Image Button -->
@@ -447,7 +506,7 @@
                             <input type="file" name="image" id="imageInput" class="form-control" style="padding:9px;" onchange="previewUploadImage(this)">
                             <div id="aiImagePreviewContainer" style="display:none; margin-top:10px;">
                                 <div style="display:flex; align-items:center; gap:12px; background:#faf5ff; padding:10px; border-radius:10px; border:1px solid #e9d5ff;">
-                                    <img id="aiImageThumb" src="" style="width:65px; height:65px; object-fit:cover; border-radius:8px;">
+                                    <img id="aiImageThumb" src="" style="width:65px; height:65px; object-fit:cover; border-radius:8px;" loading="lazy" decoding="async">
                                     <div>
                                         <p style="font-size:0.82rem; font-weight:700; color:#6b21a8; margin:0;">AI Image Generated & Assigned</p>
                                         <span style="font-size:0.75rem; color:#9333ea;">Will be saved on publish</span>
@@ -688,7 +747,7 @@
                 @foreach($courses as $c)
                 <div style="padding:14px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
                     <div style="display:flex; align-items:center; gap:14px;">
-                        <img src="{{ asset($c->thumbnail ?: 'images/full-stact-development.png') }}" style="width:55px; height:55px; border-radius:10px; object-fit:cover;" loading="lazy">
+                        <img src="{{ asset($c->thumbnail ?: 'images/full-stact-development.png') }}" style="width:55px; height:55px; border-radius:10px; object-fit:cover;" loading="lazy" decoding="async">
                         <div>
                             <h4 style="font-size:1rem; font-weight:700; margin:0;">{{ $c->title }}</h4>
                             <span style="font-size:0.82rem; color:#16a34a; font-weight:700;">Price: ₹{{ number_format($c->sale_price ?: $c->price) }}</span>
@@ -816,6 +875,78 @@
                             </form>
                         </div>
                     @endif
+        <!-- TAB 6: Security & 2FA Management Section -->
+        <div id="securityTabSection" style="display:none;">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>
+                        <i class="fa-solid fa-shield-halved" style="color:var(--primary-color);"></i>
+                        <span>Security, 2FA & Administrative Access Control</span>
+                    </h2>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:24px; align-items:start;">
+                    <!-- Card 1: Firebase Google Auth Whitelist -->
+                    <div style="background:#f8fafc; border:1px solid var(--border-color); border-radius:18px; padding:24px;">
+                        <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+                            <div style="width:46px; height:46px; border-radius:14px; background:#e0f2fe; color:#0284c7; display:flex; align-items:center; justify-content:center; font-size:1.3rem;">
+                                <i class="fa-brands fa-google"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size:1.05rem; font-weight:700; color:#0f172a;">Google Account Whitelist</h3>
+                                <p style="font-size:0.82rem; color:#64748b;">Configure allowed Google email address for 1-Click login</p>
+                            </div>
+                        </div>
+
+                        <form method="POST" action="{{ url('/admin/security/update') }}">
+                            @csrf
+                            <div class="form-group">
+                                <label style="font-size:0.84rem; font-weight:600;">Authorized Google Email(s)</label>
+                                <input type="text" name="admin_allowed_email" class="form-control" 
+                                       value="{{ \App\Http\Controllers\AdminAuthController::getSetting('admin_allowed_email', '') }}" 
+                                       placeholder="e.g. sahil@gmail.com, admin@netcoder.in">
+                                <span style="font-size:0.75rem; color:#64748b; margin-top:5px; display:block;">
+                                    Comma-separate multiple emails. If left empty, any verified Google user can sign in on first setup.
+                                </span>
+                            </div>
+
+                            <button type="submit" class="btn-publish" style="padding:11px 22px; font-size:0.9rem;">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Authorized Emails
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Card 2: Active Access Status -->
+                    <div style="background:#f8fafc; border:1px solid var(--border-color); border-radius:18px; padding:24px;">
+                        <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+                            <div style="width:46px; height:46px; border-radius:14px; background:#dcfce7; color:#166534; display:flex; align-items:center; justify-content:center; font-size:1.3rem;">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size:1.05rem; font-weight:700; color:#0f172a;">Authentication Status</h3>
+                                <p style="font-size:0.82rem; color:#64748b;">Multi-layer protection overview</p>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:12px; font-size:0.88rem;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; background:#ffffff; border-radius:12px; border:1px solid var(--border-color);">
+                                <span><i class="fa-solid fa-key" style="color:var(--primary-color); margin-right:8px;"></i> Master Password:</span>
+                                <span style="background:#dcfce7; color:#166534; padding:4px 9px; border-radius:6px; font-weight:700; font-size:0.78rem;">Active (admin / admin123)</span>
+                            </div>
+
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; background:#ffffff; border-radius:12px; border:1px solid var(--border-color);">
+                                <span><i class="fa-brands fa-google" style="color:#4285f4; margin-right:8px;"></i> Google 2FA:</span>
+                                <span style="background:#e0f2fe; color:#0284c7; padding:4px 9px; border-radius:6px; font-weight:700; font-size:0.78rem;">Firebase Auth Active</span>
+                            </div>
+
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; background:#ffffff; border-radius:12px; border:1px solid var(--border-color);">
+                                <span><i class="fa-solid fa-user-shield" style="color:#8b5cf6; margin-right:8px;"></i> Whitelisted Account:</span>
+                                <span style="font-weight:600; color:#0f172a; font-size:0.82rem;">
+                                    {{ \App\Http\Controllers\AdminAuthController::getSetting('admin_allowed_email') ?: 'Open (Initial Setup)' }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -956,6 +1087,126 @@
 
     <script>
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+        // --- Quill Visual Rich Text Editor Setup ---
+        let quill = null;
+        let isSourceMode = false;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('quillEditor')) {
+                quill = new Quill('#quillEditor', {
+                    theme: 'snow',
+                    placeholder: 'Compose your insightful article with full formatting tools (headings, images, code, quotes, tables, and links)...',
+                    modules: {
+                        toolbar: [
+                            [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                            [{ 'font': [] }],
+                            ['bold', 'italic', 'underline', 'strike'],
+                            [{ 'color': [] }, { 'background': [] }],
+                            [{ 'align': [] }],
+                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                            [{ 'indent': '-1'}, { 'indent': '+1' }],
+                            ['blockquote', 'code-block'],
+                            ['link', 'image', 'video'],
+                            ['clean']
+                        ]
+                    }
+                });
+
+                // Sync Quill changes to hidden textarea and live preview
+                quill.on('text-change', function() {
+                    if (!isSourceMode) {
+                        const html = quill.root.innerHTML;
+                        document.getElementById('content').value = (html === '<p><br></p>') ? '' : html;
+                        updateLivePreview();
+                        updateWordCount();
+                    }
+                });
+
+                updateLivePreview();
+                updateWordCount();
+            }
+        });
+
+        function updateWordCount() {
+            if (!quill) return;
+            const text = quill.getText().trim();
+            const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+            const badge = document.getElementById('editorWordCount');
+            if (badge) {
+                badge.innerHTML = `<i class="fa-solid fa-pen-nib"></i> ${words} words`;
+            }
+        }
+
+        function toggleHtmlSource() {
+            const quillBox = document.getElementById('quillEditorContainer');
+            const rawBox = document.getElementById('content');
+            const btn = document.getElementById('btnToggleHtml');
+
+            if (!isSourceMode) {
+                // Switch to raw HTML textarea
+                rawBox.value = quill.root.innerHTML;
+                quillBox.style.display = 'none';
+                rawBox.style.display = 'block';
+                rawBox.focus();
+                btn.innerHTML = '<i class="fa-solid fa-eye"></i> Visual Editor';
+                btn.style.background = 'var(--primary-color)';
+                btn.style.color = '#ffffff';
+                isSourceMode = true;
+            } else {
+                // Switch back to Quill visual editor
+                quill.root.innerHTML = rawBox.value;
+                rawBox.style.display = 'none';
+                quillBox.style.display = 'block';
+                btn.innerHTML = '<i class="fa-solid fa-code"></i> HTML Source';
+                btn.style.background = '#ffffff';
+                btn.style.color = '#334155';
+                isSourceMode = false;
+                updateLivePreview();
+                updateWordCount();
+            }
+        }
+
+        function updateFromRawHtml() {
+            updateLivePreview();
+        }
+
+        function insertCalloutBox() {
+            if (!quill) return;
+            const range = quill.getSelection(true);
+            const calloutHtml = `
+                <div style="background:#fff8f5; border-left:4px solid #ff5532; padding:14px 18px; border-radius:0 10px 10px 0; margin:16px 0;">
+                    <strong style="color:#ff5532;">💡 Pro Tip:</strong> Enter key insight or important takeaway here.
+                </div><p><br></p>
+            `;
+            quill.clipboard.dangerouslyPasteHTML(range.index, calloutHtml);
+        }
+
+        function insertCustomTable() {
+            if (!quill) return;
+            const range = quill.getSelection(true);
+            const tableHtml = `
+                <table style="width:100%; border-collapse:collapse; margin:16px 0;">
+                    <thead>
+                        <tr style="background:#f1f5f9;">
+                            <th style="border:1px solid #cbd5e1; padding:8px 12px; text-align:left;">Topic</th>
+                            <th style="border:1px solid #cbd5e1; padding:8px 12px; text-align:left;">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border:1px solid #cbd5e1; padding:8px 12px;">Full Stack</td>
+                            <td style="border:1px solid #cbd5e1; padding:8px 12px;">Frontend & Backend</td>
+                        </tr>
+                        <tr>
+                            <td style="border:1px solid #cbd5e1; padding:8px 12px;">Data Science</td>
+                            <td style="border:1px solid #cbd5e1; padding:8px 12px;">Python & ML Models</td>
+                        </tr>
+                    </tbody>
+                </table><p><br></p>
+            `;
+            quill.clipboard.dangerouslyPasteHTML(range.index, tableHtml);
+        }
 
         // --- Formatting Toolbar Functions ---
         function insertTag(targetId, tag) {
@@ -1158,12 +1409,18 @@
             document.getElementById('courseTabSection').style.display = (tabName === 'courseTab') ? 'block' : 'none';
             document.getElementById('dbTabSection').style.display = (tabName === 'dbTab') ? 'block' : 'none';
             document.getElementById('backupTabSection').style.display = (tabName === 'backupTab') ? 'block' : 'none';
+            if (document.getElementById('securityTabSection')) {
+                document.getElementById('securityTabSection').style.display = (tabName === 'securityTab') ? 'block' : 'none';
+            }
 
             document.getElementById('btnCmsTab').classList.toggle('active', tabName === 'cmsTab');
             document.getElementById('btnAnalyticsTab').classList.toggle('active', tabName === 'analyticsTab');
             document.getElementById('btnCourseTab').classList.toggle('active', tabName === 'courseTab');
             document.getElementById('btnDbTab').classList.toggle('active', tabName === 'dbTab');
             document.getElementById('btnBackupTab').classList.toggle('active', tabName === 'backupTab');
+            if (document.getElementById('btnSecurityTab')) {
+                document.getElementById('btnSecurityTab').classList.toggle('active', tabName === 'securityTab');
+            }
         }
 
         // --- Modal Handlers ---

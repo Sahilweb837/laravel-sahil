@@ -124,7 +124,7 @@
                     <div class="hero-image-box">
 
                         <div class="image-holder">
-                            <img src="{{ asset('images/full-stact-development.png') }}" class="main-hero-img" alt="">
+                            <img src="{{ asset('images/full-stact-development.png') }}" class="main-hero-img" alt="" loading="lazy" decoding="async">
                         </div>
 
                         <!-- FLOATING TAGS -->
@@ -151,19 +151,19 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
 
                         <ul>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}">
+                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
                                 20-Week Structured Developer Program
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}">
+                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
                                 Build Real Websites & APIs
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}">
+                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
                                 Mobile App Development Training
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}">
+                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
                                 Internship & Placement Support
                             </li>
                         </ul>
@@ -183,7 +183,7 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
 
     <!-- who should join -->
     <!-- <div class="container about about-2 section-height">
-        <div><img src="{{ asset('images/mission.png') }}" alt></div>
+        <div><img src="{{ asset('images/mission.png') }}" alt loading="lazy" decoding="async"></div>
         <div>
             <h3>Who Should Join Our </h3>
             <h2><span>Full Stack & App Development Course?</span></h2>
@@ -276,7 +276,7 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
 </section>
 
     <div class="container break left">
-        <img src="{{ asset('images/which-course.png') }}" alt="Need guidance">
+        <img src="{{ asset('images/which-course.png') }}" alt="Need guidance" loading="lazy" decoding="async">
         <div>
             <h2>Ready To Build Real Web & Mobile Applications?</h2>
             <p>Join Netcoder Technology’s Online Full Stack & Native App Development program and learn how modern websites and mobile apps are designed, developed, and deployed using practical coding, live projects, and industry-focused online training.</p>
@@ -286,7 +286,7 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
 
 <!-- Not Sure -->
     <!-- <div class="container break mt-3">
-        <img src="{{ asset('images/query.png') }}" alt="Have any query">
+        <img src="{{ asset('images/query.png') }}" alt="Have any query" loading="lazy" decoding="async">
         <div>
             <h2>How Our Full Stack Course Works?</h2>
             <p>Learn step-by-step from basics to advanced development with hands-on projects, live sessions, and
@@ -946,10 +946,10 @@ The course covers <strong>Frontend Development, Backend Development, APIs, Datab
                 <div class="blog-card">
                     <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
                         <?php if (!empty($blog['main_image'])): ?>
-                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>">
+                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>" loading="lazy" decoding="async">
                         <?php else: ?>
                             <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;">
+                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;" loading="lazy" decoding="async">
                             </div>
                         <?php endif; ?>
                     </a>

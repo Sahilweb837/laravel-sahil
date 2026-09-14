@@ -38,7 +38,7 @@
             <!--  -->
             <!--  -->
             <div class="blog-img">
-                <img src="{{ asset('images/trend-blog.jpg') }}" alt="">
+                <img src="{{ asset('images/trend-blog.jpg') }}" alt="" loading="lazy" decoding="async">
             </div>
             <div class="head">
             <p>The world of graphic design is constantly evolving, with new trends emerging each year to meet the
@@ -55,7 +55,7 @@
             <div class="blog-info">
                 <div>
                     <h3>1. AI-Driven Design</h3>
-                    <img src="{{ asset('images/AI-Driven Design.jpg') }}" alt="AI-Driven Design">
+                    <img src="{{ asset('images/AI-Driven Design.jpg') }}" alt="AI-Driven Design" loading="lazy" decoding="async">
                     <p>
                         Artificial Intelligence (AI) has been steadily influencing various industries, and in 2025,
                         AI-driven design will continue to gain momentum. AI tools can assist in automating certain
@@ -70,7 +70,7 @@
                 <!--  -->
                 <div>
                     <h3>2. Minimalism Paired with Bold Typography</h3>
-                    <img src="{{ asset('images/minimal-typography.jpg') }}" alt="Minimal Web Design">
+                    <img src="{{ asset('images/minimal-typography.jpg') }}" alt="Minimal Web Design" loading="lazy" decoding="async">
                     <p>Minimalism has long been a dominant force in graphic design, and in 2025, it will continue to
                         thrive. However, this year, minimalism is evolving with the inclusion of bold and expressive
                         typography. This trend is about striking a balance between clean, simple layouts and
@@ -83,7 +83,7 @@
                 <!--  -->
                 <div>
                     <h3>3. Motion Graphics and Animation</h3>
-                    <img src="{{ asset('images/motion-graphic-animation.jpg') }}" alt="Motion graphics and animation">
+                    <img src="{{ asset('images/motion-graphic-animation.jpg') }}" alt="Motion graphics and animation" loading="lazy" decoding="async">
                     <p>Static designs are evolving into more dynamic visuals through the rise of motion graphics and
                         animations. In 2025, the use of animated elements will grow across platforms, especially in web
                         design, social media, and marketing. Motion graphics can bring life to an otherwise static
@@ -95,7 +95,7 @@
                 <!--  -->
                 <div>
                     <h3>4. 3D and Immersive Design</h3>
-                    <img src="{{ asset('images/3d-design.jpg') }}" alt="3D and Immersive Design">
+                    <img src="{{ asset('images/3d-design.jpg') }}" alt="3D and Immersive Design" loading="lazy" decoding="async">
                     <p>3D design is becoming increasingly popular across digital platforms, and in 2025, this trend will
                         take center stage. Thanks to advances in technology, creating realistic 3D visuals is now more
                         accessible than ever. 3D elements add depth, dimension, and an immersive experience that static
@@ -108,7 +108,7 @@
                 <!--  -->
                 <div>
                     <h3>5. Retro and Nostalgia-Inspired Design</h3>
-                    <img src="{{ asset('images/retro-design.jpg') }}" alt="Retro and Nostalgia-Inspired Design">
+                    <img src="{{ asset('images/retro-design.jpg') }}" alt="Retro and Nostalgia-Inspired Design" loading="lazy" decoding="async">
                     <p>Nostalgia continues to play a significant role in graphic design trends, and in 2025,
                         retro-inspired aesthetics will remain popular. Designers are drawing inspiration from the '80s,
                         '90s, and early 2000s, incorporating neon colors, pixelated graphics, and bold geometric shapes
@@ -121,7 +121,7 @@
                 <!--  -->
                 <div>
                     <h3>6. Eco-Friendly and Sustainable Design</h3>
-                    <img src="{{ asset('images/Eco-Friendly-Design.jpg') }}" alt="Eco-Friendly and Sustainable Design">
+                    <img src="{{ asset('images/Eco-Friendly-Design.jpg') }}" alt="Eco-Friendly and Sustainable Design" loading="lazy" decoding="async">
                     <p>Sustainability is no longer just a trend; it's becoming a key principle in design. In 2025,
                         eco-friendly designs will be a significant focus for brands and designers alike. This includes
                         using earthy tones, recycled textures, and nature-inspired elements in digital and print
@@ -136,7 +136,7 @@
                 <!--  -->
                 <div>
                     <h3>7. Custom Illustrations and Hand-Drawn Elements</h3>
-                    <img src="{{ asset('images/Custom-design.jpg') }}" alt="Custom Illustrations and Hand-Drawn Elements">
+                    <img src="{{ asset('images/Custom-design.jpg') }}" alt="Custom Illustrations and Hand-Drawn Elements" loading="lazy" decoding="async">
                     <p>Personalization is becoming increasingly important in graphic design, and custom illustrations
                         offer a way to stand out. In 2025, hand-drawn elements and bespoke illustrations will take
                         center stage, giving designs a unique, authentic feel. This trend allows designers to inject
@@ -148,7 +148,7 @@
                 <!--  -->
                 <div>
                     <h3>8. Gradients and Vibrant Colors</h3>
-                    <img src="{{ asset('images/Gradients-Vibrant-colors.jpg') }}" alt="Gradients and Vibrant Colors">
+                    <img src="{{ asset('images/Gradients-Vibrant-colors.jpg') }}" alt="Gradients and Vibrant Colors" loading="lazy" decoding="async">
                     <p>Gradients have made a strong comeback in recent years, and in 2025, they will continue to be a
                         major trend. Designers are moving away from flat colors in favor of vibrant, dynamic gradients
                         that add depth and energy to their work. Whether used as backgrounds, overlays, or within
@@ -161,7 +161,7 @@
                 <!--  -->
                 <div>
                     <h3>9. Mixed Media Collages</h3>
-                    <img src="{{ asset('images/Mixed-Media.jpg') }}" alt="Mixed Media Collages">
+                    <img src="{{ asset('images/Mixed-Media.jpg') }}" alt="Mixed Media Collages" loading="lazy" decoding="async">
                     <p>In 2025, designers will experiment with mixed media collages, blending photography,
                         illustrations, textures, and typography into cohesive compositions. This trend offers a creative
                         and playful way to tell stories and express ideas visually. Mixed media designs can evoke a
