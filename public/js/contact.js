@@ -99,7 +99,13 @@ const firebaseConfig = {
   appId: "1:986300499230:web:57c01bce30fe09c5f6350f",
   measurementId: "G-X4NBHP5WSR"
 };
-      firebase.initializeApp(firebaseConfig);
+      if (typeof firebase !== 'undefined') {
+        try {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+          }
+        } catch(e) {}
+      }
 
 
 

@@ -1278,28 +1278,33 @@
 
 @section('scripts')
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        // Tab switching for why-hub
+    function initWhyHubTabs() {
         const hub = document.querySelector('.nc-why-hub');
-        if (hub) {
-            const buttons = hub.querySelectorAll('.nc-why-hub-toggle-btn');
-            const panels = hub.querySelectorAll('.nc-why-hub-panel');
-            buttons.forEach(function (button) {
-                button.addEventListener('click', function () {
-                    const target = button.dataset.target;
-                    buttons.forEach(function (entry) {
-                        const active = entry === button;
-                        entry.classList.toggle('is-active', active);
-                        entry.setAttribute('aria-selected', active ? 'true' : 'false');
-                    });
-                    panels.forEach(function (panel) {
-                        const active = panel.id === target;
-                        panel.classList.toggle('is-active', active);
-                        panel.hidden = !active;
-                    });
+        if (!hub) return;
+        const buttons = hub.querySelectorAll('.nc-why-hub-toggle-btn');
+        const panels = hub.querySelectorAll('.nc-why-hub-panel');
+        buttons.forEach(function (button) {
+            button.onclick = function () {
+                const target = button.dataset.target;
+                buttons.forEach(function (entry) {
+                    const active = entry === button;
+                    entry.classList.toggle('is-active', active);
+                    entry.setAttribute('aria-selected', active ? 'true' : 'false');
                 });
-            });
-        }
-    });
+                panels.forEach(function (panel) {
+                    const active = panel.id === target;
+                    panel.classList.toggle('is-active', active);
+                    panel.hidden = !active;
+                });
+            };
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener("DOMContentLoaded", initWhyHubTabs);
+    } else {
+        initWhyHubTabs();
+    }
+    document.addEventListener("spa:navigated", initWhyHubTabs);
 </script>
 @endsection

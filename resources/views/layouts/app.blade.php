@@ -110,6 +110,7 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/form.css') }}">
     <link rel="stylesheet" href="{{ asset('css/spa-skeleton.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap-grid.min.css"
         integrity="sha512-i1b/nzkVo97VN5WbEtaPebBG8REvjWeqNclJ6AItj7msdVcaveKrlIIByDpvjk5nwHjXkIqGZscVxOrTb9tsMA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -178,7 +179,7 @@
         fbq('track', 'PageView');
     </script>
     <noscript><img height="1" width="1" style="display:none"
-            src="https://www.facebook.com/tr?id=1269010997308189&ev=PageView&noscript=1" / loading="lazy" decoding="async"></noscript> 
+            src="https://www.facebook.com/tr?id=1269010997308189&ev=PageView&noscript=1"></noscript> 
     <!-- End Meta Pixel Code -->
 </head>
 <body class="{{ request()->is('/') ? 'index-page' : '' }} @yield('body_class')">
@@ -504,6 +505,7 @@
             });
         }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="{{ asset('js/DemoClass.js') }}"></script>
     <script src="{{ asset('js/main.js') }}"></script>
     <script src="{{ asset('js/spa-router.js') }}"></script>

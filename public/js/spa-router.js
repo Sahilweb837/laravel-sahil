@@ -338,7 +338,7 @@
             window.scrollTo({ top: 0, behavior: 'instant' });
 
             // Execute scripts inside the new page
-            executeIncomingScripts(newDoc);
+            await executeIncomingScripts(newDoc);
 
             // Re-initialize all interactive components
             window.initPageComponents();
@@ -444,27 +444,50 @@
     }
 
     // Execute scripts belonging to the new page
-    function executeIncomingScripts(newDoc) {
+    async function executeIncomingScripts(newDoc) {
         const scripts = Array.from(newDoc.querySelectorAll('#spa-container script, body script'));
+        const externalScripts = [];
+        const inlineScripts = [];
         
         scripts.forEach(oldScript => {
             const src = oldScript.getAttribute('src');
-            if (src && (
-                src.includes('firebase') || 
-                src.includes('emailjs') || 
-                src.includes('main.js') || 
-                src.includes('DemoClass.js') || 
-                src.includes('spa-router.js')
-            )) {
-                return;
+            if (src) {
+                if (src.includes('firebase') || 
+                    src.includes('emailjs') || 
+                    src.includes('main.js') || 
+                    src.includes('DemoClass.js') || 
+                    src.includes('spa-router.js') ||
+                    src.includes('swiper-bundle')) {
+                    return;
+                }
+                externalScripts.push(oldScript);
+            } else if (oldScript.textContent.trim()) {
+                inlineScripts.push(oldScript);
             }
+        });
 
-            const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
+        // 1. Sequentially load any external scripts
+        for (const ext of externalScripts) {
+            await new Promise(resolve => {
+                const s = document.createElement('script');
+                Array.from(ext.attributes).forEach(attr => s.setAttribute(attr.name, attr.value));
+                s.onload = resolve;
+                s.onerror = resolve;
+                document.body.appendChild(s);
             });
-            newScript.textContent = oldScript.textContent;
-            document.body.appendChild(newScript);
+        }
+
+        // 2. Execute inline scripts, unwrapping DOMContentLoaded so they run immediately
+        inlineScripts.forEach(inl => {
+            let code = inl.textContent;
+            const unwrapped = code
+                .replace(/document\.addEventListener\s*\(\s*['"]DOMContentLoaded['"]\s*,\s*(?:function\s*\([^)]*\)|(?:\([^)]*\)|[a-zA-Z0-9_$]+)\s*=>)\s*\{/g, '(function() {')
+                .replace(/window\.addEventListener\s*\(\s*['"]load['"]\s*,\s*(?:function\s*\([^)]*\)|(?:\([^)]*\)|[a-zA-Z0-9_$]+)\s*=>)\s*\{/g, '(function() {');
+
+            const s = document.createElement('script');
+            Array.from(inl.attributes).forEach(attr => s.setAttribute(attr.name, attr.value));
+            s.textContent = unwrapped;
+            document.body.appendChild(s);
         });
     }
 
@@ -478,7 +501,7 @@
                 }
                 new Swiper(el, {
                     slidesPerView: 1,
-                    spaceBetween: 10,
+                    spaceBetween: 16,
                     loop: true,
                     autoplay: {
                         delay: 1800,
@@ -494,9 +517,10 @@
                         prevEl: el.querySelector('.swiper-button-prev') || '.swiper-button-prev',
                     },
                     breakpoints: {
-                        640: { slidesPerView: 2, spaceBetween: 20 },
-                        768: { slidesPerView: 4, spaceBetween: 35 },
-                        1024: { slidesPerView: 6, spaceBetween: 40 },
+                        480: { slidesPerView: 2, spaceBetween: 20 },
+                        768: { slidesPerView: 4, spaceBetween: 30 },
+                        1024: { slidesPerView: 5, spaceBetween: 35 },
+                        1280: { slidesPerView: 6, spaceBetween: 40 },
                     },
                 });
             });
@@ -508,7 +532,7 @@
             const buttons = hub.querySelectorAll('.nc-why-hub-toggle-btn');
             const panels = hub.querySelectorAll('.nc-why-hub-panel');
             buttons.forEach(button => {
-                button.addEventListener('click', () => {
+                button.onclick = function () {
                     const target = button.dataset.target;
                     buttons.forEach(entry => {
                         const active = entry === button;
@@ -520,20 +544,59 @@
                         panel.classList.toggle('is-active', active);
                         panel.hidden = !active;
                     });
-                });
+                };
             });
         }
 
-        // 3. Image Lazy Loading with White & Orange Skeleton Shimmer
+        // 3. Course Milestones Accordion (Course pages)
+        document.querySelectorAll('.milestone-container:not([data-spa-bound])').forEach(container => {
+            container.setAttribute('data-spa-bound', 'true');
+            const header = container.querySelector('.milestone-header');
+            const button = container.querySelector('.toggle-btn');
+            const content = container.querySelector('.collapse');
+            if (!content) return;
+
+            function toggle() {
+                const isOpen = content.classList.contains('show');
+                const parent = container.parentElement;
+                if (parent) {
+                    parent.querySelectorAll('.milestone-container').forEach(other => {
+                        if (other !== container) {
+                            const otherC = other.querySelector('.collapse');
+                            const otherB = other.querySelector('.toggle-btn');
+                            if (otherC) { otherC.classList.remove('show'); otherC.style.maxHeight = '0px'; }
+                            if (otherB) { otherB.classList.remove('active'); otherB.setAttribute('aria-expanded', 'false'); }
+                        }
+                    });
+                }
+                if (isOpen) {
+                    content.classList.remove('show');
+                    content.style.maxHeight = '0px';
+                    if (button) { button.classList.remove('active'); button.setAttribute('aria-expanded', 'false'); }
+                } else {
+                    content.classList.add('show');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    if (button) { button.classList.add('active'); button.setAttribute('aria-expanded', 'true'); }
+                }
+            }
+
+            if (button) button.onclick = (e) => { e.stopPropagation(); toggle(); };
+            if (header) header.onclick = (e) => { if (!button || !button.contains(e.target)) toggle(); };
+        });
+
+        // 4. Image Lazy Loading with White & Orange Skeleton Shimmer
         initLazyImages();
 
-        // 4. Logo track clone loop check
+        // 5. Logo track clone loop check
         document.querySelectorAll(".logo-track").forEach((track) => {
             if (track.dataset.loopReady === "true") return;
             const cards = Array.from(track.children);
             cards.forEach((card) => track.appendChild(card.cloneNode(true)));
             track.dataset.loopReady = "true";
         });
+
+        // 6. Recalculate slider widths
+        window.dispatchEvent(new Event('resize'));
     };
 
     // Image Lazy Loading & Skeleton Fade-In

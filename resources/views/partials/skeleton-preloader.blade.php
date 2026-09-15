@@ -123,3 +123,13 @@
         </div>
     </div>
 </div>
+<script>
+    (function () {
+        var p = document.getElementById('nc-skeleton-preloader');
+        if (p) {
+            setTimeout(function () {
+                p.classList.add('sk-hidden');
+            }, 1000);
+        }
+    })();
+</script>

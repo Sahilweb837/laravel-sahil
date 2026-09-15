@@ -532,37 +532,41 @@ Our internship training focuses on practical skill development, project experien
 @endsection
 
 @section('scripts')
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        var swiper = new Swiper(".mySwiper", {
-            slidesPerView: 1,
-            spaceBetween: 10,
-            loop: true,
-            autoplay: {
-                delay: 1500,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: true,
-            },
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-            breakpoints: {
-                640: {
-                    slidesPerView: 2,
-                    spaceBetween: 20,
+    function initIndustrialSwiper() {
+        if (typeof Swiper === 'undefined') return;
+        document.querySelectorAll('.mySwiper').forEach(function(el) {
+            if (el.swiper) {
+                try { el.swiper.destroy(true, true); } catch(e) {}
+            }
+            new Swiper(el, {
+                slidesPerView: 1,
+                spaceBetween: 16,
+                loop: true,
+                autoplay: {
+                    delay: 1800,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true,
                 },
-                768: {
-                    slidesPerView: 4,
-                    spaceBetween: 40,
+                navigation: {
+                    nextEl: el.querySelector('.swiper-button-next') || '.swiper-button-next',
+                    prevEl: el.querySelector('.swiper-button-prev') || '.swiper-button-prev',
                 },
-                1024: {
-                    slidesPerView: 6,
-                    spaceBetween: 50,
+                breakpoints: {
+                    480: { slidesPerView: 2, spaceBetween: 20 },
+                    768: { slidesPerView: 4, spaceBetween: 30 },
+                    1024: { slidesPerView: 5, spaceBetween: 35 },
+                    1280: { slidesPerView: 6, spaceBetween: 40 },
                 },
-            },
+            });
         });
-    });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initIndustrialSwiper);
+    } else {
+        initIndustrialSwiper();
+    }
+    document.addEventListener('spa:navigated', initIndustrialSwiper);
 </script>
 @endsection
