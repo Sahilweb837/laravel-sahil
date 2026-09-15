@@ -3,6 +3,20 @@ const EMAILJS_PUBLIC_KEY = "KWfyzx9eYKtFBBsFI";
 const EMAILJS_SERVICE_ID = "service_z9h61fa";
 const EMAILJS_TEMPLATE_ID = "template_a9tmzua";
 
+// =====================================================================
+// ready() — Bulletproof DOM-ready helper
+// Works whether DOM is already parsed OR not yet ready.
+// Fixes: "JS works after refresh but not on first load"
+// Also works correctly with SPA navigation.
+// =====================================================================
+function ready(fn) {
+    if (document.readyState !== 'loading') {
+        fn(); // DOM already parsed — run immediately
+    } else {
+        document.addEventListener('DOMContentLoaded', fn, { once: true });
+    }
+}
+
 function initEmailJS() {
     if (window.emailjs && typeof emailjs.init === "function") {
         emailjs.init(EMAILJS_PUBLIC_KEY);
@@ -15,7 +29,7 @@ if (!initEmailJS()) {
     window.addEventListener("load", initEmailJS);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+ready(() => {
 
     document.querySelectorAll(".logo-track").forEach((track) => {
         if (track.dataset.loopReady === "true") return;
@@ -71,16 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
-{/* end */ }
-// addEventListener('resize', removeStyle)
-
-var slides = document.querySelectorAll('.slide');
-var btns = document.querySelectorAll('.btn');
-let currentSlide = 1;
-
+// Slider vars set inside ready() below
 
 // //////    card slider
-document.addEventListener("DOMContentLoaded", function () {
+ready(function () {
     const carousel = document.querySelector(".carousel");
     const arrowBtns = document.querySelectorAll(".wrapper svg");
     const wrapper = document.querySelector(".wrapper");
@@ -158,9 +166,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 // slider js
-var slides = document.querySelectorAll('.slide');
-var btns = document.querySelectorAll('.btn');
-let sliderSlide = 1;
+ready(function () {
+    var slides = document.querySelectorAll('.slide');
+    var btns = document.querySelectorAll('.btn');
+    let sliderSlide = 0;
 
 // Javascript for image slider manual navigation
 var manualNav = function (manual) {
@@ -203,18 +212,14 @@ autoPlaySlider();
 // pause on hover (optional but better UX)
 const sliderContainer = document.querySelector('.slider'); // parent of slides
 
-if (sliderContainer) {
-    sliderContainer.addEventListener("mouseenter", () => {
-        clearInterval(autoPlayInterval);
-    });
-
-    sliderContainer.addEventListener("mouseleave", () => {
-        autoPlaySlider();
-    });
-}
+    if (sliderContainer) {
+        sliderContainer.addEventListener("mouseenter", () => { clearInterval(autoPlayInterval); });
+        sliderContainer.addEventListener("mouseleave", () => { autoPlaySlider(); });
+    }
+}); // end slider ready()
 
 // ================= HOME CAREER HERO =================
-document.addEventListener("DOMContentLoaded", () => {
+ready(() => {
     const home = document.querySelector(".index-page");
     if (!home) return;
 
@@ -322,51 +327,43 @@ document.addEventListener("DOMContentLoaded", () => {
     counters.forEach((counter) => counterObserver.observe(counter));
 });
 
-// ================= SHARED NAVBAR SCROLL STATE =================
-const sharedNavbar = document.querySelector(".main-nav");
-function updateSharedNavbar() {
-    if (sharedNavbar) sharedNavbar.classList.toggle("is-scrolled", window.scrollY > 24);
-}
-updateSharedNavbar();
-window.addEventListener("scroll", updateSharedNavbar, { passive: true });
+// ================= SHARED NAVBAR SCROLL STATE + FAQ =================
+ready(function () {
+    const sharedNavbar = document.querySelector(".main-nav");
+    function updateSharedNavbar() {
+        if (sharedNavbar) sharedNavbar.classList.toggle("is-scrolled", window.scrollY > 24);
+    }
+    updateSharedNavbar();
+    window.addEventListener("scroll", updateSharedNavbar, { passive: true });
 
-// FAQs
-const headers = document.querySelectorAll(".accordion-header");
-
-headers.forEach(header => {
-    header.addEventListener("click", () => {
-        const openItem = document.querySelector(".accordion-header.active");
-
-
-        if (openItem && openItem !== header) {
-            openItem.classList.remove("active");
-            openItem.nextElementSibling.style.maxHeight = null;
-            openItem.nextElementSibling.classList.remove("show");
-        }
-
-        header.classList.toggle("active");
-        const content = header.nextElementSibling;
-
-        if (header.classList.contains("active")) {
-            content.style.maxHeight = content.scrollHeight + "px";
-            content.classList.add("show");
-        } else {
-            content.style.maxHeight = null;
-            content.classList.remove("show");
-        }
+    // FAQs / Accordion
+    const headers = document.querySelectorAll(".accordion-header");
+    headers.forEach(header => {
+        header.addEventListener("click", () => {
+            const openItem = document.querySelector(".accordion-header.active");
+            if (openItem && openItem !== header) {
+                openItem.classList.remove("active");
+                openItem.nextElementSibling.style.maxHeight = null;
+                openItem.nextElementSibling.classList.remove("show");
+            }
+            header.classList.toggle("active");
+            const content = header.nextElementSibling;
+            if (header.classList.contains("active")) {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add("show");
+            } else {
+                content.style.maxHeight = null;
+                content.classList.remove("show");
+            }
+        });
     });
-});
-
-
-const firstHeader = document.querySelector(".accordion-header.active");
-if (firstHeader) {
-    const firstContent = firstHeader.nextElementSibling;
-    firstContent.style.maxHeight = firstContent.scrollHeight + "px";
-    firstContent.classList.add("show");
-}
-
-
-// CHATBOT  
+    const firstHeader = document.querySelector(".accordion-header.active");
+    if (firstHeader) {
+        const firstContent = firstHeader.nextElementSibling;
+        firstContent.style.maxHeight = firstContent.scrollHeight + "px";
+        firstContent.classList.add("show");
+    }
+}); // end navbar + FAQ ready()
 
 
 // Netcoder.in Data Extraction Helper
@@ -1231,7 +1228,7 @@ window.addEventListener("scroll", () => {
 
 
 // milestone cards
-document.addEventListener("DOMContentLoaded", () => {
+ready(() => {
 
     const milestones = document.querySelectorAll(".milestone-container");
 

@@ -46,7 +46,15 @@ if (initialBg) {
   initialBg.style.display = "none";
 }
 
-document.addEventListener("DOMContentLoaded", function () {
+function readyDemo(fn) {
+  if (document.readyState !== 'loading') {
+    fn();
+  } else {
+    document.addEventListener('DOMContentLoaded', fn, { once: true });
+  }
+}
+
+readyDemo(function () {
 
   /* ================== GLOBAL ================== */
   const selectDom = document.querySelector(".demo-courses");

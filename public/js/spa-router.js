@@ -2,12 +2,13 @@
  * Netcoder Technology - Ultra-Fast SPA Navigation & Skeleton Loader Engine
  * 
  * Features:
- * 1. Single Page Application (SPA) navigation without full browser reload
+ * 1. Single Page Application (SPA) navigation with smooth transitions
  * 2. Top Brand-Orange (#ff5532) Progress Bar
- * 3. Content-Accurate White & Orange Skeleton Loading Screen (Visible for 1s on load & page switch)
+ * 3. Content-Accurate White & Orange Skeleton Loading Screen
  * 4. Hover Pre-fetching for 0ms instantaneous page loads
- * 5. Automatic component & script re-initialization (Swiper sliders, accordions, video popups, demo modal)
+ * 5. Complete, robust, idempotent component re-initialization (Swiper, tabs, accordions, form, hero)
  * 6. Browser Back/Forward history (popstate) support
+ * 7. Guaranteed non-blocking reload lifecycle with safety watchdogs
  */
 
 (function () {
@@ -23,7 +24,31 @@
     let progressBar = null;
     let spaContainer = null;
 
-    // Get or create the top orange progress bar
+    // Safe ReadyState listener helper
+    function onReady(fn) {
+        if (document.readyState === 'interactive' || document.readyState === 'complete') {
+            setTimeout(fn, 0);
+        } else {
+            document.addEventListener('DOMContentLoaded', fn, { once: true });
+        }
+    }
+
+    // Preloader controls
+    function hidePreloader() {
+        const preloader = document.getElementById('nc-skeleton-preloader');
+        if (preloader) {
+            preloader.classList.add('sk-hidden');
+        }
+    }
+
+    function showPreloader() {
+        const preloader = document.getElementById('nc-skeleton-preloader');
+        if (preloader) {
+            preloader.classList.remove('sk-hidden');
+        }
+    }
+
+    // Top Brand-Orange progress bar
     function getProgressBar() {
         if (!progressBar) {
             progressBar = document.getElementById('spa-progress-bar');
@@ -37,7 +62,6 @@
         return progressBar;
     }
 
-    // Top progress bar controls
     function startProgress() {
         const bar = getProgressBar();
         bar.style.transition = 'none';
@@ -104,13 +128,7 @@
                                 <div class="sk-line" style="width: 180px; height: 12px;"></div>
                             </div>
                         </div>
-                        <div class="sk-trust-chips">
-                            <div class="sk-trust-chip sk-pill"></div>
-                            <div class="sk-trust-chip sk-pill"></div>
-                            <div class="sk-trust-chip sk-pill"></div>
-                        </div>
                     </div>
-
                     <div class="sk-browser-mock">
                         <div class="sk-browser-dots">
                             <div class="sk-circle"></div>
@@ -118,75 +136,29 @@
                             <div class="sk-circle"></div>
                         </div>
                         <div class="sk-browser-banner sk-thumb"></div>
-                        <div class="sk-browser-kicker sk-pill"></div>
-                        <div class="sk-browser-heading sk-line"></div>
-                        <div class="sk-browser-tags">
-                            <div class="sk-browser-tag sk-pill"></div>
-                            <div class="sk-browser-tag sk-pill"></div>
-                        </div>
                     </div>
                 </div>
 
-                <!-- 3. Stats / Trust Bar Skeleton -->
-                <div class="sk-stats-grid">
-                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
-                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
-                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
-                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
-                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
-                    <div class="sk-stat-item"><div class="sk-stat-num sk-box"></div><div class="sk-stat-label sk-line"></div></div>
-                </div>
-
-                <!-- 4. Section Heading Center Skeleton -->
-                <div class="sk-section-header">
-                    <div class="sk-section-badge sk-pill"></div>
-                    <div class="sk-section-title sk-line"></div>
-                    <div class="sk-section-desc sk-line"></div>
-                </div>
-
-                <!-- 5. Course Cards Grid Skeleton -->
+                <!-- 3. Course Cards Grid Skeleton -->
                 <div class="sk-cards-grid">
                     <div class="sk-course-card">
                         <div class="sk-card-image sk-thumb"></div>
                         <div class="sk-card-badge sk-pill"></div>
                         <div class="sk-card-title sk-line"></div>
                         <div class="sk-card-desc-1 sk-line"></div>
-                        <div class="sk-card-desc-2 sk-line"></div>
-                        <div class="sk-card-footer">
-                            <div class="sk-line" style="width: 80px; height: 18px;"></div>
-                            <div class="sk-card-btn sk-btn"></div>
-                        </div>
                     </div>
                     <div class="sk-course-card">
                         <div class="sk-card-image sk-thumb"></div>
                         <div class="sk-card-badge sk-pill"></div>
                         <div class="sk-card-title sk-line"></div>
                         <div class="sk-card-desc-1 sk-line"></div>
-                        <div class="sk-card-desc-2 sk-line"></div>
-                        <div class="sk-card-footer">
-                            <div class="sk-line" style="width: 80px; height: 18px;"></div>
-                            <div class="sk-card-btn sk-btn"></div>
-                        </div>
                     </div>
                     <div class="sk-course-card">
                         <div class="sk-card-image sk-thumb"></div>
                         <div class="sk-card-badge sk-pill"></div>
                         <div class="sk-card-title sk-line"></div>
                         <div class="sk-card-desc-1 sk-line"></div>
-                        <div class="sk-card-desc-2 sk-line"></div>
-                        <div class="sk-card-footer">
-                            <div class="sk-line" style="width: 80px; height: 18px;"></div>
-                            <div class="sk-card-btn sk-btn"></div>
-                        </div>
                     </div>
-                </div>
-
-                <!-- 6. Alumni / Placed Students Slider Skeleton -->
-                <div class="sk-alumni-row">
-                    <div class="sk-alumni-card"><div class="sk-alumni-avatar sk-circle"></div><div class="sk-alumni-name sk-line"></div><div class="sk-alumni-role sk-line"></div></div>
-                    <div class="sk-alumni-card"><div class="sk-alumni-avatar sk-circle"></div><div class="sk-alumni-name sk-line"></div><div class="sk-alumni-role sk-line"></div></div>
-                    <div class="sk-alumni-card"><div class="sk-alumni-avatar sk-circle"></div><div class="sk-alumni-name sk-line"></div><div class="sk-alumni-role sk-line"></div></div>
-                    <div class="sk-alumni-card"><div class="sk-alumni-avatar sk-circle"></div><div class="sk-alumni-name sk-line"></div><div class="sk-alumni-role sk-line"></div></div>
                 </div>
             </div>
         `;
@@ -250,7 +222,7 @@
         }
     }
 
-    // Navigate to a target URL via SPA (Shows skeleton for 1s)
+    // Navigate to a target URL via SPA
     async function navigateTo(targetUrl, pushState = true) {
         if (isNavigating) return;
         if (targetUrl === window.location.href && !targetUrl.includes('#')) {
@@ -264,7 +236,7 @@
         spaContainer = document.getElementById('spa-container');
         const preloader = document.getElementById('nc-skeleton-preloader');
 
-        // Show White & Orange Skeleton screen immediately
+        // Show Skeleton screen immediately
         if (preloader) {
             preloader.classList.remove('sk-hidden');
             window.scrollTo({ top: 0, behavior: 'instant' });
@@ -274,8 +246,8 @@
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
-        // 1-second display timer for skeleton loading as requested
-        const minDelayPromise = new Promise(resolve => setTimeout(resolve, 1000));
+        // Smooth minimum display duration for pleasant animation
+        const minDelayPromise = new Promise(resolve => setTimeout(resolve, 350));
 
         // Background fetch promise
         const fetchPromise = (async () => {
@@ -286,7 +258,7 @@
                 });
 
                 if (!response.ok) {
-                    throw new Error('Network response not ok');
+                    throw new Error('Network response not ok: ' + response.status);
                 }
                 html = await response.text();
                 pageCache.set(targetUrl, html);
@@ -295,7 +267,7 @@
         })();
 
         try {
-            // Wait for BOTH the 1s skeleton animation and the network HTML
+            // Wait for both animation and content
             const [_, html] = await Promise.all([minDelayPromise, fetchPromise]);
 
             // Parse incoming document
@@ -304,7 +276,6 @@
             const newSpaContainer = newDoc.getElementById('spa-container');
 
             if (!newSpaContainer) {
-                // Fallback to standard page load if structure is different
                 window.location.href = targetUrl;
                 return;
             }
@@ -343,21 +314,17 @@
             // Re-initialize all interactive components
             window.initPageComponents();
 
-            // Smoothly hide preloader
-            if (preloader) {
-                preloader.classList.add('sk-hidden');
-            }
+            // Dismiss preloader
+            hidePreloader();
 
             // Dispatch global SPA navigated event
             document.dispatchEvent(new CustomEvent('spa:navigated', { detail: { url: targetUrl } }));
 
         } catch (err) {
-            console.error('SPA navigation fallback:', err);
+            console.warn('SPA navigation fallback to native load:', err);
             window.location.href = targetUrl;
         } finally {
-            if (preloader) {
-                preloader.classList.add('sk-hidden');
-            }
+            hidePreloader();
             isNavigating = false;
             finishProgress();
         }
@@ -390,20 +357,7 @@
         const urlObj = new URL(targetUrl, window.location.origin);
         const path = urlObj.pathname.replace(/\/$/, '') || '/';
 
-        document.querySelectorAll('.main-nav a').forEach(link => {
-            const linkHref = link.getAttribute('href');
-            if (!linkHref) return;
-            try {
-                const linkPath = new URL(linkHref, window.location.origin).pathname.replace(/\/$/, '') || '/';
-                if (linkPath === path) {
-                    link.classList.add('active');
-                } else {
-                    link.classList.remove('active');
-                }
-            } catch (e) {}
-        });
-
-        document.querySelectorAll('.side-links a').forEach(link => {
+        document.querySelectorAll('.main-nav a, .side-links a').forEach(link => {
             const linkHref = link.getAttribute('href');
             if (!linkHref) return;
             try {
@@ -477,23 +431,27 @@
             });
         }
 
-        // 2. Execute inline scripts, unwrapping DOMContentLoaded so they run immediately
+        // 2. Execute inline scripts safely
         inlineScripts.forEach(inl => {
-            let code = inl.textContent;
-            const unwrapped = code
-                .replace(/document\.addEventListener\s*\(\s*['"]DOMContentLoaded['"]\s*,\s*(?:function\s*\([^)]*\)|(?:\([^)]*\)|[a-zA-Z0-9_$]+)\s*=>)\s*\{/g, '(function() {')
-                .replace(/window\.addEventListener\s*\(\s*['"]load['"]\s*,\s*(?:function\s*\([^)]*\)|(?:\([^)]*\)|[a-zA-Z0-9_$]+)\s*=>)\s*\{/g, '(function() {');
+            try {
+                let code = inl.textContent;
+                const unwrapped = code
+                    .replace(/document\.addEventListener\s*\(\s*['"]DOMContentLoaded['"]\s*,\s*(?:function\s*\([^)]*\)|(?:\([^)]*\)|[a-zA-Z0-9_$]+)\s*=>)\s*\{/g, '(function() {')
+                    .replace(/window\.addEventListener\s*\(\s*['"]load['"]\s*,\s*(?:function\s*\([^)]*\)|(?:\([^)]*\)|[a-zA-Z0-9_$]+)\s*=>)\s*\{/g, '(function() {');
 
-            const s = document.createElement('script');
-            Array.from(inl.attributes).forEach(attr => s.setAttribute(attr.name, attr.value));
-            s.textContent = unwrapped;
-            document.body.appendChild(s);
+                const s = document.createElement('script');
+                Array.from(inl.attributes).forEach(attr => s.setAttribute(attr.name, attr.value));
+                s.textContent = unwrapped;
+                document.body.appendChild(s);
+            } catch (err) {
+                console.warn('Inline script execution error:', err);
+            }
         });
     }
 
-    // Global component re-initializer
+    // Global component re-initializer (Idempotent: safe to run on direct load, reload, and SPA transitions)
     window.initPageComponents = function () {
-        // 1. Re-initialize Swipers if present on the page
+        // 1. Swipers (Career Alumni, Industrial Training, Course pages)
         if (typeof Swiper !== 'undefined') {
             document.querySelectorAll('.mySwiper').forEach(el => {
                 if (el.swiper) {
@@ -504,7 +462,7 @@
                     spaceBetween: 16,
                     loop: true,
                     autoplay: {
-                        delay: 1800,
+                        delay: 2000,
                         disableOnInteraction: false,
                         pauseOnMouseEnter: true,
                     },
@@ -526,7 +484,7 @@
             });
         }
 
-        // 2. Re-initialize Tab switching for why-hub (Homepage)
+        // 2. Tab switching for why-hub (Homepage)
         const hub = document.querySelector('.nc-why-hub');
         if (hub) {
             const buttons = hub.querySelectorAll('.nc-why-hub-toggle-btn');
@@ -549,8 +507,7 @@
         }
 
         // 3. Course Milestones Accordion (Course pages)
-        document.querySelectorAll('.milestone-container:not([data-spa-bound])').forEach(container => {
-            container.setAttribute('data-spa-bound', 'true');
+        document.querySelectorAll('.milestone-container').forEach(container => {
             const header = container.querySelector('.milestone-header');
             const button = container.querySelector('.toggle-btn');
             const content = container.querySelector('.collapse');
@@ -584,25 +541,29 @@
             if (header) header.onclick = (e) => { if (!button || !button.contains(e.target)) toggle(); };
         });
 
-        // 4. Image Lazy Loading with White & Orange Skeleton Shimmer
+        // 4. Contact form re-init if contact page
+        if (typeof window.initContactForm === 'function') {
+            try { window.initContactForm(); } catch (e) {}
+        }
+
+        // 5. Image Lazy Loading with White & Orange Skeleton Shimmer
         initLazyImages();
 
-        // 5. Logo track clone loop check
-        document.querySelectorAll(".logo-track").forEach((track) => {
-            if (track.dataset.loopReady === "true") return;
+        // 6. Logo track clone loop check
+        document.querySelectorAll('.logo-track').forEach(track => {
+            if (track.dataset.loopReady === 'true') return;
             const cards = Array.from(track.children);
-            cards.forEach((card) => track.appendChild(card.cloneNode(true)));
-            track.dataset.loopReady = "true";
+            cards.forEach(card => track.appendChild(card.cloneNode(true)));
+            track.dataset.loopReady = 'true';
         });
 
-        // 6. Recalculate slider widths
+        // 7. Recalculate layout dimensions
         window.dispatchEvent(new Event('resize'));
     };
 
     // Image Lazy Loading & Skeleton Fade-In
     function initLazyImages() {
         const images = document.querySelectorAll('img[loading="lazy"]:not([data-lazy-bound])');
-        
         images.forEach(img => {
             img.setAttribute('data-lazy-bound', 'true');
 
@@ -613,22 +574,19 @@
 
             img.classList.add('nc-lazy');
 
-            img.addEventListener('load', () => {
+            const handleDone = () => {
                 img.classList.remove('nc-lazy');
                 img.classList.add('nc-loaded');
                 const parent = img.closest('.nc-img-skeleton');
                 if (parent) parent.classList.add('loaded');
-            }, { once: true });
+            };
 
-            img.addEventListener('error', () => {
-                img.classList.remove('nc-lazy');
-                const parent = img.closest('.nc-img-skeleton');
-                if (parent) parent.classList.add('loaded');
-            }, { once: true });
+            img.addEventListener('load', handleDone, { once: true });
+            img.addEventListener('error', handleDone, { once: true });
         });
     }
 
-    // Click event interceptor
+    // Intercept clicks on links for SPA navigation
     document.addEventListener('click', function (e) {
         if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
 
@@ -642,7 +600,7 @@
         }
     });
 
-    // Hover & touch prefetch on links for 0ms instant clicks
+    // Hover & touch prefetch on links for instant response
     document.addEventListener('mouseover', function (e) {
         const anchor = e.target.closest('a');
         if (!anchor || !isSpaLink(anchor)) return;
@@ -650,7 +608,7 @@
         if (prefetchTimeout) clearTimeout(prefetchTimeout);
         prefetchTimeout = setTimeout(() => {
             prefetchUrl(anchor.href);
-        }, 65);
+        }, 60);
     });
 
     document.addEventListener('touchstart', function (e) {
@@ -660,11 +618,11 @@
     }, { passive: true });
 
     // Handle browser Back / Forward buttons
-    window.addEventListener('popstate', function (e) {
+    window.addEventListener('popstate', function () {
         navigateTo(window.location.href, false);
     });
 
-    // Accordion Event Delegation (Works across all pages forever without rebinding!)
+    // Global Accordion Event Delegation (Works across all pages forever)
     document.addEventListener('click', function (e) {
         const header = e.target.closest('.accordion-header');
         if (!header) return;
@@ -691,21 +649,26 @@
         }
     });
 
-    // Initial page load setup: Show White & Orange skeleton for exactly 1 second!
-    document.addEventListener('DOMContentLoaded', function () {
-        // Cache current initial page HTML
-        pageCache.set(window.location.href, document.documentElement.outerHTML);
+    // Initial page load setup (Guaranteed to execute whether readyState is loading, interactive, or complete)
+    onReady(function () {
+        try {
+            pageCache.set(window.location.href, document.documentElement.outerHTML);
+        } catch (e) {}
 
         // Run initial component setup
         window.initPageComponents();
 
-        // 1-second display timer on initial page load
-        const preloader = document.getElementById('nc-skeleton-preloader');
-        if (preloader) {
-            setTimeout(function () {
-                preloader.classList.add('sk-hidden');
-            }, 1000); // 1s visible as requested
-        }
+        // Dismiss preloader smoothly
+        setTimeout(hidePreloader, 500);
     });
+
+    // Window load watchdog - guarantee preloader is hidden and components set
+    window.addEventListener('load', function () {
+        hidePreloader();
+        window.initPageComponents();
+    }, { once: true });
+
+    // Safety fallback: if anything else fails, dismiss preloader after 1000ms max
+    setTimeout(hidePreloader, 1000);
 
 })();

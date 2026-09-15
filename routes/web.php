@@ -62,6 +62,7 @@ Route::get('/career', function () { return view('career'); });
 Route::get('/gallery', function () { return view('gallery'); });
 Route::get('/privacy-policy', function () { return view('privacy-policy'); });
 Route::get('/industrial-training', function () { return view('industrial-training'); });
+Route::get('/bootcamp', function () { return view('bootcamp'); });
 
 // On-Campus Courses
 Route::get('/on-campus', function () { return redirect('/'); });

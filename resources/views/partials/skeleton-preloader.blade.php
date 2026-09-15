@@ -126,10 +126,16 @@
 <script>
     (function () {
         var p = document.getElementById('nc-skeleton-preloader');
-        if (p) {
-            setTimeout(function () {
-                p.classList.add('sk-hidden');
-            }, 1000);
+        if (!p) return;
+        function dismissPreloader() {
+            p.classList.add('sk-hidden');
+        }
+        if (document.readyState === 'complete') {
+            dismissPreloader();
+        } else {
+            window.addEventListener('load', dismissPreloader, { once: true });
+            document.addEventListener('DOMContentLoaded', dismissPreloader, { once: true });
+            setTimeout(dismissPreloader, 350);
         }
     })();
 </script>

@@ -117,7 +117,7 @@
     @yield('styles')
 
     <!-- font awesome kit -->
-    <script src="https://kit.fontawesome.com/d77f9101f7.js" crossorigin="anonymous"></script>
+    <script defer src="https://kit.fontawesome.com/d77f9101f7.js" crossorigin="anonymous"></script>
 
     <!-- EmailJS -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -489,11 +489,12 @@
     @include('partials.demo-modal')
 
     <!-- Firebase & Custom scripts -->
+    <!-- Firebase SDKs: sync to guarantee ready before inline init below -->
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
     <script>
-        // Initialize Firebase app once — must run after SDK scripts, before DemoClass.js
+        // Initialize Firebase — runs immediately after SDK load, before any deferred scripts
         if (typeof firebase !== 'undefined' && !firebase.apps.length) {
             firebase.initializeApp({
                 apiKey: "AIzaSyDGkRvVSuIZiqvqSwFhAg0bHpsPCEzXIpk",
@@ -505,10 +506,13 @@
             });
         }
     </script>
+    <!-- Swiper: sync so it's ready when deferred scripts initialize swipers -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Core Application Scripts: loaded in order before page-specific scripts -->
     <script src="{{ asset('js/DemoClass.js') }}"></script>
     <script src="{{ asset('js/main.js') }}"></script>
-    <script src="{{ asset('js/spa-router.js') }}"></script>
+    <script src="{{ asset('js/new.js') }}"></script>
 
     @yield('scripts')
 </body>
