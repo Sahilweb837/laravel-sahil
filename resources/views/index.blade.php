@@ -350,9 +350,9 @@
                 innovation to provide engaging and career-focused education. Along with professional training, we
                 support learners with internship opportunities, portfolio development, career guidance, and placement
                 assistance—helping them confidently step into the digital workforce of tomorrow.</p>
-     
+        </div>
     </div>
-    <!--  -->
+    <!-- banner ends -->
 
     <!-- who can join  -->
     <div class="join container" id="who-can-join">
