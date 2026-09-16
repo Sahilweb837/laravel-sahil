@@ -556,7 +556,7 @@
       </div>
       <div class="cert-grid stagger">
         <div class="cert-card card reveal" style="--i:0">
-            <div class="cert-face cert-face--training">
+            <div class="cert-face cert-face--training" style="background-image: url('{{ asset('bootcampimages/traning.png') }}');">
               <!-- <i class="fa-solid fa-award"></i><span class="ct">Certificate</span><span
               class="cn">Training Completion</span> -->
             </div>
@@ -566,7 +566,7 @@
           </div>
         </div>
         <div class="cert-card card reveal" style="--i:1">
-            <div class="cert-face cert-face--internship">
+            <div class="cert-face cert-face--internship" style="background-image: url('{{ asset('bootcampimages/internship.png') }}');">
               <!-- <i class="fa-solid fa-briefcase"></i><span class="ct">Certificate</span><span
               class="cn">Internship Experience</span> -->
             </div>

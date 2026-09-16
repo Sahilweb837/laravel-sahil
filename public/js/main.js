@@ -1846,16 +1846,12 @@ window.addEventListener('resize',()=>{
       { name: "Pallvi Sharma", videoId: "pxlXyaw5Hag" },
       { name: "Shivani", videoId: "9xIhO56gEsY" }
     ];
-    const grid = document.getElementById('testimonialsGrid');
-    const popupOverlay = document.getElementById('popupOverlay');
-    const popupBox = document.getElementById('popupBox');
-    const popupClose = document.getElementById('popupClose');
-
-    if (!grid) return; // not on a page with testimonials
 
     const playIcon = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
 
     function openPopup(videoId, name) {
+      const popupOverlay = document.getElementById('popupOverlay');
+      const popupBox = document.getElementById('popupBox');
       if (!popupOverlay || !popupBox) return;
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
@@ -1871,6 +1867,7 @@ window.addEventListener('resize',()=>{
     }
 
     function showPopupError(name) {
+      const popupBox = document.getElementById('popupBox');
       if (!popupBox) return;
       popupBox.querySelectorAll('iframe').forEach(el => el.remove());
       const msg = document.createElement('p');
@@ -1880,33 +1877,51 @@ window.addEventListener('resize',()=>{
     }
 
     function closePopup() {
+      const popupOverlay = document.getElementById('popupOverlay');
+      const popupBox = document.getElementById('popupBox');
       if (!popupOverlay || !popupBox) return;
       popupOverlay.classList.remove('open');
       popupBox.querySelectorAll('iframe, .popup-msg').forEach(el => el.remove());
     }
 
-    testimonials.forEach(t => {
-      const card = document.createElement('div');
-      card.className = 'video-card';
-      card.innerHTML = `
-        <img src="https://img.youtube.com/vi/${t.videoId}/hqdefault.jpg" alt="${t.name} testimonial video thumbnail" loading="lazy" decoding="async">
-        <div class="watch-row">
-          <div class="play-badge">${playIcon}</div>
-          <span class="watch-label">Watch video</span>
-        </div>
-        <div class="card-footer">
-          <p class="person-name">${t.name}</p>
-        </div>
-      `;
-      card.addEventListener('click', () => openPopup(t.videoId, t.name));
-      grid.appendChild(card);
-    });
+    function initTestimonials() {
+      const grid = document.getElementById('testimonialsGrid');
+      if (!grid) return;
+      if (grid.children.length > 0) return; // already rendered
 
-    if (popupClose) popupClose.addEventListener('click', closePopup);
-    if (popupOverlay) popupOverlay.addEventListener('click', (e) => {
-      if (e.target === popupOverlay) closePopup();
-    });
+      testimonials.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        card.innerHTML = `
+          <img src="https://img.youtube.com/vi/${t.videoId}/hqdefault.jpg" alt="${t.name} testimonial video thumbnail" loading="lazy" decoding="async">
+          <div class="watch-row">
+            <div class="play-badge">${playIcon}</div>
+            <span class="watch-label">Watch video</span>
+          </div>
+          <div class="card-footer">
+            <p class="person-name">${t.name}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => openPopup(t.videoId, t.name));
+        grid.appendChild(card);
+      });
+
+      const popupClose = document.getElementById('popupClose');
+      const popupOverlay = document.getElementById('popupOverlay');
+      if (popupClose) popupClose.onclick = closePopup;
+      if (popupOverlay) popupOverlay.onclick = (e) => {
+        if (e.target === popupOverlay) closePopup();
+      };
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closePopup();
     });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTestimonials);
+    } else {
+      initTestimonials();
+    }
+    document.addEventListener('spa:navigated', initTestimonials);
 }());

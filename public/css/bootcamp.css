@@ -1,4 +1,4 @@
-﻿/* ============================================
+/* ============================================
    RESET & BASE
    ============================================ */
 * {
@@ -1798,11 +1798,13 @@ h2 {
 }
 
 .cert-face--training {
-  background-image: url('./bootcampimages/traning.png');
+  background-image: url('../bootcampimages/traning.png');
+  background-image: url('/bootcampimages/traning.png');
 }
 
 .cert-face--internship {
-  background-image: url('./bootcampimages/internship.png');
+  background-image: url('../bootcampimages/internship.png');
+  background-image: url('/bootcampimages/internship.png');
 }
 
 .cert-face > * {

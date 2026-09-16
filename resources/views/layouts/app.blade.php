@@ -114,10 +114,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap-grid.min.css"
         integrity="sha512-i1b/nzkVo97VN5WbEtaPebBG8REvjWeqNclJ6AItj7msdVcaveKrlIIByDpvjk5nwHjXkIqGZscVxOrTb9tsMA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js"
+        integrity="sha512-ykZ1QQr0Jy/4ZkvKuqWn4iF3lqPZyij9iRv6sGqLRdTPkY69YX6+7wvVGmsdBbiIfN/8OdsI7HABjvEok6ZopQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     @yield('styles')
 
     <!-- font awesome kit -->
-    <script defer src="https://kit.fontawesome.com/d77f9101f7.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/d77f9101f7.js" crossorigin="anonymous"></script>
 
     <!-- EmailJS -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -497,12 +504,13 @@
         // Initialize Firebase — runs immediately after SDK load, before any deferred scripts
         if (typeof firebase !== 'undefined' && !firebase.apps.length) {
             firebase.initializeApp({
-                apiKey: "AIzaSyDGkRvVSuIZiqvqSwFhAg0bHpsPCEzXIpk",
-                authDomain: "contactform-netcoder-website.firebaseapp.com",
-                projectId: "contactform-netcoder-website",
-                storageBucket: "contactform-netcoder-website.appspot.com",
-                messagingSenderId: "757573073513",
-                appId: "1:757573073513:web:b19b7d6d64ae32ea0c2891"
+                apiKey: "AIzaSyBGHd5l5nLwqsK3tqZwZrfFkrsvQyxW6rk",
+                authDomain: "demoform-netcoder-website.firebaseapp.com",
+                projectId: "demoform-netcoder-website",
+                storageBucket: "demoform-netcoder-website.firebasestorage.app",
+                messagingSenderId: "755574278305",
+                appId: "1:755574278305:web:d44565fdf35cc62202c8e0",
+                measurementId: "G-BWFCRTJWQG"
             });
         }
     </script>

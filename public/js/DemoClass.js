@@ -694,7 +694,9 @@ readyDemo(function () {
       measurementId: "G-BWFCRTJWQG"
     };
 
-    window.firebase.initializeApp(firebaseConfig);
+    if (!window.firebase.apps || !window.firebase.apps.length) {
+      window.firebase.initializeApp(firebaseConfig);
+    }
     firebaseInitialized = true;
   }
 

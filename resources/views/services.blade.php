@@ -986,9 +986,10 @@
             }
 
             if (!window.svcRecaptchaVerifier) {
+                const targetApp = svcAuthApp || (window.firebase && firebase.apps.length ? firebase.app() : null);
                 window.svcRecaptchaVerifier = new firebase.auth.RecaptchaVerifier("svc-recaptcha-container", {
                     size: "invisible"
-                });
+                }, targetApp);
             }
 
             const fullPhone = "+91" + phoneDigits;
