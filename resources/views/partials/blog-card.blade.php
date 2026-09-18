@@ -10,45 +10,48 @@
     $blogReadTime = is_object($blog) ? ($blog->reading_time ?? 4) : ($blog['reading_time'] ?? 4);
     $blogCategory = is_object($blog) ? ($blog->category ?: 'Technology') : ($blog['category'] ?? 'Technology');
 @endphp
-<div class="blog-card">
-    <div class="blog-image-wrapper">
+
+<article class="blog-card">
+    <div class="blog-card-thumb">
         <a href="{{ url('/blog/' . $blogSlug) }}" title="{{ $blogTitle }}">
             <img src="{{ $blogImageUrl }}" alt="{{ $blogTitle }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';" decoding="async">
         </a>
+        @if(!empty($blogCategory))
+            <span class="blog-card-badge">{{ $blogCategory }}</span>
+        @endif
     </div>
     
     <div class="blog-card-content">
-        <div class="blog-card-header">
-            @if(!empty($blogCategory))
-                <span class="category-badge">{{ $blogCategory }}</span>
+        <div class="blog-card-meta">
+            @if(!empty($blogAuthor))
+                <span><i class="fa-regular fa-user"></i> {{ $blogAuthor }}</span>
             @endif
-            <span class="read-time" style="margin-left: auto;">
-                <i class="fa-regular fa-clock"></i> {{ $blogReadTime }} min read
-            </span>
+            @if(!empty($blogDate))
+                <span><i class="fa-regular fa-calendar-days"></i> {{ $blogDate }}</span>
+            @endif
+            <span><i class="fa-regular fa-clock"></i> {{ $blogReadTime }} min read</span>
         </div>
 
-        <h5>
+        <h3 class="blog-card-title">
             <a href="{{ url('/blog/' . $blogSlug) }}" title="{{ $blogTitle }}">
                 {{ $blogTitle }}
             </a>
-        </h5>
+        </h3>
         
         @if (!empty($blogExcerpt))
-            <p class="blog-excerpt">
-                {{ \Illuminate\Support\Str::limit(strip_tags($blogExcerpt), 130) }}
+            <p class="blog-card-excerpt">
+                {{ \Illuminate\Support\Str::limit(strip_tags($blogExcerpt), 140) }}
             </p>
         @endif
         
-        <div class="blog-meta-footer">
-            <div class="author-info">
-                <div class="author-avatar">
-                    {{ strtoupper(substr($blogAuthor, 0, 1)) }}
-                </div>
-                <span class="author-name" title="{{ $blogAuthor }}">{{ $blogAuthor }}</span>
-            </div>
-            <span class="post-date">
-                <i class="fa-regular fa-calendar-days"></i> {{ $blogDate }}
-            </span>
+        <div class="blog-card-footer">
+            <a href="{{ url('/blog/' . $blogSlug) }}" class="blog-card-read" title="Read more: {{ $blogTitle }}">
+                <span>Read Article</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
         </div>
     </div>
-</div>
+</article>

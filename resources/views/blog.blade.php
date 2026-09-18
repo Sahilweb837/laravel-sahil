@@ -24,7 +24,7 @@
             <!-- MAIN BLOG CARDS COLUMN -->
             <div class="blog-main-content">
                 @if(!empty($search) || !empty($categorySlug))
-                    <div style="margin-bottom: 24px; background: #ffffff; padding: 16px 20px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 10px;">
+                    <div class="blog-filter-bar">
                         <span style="color: #64748b; font-size: 0.95rem;">
                             Showing results for: 
                             <strong style="color: #0f172a;">
@@ -44,17 +44,17 @@
                     </div>
                     
                     @if (method_exists($blogs, 'hasPages') && $blogs->hasPages())
-                        <div class="pagination">
+                        <nav class="pagination" aria-label="Blog posts pagination">
                             {{ $blogs->links() }}
-                        </div>
+                        </nav>
                     @endif
                 @else
-                    <div style="text-align: center; padding: 4.5rem 2rem; background: #ffffff; border-radius: 20px; box-shadow: 0 4px 25px rgba(0,0,0,0.04); border: 1px solid #e2e8f0;">
-                        <div style="width: 70px; height: 70px; background: #fff5f2; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #ff5532; font-size: 2rem;">
+                    <div class="blog-empty-state">
+                        <div class="icon">
                             <i class="fa-regular fa-newspaper"></i>
                         </div>
-                        <h3 style="color: #0f172a; font-weight: 700; font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 8px;">No Blog Posts Found</h3>
-                        <p style="color: #64748b; font-size: 0.95rem; max-width: 420px; margin: 0 auto 24px;">
+                        <h3>No Blog Posts Found</h3>
+                        <p style="color: #64748b; font-size: 0.95rem; max-width: 420px; margin: 0 auto 24px; line-height: 1.6;">
                             @if(!empty($search) || !empty($categorySlug))
                                 No articles matched your current filter criteria. Try searching with different keywords or reset your filter.
                             @else

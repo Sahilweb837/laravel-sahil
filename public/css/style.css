@@ -1821,6 +1821,65 @@ a {
     box-shadow: 0 4px 15px rgba(255, 85, 50, 0.3);
 }
 
+/* Laravel Pagination Support */
+.pagination .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.pagination .page-item {
+    display: inline-flex;
+}
+
+.pagination .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+    background: #ff5532;
+    border-color: #ff5532;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 85, 50, 0.25);
+}
+
+.pagination .page-item.active .page-link,
+.pagination .page-item.active .page-link:hover {
+    background: linear-gradient(135deg, #ff5532 0%, #e04423 100%);
+    border-color: #ff5532;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(255, 85, 50, 0.3);
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #94a3b8;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+}
+
+.pagination .page-item.disabled .page-link:hover {
+    transform: none;
+    box-shadow: none;
+    background: #f1f5f9;
+    color: #94a3b8;
+}
+
 /* Blog Sidebar */
 .blog-sidebar {
     position: sticky;
