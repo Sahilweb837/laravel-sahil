@@ -89,12 +89,12 @@
             <button type="button" class="color-btn" onclick="openServiceModal()" style="border:none; cursor:pointer;">Schedule an appointment</button>
         </div>
     </div>
-        <div>
+        <!-- <div>
             <h2><span>Professional IT &amp; Digital Services</span> for modern businesses</h2>
             <p>We help businesses build, launch and grow online with complete digital solutions. Our services include <strong>website development, website maintenance, SEO, graphic design, UI/UX design, social media marketing, content creation, digital marketing and app development.</strong></p>
             <p>From a new website or mobile application to stronger search visibility and consistent brand communication, our team delivers practical solutions designed around your goals.</p>
             <button type="button" class="color-btn" onclick="openServiceModal()" style="border:none; cursor:pointer;">Schedule an appointment</button>
-        </div>
+        </div> -->
     </div>
     <!-- services -->
     <div class="services container" id="service-offerings">
