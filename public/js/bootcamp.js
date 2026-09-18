@@ -1,21 +1,50 @@
-﻿
-    (function() {
-      'use strict';
 
-      // ===== HELPER =====
-      function qs(selector) { return document.querySelector(selector); }
-      function qsa(selector) { return document.querySelectorAll(selector); }
+// =====================================================================
+// bootcamp.js — defer script
+// EmailJS loads dynamically so no blocking CDN script needed in HTML
+// Uses ready() helper so JS runs correctly with or without refresh
+// =====================================================================
 
-      // ===== YEAR =====
-      document.getElementById('year').textContent = new Date().getFullYear();
+'use strict';
 
-      // ===== EMAILJS =====
-      const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
-      const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
-      const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
-      if (window.emailjs) {
-        emailjs.init(EMAILJS_PUBLIC_KEY);
-      }
+// ===== DOM READY HELPER =====
+// Runs fn immediately if DOM ready, else waits for DOMContentLoaded
+function ready(fn) {
+  if (document.readyState !== 'loading') fn();
+  else document.addEventListener('DOMContentLoaded', fn, { once: true });
+}
+
+// ===== HELPER =====
+function qs(selector) { return document.querySelector(selector); }
+function qsa(selector) { return document.querySelectorAll(selector); }
+
+// ===== DYNAMIC EMAILJS LOADER =====
+function loadEmailJS() {
+  return new Promise((resolve) => {
+    if (window.emailjs) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://cdn.emailjs.com/sdk/3.2.0/email.min.js';
+    s.onload = resolve;
+    s.onerror = resolve; // silently continue if CDN fails
+    document.head.appendChild(s);
+  });
+}
+
+async function init() {
+  // Load emailjs before anything else
+  await loadEmailJS();
+
+  // ===== YEAR =====
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // ===== EMAILJS INIT =====
+  const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
+  const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+  const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+  if (window.emailjs) {
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+  }
 
       function sendEmail(form, button, successText) {
         if (!window.emailjs) {
@@ -528,8 +557,10 @@
         var form = this;
         var button = document.getElementById('applySubmit');
         sendEmail(form, button, 'Application Sent!');
-        closeApplyPopup();
+          closeApplyPopup();
       });
 
-    })();
-  
+} // end init()
+
+// Bulletproof auto-run: runs immediately if DOM ready, else waits
+ready(() => init());
