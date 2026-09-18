@@ -363,11 +363,23 @@
         }
         .article-body img {
             max-width: 100%;
+            width: auto;
             height: auto;
             border-radius: 14px;
             margin: 25px 0;
             border: 1px solid var(--blog-border);
             box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+        .article-body iframe {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            min-height: 320px;
+            aspect-ratio: 16 / 9;
+            border: 0;
+            border-radius: 14px;
+            margin: 28px 0;
+            background: #0f172a;
         }
         .article-body table {
             width: 100%;
@@ -562,6 +574,17 @@
         .rec-item:hover .rec-info h5 { color: var(--blog-primary); }
         .rec-date { font-size: 0.75rem; color: #94a3b8; }
 
+        .blog-featured-image {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 16px;
+            margin: 0 0 30px;
+            background: #f1f5f9;
+        }
+
         /* --- Responsive Breakpoints --- */
         @media (max-width: 1280px) {
             .blog-inner-container {
@@ -682,13 +705,9 @@
                     <h1>{{ $blog->title }}</h1>
                     
                     <div class="article-meta-info">
-                        @if(!empty($blog->author))
-                            <span><i class="fa-regular fa-user"></i> {{ $blog->author }}</span>
-                        @endif
-                        @if(!empty($blog->date_posted))
-                            <span><i class="fa-regular fa-calendar-days"></i> {{ \Carbon\Carbon::parse($blog->date_posted)->format('M d, Y') }}</span>
-                        @endif
-                        <span><i class="fa-regular fa-clock"></i> {{ $blog->reading_time ?? 3 }} min read</span>
+                        <span><i class="fa-regular fa-user"></i> {{ $blog->author ?: 'Netcoder Team' }}</span>
+                        <span><i class="fa-regular fa-calendar-days"></i> {{ $blog->formatted_date }}</span>
+                        <span><i class="fa-regular fa-clock"></i> {{ $blog->reading_time ?: 3 }} min read</span>
                         <!-- Public view count is deliberately omitted per requirements (private to Admin only) -->
                     </div>
                 </header>
@@ -707,7 +726,12 @@
                     </script>
                 </div>
 
-                <!-- NOTE: Main featured cover image is removed from top of inner page as requested -->
+                 <img class="blog-featured-image"
+                     src="{{ $blog->image_url }}"
+                     alt="{{ $blog->title }}"
+                     loading="eager"
+                     decoding="async"
+                     onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';">
 
                 <!-- Core Main Formatted Content Body -->
                 <div class="article-body">
