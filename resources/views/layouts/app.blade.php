@@ -305,26 +305,27 @@
     </header>
 
     <!-- side menu -->
-    <div class="side-menu" id="mobileMenu">
+    <div class="side-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation menu">
         <div class="side-header">
-            <a href="{{ url('/') }}" class="side-logo">
+            <a href="{{ url('/') }}" class="side-logo" aria-label="Netcoder Technology - Home">
                 <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" loading="lazy" decoding="async">
             </a>
-            <div class="close-icon" id="closeMenu">✕</div>
+            <button class="close-icon" id="closeMenu" aria-label="Close menu" type="button">✕</button>
         </div>
 
-        <div class="side-links">
+        <nav class="side-links" role="navigation">
             <a href="{{ url('/') }}">Home</a>
             <a href="{{ url('/about') }}">About</a>
 
+            <!-- ON CAMPUS COURSES -->
             <div class="side-item course-campus">
-                <div class="side-title">
-                    <i class="fa-solid fa-building-columns"></i>
-                    On-Campus Courses <span class="icon-arrow"></span>
-                </div>
+                <button class="side-title" type="button" aria-expanded="false" aria-controls="campus-dropdown">
+                    <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                    On-Campus Courses
+                    <span class="icon-arrow" aria-hidden="true"></span>
+                </button>
 
-                <div class="side-dropdown">
-                    <!-- COL 1 -->
+                <div class="side-dropdown" id="campus-dropdown" role="region" aria-label="On-Campus Courses">
                     <div class="side-col">
                         <h4>Design & Multimedia</h4>
                         <a href="{{ url('/foundation-graphic') }}">Graphic Designing</a>
@@ -337,7 +338,6 @@
                         <a href="{{ url('/autocad') }}">Auto Cad</a>
                     </div>
 
-                    <!-- COL 2 -->
                     <div class="side-col">
                         <h4>CMS & Web Tech</h4>
                         <a href="{{ url('/web-development') }}">Web Development</a>
@@ -348,7 +348,6 @@
                         <a href="{{ url('/wordpress') }}">WordPress</a>
                     </div>
 
-                    <!-- COL 3 -->
                     <div class="side-col">
                         <h4>Professional Courses</h4>
                         <a href="{{ url('/business-analytics') }}">Data Science & Business Analytics</a>
@@ -359,14 +358,13 @@
                         <a href="{{ url('/software-engineering') }}">Software Engineering With Python</a>
                     </div>
 
-                    <!-- COL 4 -->
                     <div class="side-col">
-                        <h4 class="bottomh4">Additional Courses</h4>
+                        <h4>Additional Courses</h4>
                         <a href="{{ url('/system-design') }}">System Design & Operating Systems</a>
                         <a href="{{ url('/data-structures') }}">Algorithm & Data Structures In Python</a>
                         <a href="{{ url('/devops-course') }}">DevOps Course</a>
 
-                        <h4 class="mt">Digital Marketing</h4>
+                        <h4>Digital Marketing</h4>
                         <a href="{{ url('/digital-marketing') }}">Digital Marketing</a>
                         <a href="{{ url('/social-media-marketing') }}">Social Media Marketing</a>
                         <a href="{{ url('/seo-course') }}">SEO Course</a>
@@ -374,13 +372,14 @@
                 </div>
             </div>
 
-            <!-- ONLINE -->
+            <!-- ONLINE COURSES -->
             <div class="side-item course-online">
-                <div class="side-title">
-                    <i class="fa-solid fa-laptop"></i>
-                    Online Courses <span class="icon-arrow"></span>
-                </div>
-                <div class="side-dropdown">
+                <button class="side-title" type="button" aria-expanded="false" aria-controls="online-dropdown">
+                    <i class="fa-solid fa-laptop" aria-hidden="true"></i>
+                    Online Courses
+                    <span class="icon-arrow" aria-hidden="true"></span>
+                </button>
+                <div class="side-dropdown" id="online-dropdown" role="region" aria-label="Online Courses">
                     <a href="{{ url('/web-app-online') }}">Full Stack & Apps</a>
                     <a href="{{ url('/digital-marketing-online') }}">Digital Marketing</a>
                     <a href="{{ url('/data-science-online') }}">Data Science</a>
@@ -394,7 +393,7 @@
             <a href="{{ url('/blog') }}">Blog</a>
             <a href="{{ url('/career') }}">Career</a>
             <a href="{{ url('/contact') }}">Contact</a>
-        </div>
+        </nav>
 
         <div class="side-footer">
             <div class="side-contact-info">
@@ -412,7 +411,7 @@
         </div>
     </div>
     <!-- side menu overlay backdrop -->
-    <div class="side-overlay" id="sideOverlay"></div>
+    <div class="side-overlay" id="sideOverlay" aria-hidden="true"></div>
 
     <!-- MAIN CONTENT (SPA CONTAINER) -->
     <main id="spa-container" class="spa-page-container">

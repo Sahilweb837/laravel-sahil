@@ -46,40 +46,80 @@ ready(() => {
     const sideOverlay = document.getElementById("sideOverlay") || document.querySelector(".side-overlay");
 
     function openSidebar() {
-        if (mobileMenu) mobileMenu.classList.add("active");
+        if (mobileMenu) {
+            mobileMenu.classList.add("active");
+            mobileMenu.setAttribute('aria-hidden', 'false');
+            openMenu?.setAttribute('aria-expanded', 'true');
+        }
         if (sideOverlay) sideOverlay.classList.add("active");
         document.body.style.overflow = "hidden";
     }
 
     function closeSidebar() {
-        if (mobileMenu) mobileMenu.classList.remove("active");
+        if (mobileMenu) {
+            mobileMenu.classList.remove("active");
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            openMenu?.setAttribute('aria-expanded', 'false');
+        }
         if (sideOverlay) sideOverlay.classList.remove("active");
         document.body.style.overflow = "";
+        // Close all dropdowns when closing sidebar
+        document.querySelectorAll('.side-item.active').forEach(item => {
+            item.classList.remove('active');
+            const btn = item.querySelector('.side-title');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
     }
 
     if (openMenu) openMenu.addEventListener("click", openSidebar);
     if (closeMenu) closeMenu.addEventListener("click", closeSidebar);
     if (sideOverlay) sideOverlay.addEventListener("click", closeSidebar);
 
+    // Close sidebar on escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu?.classList.contains('active')) {
+            closeSidebar();
+            openMenu?.focus();
+        }
+    });
+
     // ================= MOBILE DROPDOWN (ACCORDION) =================
     const sideItems = document.querySelectorAll(".side-item");
 
     sideItems.forEach(item => {
-        const titleEl = item.querySelector(".side-title") || item.querySelector(".menu-link");
-        if (titleEl) {
-            titleEl.addEventListener("click", (e) => {
+        const titleBtn = item.querySelector(".side-title");
+        const dropdown = item.querySelector(".side-dropdown");
+        if (titleBtn && dropdown) {
+            const dropdownId = dropdown.id;
+            titleBtn.setAttribute('aria-controls', dropdownId);
+            titleBtn.setAttribute('aria-expanded', 'false');
+            
+            titleBtn.addEventListener("click", (e) => {
                 e.preventDefault();
                 e.stopPropagation();
 
+                const isActive = item.classList.contains('active');
+                
                 // close other dropdowns
                 sideItems.forEach(other => {
                     if (other !== item) {
                         other.classList.remove("active");
+                        const otherBtn = other.querySelector('.side-title');
+                        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
                     }
                 });
 
                 // toggle current dropdown
                 item.classList.toggle("active");
+                titleBtn.setAttribute('aria-expanded', (!isActive).toString());
+            });
+            
+            // Keyboard support for dropdown
+            titleBtn.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    titleBtn.click();
+                }
             });
         }
     });
