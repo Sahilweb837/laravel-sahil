@@ -737,6 +737,66 @@
         </div>
     </section>
 
+    <!-- internship experience -->
+    <section class="nc-internship-section" id="nc-internship">
+        <div class="container">
+            <div class="nc-section-heading">
+                <div>
+                    <span class="nc-eyebrow">Applied experience</span>
+                    <h2>Learn Today. <strong>Work Ready Tomorrow.</strong></h2>
+                </div>
+                <p>Build the habits, confidence, and practical experience employers look for before your first full-time
+                    role.</p>
+            </div>
+
+            <div class="nc-internship-grid">
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                    <div>
+                        <h3>Real Company Projects</h3>
+                        <p>Work on practical briefs that reflect the goals and constraints of real businesses.</p>
+                    </div>
+                </article>
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                    <div>
+                        <h3>Team Collaboration</h3>
+                        <p>Learn to share ownership, communicate clearly, and deliver work with a team.</p>
+                    </div>
+                </article>
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                    <div>
+                        <h3>Client Communication</h3>
+                        <p>Practice presenting your work, receiving feedback, and improving your solutions.</p>
+                    </div>
+                </article>
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-arrows-spin" aria-hidden="true"></i>
+                    <div>
+                        <h3>Agile Workflow</h3>
+                        <p>Experience sprints, stand-ups, task boards, and deadlines used by digital teams.</p>
+                    </div>
+                </article>
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-industry" aria-hidden="true"></i>
+                    <div>
+                        <h3>Industry Exposure</h3>
+                        <p>Leave with meaningful project experience you can explain in interviews and your portfolio.
+                        </p>
+                    </div>
+                </article>
+                <article class="nc-internship-card">
+                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+                    <div>
+                        <h3>Internship Certificate</h3>
+                        <p>Receive documentation of the skills and project work you completed with Netcoder.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- career guidance cta -->
     <div class="container break" id="career-guidance-cta">
         <img src="{{ asset('images/query.png') }}" alt="Have any query" loading="lazy" decoding="async">
@@ -893,66 +953,6 @@
                         <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Long-Term Tech Partnership</li>
                         <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Dedicated IT Support</li>
                     </ul>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- internship experience -->
-    <section class="nc-internship-section" id="nc-internship">
-        <div class="container">
-            <div class="nc-section-heading">
-                <div>
-                    <span class="nc-eyebrow">Applied experience</span>
-                    <h2>Learn Today. <strong>Work Ready Tomorrow.</strong></h2>
-                </div>
-                <p>Build the habits, confidence, and practical experience employers look for before your first full-time
-                    role.</p>
-            </div>
-
-            <div class="nc-internship-grid">
-                <article class="nc-internship-card">
-                    <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
-                    <div>
-                        <h3>Real Company Projects</h3>
-                        <p>Work on practical briefs that reflect the goals and constraints of real businesses.</p>
-                    </div>
-                </article>
-                <article class="nc-internship-card">
-                    <i class="fa-solid fa-people-group" aria-hidden="true"></i>
-                    <div>
-                        <h3>Team Collaboration</h3>
-                        <p>Learn to share ownership, communicate clearly, and deliver work with a team.</p>
-                    </div>
-                </article>
-                <article class="nc-internship-card">
-                    <i class="fa-solid fa-headset" aria-hidden="true"></i>
-                    <div>
-                        <h3>Client Communication</h3>
-                        <p>Practice presenting your work, receiving feedback, and improving your solutions.</p>
-                    </div>
-                </article>
-                <article class="nc-internship-card">
-                    <i class="fa-solid fa-arrows-spin" aria-hidden="true"></i>
-                    <div>
-                        <h3>Agile Workflow</h3>
-                        <p>Experience sprints, stand-ups, task boards, and deadlines used by digital teams.</p>
-                    </div>
-                </article>
-                <article class="nc-internship-card">
-                    <i class="fa-solid fa-industry" aria-hidden="true"></i>
-                    <div>
-                        <h3>Industry Exposure</h3>
-                        <p>Leave with meaningful project experience you can explain in interviews and your portfolio.
-                        </p>
-                    </div>
-                </article>
-                <article class="nc-internship-card">
-                    <i class="fa-solid fa-certificate" aria-hidden="true"></i>
-                    <div>
-                        <h3>Internship Certificate</h3>
-                        <p>Receive documentation of the skills and project work you completed with Netcoder.</p>
-                    </div>
                 </article>
             </div>
         </div>
