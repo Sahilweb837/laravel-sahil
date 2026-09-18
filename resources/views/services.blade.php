@@ -86,14 +86,14 @@
             <h2><span>Professional IT & Digital Services</span> for modern businesses</h2>
             <p>We help businesses build, launch and grow online with complete digital solutions. Our services include <strong>website development, website maintenance, SEO, graphic design, UI/UX design, social media marketing, content creation, digital marketing and app development.</strong></p>
             <p>From a new website or mobile application to stronger search visibility and consistent brand communication, our team delivers practical solutions designed around your goals.</p>
-            <a href="tel:+919816732055" class="color-btn" aria-label="Call Netcoder Technology to schedule an appointment">Schedule an appointment</a>
+            <button type="button" class="color-btn" onclick="openServiceModal()" style="border:none; cursor:pointer;">Schedule an appointment</button>
         </div>
     </div>
         <!-- <div>
             <h2><span>Professional IT &amp; Digital Services</span> for modern businesses</h2>
             <p>We help businesses build, launch and grow online with complete digital solutions. Our services include <strong>website development, website maintenance, SEO, graphic design, UI/UX design, social media marketing, content creation, digital marketing and app development.</strong></p>
             <p>From a new website or mobile application to stronger search visibility and consistent brand communication, our team delivers practical solutions designed around your goals.</p>
-            <a href="tel:+919816732055" class="color-btn" aria-label="Call Netcoder Technology to schedule an appointment">Schedule an appointment</a>
+            <button type="button" class="color-btn" onclick="openServiceModal()" style="border:none; cursor:pointer;">Schedule an appointment</button>
         </div> -->
     </div>
     <!-- services -->
@@ -715,6 +715,9 @@
                     <h3 class="slide-title" id="svcModalTitle">Start Your Project With Netcoder</h3>
                     <p style="color: #64748b; font-size: 14px; margin-bottom: 20px;">
                         Tell us what you need and our lead tech architect will prepare a tailored proposal within 24 hours.
+                    </p>
+                    <p style="text-align: center; margin: -8px 0 20px; font-size: 14px;">
+                        Prefer to speak with us? <a href="tel:+919816732055" style="color: #ff5532; font-weight: 600;">Call +91 9816732055</a>
                     </p>
 
                     <div class="form-group">
