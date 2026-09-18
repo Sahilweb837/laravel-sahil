@@ -470,7 +470,9 @@
         <div>
             <h2>Ready to make an impact?</h2>
             <p>Partner with Netcoder Technology to drive meaningful change and achieve your business and technology goals.</p>
-            <button type="button" class="white-btn" onclick="openServiceModal()" style="margin-top: 14px; cursor: pointer; border: none;">Request Free Consultation</button>
+            <a href="https://wa.me/919816732055?text=Hi%20Netcoder%2C%20I%20want%20to%20discuss%20a%20project%20for%20digital%20services" target="_blank" rel="noopener" class="white-btn" style="margin-top: 14px; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+            </a>
         </div>
     </div>
 
