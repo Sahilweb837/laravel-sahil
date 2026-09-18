@@ -654,40 +654,100 @@ input:focus {
     visibility: visible;
 }
 
+/* side overlay backdrop */
+.side-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+.side-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* side header */
+.side-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.side-logo img {
+    max-width: 140px;
+    height: auto;
+}
 
 /* close button */
 .close-icon {
     font-size: 24px;
     cursor: pointer;
-    position: sticky;
-    top: 0;
     display: flex;
-    justify-content: flex-end;
-    padding: 10px;
-    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #334155;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.close-icon:hover {
+    background: #fee2e2;
+    color: #ef4444;
 }
 
 
 /* ----------SIDE LINKS---------- */
 .side-links {
-    margin-top: 20px;
+    margin-top: 10px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 8px;
 }
 
-.side-links a {
+.side-links > a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
     text-decoration: none;
     color: var(--text-color);
-    font-size: 16px;
-    transition: 0.2s ease;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 12px;
+    transition: all 0.2s ease;
 }
 
-.side-links a:hover {
+.side-links > a:hover {
+    background: #fff5f2;
+    color: var(--first-color);
+    transform: translateX(4px);
+}
+
+.side-links > a i {
+    width: 22px;
+    text-align: center;
+    color: #94a3b8;
+    transition: color 0.2s ease;
+}
+
+.side-links > a:hover i {
     color: var(--first-color);
 }
 
-/* ----------MOBILE DROPDOWN (ACCORDION)---------- */
+
+/* ----------SIDE DROPDOWN (ACCORDION)---------- */
 .side-item {
     cursor: pointer;
 }
@@ -696,47 +756,181 @@ input:focus {
 .side-title {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
     cursor: pointer;
     background: none;
     border: none;
-    padding: 0;
+    padding: 14px 16px;
     font: inherit;
-    color: inherit;
+    color: var(--text-color);
+    font-size: 15px;
+    font-weight: 500;
     width: 100%;
     text-align: left;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.side-title:hover {
+    background: #fff5f2;
+    color: var(--first-color);
 }
 
 .side-title:focus {
     outline: 2px solid var(--first-color);
     outline-offset: 2px;
-    border-radius: 4px;
+}
+
+.side-title i:first-child {
+    color: var(--first-color);
+}
+
+.side-title .icon-arrow {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    color: #94a3b8;
 }
 
 /* dropdown container */
 .side-dropdown {
     max-height: 0;
     overflow: hidden;
-
     display: flex;
     flex-direction: column;
-    gap: 10px;
-
-    padding-left: 10px;
-    padding-top: 5px;
-
+    gap: 4px;
+    padding: 0 16px 8px 40px;
     opacity: 0;
-    /* transition:0.4s ease; */
-    transition: max-height 0.4s ease, opacity 0.3s ease;
+    transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.25s ease;
+    border-left: 2px solid #e2e8f0;
+    margin-left: 10px;
 }
 
 /* open state */
 .side-item.active .side-dropdown {
-    /* max-height:500px; */
-    max-height: 100%;
+    max-height: 500px;
     opacity: 1;
+    padding: 8px 16px 12px 40px;
 }
 
+.side-item.active .side-title {
+    background: #fff5f2;
+    color: var(--first-color);
+}
+
+.side-item.active .icon-arrow {
+    transform: rotate(-135deg);
+}
+
+
+/* dropdown headings */
+.side-dropdown h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--first-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 10px 0 6px;
+    padding-left: 4px;
+}
+
+/* dropdown links */
+.side-dropdown a {
+    display: block;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--second-color);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    margin-left: -4px;
+}
+
+.side-dropdown a:hover {
+    background: #fff5f2;
+    color: var(--first-color);
+    transform: translateX(4px);
+    margin-left: 0;
+}
+
+
+/* ----------SIDE FOOTER---------- */
+.side-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.side-contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.side-address-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+.side-address-link:hover {
+    background: #fff5f2;
+    border-color: rgba(255, 85, 50, 0.3);
+    transform: translateX(4px);
+}
+
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #ff5532 0%, #ff8568 100%);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.contact-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-text strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.contact-text span {
+    display: block;
+    font-size: 0.8rem;
+    color: #64748b;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.address-external-icon {
+    flex-shrink: 0;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-top: 4px;
+    transition: color 0.2s ease;
+}
+
+.side-address-link:hover .address-external-icon {
+    color: var(--first-color);
+}
 /* rotate arrow when active */
 .menu-item:hover .icon-arrow,
 .side-item.active .icon-arrow {
