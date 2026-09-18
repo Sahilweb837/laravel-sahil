@@ -66,10 +66,29 @@
 @endsection
 
 @section('content')
+<!-- Floating Contact Buttons -->
+<div class="float-contact">
+    <a href="https://wa.me/919816732055?text=Hi%20Netcoder%2C%20I%20want%20to%20discuss%20a%20project" target="_blank" rel="noopener" class="float-btn float-whatsapp" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="float-tooltip">WhatsApp</span>
+    </a>
+    <a href="tel:+919816732055" class="float-btn float-call" aria-label="Call Us" title="Call Us">
+        <i class="fa-solid fa-phone"></i>
+        <span class="float-tooltip">Call Now</span>
+    </a>
+</div>
+
 <div class="course-single">
         <div>
             <img src="{{ asset('images/digital-solutions.png') }}" alt="Digital services and website solutions" loading="lazy" decoding="async">
         </div>
+        <div>
+            <h2><span>Professional IT & Digital Services</span> for modern businesses</h2>
+            <p>We help businesses build, launch and grow online with complete digital solutions. Our services include <strong>website development, website maintenance, SEO, graphic design, UI/UX design, social media marketing, content creation, digital marketing and app development.</strong></p>
+            <p>From a new website or mobile application to stronger search visibility and consistent brand communication, our team delivers practical solutions designed around your goals.</p>
+            <button type="button" class="color-btn" onclick="openServiceModal()" style="border:none; cursor:pointer;">Start a Project</button>
+        </div>
+    </div>
         <div>
             <h2><span>Professional IT &amp; Digital Services</span> for modern businesses</h2>
             <p>We help businesses build, launch and grow online with complete digital solutions. Our services include <strong>website development, website maintenance, SEO, graphic design, UI/UX design, social media marketing, content creation, digital marketing and app development.</strong></p>
