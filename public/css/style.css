@@ -3114,14 +3114,17 @@ body:has(.services) {
 
 .campus-hero-actions,
 .course-single>div:nth-child(2) .campus-hero-actions,
+.hero-content-box .campus-hero-actions,
 .hero-content-box .btn-group,
 .btn-group {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 24px;
-    width: 100%;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    margin-top: 22px !important;
+    width: auto !important;
+    max-width: 100% !important;
 }
 
 .campus-hero-actions .color-btn,
@@ -3129,35 +3132,43 @@ body:has(.services) {
 .campus-hero-actions a.color-btn,
 .course-single>div:nth-child(2)>.color-btn,
 .course-single>div:nth-child(2) .campus-hero-actions .color-btn,
+.course-single>div:nth-child(2) .campus-hero-actions a.color-btn,
+.course-single>div:nth-child(2) .campus-hero-actions button.color-btn,
+.hero-content-box .campus-hero-actions .color-btn,
+.hero-content-box .campus-hero-actions a.color-btn,
 .hero-content-box .btn-group .color-btn,
 .hero-content-box .btn-group a.color-btn,
 .hero-content-box .btn-group button.color-btn,
 .btn-group .color-btn,
 .btn-group a.color-btn,
 .btn-group button.color-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 9px 22px;
-    min-height: 40px;
-    font-size: 13.5px;
-    font-weight: 500;
-    font-family: inherit;
-    line-height: 1.2;
-    border-radius: 8px;
-    border: 1.5px solid var(--first-color);
-    background: var(--first-color);
-    color: #ffffff;
-    box-sizing: border-box;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 9px 20px !important;
+    min-height: 40px !important;
+    height: auto !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    font-family: inherit !important;
+    line-height: 1.2 !important;
+    border-radius: 8px !important;
+    border: 1.5px solid var(--first-color) !important;
+    background: var(--first-color) !important;
+    color: #ffffff !important;
+    box-sizing: border-box !important;
     transform: none;
-    text-align: center;
-    text-decoration: none;
+    text-align: center !important;
+    text-decoration: none !important;
     cursor: pointer;
     transition: all 0.25s ease;
     box-shadow: 0 3px 10px rgba(255, 85, 50, 0.2);
-    flex: 0 1 auto;
-    min-width: 175px;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: auto !important;
+    max-width: max-content !important;
+    white-space: nowrap !important;
 }
 
 button#closeMenu {
@@ -3168,37 +3179,45 @@ button#closeMenu {
 .campus-hero-actions .color-btn:hover,
 .campus-hero-actions button.color-btn:hover,
 .campus-hero-actions a.color-btn:hover,
+.course-single>div:nth-child(2) .campus-hero-actions .color-btn:hover,
+.hero-content-box .campus-hero-actions .color-btn:hover,
 .hero-content-box .btn-group .color-btn:hover,
 .hero-content-box .btn-group a.color-btn:hover,
 .btn-group .color-btn:hover,
 .btn-group a.color-btn:hover {
-    background: #e04423;
-    border-color: #e04423;
-    color: #ffffff;
+    background: #e04423 !important;
+    border-color: #e04423 !important;
+    color: #ffffff !important;
     transform: translateY(-2px);
     box-shadow: 0 5px 14px rgba(255, 85, 50, 0.3);
 }
 
-a.color-btn.outline.advisor-btn {
-    width: 255px;
+a.color-btn.outline.advisor-btn,
+.campus-hero-actions a.color-btn.outline.advisor-btn {
+    width: auto !important;
+    min-width: auto !important;
+    max-width: max-content !important;
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
 }
-
 
 .campus-hero-actions .color-btn.outline,
 .campus-hero-actions button.color-btn.outline,
 .campus-hero-actions a.color-btn.outline,
 .course-single>div:nth-child(2)>.color-btn.outline,
 .course-single>div:nth-child(2) .campus-hero-actions .color-btn.outline,
+.course-single>div:nth-child(2) .campus-hero-actions a.color-btn.outline,
+.hero-content-box .campus-hero-actions .color-btn.outline,
 .hero-content-box .btn-group .color-btn.outline,
 .hero-content-box .btn-group a.color-btn.outline,
 .hero-content-box .btn-group button.color-btn.outline,
 .btn-group .color-btn.outline,
 .btn-group a.color-btn.outline,
 .btn-group button.color-btn.outline {
-    background: transparent;
-    color: var(--first-color);
-    border: 1.5px solid var(--first-color);
-    box-shadow: none;
+    background: transparent !important;
+    color: var(--first-color) !important;
+    border: 1.5px solid var(--first-color) !important;
+    box-shadow: none !important;
 }
 
 .campus-hero-actions .color-btn.outline:hover,
@@ -3206,26 +3225,31 @@ a.color-btn.outline.advisor-btn {
 .campus-hero-actions a.color-btn.outline:hover,
 .course-single>div:nth-child(2)>.color-btn.outline:hover,
 .course-single>div:nth-child(2) .campus-hero-actions .color-btn.outline:hover,
+.course-single>div:nth-child(2) .campus-hero-actions a.color-btn.outline:hover,
+.hero-content-box .campus-hero-actions .color-btn.outline:hover,
 .hero-content-box .btn-group .color-btn.outline:hover,
 .hero-content-box .btn-group a.color-btn.outline:hover,
 .hero-content-box .btn-group button.color-btn.outline:hover,
 .btn-group .color-btn.outline:hover,
 .btn-group a.color-btn.outline:hover,
 .btn-group button.color-btn.outline:hover {
-    color: #ffffff;
-    background: var(--first-color);
-    border-color: var(--first-color);
+    color: #ffffff !important;
+    background: var(--first-color) !important;
+    border-color: var(--first-color) !important;
     transform: translateY(-2px);
     box-shadow: 0 5px 14px rgba(255, 85, 50, 0.25);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 580px) {
 
     .campus-hero-actions,
     .course-single>div:nth-child(2) .campus-hero-actions,
+    .hero-content-box .campus-hero-actions,
     .hero-content-box .btn-group,
     .btn-group {
+        display: flex !important;
         flex-direction: column !important;
+        flex-wrap: wrap !important;
         align-items: stretch !important;
         width: 100% !important;
         gap: 10px !important;
@@ -3237,12 +3261,15 @@ a.color-btn.outline.advisor-btn {
     .campus-hero-actions a.color-btn,
     .course-single>div:nth-child(2)>.color-btn,
     .course-single>div:nth-child(2) .campus-hero-actions .color-btn,
+    .course-single>div:nth-child(2) .campus-hero-actions a.color-btn,
+    .hero-content-box .campus-hero-actions .color-btn,
     .hero-content-box .btn-group .color-btn,
     .hero-content-box .btn-group a.color-btn,
     .hero-content-box .btn-group button.color-btn,
     .btn-group .color-btn,
     .btn-group a.color-btn,
-    .btn-group button.color-btn {
+    .btn-group button.color-btn,
+    a.color-btn.outline.advisor-btn {
         width: 100% !important;
         min-width: 100% !important;
         max-width: 100% !important;
@@ -3251,6 +3278,7 @@ a.color-btn.outline.advisor-btn {
         font-size: 14px !important;
         justify-content: center !important;
         text-align: center !important;
+        white-space: normal !important;
         box-sizing: border-box !important;
     }
 }
