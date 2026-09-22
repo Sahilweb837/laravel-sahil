@@ -96,6 +96,7 @@ Route::get('/devops-course', function () { return view('devops-course'); });
 
 // Online Courses
 Route::get('/web-app-online', function () { return view('web&app-online'); });
+Route::get('/web&app-online', function () { return redirect('/web-app-online'); });
 Route::get('/digital-marketing-online', function () { return view('digital-marketing-online'); });
 Route::get('/data-science-online', function () { return view('data-science-online'); });
 Route::get('/data-analytics-online', function () { return view('data-analytics-online'); });

@@ -175,11 +175,13 @@
                             </li>
                         </ul>
 
-                         <div class="btn-group">
-                             <a href="{{ url('/contact') }}"><button class="color-btn">Get Started</button></a>
-                            <button class="color-btn outline" onclick="callAdvisor()">
-                                Talk to Advisor
-                            </button>
+                        <div class="campus-hero-actions">
+                            <a href="{{ url('/contact') }}" class="color-btn" aria-label="Get started with data analytics online course">
+                                <i class="fa-solid fa-paper-plane" style="margin-right:6px;"></i> Get Started
+                            </a>
+                            <a href="tel:+919816732055" class="color-btn outline advisor-btn" aria-label="Call +91 9816732055 to talk to advisor">
+                                <i class="fa-solid fa-phone" style="margin-right:6px;"></i> Talk to Advisor
+                            </a>
                         </div>
                     </div>
                 </div>

@@ -37,10 +37,10 @@
    ========================================================================== */
 @keyframes orangeSkeletonShimmer {
     0% {
-        background-position: -250% 0;
+        background-position: -200% 0;
     }
     100% {
-        background-position: 250% 0;
+        background-position: 200% 0;
     }
 }
 
@@ -55,14 +55,14 @@
 .sk-thumb {
     background: linear-gradient(
         90deg,
-        #f4f5f7 0%,
-        #fff1ec 30%,
-        #ffd7ca 50%,
-        #fff1ec 70%,
-        #f4f5f7 100%
+        #f1f5f9 0%,
+        #ffeade 30%,
+        #ffc4b5 50%,
+        #ffeade 70%,
+        #f1f5f9 100%
     ) !important;
-    background-size: 250% 100% !important;
-    animation: orangeSkeletonShimmer 1.5s ease-in-out infinite !important;
+    background-size: 200% 100% !important;
+    animation: orangeSkeletonShimmer 1.4s ease-in-out infinite !important;
     border-radius: 8px;
 }
 

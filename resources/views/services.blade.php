@@ -86,17 +86,15 @@
             <h2><span>Professional IT & Digital Services</span> for modern businesses</h2>
             <p>We help businesses build, launch and grow online with complete digital solutions. Our services include <strong>website development, website maintenance, SEO, graphic design, UI/UX design, social media marketing, content creation, digital marketing and app development.</strong></p>
             <p>From a new website or mobile application to stronger search visibility and consistent brand communication, our team delivers practical solutions designed around your goals.</p>
-            <button type="button" class="color-btn" onclick="openServiceModal()" style="border:none; cursor:pointer;">Start Your Project</button>
-            <a href="tel:+919816732055" class="color-btn" aria-label="Call Netcoder Technology to schedule an appointment">Schedule an appointment</a>
-
+            <div class="campus-hero-actions">
+                <button type="button" class="color-btn" onclick="openServiceModal()" aria-label="Open project inquiry form">
+                    <i class="fa-solid fa-paper-plane" style="margin-right:6px;"></i> Start Your Project
+                </button>
+                <a href="tel:+919816732055" class="color-btn outline advisor-btn" aria-label="Call +91 9816732055 to schedule an appointment">
+                    <i class="fa-solid fa-phone" style="margin-right:6px;"></i> Schedule an appointment
+                </a>
+            </div>
         </div>
-    </div>
-        <!-- <div>
-            <h2><span>Professional IT &amp; Digital Services</span> for modern businesses</h2>
-            <p>We help businesses build, launch and grow online with complete digital solutions. Our services include <strong>website development, website maintenance, SEO, graphic design, UI/UX design, social media marketing, content creation, digital marketing and app development.</strong></p>
-            <p>From a new website or mobile application to stronger search visibility and consistent brand communication, our team delivers practical solutions designed around your goals.</p>
-            <button type="button" class="color-btn" onclick="openServiceModal()" style="border:none; cursor:pointer;">Schedule an appointment</button>
-        </div> -->
     </div>
     <!-- services -->
     <div class="services container" id="service-offerings">
@@ -471,10 +469,17 @@
         <img src="{{ asset('images/query.png') }}" alt="Start a digital partnership with Netcoder Technology" loading="lazy" decoding="async">
         <div>
             <h2>Ready to make an impact?</h2>
-            <p>Partner with Netcoder Technology to drive meaningful change and achieve your business and technology goals.</p>
-            <a href="https://wa.me/919816732055?text=Hi%20Netcoder%2C%20I%20want%20to%20discuss%20a%20project%20for%20digital%20services" target="_blank" rel="noopener" class="white-btn" style="margin-top: 14px; display: inline-flex; align-items: center; gap: 8px;">
-                <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
-            </a>
+            <div style="margin-top: 18px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <button type="button" class="white-btn" onclick="openServiceModal()" style="border:none; cursor:pointer; background:#fff; color:#ff5532; font-weight:600; padding:12px 22px; border-radius:8px; display:inline-flex; align-items:center; gap:8px;" aria-label="Open project inquiry form">
+                    <i class="fa-solid fa-paper-plane"></i> Start Your Project
+                </button>
+                <a href="tel:+919816732055" class="white-btn" style="display: inline-flex; align-items: center; gap: 8px;" aria-label="Call +91 9816732055 to schedule an appointment">
+                    <i class="fa-solid fa-phone"></i> Schedule an appointment
+                </a>
+                <a href="https://wa.me/919816732055?text=Hi%20Netcoder%2C%20I%20want%20to%20discuss%20a%20project%20for%20digital%20services" target="_blank" rel="noopener" class="white-btn" style="display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
         </div>
     </div>
 

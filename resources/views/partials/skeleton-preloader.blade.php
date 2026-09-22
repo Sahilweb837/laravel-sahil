@@ -127,15 +127,26 @@
     (function () {
         var p = document.getElementById('nc-skeleton-preloader');
         if (!p) return;
+        var startTime = Date.now();
+        var minVisibleMs = 700; // Keep shining skeleton visible long enough to enjoy the smooth orange/white shimmer
+
         function dismissPreloader() {
-            p.classList.add('sk-hidden');
+            var elapsed = Date.now() - startTime;
+            var remaining = Math.max(0, minVisibleMs - elapsed);
+            setTimeout(function () {
+                p.classList.add('sk-hidden');
+                setTimeout(function () {
+                    p.style.display = 'none';
+                }, 400);
+            }, remaining);
         }
+
         if (document.readyState === 'complete') {
             dismissPreloader();
         } else {
             window.addEventListener('load', dismissPreloader, { once: true });
             document.addEventListener('DOMContentLoaded', dismissPreloader, { once: true });
-            setTimeout(dismissPreloader, 350);
+            setTimeout(dismissPreloader, 1500); // Safety fallback so user is never blocked
         }
     })();
 </script>
