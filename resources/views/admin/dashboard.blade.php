@@ -327,6 +327,12 @@
                 </div>
             </li>
             <li>
+                <a href="{{ url('/admin/feedback') }}" class="menu-link">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <span>Feedback Submissions</span>
+                </a>
+            </li>
+            <li>
                 <a href="{{ url('/blog') }}" class="menu-link" target="_blank">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     <span>View Live Website</span>
@@ -417,6 +423,14 @@
                     <p>SQL & JSON Backups</p>
                 </div>
             </div>
+            <a href="{{ url('/admin/feedback') }}" class="stat-card" style="cursor:pointer;text-decoration:none;color:inherit;">
+                <div class="stat-icon stat-orange"><i class="fa-solid fa-comment-dots"></i></div>
+                <div class="stat-details">
+                    @php try { $feedbackCount = \App\Models\Feedback::count(); } catch(\Throwable $e) { $feedbackCount = 0; } @endphp
+                    <h3>{{ $feedbackCount }}</h3>
+                    <p>Feedback Submissions</p>
+                </div>
+            </a>
         </div>
 
         <!-- Alert Notifications -->

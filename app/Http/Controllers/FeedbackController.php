@@ -1,0 +1,207 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Feedback;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class FeedbackController extends Controller
+{
+    /**
+     * Show the public seminar feedback form.
+     */
+    public function showForm()
+    {
+        return view('feedback');
+    }
+
+    /**
+     * Store feedback from the public form.
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'student_name'    => 'required|string|max:255',
+            'contact_number'  => 'required|string|max:20',
+            'course'          => 'required|string|max:255',
+            'semester'        => 'required|string|max:50',
+            'heard_about'     => 'required|string|max:100',
+            'overall_assessment' => 'required|string|max:100',
+            'seminar_length'  => 'required|string|max:100',
+            'recommend'       => 'required|string|max:100',
+            'team_experience' => 'required|string|max:100',
+            'session_interest'=> 'required|string|max:100',
+            'suggestions'     => 'nullable|string|max:2000',
+            'interested_courses' => 'nullable|array',
+            'interested_courses.*' => 'string|max:100',
+        ]);
+
+        try {
+            // Ensure the table exists before inserting
+            $this->ensureTableExists();
+
+            Feedback::create([
+                'student_name'       => $request->student_name,
+                'contact_number'     => $request->contact_number,
+                'course'             => $request->course,
+                'semester'           => $request->semester,
+                'heard_about'        => $request->heard_about,
+                'overall_assessment' => $request->overall_assessment,
+                'seminar_length'     => $request->seminar_length,
+                'recommend'          => $request->recommend,
+                'team_experience'    => $request->team_experience,
+                'session_interest'   => $request->session_interest,
+                'suggestions'        => $request->suggestions,
+                'interested_courses' => $request->interested_courses ?? [],
+            ]);
+
+            return redirect()->route('feedback.form')
+                ->with('success', 'Thank you! Your feedback has been submitted successfully.');
+        } catch (\Throwable $e) {
+            return back()->with('error', 'Something went wrong. Please try again.')->withInput();
+        }
+    }
+
+    /**
+     * Admin: list all feedback with filters and export.
+     */
+    public function adminIndex(Request $request)
+    {
+        // Auth guard
+        if (!session('admin_logged_in')) {
+            return redirect('/admin/login');
+        }
+
+        $this->ensureTableExists();
+
+        $query = Feedback::query();
+
+        // Filter: search by name or course
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('student_name', 'like', "%{$s}%")
+                  ->orWhere('course', 'like', "%{$s}%")
+                  ->orWhere('contact_number', 'like', "%{$s}%");
+            });
+        }
+
+        // Filter: overall assessment
+        if ($request->filled('assessment')) {
+            $query->where('overall_assessment', $request->assessment);
+        }
+
+        // Filter: date range
+        if ($request->filled('date_from')) {
+            $query->whereDate('created_at', '>=', $request->date_from);
+        }
+        if ($request->filled('date_to')) {
+            $query->whereDate('created_at', '<=', $request->date_to);
+        }
+
+        // Export CSV
+        if ($request->get('export') === 'csv') {
+            return $this->exportCsv($query->orderBy('created_at', 'desc')->get());
+        }
+
+        $feedbacks = $query->orderBy('created_at', 'desc')->paginate(15)->withQueryString();
+
+        // Stats for the panel header
+        $totalFeedbacks     = Feedback::count();
+        $satisfiedCount     = Feedback::where('overall_assessment', 'Very Satisfied')
+                                       ->orWhere('overall_assessment', 'Satisfied')->count();
+        $dissatisfiedCount  = Feedback::where('overall_assessment', 'Dissatisfied')
+                                       ->orWhere('overall_assessment', 'Very Dissatisfied')->count();
+
+        return view('admin.feedback', compact(
+            'feedbacks', 'totalFeedbacks', 'satisfiedCount', 'dissatisfiedCount'
+        ));
+    }
+
+    /**
+     * Admin: delete a single feedback record.
+     */
+    public function adminDelete($id)
+    {
+        if (!session('admin_logged_in')) {
+            return redirect('/admin/login');
+        }
+        Feedback::findOrFail($id)->delete();
+        return back()->with('success', 'Feedback record deleted.');
+    }
+
+    /**
+     * Export feedback list as CSV download.
+     */
+    private function exportCsv($feedbacks)
+    {
+        $filename = 'seminar_feedback_' . date('Y-m-d') . '.csv';
+        $headers  = [
+            'Content-Type'        => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+        ];
+
+        $callback = function () use ($feedbacks) {
+            $fh = fopen('php://output', 'w');
+            // Header row
+            fputcsv($fh, [
+                'ID', 'Name', 'Contact', 'Course', 'Semester',
+                'Heard About', 'Overall Assessment', 'Seminar Length',
+                'Recommend', 'Team Experience', 'Session Interest',
+                'Suggestions', 'Interested Courses', 'Submitted At',
+            ]);
+            foreach ($feedbacks as $fb) {
+                fputcsv($fh, [
+                    $fb->id,
+                    $fb->student_name,
+                    $fb->contact_number,
+                    $fb->course,
+                    $fb->semester,
+                    $fb->heard_about,
+                    $fb->overall_assessment,
+                    $fb->seminar_length,
+                    $fb->recommend,
+                    $fb->team_experience,
+                    $fb->session_interest,
+                    $fb->suggestions,
+                    is_array($fb->interested_courses)
+                        ? implode(' | ', $fb->interested_courses)
+                        : $fb->interested_courses,
+                    $fb->created_at ? $fb->created_at->format('Y-m-d H:i:s') : '',
+                ]);
+            }
+            fclose($fh);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    /**
+     * Auto-create the seminar_feedback table if it does not exist.
+     */
+    private function ensureTableExists()
+    {
+        if (!DB::getSchemaBuilder()->hasTable('seminar_feedback')) {
+            DB::statement("
+                CREATE TABLE seminar_feedback (
+                    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    student_name VARCHAR(255) NOT NULL,
+                    contact_number VARCHAR(20) NOT NULL,
+                    course VARCHAR(255) NOT NULL,
+                    semester VARCHAR(50) NOT NULL,
+                    heard_about VARCHAR(100) NOT NULL,
+                    overall_assessment VARCHAR(100) NOT NULL,
+                    seminar_length VARCHAR(100) NOT NULL,
+                    recommend VARCHAR(100) NOT NULL,
+                    team_experience VARCHAR(100) NOT NULL,
+                    session_interest VARCHAR(100) NOT NULL,
+                    suggestions TEXT NULL,
+                    interested_courses JSON NULL,
+                    created_at TIMESTAMP NULL DEFAULT NULL,
+                    updated_at TIMESTAMP NULL DEFAULT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+            ");
+        }
+    }
+}

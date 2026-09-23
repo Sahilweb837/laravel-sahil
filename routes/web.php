@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminBlogController;
+use App\Http\Controllers\FeedbackController;
 
 // Clear Cache Route
 Route::get('/clear-cache', function () {
@@ -96,6 +97,7 @@ Route::get('/devops-course', function () { return view('devops-course'); });
 
 // Online Courses
 Route::get('/web-app-online', function () { return view('web&app-online'); });
+Route::get('/web&app-online', function () { return redirect('/web-app-online'); });
 Route::get('/digital-marketing-online', function () { return view('digital-marketing-online'); });
 Route::get('/data-science-online', function () { return view('data-science-online'); });
 Route::get('/data-analytics-online', function () { return view('data-analytics-online'); });
@@ -359,6 +361,18 @@ Route::get('/student/lesson/complete/{courseId}/{lessonId}', [\App\Http\Controll
 Route::get('/student/quiz/{quizId}', [\App\Http\Controllers\Student\StudentDashboardController::class, 'takeQuiz']);
 Route::match(['get', 'post'], '/student/quiz/{quizId}/submit', [\App\Http\Controllers\Student\StudentDashboardController::class, 'submitQuiz']);
 Route::get('/student/certificate/{courseId}', [\App\Http\Controllers\Student\StudentDashboardController::class, 'viewCertificate']);
+
+// ============================================================================
+// Seminar / Workshop Feedback Form Routes
+// ============================================================================
+// Public: Show the feedback form
+Route::get('/feedback', [FeedbackController::class, 'showForm'])->name('feedback.form');
+// Public: Submit feedback (POST)
+Route::post('/feedback', [FeedbackController::class, 'store'])->name('feedback.store');
+// Admin: View all feedback submissions
+Route::get('/admin/feedback', [FeedbackController::class, 'adminIndex'])->name('admin.feedback');
+// Admin: Delete a feedback record
+Route::delete('/admin/feedback/delete/{id}', [FeedbackController::class, 'adminDelete'])->name('admin.feedback.delete');
 
 // Dynamic Root Blog URL Fallback (Prevents 404s for direct /post-id links)
 Route::get('/{slug}', function($slug) {

@@ -1333,18 +1333,16 @@ ready(() => {
 
 });
 
-// call advisor function
+// call advisor function - direct dial without confirm popup
 function callAdvisor() {
-    if (confirm("Call Advisor now?")) {
-        window.location.href = "tel:9816732055";
-    }
+    window.location.href = "tel:+919816732055";
 }
 
 document.querySelectorAll(".course-single").forEach((courseHero) => {
     const courseContent = courseHero.children[1];
     const demoButton = courseContent?.querySelector(".color-btn");
 
-    if (!courseContent || !demoButton || courseContent.querySelector(".advisor-btn")) {
+    if (!courseContent || !demoButton || courseContent.querySelector(".advisor-btn") || courseContent.querySelector(".campus-hero-actions")) {
         return;
     }
 
@@ -1353,18 +1351,18 @@ document.querySelectorAll(".course-single").forEach((courseHero) => {
     demoButton.parentNode.insertBefore(actions, demoButton);
     actions.append(demoButton);
 
+    // Ensure demo button has calendar icon if missing
+    if (!demoButton.querySelector("i")) {
+        const text = demoButton.textContent.trim();
+        demoButton.innerHTML = `<i class="fa-regular fa-calendar-check" style="margin-right:6px;"></i> ${text}`;
+    }
+
     const isServicesPage = Boolean(document.querySelector(".services"));
-    const advisorButton = document.createElement("button");
+    const advisorButton = document.createElement("a");
     advisorButton.className = "color-btn outline advisor-btn";
-    advisorButton.type = "button";
-    advisorButton.textContent = isServicesPage ? "Schedule an appointment" : "Talk to Advisor";
-    advisorButton.addEventListener("click", () => {
-        if (isServicesPage && typeof window.openServiceModal === "function") {
-            window.openServiceModal();
-        } else {
-            callAdvisor();
-        }
-    });
+    advisorButton.href = "tel:+919816732055";
+    advisorButton.setAttribute("aria-label", isServicesPage ? "Call +91 9816732055 to schedule an appointment" : "Call +91 9816732055 to talk to advisor");
+    advisorButton.innerHTML = `<i class="fa-solid fa-phone" style="margin-right:6px;"></i> ${isServicesPage ? "Schedule an appointment" : "Talk to Advisor"}`;
     actions.append(advisorButton);
 
     const sourceStats = document.querySelectorAll(".stats-grid .stat-card");
