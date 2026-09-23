@@ -44,30 +44,29 @@
         color:#444;
     }
 
-    /* Success / Error banners */
     .alert-success{
         background:#d4edda;
         color:#155724;
         border:1px solid #c3e6cb;
-        padding:14px 18px;
-        border-radius:6px;
-        margin-bottom:20px;
+        padding:12px 16px;
+        border-radius:5px;
+        margin-bottom:18px;
         font-size:15px;
     }
     .alert-error{
         background:#f8d7da;
         color:#721c24;
         border:1px solid #f5c6cb;
-        padding:14px 18px;
-        border-radius:6px;
-        margin-bottom:20px;
+        padding:12px 16px;
+        border-radius:5px;
+        margin-bottom:18px;
         font-size:15px;
     }
-    .field-error{
+    .err{
         color:#dc3545;
-        font-size:13px;
-        margin-top:4px;
+        font-size:12px;
         display:block;
+        margin-top:3px;
     }
 
     .student-box{
@@ -86,12 +85,6 @@
     .field{
         flex:1;
         display:flex;
-        flex-direction:column;
-        gap:4px;
-    }
-
-    .field-row{
-        display:flex;
         align-items:center;
         gap:10px;
     }
@@ -102,15 +95,12 @@
         font-weight:500;
     }
 
-    .field input[type="text"],
-    .field input[type="tel"]{
+    .field input{
         flex:1;
         border:none;
         border-bottom:2px solid #777;
         outline:none;
         padding:5px;
-        font-size:15px;
-        background:transparent;
     }
 
     .question{
@@ -152,8 +142,6 @@
         resize:none;
         outline:none;
         margin-top:15px;
-        font-size:15px;
-        font-family:Arial, Helvetica, sans-serif;
     }
 
     .course-box{
@@ -181,7 +169,6 @@
         align-items:center;
         gap:10px;
         font-size:20px;
-        cursor:pointer;
     }
 
     .submit-btn{
@@ -240,6 +227,7 @@
 
     <div class="header">
         <h1>Seminar/Workshop Feedback Form</h1>
+
         <p>
             It was wonderful meeting you at our seminar. We hope it was everything you wished for.
             We would love it if you could fill out this seminar evaluation form and let us know
@@ -247,7 +235,6 @@
         </p>
     </div>
 
-    {{-- Success / Error Messages --}}
     @if(session('success'))
         <div class="alert-success">✔ {{ session('success') }}</div>
     @endif
@@ -256,170 +243,160 @@
     @endif
 
     <form method="POST" action="{{ route('feedback.store') }}">
-        @csrf
+    @csrf
 
-        <!-- Student Details -->
-        <div class="student-box">
+    <!-- Student Details -->
+    <div class="student-box">
 
-            <div class="row">
-                <div class="field">
-                    <div class="field-row">
-                        <label for="student_name">Name of Student</label>
-                        <input type="text" id="student_name" name="student_name" value="{{ old('student_name') }}" required>
-                    </div>
-                    @error('student_name')<span class="field-error">{{ $message }}</span>@enderror
-                </div>
-
-                <div class="field">
-                    <div class="field-row">
-                        <label for="contact_number">Contact Number</label>
-                        <input type="tel" id="contact_number" name="contact_number" value="{{ old('contact_number') }}" required>
-                    </div>
-                    @error('contact_number')<span class="field-error">{{ $message }}</span>@enderror
-                </div>
+        <div class="row">
+            <div class="field">
+                <label>Name of Student</label>
+                <input type="text" name="student_name" value="{{ old('student_name') }}" required>
+                @error('student_name')<span class="err">{{ $message }}</span>@enderror
             </div>
 
-            <div class="row">
-                <div class="field">
-                    <div class="field-row">
-                        <label for="course">Course</label>
-                        <input type="text" id="course" name="course" value="{{ old('course') }}" required>
-                    </div>
-                    @error('course')<span class="field-error">{{ $message }}</span>@enderror
-                </div>
+            <div class="field">
+                <label>Contact Number</label>
+                <input type="text" name="contact_number" value="{{ old('contact_number') }}" required>
+                @error('contact_number')<span class="err">{{ $message }}</span>@enderror
+            </div>
+        </div>
 
-                <div class="field">
-                    <div class="field-row">
-                        <label for="semester">Semester</label>
-                        <input type="text" id="semester" name="semester" value="{{ old('semester') }}" required>
-                    </div>
-                    @error('semester')<span class="field-error">{{ $message }}</span>@enderror
-                </div>
+        <div class="row">
+            <div class="field">
+                <label>Course</label>
+                <input type="text" name="course" value="{{ old('course') }}" required>
+                @error('course')<span class="err">{{ $message }}</span>@enderror
             </div>
 
-        </div>
-
-        <!-- Question 1 -->
-        <div class="question">
-            <h3>How did you hear about the seminar?</h3>
-            <div class="options">
-                @foreach(['Social Media','Search Engine','Advertisement','Word of Mouth','Other'] as $opt)
-                <label>
-                    <input type="radio" name="heard_about" value="{{ $opt }}" {{ old('heard_about') === $opt ? 'checked' : '' }} required>
-                    {{ $opt }}
-                </label>
-                @endforeach
+            <div class="field">
+                <label>Semester</label>
+                <input type="text" name="semester" value="{{ old('semester') }}" required>
+                @error('semester')<span class="err">{{ $message }}</span>@enderror
             </div>
-            @error('heard_about')<span class="field-error">{{ $message }}</span>@enderror
         </div>
 
-        <!-- Question 2 -->
-        <div class="question">
-            <h3>What is your overall assessment of the seminar?</h3>
-            <div class="options">
-                @foreach(['Very Satisfied','Satisfied','Neutral','Dissatisfied','Very Dissatisfied'] as $opt)
-                <label>
-                    <input type="radio" name="overall_assessment" value="{{ $opt }}" {{ old('overall_assessment') === $opt ? 'checked' : '' }} required>
-                    {{ $opt }}
-                </label>
-                @endforeach
-            </div>
-            @error('overall_assessment')<span class="field-error">{{ $message }}</span>@enderror
+    </div>
+
+    <!-- Question 1 -->
+    <div class="question">
+        <h3>How did you hear about the seminar?</h3>
+
+        <div class="options">
+            <label><input type="radio" name="heard_about" value="Social Media"   {{ old('heard_about')=='Social Media'   ? 'checked':'' }}> Social Media</label>
+            <label><input type="radio" name="heard_about" value="Search Engine"  {{ old('heard_about')=='Search Engine'  ? 'checked':'' }}> Search Engine</label>
+            <label><input type="radio" name="heard_about" value="Advertisement"  {{ old('heard_about')=='Advertisement'  ? 'checked':'' }}> Advertisement</label>
+            <label><input type="radio" name="heard_about" value="Word of Mouth"  {{ old('heard_about')=='Word of Mouth'  ? 'checked':'' }}> Word of Mouth</label>
+            <label><input type="radio" name="heard_about" value="Other"          {{ old('heard_about')=='Other'          ? 'checked':'' }}> Other</label>
+        </div>
+        @error('heard_about')<span class="err">{{ $message }}</span>@enderror
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question">
+        <h3>What is your overall assessment of the seminar?</h3>
+
+        <div class="options">
+            <label><input type="radio" name="overall_assessment" value="Very Satisfied"    {{ old('overall_assessment')=='Very Satisfied'    ? 'checked':'' }}> Very Satisfied</label>
+            <label><input type="radio" name="overall_assessment" value="Satisfied"         {{ old('overall_assessment')=='Satisfied'         ? 'checked':'' }}> Satisfied</label>
+            <label><input type="radio" name="overall_assessment" value="Neutral"           {{ old('overall_assessment')=='Neutral'           ? 'checked':'' }}> Neutral</label>
+            <label><input type="radio" name="overall_assessment" value="Dissatisfied"      {{ old('overall_assessment')=='Dissatisfied'      ? 'checked':'' }}> Dissatisfied</label>
+            <label><input type="radio" name="overall_assessment" value="Very Dissatisfied" {{ old('overall_assessment')=='Very Dissatisfied' ? 'checked':'' }}> Very Dissatisfied</label>
+        </div>
+        @error('overall_assessment')<span class="err">{{ $message }}</span>@enderror
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question">
+        <h3>The length of this seminar was satisfactory?</h3>
+
+        <div class="options">
+            <label><input type="radio" name="seminar_length" value="Very Satisfied"    {{ old('seminar_length')=='Very Satisfied'    ? 'checked':'' }}> Very Satisfied</label>
+            <label><input type="radio" name="seminar_length" value="Satisfied"         {{ old('seminar_length')=='Satisfied'         ? 'checked':'' }}> Satisfied</label>
+            <label><input type="radio" name="seminar_length" value="Neutral"           {{ old('seminar_length')=='Neutral'           ? 'checked':'' }}> Neutral</label>
+            <label><input type="radio" name="seminar_length" value="Dissatisfied"      {{ old('seminar_length')=='Dissatisfied'      ? 'checked':'' }}> Dissatisfied</label>
+            <label><input type="radio" name="seminar_length" value="Very Dissatisfied" {{ old('seminar_length')=='Very Dissatisfied' ? 'checked':'' }}> Very Dissatisfied</label>
+        </div>
+        @error('seminar_length')<span class="err">{{ $message }}</span>@enderror
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question">
+        <h3>How likely are you to recommend our service to a friend or colleague?</h3>
+
+        <div class="options">
+            <label><input type="radio" name="recommend" value="Very Likely"   {{ old('recommend')=='Very Likely'   ? 'checked':'' }}> Very Likely</label>
+            <label><input type="radio" name="recommend" value="Likely"        {{ old('recommend')=='Likely'        ? 'checked':'' }}> Likely</label>
+            <label><input type="radio" name="recommend" value="Neutral"       {{ old('recommend')=='Neutral'       ? 'checked':'' }}> Neutral</label>
+            <label><input type="radio" name="recommend" value="Unlikely"      {{ old('recommend')=='Unlikely'      ? 'checked':'' }}> Unlikely</label>
+            <label><input type="radio" name="recommend" value="Very Unlikely" {{ old('recommend')=='Very Unlikely' ? 'checked':'' }}> Very Unlikely</label>
+        </div>
+        @error('recommend')<span class="err">{{ $message }}</span>@enderror
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question">
+        <h3>How was your experience with our team?</h3>
+
+        <div class="options">
+            <label><input type="radio" name="team_experience" value="Excellent" {{ old('team_experience')=='Excellent' ? 'checked':'' }}> Excellent</label>
+            <label><input type="radio" name="team_experience" value="Good"      {{ old('team_experience')=='Good'      ? 'checked':'' }}> Good</label>
+            <label><input type="radio" name="team_experience" value="Average"   {{ old('team_experience')=='Average'   ? 'checked':'' }}> Average</label>
+            <label><input type="radio" name="team_experience" value="Poor"      {{ old('team_experience')=='Poor'      ? 'checked':'' }}> Poor</label>
+            <label><input type="radio" name="team_experience" value="Very Poor" {{ old('team_experience')=='Very Poor' ? 'checked':'' }}> Very Poor</label>
+        </div>
+        @error('team_experience')<span class="err">{{ $message }}</span>@enderror
+    </div>
+
+    <!-- Question 6 -->
+    <div class="question">
+        <h3>How interesting was this session for you?</h3>
+
+        <div class="options">
+            <label><input type="radio" name="session_interest" value="Excellent" {{ old('session_interest')=='Excellent' ? 'checked':'' }}> Excellent</label>
+            <label><input type="radio" name="session_interest" value="Good"      {{ old('session_interest')=='Good'      ? 'checked':'' }}> Good</label>
+            <label><input type="radio" name="session_interest" value="Average"   {{ old('session_interest')=='Average'   ? 'checked':'' }}> Average</label>
+            <label><input type="radio" name="session_interest" value="Poor"      {{ old('session_interest')=='Poor'      ? 'checked':'' }}> Poor</label>
+            <label><input type="radio" name="session_interest" value="Very Poor" {{ old('session_interest')=='Very Poor' ? 'checked':'' }}> Very Poor</label>
+        </div>
+        @error('session_interest')<span class="err">{{ $message }}</span>@enderror
+    </div>
+
+    <!-- Suggestion -->
+    <div class="question suggestion">
+        <h3>Do you have any suggestions for improvement?</h3>
+        <textarea name="suggestions">{{ old('suggestions') }}</textarea>
+    </div>
+
+    <!-- Courses -->
+    <div class="course-box">
+
+        <h2>Which course aligns best with your interests?</h2>
+
+        <div class="course-grid">
+
+            <label><input type="checkbox" name="interested_courses[]" value="Data Science AI & ML"    {{ in_array('Data Science AI & ML',    old('interested_courses',[])) ? 'checked':'' }}> Data Science AI &amp; ML</label>
+            <label><input type="checkbox" name="interested_courses[]" value="Web Design"              {{ in_array('Web Design',              old('interested_courses',[])) ? 'checked':'' }}> Web Design</label>
+
+            <label><input type="checkbox" name="interested_courses[]" value="Data Analytics"          {{ in_array('Data Analytics',          old('interested_courses',[])) ? 'checked':'' }}> Data Analytics</label>
+            <label><input type="checkbox" name="interested_courses[]" value="Graphic Design"          {{ in_array('Graphic Design',          old('interested_courses',[])) ? 'checked':'' }}> Graphic Design</label>
+
+            <label><input type="checkbox" name="interested_courses[]" value="Programming in Python"   {{ in_array('Programming in Python',   old('interested_courses',[])) ? 'checked':'' }}> Programming in Python</label>
+            <label><input type="checkbox" name="interested_courses[]" value="UI/UX Design"            {{ in_array('UI/UX Design',            old('interested_courses',[])) ? 'checked':'' }}> UI/UX Design</label>
+
+            <label><input type="checkbox" name="interested_courses[]" value="Full-Stack Development"  {{ in_array('Full-Stack Development',  old('interested_courses',[])) ? 'checked':'' }}> Full-Stack Development</label>
+            <label><input type="checkbox" name="interested_courses[]" value="Digital Marketing"       {{ in_array('Digital Marketing',       old('interested_courses',[])) ? 'checked':'' }}> Digital Marketing</label>
+
+            <label><input type="checkbox" name="interested_courses[]" value="Cyber Security"          {{ in_array('Cyber Security',          old('interested_courses',[])) ? 'checked':'' }}> Cyber Security</label>
+            <label><input type="checkbox" name="interested_courses[]" value="2D, 3D Animation"        {{ in_array('2D, 3D Animation',        old('interested_courses',[])) ? 'checked':'' }}> 2D, 3D Animation</label>
+
         </div>
 
-        <!-- Question 3 -->
-        <div class="question">
-            <h3>The length of this seminar was satisfactory?</h3>
-            <div class="options">
-                @foreach(['Very Satisfied','Satisfied','Neutral','Dissatisfied','Very Dissatisfied'] as $opt)
-                <label>
-                    <input type="radio" name="seminar_length" value="{{ $opt }}" {{ old('seminar_length') === $opt ? 'checked' : '' }} required>
-                    {{ $opt }}
-                </label>
-                @endforeach
-            </div>
-            @error('seminar_length')<span class="field-error">{{ $message }}</span>@enderror
-        </div>
+    </div>
 
-        <!-- Question 4 -->
-        <div class="question">
-            <h3>How likely are you to recommend our service to a friend or colleague?</h3>
-            <div class="options">
-                @foreach(['Very Likely','Likely','Neutral','Unlikely','Very Unlikely'] as $opt)
-                <label>
-                    <input type="radio" name="recommend" value="{{ $opt }}" {{ old('recommend') === $opt ? 'checked' : '' }} required>
-                    {{ $opt }}
-                </label>
-                @endforeach
-            </div>
-            @error('recommend')<span class="field-error">{{ $message }}</span>@enderror
-        </div>
-
-        <!-- Question 5 -->
-        <div class="question">
-            <h3>How was your experience with our team?</h3>
-            <div class="options">
-                @foreach(['Excellent','Good','Average','Poor','Very Poor'] as $opt)
-                <label>
-                    <input type="radio" name="team_experience" value="{{ $opt }}" {{ old('team_experience') === $opt ? 'checked' : '' }} required>
-                    {{ $opt }}
-                </label>
-                @endforeach
-            </div>
-            @error('team_experience')<span class="field-error">{{ $message }}</span>@enderror
-        </div>
-
-        <!-- Question 6 -->
-        <div class="question">
-            <h3>How interesting was this session for you?</h3>
-            <div class="options">
-                @foreach(['Excellent','Good','Average','Poor','Very Poor'] as $opt)
-                <label>
-                    <input type="radio" name="session_interest" value="{{ $opt }}" {{ old('session_interest') === $opt ? 'checked' : '' }} required>
-                    {{ $opt }}
-                </label>
-                @endforeach
-            </div>
-            @error('session_interest')<span class="field-error">{{ $message }}</span>@enderror
-        </div>
-
-        <!-- Suggestion -->
-        <div class="question suggestion">
-            <h3>Do you have any suggestions for improvement?</h3>
-            <textarea name="suggestions" placeholder="Write your suggestions here...">{{ old('suggestions') }}</textarea>
-        </div>
-
-        <!-- Courses -->
-        <div class="course-box">
-
-            <h2>Which course aligns best with your interests?</h2>
-
-            <div class="course-grid">
-                @php
-                $courses = [
-                    'Data Science AI & ML', 'Web Design',
-                    'Data Analytics',       'Graphic Design',
-                    'Programming in Python','UI/UX Design',
-                    'Full-Stack Development','Digital Marketing',
-                    'Cyber Security',       '2D, 3D Animation',
-                ];
-                $oldCourses = old('interested_courses', []);
-                @endphp
-
-                @foreach($courses as $c)
-                <label>
-                    <input type="checkbox" name="interested_courses[]" value="{{ $c }}"
-                        {{ in_array($c, $oldCourses) ? 'checked' : '' }}>
-                    {{ $c }}
-                </label>
-                @endforeach
-            </div>
-
-        </div>
-
-        <div class="submit-btn">
-            <button type="submit">Submit Feedback</button>
-        </div>
+    <div class="submit-btn">
+        <button type="submit">Submit Feedback</button>
+    </div>
 
     </form>
 
