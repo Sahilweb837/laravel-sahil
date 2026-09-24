@@ -351,10 +351,10 @@
                 </div>
             </li>
             <li>
-                <a href="{{ url('/admin/feedback') }}" class="menu-link">
+                <div onclick="switchTab('feedbackTab')" class="menu-link" id="btnFeedbackTab">
                     <i class="fa-solid fa-comment-dots"></i>
                     <span>Feedback Submissions</span>
-                </a>
+                </div>
             </li>
             <li>
                 <a href="{{ url('/blog') }}" class="menu-link" target="_blank">
@@ -1084,6 +1084,279 @@
             </div>
         </div>
 
+        <!-- TAB 7: Feedback Submissions Management -->
+        <div id="feedbackTabSection" style="display:none;">
+
+            <!-- Stats Row -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:16px; margin-bottom:24px;">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(255,85,50,.1); color:var(--primary-color);">
+                        <i class="fa-solid fa-comment-dots"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 style="font-family:'Outfit',sans-serif; font-size:2rem; font-weight:800;">{{ $totalFeedbacks }}</h3>
+                        <p style="font-size:.8rem; color:#64748b; font-weight:500;">Total Submissions</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(16,185,129,.1); color:#10b981;">
+                        <i class="fa-solid fa-face-smile"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 style="font-family:'Outfit',sans-serif; font-size:2rem; font-weight:800;">{{ $satisfiedCount }}</h3>
+                        <p style="font-size:.8rem; color:#64748b; font-weight:500;">Satisfied Responses</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(239,68,68,.1); color:#ef4444;">
+                        <i class="fa-solid fa-face-frown"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 style="font-family:'Outfit',sans-serif; font-size:2rem; font-weight:800;">{{ $dissatisfiedCount }}</h3>
+                        <p style="font-size:.8rem; color:#64748b; font-weight:500;">Dissatisfied Responses</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(99,102,241,.1); color:#6366f1;">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3 style="font-family:'Outfit',sans-serif; font-size:2rem; font-weight:800;">
+                            @php
+                                $satisfaction = $totalFeedbacks > 0 ? round(($satisfiedCount / $totalFeedbacks) * 100) : 0;
+                            @endphp
+                            {{ $satisfaction }}%
+                        </h3>
+                        <p style="font-size:.8rem; color:#64748b; font-weight:500;">Satisfaction Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header" style="flex-wrap:wrap; gap:12px;">
+                    <h2><i class="fa-solid fa-table-list" style="color:var(--primary-color);"></i> <span>Seminar Feedback Records</span></h2>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <a href="{{ url('/feedback') }}" target="_blank" class="tb-btn" style="padding:9px 16px;">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Public Form
+                        </a>
+                        <a href="{{ url('/admin/dashboard?fb_export=csv' . (request('fb_search')? '&fb_search='.urlencode(request('fb_search')):'') . (request('fb_assessment')? '&fb_assessment='.urlencode(request('fb_assessment')):'') ) }}#feedbackTab"
+                           class="tb-btn" style="background:#ecfdf5; border-color:#bbf7d0; color:#166534; padding:9px 16px;">
+                            <i class="fa-solid fa-file-csv"></i> Export CSV
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <form method="GET" action="{{ url('/admin/dashboard') }}#feedbackTab" id="fbFilterForm">
+                    <div class="crud-toolbar" style="background:#f8fafc;">
+                        <input type="text" name="fb_search" class="crud-search"
+                            value="{{ request('fb_search') }}" placeholder="Search by name, course, contact, email…">
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                            <select name="fb_assessment" class="crud-filter-select">
+                                <option value="">All Ratings</option>
+                                @foreach(['Very Satisfied','Satisfied','Neutral','Dissatisfied','Very Dissatisfied','Excellent','Good','Average','Poor'] as $r)
+                                    <option value="{{ $r }}" {{ request('fb_assessment') === $r ? 'selected' : '' }}>{{ $r }}</option>
+                                @endforeach
+                            </select>
+                            <input type="date" name="fb_date_from" class="crud-filter-select" value="{{ request('fb_date_from') }}" title="Date From">
+                            <input type="date" name="fb_date_to" class="crud-filter-select" value="{{ request('fb_date_to') }}" title="Date To">
+                            <button type="submit" class="btn-publish" style="padding:9px 18px; font-size:0.85rem;">
+                                <i class="fa-solid fa-filter"></i> Filter
+                            </button>
+                            @if(request()->hasAny(['fb_search','fb_assessment','fb_date_from','fb_date_to']))
+                            <a href="{{ url('/admin/dashboard') }}#feedbackTab" class="tb-btn" style="padding:9px 12px;">
+                                <i class="fa-solid fa-xmark"></i> Clear
+                            </a>
+                            @endif
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Table Header -->
+                <div style="display:flex; padding:11px 20px; background:#f8fafc; border-bottom:2px solid #e2e8f0; font-size:0.78rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.04em; flex-wrap:wrap;">
+                    <div style="width:40px;">#</div>
+                    <div style="flex:1; min-width:180px;">Student</div>
+                    <div style="width:130px;">Course / Sem.</div>
+                    <div style="width:140px;">Overall Rating</div>
+                    <div style="width:110px;">Heard About</div>
+                    <div style="width:100px;">Submitted</div>
+                    <div style="width:110px; text-align:right;">Actions</div>
+                </div>
+
+                <!-- Feedback Rows -->
+                <div class="blogs-table-card">
+                    @if($feedbacks && $feedbacks->count())
+                        @foreach($feedbacks as $fb)
+                        @php
+                            $rClass = match($fb->overall_assessment) {
+                                'Very Satisfied'    => 'status-published',
+                                'Satisfied'         => 'status-published',
+                                'Neutral'           => '',
+                                'Dissatisfied'      => 'status-draft',
+                                'Very Dissatisfied' => 'status-draft',
+                                'Excellent'         => 'status-published',
+                                'Good'              => 'status-published',
+                                default             => '',
+                            };
+                            $rIcon = match($fb->overall_assessment) {
+                                'Very Satisfied','Excellent' => 'fa-face-grin-stars',
+                                'Satisfied','Good'           => 'fa-face-smile',
+                                'Neutral','Average'          => 'fa-face-meh',
+                                'Dissatisfied','Poor'        => 'fa-face-frown',
+                                'Very Dissatisfied'          => 'fa-face-angry',
+                                default                      => 'fa-circle-dot',
+                            };
+                            $fbCourses = is_array($fb->interested_courses) ? $fb->interested_courses : json_decode($fb->interested_courses ?? '[]', true);
+                        @endphp
+                        <div class="blog-row-item" style="gap:8px;">
+                            <div style="width:40px; font-size:0.78rem; font-weight:700; color:#94a3b8;">{{ $fb->id }}</div>
+                            <div style="flex:1; min-width:180px;">
+                                <div style="font-weight:700; font-size:0.9rem; color:#0f172a;">{{ $fb->student_name }}</div>
+                                <div style="font-size:0.75rem; color:#64748b;">{{ $fb->email ?? '—' }} &bull; {{ $fb->contact_number }}</div>
+                            </div>
+                            <div style="width:130px;">
+                                <div style="font-weight:600; font-size:0.85rem;">{{ Str::limit($fb->course, 22) }}</div>
+                                <div style="font-size:0.75rem; color:#64748b;">{{ $fb->semester }}</div>
+                            </div>
+                            <div style="width:140px;">
+                                <span class="status-badge {{ $rClass }}">
+                                    <i class="fa-solid {{ $rIcon }}" style="font-size:9px;"></i>
+                                    {{ Str::limit($fb->overall_assessment, 18) }}
+                                </span>
+                            </div>
+                            <div style="width:110px; font-size:0.82rem; color:#64748b;">{{ Str::limit($fb->heard_about, 18) }}</div>
+                            <div style="width:100px; font-size:0.78rem; color:#94a3b8;">
+                                {{ $fb->created_at ? $fb->created_at->format('d M Y') : '—' }}
+                            </div>
+                            <div style="width:110px; display:flex; gap:6px; justify-content:flex-end;">
+                                <button type="button"
+                                    onclick="openFbDetail({{ json_encode([
+                                        'id'                 => $fb->id,
+                                        'student_name'       => $fb->student_name,
+                                        'contact_number'     => $fb->contact_number,
+                                        'email'              => $fb->email,
+                                        'course'             => $fb->course,
+                                        'semester'           => $fb->semester,
+                                        'heard_about'        => $fb->heard_about,
+                                        'overall_assessment' => $fb->overall_assessment,
+                                        'seminar_length'     => $fb->seminar_length,
+                                        'recommend'          => $fb->recommend,
+                                        'team_experience'    => $fb->team_experience,
+                                        'session_interest'   => $fb->session_interest,
+                                        'suggestions'        => $fb->suggestions,
+                                        'interested_courses' => $fbCourses,
+                                        'submitted_at'       => $fb->created_at ? $fb->created_at->format('d M Y, h:i A') : '—',
+                                    ]) }})"
+                                    class="tb-btn" style="padding:7px 10px; background:#eff6ff; color:#2563eb; border-color:#bfdbfe;" title="View Full Detail">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                                <button type="button"
+                                    onclick="openFbDelete({{ $fb->id }}, {{ json_encode($fb->student_name) }})"
+                                    class="tb-btn" style="padding:7px 10px; background:#fef2f2; color:#dc2626; border-color:#fecaca;" title="Delete Record">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        @endforeach
+                    @elseif($feedbacks && $feedbacks->isEmpty())
+                        <div style="text-align:center; padding:60px 20px; color:#64748b;">
+                            <i class="fa-solid fa-inbox" style="font-size:3rem; color:#cbd5e1; margin-bottom:16px; display:block;"></i>
+                            <h4 style="color:#0f172a; font-weight:700; margin-bottom:8px;">No Feedback Records Found</h4>
+                            @if(request()->hasAny(['fb_search','fb_assessment','fb_date_from','fb_date_to']))
+                                <p style="font-size:0.88rem;">No matches for your current filters. <a href="{{ url('/admin/dashboard') }}#feedbackTab" style="color:var(--primary-color); font-weight:600;">Clear filters</a></p>
+                            @else
+                                <p style="font-size:0.88rem;">No feedback submissions yet. Share the <a href="{{ url('/feedback') }}" target="_blank" style="color:var(--primary-color); font-weight:600;">public form</a> with students.</p>
+                            @endif
+                        </div>
+                    @else
+                        <div style="text-align:center; padding:40px; color:#64748b;">
+                            <i class="fa-solid fa-database" style="font-size:2rem; color:#cbd5e1; display:block; margin-bottom:12px;"></i>
+                            <p>Feedback table not found. Run <code>php artisan migrate</code> to create it.</p>
+                        </div>
+                    @endif
+                </div>
+
+                <!-- Pagination -->
+                @if($feedbacks && $feedbacks->hasPages())
+                <div style="padding:16px 20px; border-top:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                    <span style="font-size:0.82rem; color:#64748b;">
+                        Showing {{ $feedbacks->firstItem() }}–{{ $feedbacks->lastItem() }} of {{ $feedbacks->total() }} records
+                    </span>
+                    <div style="display:flex; gap:4px; align-items:center;">
+                        @if($feedbacks->onFirstPage())
+                            <span style="padding:6px 12px; border:1px solid #e2e8f0; border-radius:8px; color:#94a3b8; font-size:0.82rem;">&laquo; Prev</span>
+                        @else
+                            <a href="{{ $feedbacks->previousPageUrl() }}#feedbackTab" style="padding:6px 12px; border:1px solid #e2e8f0; border-radius:8px; color:#0f172a; font-size:0.82rem; text-decoration:none; transition:.15s;">&laquo; Prev</a>
+                        @endif
+                        @foreach($feedbacks->getUrlRange(1, $feedbacks->lastPage()) as $page => $url)
+                            @if($page == $feedbacks->currentPage())
+                                <span style="padding:6px 12px; border-radius:8px; background:var(--primary-color); color:#fff; font-size:0.82rem; font-weight:700;">{{ $page }}</span>
+                            @elseif(abs($page - $feedbacks->currentPage()) <= 2)
+                                <a href="{{ $url }}#feedbackTab" style="padding:6px 12px; border:1px solid #e2e8f0; border-radius:8px; color:#0f172a; font-size:0.82rem; text-decoration:none;">{{ $page }}</a>
+                            @endif
+                        @endforeach
+                        @if($feedbacks->hasMorePages())
+                            <a href="{{ $feedbacks->nextPageUrl() }}#feedbackTab" style="padding:6px 12px; border:1px solid #e2e8f0; border-radius:8px; color:#0f172a; font-size:0.82rem; text-decoration:none;">Next &raquo;</a>
+                        @else
+                            <span style="padding:6px 12px; border:1px solid #e2e8f0; border-radius:8px; color:#94a3b8; font-size:0.82rem;">Next &raquo;</span>
+                        @endif
+                    </div>
+                </div>
+                @endif
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL: Feedback Detail View -->
+    <div class="admin-modal-overlay" id="fbDetailModal">
+        <div class="admin-modal-box" style="max-width:680px; max-height:90vh; display:flex; flex-direction:column;">
+            <div class="modal-head">
+                <h3 style="display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-comment-dots" style="color:var(--primary-color);"></i>
+                    <span id="fbDetailName">Feedback Detail</span>
+                </h3>
+                <button type="button" onclick="closeFbDetail()" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:#64748b;">✕</button>
+            </div>
+            <div class="modal-body" style="padding:24px; overflow-y:auto; flex:1;">
+                <div id="fbDetailGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" onclick="closeFbDetail()" class="tb-btn" style="padding:11px 22px;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Feedback Delete Confirm -->
+    <div class="admin-modal-overlay" id="fbDeleteModal">
+        <div class="admin-modal-box" style="max-width:460px;">
+            <div class="modal-head" style="border-bottom:none;">
+                <h3 style="display:flex; align-items:center; gap:10px; color:#dc2626;">
+                    <span style="width:36px; height:36px; background:#fee2e2; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+                        <i class="fa-solid fa-trash" style="font-size:0.9rem;"></i>
+                    </span>
+                    Delete Feedback Record
+                </h3>
+                <button type="button" onclick="closeFbDelete()" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:#64748b;">✕</button>
+            </div>
+            <div class="modal-body" style="padding-top:0;">
+                <p style="font-size:0.9rem; color:#475569; margin-bottom:12px;">Permanently delete this feedback submission from:</p>
+                <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:14px 18px; margin-bottom:16px;">
+                    <p id="fbDeleteName" style="font-weight:700; color:#0f172a; margin:0;"></p>
+                </div>
+                <p style="font-size:0.82rem; color:#9a3412;"><i class="fa-solid fa-triangle-exclamation" style="color:#ea580c;"></i> This cannot be undone.</p>
+            </div>
+            <div class="modal-foot">
+                <button type="button" onclick="closeFbDelete()" class="tb-btn" style="padding:11px 20px;">Cancel</button>
+                <form id="fbDeleteForm" method="POST" action="" style="margin:0;">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn-publish" style="background:linear-gradient(135deg,#dc2626,#ef4444);">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
 
     <!-- MODAL 1: ChatGPT AI Blog Creator -->
@@ -1686,23 +1959,18 @@
 
         // --- Tab Switcher ---
         function switchTab(tabName) {
-            document.getElementById('cmsTabSection').style.display = (tabName === 'cmsTab') ? 'block' : 'none';
-            document.getElementById('analyticsTabSection').style.display = (tabName === 'analyticsTab') ? 'block' : 'none';
-            document.getElementById('courseTabSection').style.display = (tabName === 'courseTab') ? 'block' : 'none';
-            document.getElementById('dbTabSection').style.display = (tabName === 'dbTab') ? 'block' : 'none';
-            document.getElementById('backupTabSection').style.display = (tabName === 'backupTab') ? 'block' : 'none';
-            if (document.getElementById('securityTabSection')) {
-                document.getElementById('securityTabSection').style.display = (tabName === 'securityTab') ? 'block' : 'none';
-            }
+            const allTabs   = ['cmsTab','analyticsTab','courseTab','dbTab','backupTab','securityTab','feedbackTab'];
+            const allBtns   = ['btnCmsTab','btnAnalyticsTab','btnCourseTab','btnDbTab','btnBackupTab','btnSecurityTab','btnFeedbackTab'];
 
-            document.getElementById('btnCmsTab').classList.toggle('active', tabName === 'cmsTab');
-            document.getElementById('btnAnalyticsTab').classList.toggle('active', tabName === 'analyticsTab');
-            document.getElementById('btnCourseTab').classList.toggle('active', tabName === 'courseTab');
-            document.getElementById('btnDbTab').classList.toggle('active', tabName === 'dbTab');
-            document.getElementById('btnBackupTab').classList.toggle('active', tabName === 'backupTab');
-            if (document.getElementById('btnSecurityTab')) {
-                document.getElementById('btnSecurityTab').classList.toggle('active', tabName === 'securityTab');
-            }
+            allTabs.forEach(function(t) {
+                const el = document.getElementById(t + 'Section');
+                if (el) el.style.display = (t === tabName) ? 'block' : 'none';
+            });
+            allBtns.forEach(function(b) {
+                const el = document.getElementById(b);
+                const tabKey = b.replace('btn','').replace('Tab','tab').toLowerCase();
+                if (el) el.classList.toggle('active', b === 'btn' + tabName.charAt(0).toUpperCase() + tabName.slice(1));
+            });
         }
 
         // ====================================================================
@@ -2085,7 +2353,7 @@
         }
 
         // Initial trigger on load to populate live preview and handle hash tab
-        document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener('DOMContentLoaded', function() {
             updateLivePreview();
 
             const hash = window.location.hash;
@@ -2097,8 +2365,65 @@
                 switchTab('courseTab');
             } else if (hash === '#dbTabSection' || hash === '#dbTab') {
                 switchTab('dbTab');
+            } else if (hash === '#feedbackTab' || hash === '#feedbackTabSection') {
+                switchTab('feedbackTab');
             }
         });
+
+        // ====================================================================
+        // --- CRUD: Feedback Management Functions ---
+        // ====================================================================
+
+        function openFbDetail(data) {
+            document.getElementById('fbDetailName').textContent = data.student_name || 'Feedback Detail';
+            const fields = [
+                { label:'Student Name',       val: data.student_name },
+                { label:'Contact Number',     val: data.contact_number },
+                { label:'Email Address',      val: data.email || '—' },
+                { label:'Course',             val: data.course },
+                { label:'Semester',           val: data.semester },
+                { label:'Submitted At',       val: data.submitted_at },
+                { label:'Heard About',        val: data.heard_about },
+                { label:'Overall Assessment', val: data.overall_assessment },
+                { label:'Seminar Length',     val: data.seminar_length },
+                { label:'Recommend',          val: data.recommend },
+                { label:'Team Experience',    val: data.team_experience },
+                { label:'Session Interest',   val: data.session_interest },
+            ];
+            let html = '';
+            fields.forEach(function(f) {
+                html += `<div><label style="font-size:.74rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px;">${f.label}</label><p style="font-size:.92rem;font-weight:500;color:#0f172a;">${f.val || '—'}</p></div>`;
+            });
+            html += '<hr style="grid-column:1/-1;border:none;border-top:1px solid #e2e8f0;">';
+            html += '<div style="grid-column:1/-1;"><label style="font-size:.74rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:6px;">Interested Courses</label>';
+            if (data.interested_courses && data.interested_courses.length) {
+                html += '<div style="display:flex;flex-wrap:wrap;gap:6px;">';
+                data.interested_courses.forEach(function(c) {
+                    html += `<span style="background:rgba(255,85,50,.08);color:var(--primary-color);border:1px solid rgba(255,85,50,.2);padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:600;">${c}</span>`;
+                });
+                html += '</div></div>';
+            } else {
+                html += '<p style="color:#94a3b8;">—</p></div>';
+            }
+            html += `<div style="grid-column:1/-1;"><label style="font-size:.74rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:6px;">Suggestions</label><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;font-size:.88rem;line-height:1.7;color:#0f172a;">${data.suggestions || '<em style="color:#94a3b8;">No suggestions provided</em>'}</div></div>`;
+
+            document.getElementById('fbDetailGrid').innerHTML = html;
+            document.getElementById('fbDetailModal').style.display = 'flex';
+        }
+
+        function closeFbDetail() {
+            document.getElementById('fbDetailModal').style.display = 'none';
+        }
+
+        function openFbDelete(id, name) {
+            document.getElementById('fbDeleteName').textContent = name;
+            document.getElementById('fbDeleteForm').action = '/admin/feedback/delete/' + id;
+            document.getElementById('fbDeleteModal').style.display = 'flex';
+        }
+
+        function closeFbDelete() {
+            document.getElementById('fbDeleteModal').style.display = 'none';
+        }
     </script>
 </body>
 </html>

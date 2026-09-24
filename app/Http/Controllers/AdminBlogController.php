@@ -80,9 +80,9 @@ class AdminBlogController extends Controller
 
         try {
             // Real-Time DB Analytics for Blogs
-            $totalBlogs = Blog::count();
+            $totalBlogs    = Blog::count();
             $totalSections = BlogSection::count();
-            $totalViews = Blog::sum('views') ?: 0;
+            $totalViews    = Blog::sum('views') ?: 0;
             $uniqueAuthors = Blog::distinct('author')->count('author');
             
             // Top viewed blogs in DB
@@ -114,15 +114,15 @@ class AdminBlogController extends Controller
 
             // LMS & DB Control Stats
             $dbStats = [
-                'users' => Schema::hasTable('users') ? DB::table('users')->count() : 0,
-                'courses' => Schema::hasTable('courses') ? DB::table('courses')->count() : 0,
-                'enrollments' => Schema::hasTable('enrollments') ? DB::table('enrollments')->count() : 0,
-                'quizzes' => Schema::hasTable('quizzes') ? DB::table('quizzes')->count() : 0,
-                'orders' => Schema::hasTable('orders') ? DB::table('orders')->count() : 0,
-                'payments' => Schema::hasTable('payments') ? DB::table('payments')->count() : 0,
+                'users'        => Schema::hasTable('users')        ? DB::table('users')->count()        : 0,
+                'courses'      => Schema::hasTable('courses')      ? DB::table('courses')->count()      : 0,
+                'enrollments'  => Schema::hasTable('enrollments')  ? DB::table('enrollments')->count()  : 0,
+                'quizzes'      => Schema::hasTable('quizzes')      ? DB::table('quizzes')->count()      : 0,
+                'orders'       => Schema::hasTable('orders')       ? DB::table('orders')->count()       : 0,
+                'payments'     => Schema::hasTable('payments')     ? DB::table('payments')->count()     : 0,
                 'certificates' => Schema::hasTable('certificates') ? DB::table('certificates')->count() : 0,
-                'php_version' => PHP_VERSION,
-                'db_name' => DB::connection()->getDatabaseName(),
+                'php_version'  => PHP_VERSION,
+                'db_name'      => DB::connection()->getDatabaseName(),
             ];
 
             // OpenAI API Key Status
@@ -131,19 +131,78 @@ class AdminBlogController extends Controller
             // Backups List
             $backups = BlogBackupService::listBackups();
 
+            // ── Feedback data for inline dashboard tab ──────────────────────
+            $feedbackQuery = Schema::hasTable('seminar_feedback')
+                ? \App\Models\Feedback::query()
+                : null;
+
+            if ($feedbackQuery) {
+                if ($request->filled('fb_search')) {
+                    $s = $request->fb_search;
+                    $feedbackQuery->where(function ($q) use ($s) {
+                        $q->where('student_name', 'like', "%{$s}%")
+                          ->orWhere('email', 'like', "%{$s}%")
+                          ->orWhere('contact_number', 'like', "%{$s}%")
+                          ->orWhere('course', 'like', "%{$s}%");
+                    });
+                }
+                if ($request->filled('fb_assessment')) {
+                    $feedbackQuery->where('overall_assessment', $request->fb_assessment);
+                }
+                if ($request->filled('fb_date_from')) {
+                    $feedbackQuery->whereDate('created_at', '>=', $request->fb_date_from);
+                }
+                if ($request->filled('fb_date_to')) {
+                    $feedbackQuery->whereDate('created_at', '<=', $request->fb_date_to);
+                }
+
+                // Export feedback CSV
+                if ($request->get('fb_export') === 'csv') {
+                    $allFb = $feedbackQuery->orderBy('created_at', 'desc')->get();
+                    $filename = 'seminar_feedback_' . date('Y-m-d') . '.csv';
+                    $headers  = [
+                        'Content-Type'        => 'text/csv',
+                        'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+                    ];
+                    return response()->stream(function () use ($allFb) {
+                        $fh = fopen('php://output', 'w');
+                        fputcsv($fh, ['ID','Name','Contact','Email','Course','Semester','Heard About','Overall Assessment','Seminar Length','Recommend','Team Experience','Session Interest','Suggestions','Interested Courses','Submitted At']);
+                        foreach ($allFb as $fb) {
+                            $courses = is_array($fb->interested_courses) ? $fb->interested_courses : json_decode($fb->interested_courses ?? '[]', true);
+                            fputcsv($fh, [$fb->id, $fb->student_name, $fb->contact_number, $fb->email ?? '', $fb->course, $fb->semester, $fb->heard_about, $fb->overall_assessment, $fb->seminar_length, $fb->recommend, $fb->team_experience, $fb->session_interest, $fb->suggestions, implode(' | ', $courses ?? []), $fb->created_at ? $fb->created_at->format('Y-m-d H:i:s') : '']);
+                        }
+                        fclose($fh);
+                    }, 200, $headers);
+                }
+
+                $feedbacks        = $feedbackQuery->orderBy('created_at', 'desc')->paginate(15)->withQueryString();
+                $totalFeedbacks   = \App\Models\Feedback::count();
+                $satisfiedCount   = \App\Models\Feedback::whereIn('overall_assessment', ['Very Satisfied','Satisfied'])->count();
+                $dissatisfiedCount = \App\Models\Feedback::whereIn('overall_assessment', ['Dissatisfied','Very Dissatisfied'])->count();
+            } else {
+                $feedbacks         = collect()->paginate(15) ?? null;
+                $totalFeedbacks    = 0;
+                $satisfiedCount    = 0;
+                $dissatisfiedCount = 0;
+            }
+
         } catch (\Throwable $e) {
-            $totalBlogs = 0;
+            $totalBlogs    = 0;
             $totalSections = 0;
-            $totalViews = 0;
+            $totalViews    = 0;
             $uniqueAuthors = 0;
-            $totalTags = 0;
-            $topBlogs = collect();
-            $blogs = collect();
-            $categoriesList = collect();
-            $courses = collect();
+            $totalTags     = 0;
+            $topBlogs      = collect();
+            $blogs         = collect();
+            $categoriesList   = collect();
+            $courses          = collect();
             $courseCategories = collect();
-            $hasOpenAiKey = false;
-            $backups = [];
+            $hasOpenAiKey  = false;
+            $backups       = [];
+            $feedbacks         = null;
+            $totalFeedbacks    = 0;
+            $satisfiedCount    = 0;
+            $dissatisfiedCount = 0;
             $dbStats = [
                 'users' => 0, 'courses' => 0, 'enrollments' => 0,
                 'quizzes' => 0, 'orders' => 0, 'payments' => 0, 'certificates' => 0,
@@ -153,7 +212,9 @@ class AdminBlogController extends Controller
 
         return view('admin.dashboard', compact(
             'blogs', 'edit_blog', 'totalBlogs', 'totalSections', 'totalViews', 'topBlogs',
-            'uniqueAuthors', 'totalTags', 'dbStats', 'courses', 'courseCategories', 'categoriesList', 'hasOpenAiKey', 'backups'
+            'uniqueAuthors', 'totalTags', 'dbStats', 'courses', 'courseCategories', 'categoriesList',
+            'hasOpenAiKey', 'backups',
+            'feedbacks', 'totalFeedbacks', 'satisfiedCount', 'dissatisfiedCount'
         ));
     }
 

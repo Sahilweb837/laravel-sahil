@@ -46,11 +46,12 @@ class BlogBackupService
             $jsonPath = $dir . DIRECTORY_SEPARATOR . $jsonFilename;
 
             // 1. Gather all blog data
-            $categories = Schema::hasTable('categories') ? DB::table('categories')->get()->map(fn($r) => (array)$r)->toArray() : [];
-            $tags = Schema::hasTable('tags') ? DB::table('tags')->get()->map(fn($r) => (array)$r)->toArray() : [];
-            $blogs = Schema::hasTable('blogs') ? DB::table('blogs')->get()->map(fn($r) => (array)$r)->toArray() : [];
+            $categories   = Schema::hasTable('categories')    ? DB::table('categories')->get()->map(fn($r) => (array)$r)->toArray()    : [];
+            $tags         = Schema::hasTable('tags')          ? DB::table('tags')->get()->map(fn($r) => (array)$r)->toArray()          : [];
+            $blogs        = Schema::hasTable('blogs')         ? DB::table('blogs')->get()->map(fn($r) => (array)$r)->toArray()         : [];
             $blogSections = Schema::hasTable('blog_sections') ? DB::table('blog_sections')->get()->map(fn($r) => (array)$r)->toArray() : [];
-            $blogTags = Schema::hasTable('blog_tag') ? DB::table('blog_tag')->get()->map(fn($r) => (array)$r)->toArray() : [];
+            $blogTags     = Schema::hasTable('blog_tag')      ? DB::table('blog_tag')->get()->map(fn($r) => (array)$r)->toArray()      : [];
+            $feedbacks    = Schema::hasTable('seminar_feedback') ? DB::table('seminar_feedback')->get()->map(fn($r) => (array)$r)->toArray() : [];
 
             $totalBlogs = count($blogs);
             $totalSections = count($blogSections);
@@ -58,24 +59,26 @@ class BlogBackupService
             // 2. Generate JSON Snapshot
             $backupData = [
                 'metadata' => [
-                    'version' => '1.0',
-                    'timestamp' => now()->toIso8601String(),
-                    'formatted_date' => now()->format('M d, Y h:i A'),
-                    'trigger' => $trigger,
-                    'note' => $note,
-                    'total_blogs' => $totalBlogs,
-                    'total_sections' => $totalSections,
+                    'version'          => '2.0',
+                    'timestamp'        => now()->toIso8601String(),
+                    'formatted_date'   => now()->format('M d, Y h:i A'),
+                    'trigger'          => $trigger,
+                    'note'             => $note,
+                    'total_blogs'      => $totalBlogs,
+                    'total_sections'   => $totalSections,
                     'total_categories' => count($categories),
-                    'total_tags' => count($tags),
-                    'php_version' => PHP_VERSION,
-                    'db_driver' => DB::connection()->getDriverName(),
+                    'total_tags'       => count($tags),
+                    'total_feedbacks'  => count($feedbacks),
+                    'php_version'      => PHP_VERSION,
+                    'db_driver'        => DB::connection()->getDriverName(),
                 ],
                 'data' => [
-                    'categories' => $categories,
-                    'tags' => $tags,
-                    'blogs' => $blogs,
-                    'blog_sections' => $blogSections,
-                    'blog_tag' => $blogTags,
+                    'categories'       => $categories,
+                    'tags'             => $tags,
+                    'blogs'            => $blogs,
+                    'blog_sections'    => $blogSections,
+                    'blog_tag'         => $blogTags,
+                    'seminar_feedback' => $feedbacks,
                 ]
             ];
 
@@ -93,23 +96,25 @@ class BlogBackupService
             $sqlContent .= "-- ========================================================\n\n";
 
             // Helper to build SQL insert statements
-            $sqlContent .= self::buildTableSql('categories', $categories);
-            $sqlContent .= self::buildTableSql('tags', $tags);
-            $sqlContent .= self::buildTableSql('blogs', $blogs);
-            $sqlContent .= self::buildTableSql('blog_sections', $blogSections);
-            $sqlContent .= self::buildTableSql('blog_tag', $blogTags);
+            $sqlContent .= self::buildTableSql('categories',       $categories);
+            $sqlContent .= self::buildTableSql('tags',              $tags);
+            $sqlContent .= self::buildTableSql('blogs',             $blogs);
+            $sqlContent .= self::buildTableSql('blog_sections',     $blogSections);
+            $sqlContent .= self::buildTableSql('blog_tag',          $blogTags);
+            $sqlContent .= self::buildTableSql('seminar_feedback',  $feedbacks);
 
             File::put($sqlPath, $sqlContent);
 
             return [
-                'success' => true,
-                'sql_filename' => $sqlFilename,
-                'json_filename' => $jsonFilename,
-                'total_blogs' => $totalBlogs,
+                'success'        => true,
+                'sql_filename'   => $sqlFilename,
+                'json_filename'  => $jsonFilename,
+                'total_blogs'    => $totalBlogs,
                 'total_sections' => $totalSections,
-                'file_size' => self::formatBytes(filesize($sqlPath)),
-                'created_at' => now()->format('M d, Y h:i A'),
-                'message' => "Backup successfully created! {$totalBlogs} blogs and {$totalSections} sections saved."
+                'total_feedbacks'=> count($feedbacks),
+                'file_size'      => self::formatBytes(filesize($sqlPath)),
+                'created_at'     => now()->format('M d, Y h:i A'),
+                'message'        => "Backup created! {$totalBlogs} blogs, {$totalSections} sections, " . count($feedbacks) . " feedback records saved."
             ];
         } catch (\Throwable $e) {
             return [
@@ -190,22 +195,23 @@ class BlogBackupService
             return ['success' => false, 'message' => 'Invalid JSON backup format.'];
         }
 
-        $data = $json['data'];
-        $categories = $data['categories'] ?? [];
-        $tags = $data['tags'] ?? [];
-        $blogs = $data['blogs'] ?? [];
-        $blogSections = $data['blog_sections'] ?? [];
-        $blogTag = $data['blog_tag'] ?? [];
+        $data        = $json['data'];
+        $categories  = $data['categories']    ?? [];
+        $tags        = $data['tags']          ?? [];
+        $blogs       = $data['blogs']         ?? [];
+        $blogSections= $data['blog_sections'] ?? [];
+        $blogTag     = $data['blog_tag']      ?? [];
+        $feedbacks   = $data['seminar_feedback'] ?? []; // preserved from backup
 
         DB::beginTransaction();
         try {
             // Temporarily disable foreign keys if MySQL or SQLite
             self::disableForeignKeys();
 
-            // Clear existing blog tables
+            // Clear ONLY blog tables — NEVER wipe feedback
             if (Schema::hasTable('blog_sections')) DB::table('blog_sections')->truncate();
-            if (Schema::hasTable('blog_tag')) DB::table('blog_tag')->truncate();
-            if (Schema::hasTable('blogs')) DB::table('blogs')->truncate();
+            if (Schema::hasTable('blog_tag'))      DB::table('blog_tag')->truncate();
+            if (Schema::hasTable('blogs'))         DB::table('blogs')->truncate();
 
             // Restore Categories (upsert)
             if (Schema::hasTable('categories') && !empty($categories)) {
@@ -247,14 +253,23 @@ class BlogBackupService
                 }
             }
 
+            // Restore Feedback — upsert so existing records are not duplicated
+            if (!empty($feedbacks) && Schema::hasTable('seminar_feedback')) {
+                foreach ($feedbacks as $fb) {
+                    $fb = (array)$fb;
+                    DB::table('seminar_feedback')->updateOrInsert(['id' => $fb['id']], $fb);
+                }
+            }
+
             self::enableForeignKeys();
             DB::commit();
 
             return [
-                'success' => true,
-                'total_blogs' => count($blogs),
+                'success'        => true,
+                'total_blogs'    => count($blogs),
                 'total_sections' => count($blogSections),
-                'message' => "Successfully restored " . count($blogs) . " blogs and " . count($blogSections) . " sections from backup!"
+                'total_feedbacks'=> count($feedbacks),
+                'message'        => "Restored " . count($blogs) . " blogs, " . count($blogSections) . " sections, " . count($feedbacks) . " feedback records preserved!"
             ];
         } catch (\Throwable $e) {
             DB::rollBack();
@@ -277,10 +292,10 @@ class BlogBackupService
         try {
             self::disableForeignKeys();
 
-            // Clear tables
+            // Clear ONLY blog tables — feedback is preserved
             if (Schema::hasTable('blog_sections')) DB::table('blog_sections')->truncate();
-            if (Schema::hasTable('blog_tag')) DB::table('blog_tag')->truncate();
-            if (Schema::hasTable('blogs')) DB::table('blogs')->truncate();
+            if (Schema::hasTable('blog_tag'))      DB::table('blog_tag')->truncate();
+            if (Schema::hasTable('blogs'))         DB::table('blogs')->truncate();
 
             // Split and run SQL statements
             $statements = array_filter(
