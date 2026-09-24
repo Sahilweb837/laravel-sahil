@@ -540,6 +540,28 @@
     </div>
 
     @if(session('success'))
+        <!-- Success Thank-You Popup Modal -->
+        <div class="popup-overlay" id="successModal">
+            <div class="popup-card">
+                <button type="button" class="popup-close-x" onclick="closeSuccessModal()" title="Close">&times;</button>
+                <div class="popup-icon-wrap">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <h2 class="popup-title">Thank You!</h2>
+                <p class="popup-desc">
+                    {{ session('success') }}
+                    <br><br>
+                    Your valuable feedback has been recorded successfully. We sincerely appreciate your participation!
+                </p>
+                <div class="popup-buttons">
+                    <button type="button" class="btn-popup-primary" onclick="closeSuccessModal()">Close</button>
+                    <a href="{{ url('/') }}" class="btn-popup-secondary">Visit Netcoder</a>
+                </div>
+            </div>
+        </div>
+
         <div class="alert-success">✔ {{ session('success') }}</div>
     @endif
     @if(session('error'))
@@ -762,6 +784,30 @@
                     }
                 }
             });
+        }
+    });
+
+    function closeSuccessModal() {
+        const modal = document.getElementById('successModal');
+        if (modal) {
+            modal.style.transition = 'opacity 0.25s ease-out';
+            modal.style.opacity = '0';
+            setTimeout(function() {
+                modal.remove();
+            }, 250);
+        }
+    }
+
+    document.addEventListener('click', function(e) {
+        const modal = document.getElementById('successModal');
+        if (modal && e.target === modal) {
+            closeSuccessModal();
+        }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeSuccessModal();
         }
     });
     </script>
