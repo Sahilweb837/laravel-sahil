@@ -116,6 +116,146 @@
         margin-bottom:18px;
         font-size:15px;
     }
+
+    /* Success Popup Modal */
+    .popup-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.65);
+        backdrop-filter: blur(6px);
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        animation: popupFadeIn 0.25s ease-out;
+    }
+
+    .popup-card {
+        background: #ffffff;
+        border-radius: 24px;
+        width: 100%;
+        max-width: 480px;
+        text-align: center;
+        padding: 40px 30px 35px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+        position: relative;
+        animation: popupScaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popupFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes popupScaleUp {
+        from { transform: scale(0.85); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-icon-wrap {
+        width: 82px;
+        height: 82px;
+        background: #dcfce7;
+        color: #16a34a;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 42px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 25px rgba(22, 163, 74, 0.25);
+        animation: popupBounce 0.6s ease-in-out;
+    }
+
+    @keyframes popupBounce {
+        0% { transform: scale(0); }
+        60% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+    }
+
+    .popup-title {
+        color: #0f172a;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .popup-desc {
+        color: #475569;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 26px;
+    }
+
+    .popup-buttons {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-popup-primary {
+        background: #ff5532;
+        color: #fff;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-popup-primary:hover {
+        background: #e74826;
+        transform: translateY(-1px);
+    }
+
+    .btn-popup-secondary {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-popup-secondary:hover {
+        background: #e2e8f0;
+    }
+
+    .popup-close-x {
+        position: absolute;
+        top: 16px;
+        right: 18px;
+        background: #f1f5f9;
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        color: #64748b;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+    }
+
+    .popup-close-x:hover {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
     .err{
         color:#dc3545;
         font-size:12px;
@@ -376,10 +516,10 @@
         <a href="{{ url('/') }}" title="Return to Netcoder website">
             &larr; Netcoder Home
         </a>
-        <div class="auth-links">
+        <!-- <div class="auth-links">
             <a href="{{ url('/student/dashboard') }}" class="btn-login" title="Student Portal">Student Login</a>
             <a href="{{ url('/admin/feedback') }}" style="color:#777;" title="Admin Submissions">Admin</a>
-        </div>
+        </div> -->
     </div>
 
     <!-- Header with Netcoder Logo -->
