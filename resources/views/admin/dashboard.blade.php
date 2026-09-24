@@ -250,6 +250,30 @@
             background: #f1f5f9; color: #0f172a; padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #e2e8f0;
         }
         .badge-views i { color: var(--primary-color); }
+        /* --- Blog Status Badges --- */
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.02em;
+        }
+        .status-published { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .status-draft { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        /* --- CRUD Table Toolbar --- */
+        .crud-toolbar {
+            display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #e2e8f0; gap: 14px; flex-wrap: wrap; background: #f8fafc;
+        }
+        .crud-search {
+            flex: 1; min-width: 200px; max-width: 340px; padding: 9px 14px 9px 36px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.88rem; color: #0f172a; background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.242 1.156a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z'/%3E%3C/svg%3E") no-repeat 11px center / 14px; outline: none; transition: border-color 0.2s;
+        }
+        .crud-search:focus { border-color: var(--primary-color); }
+        .crud-filter-select {
+            padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.85rem; color: #334155; background: #ffffff; outline: none; cursor: pointer;
+        }
+        /* --- Edit Modal Wide --- */
+        .admin-modal-box-wide {
+            background: #ffffff; border-radius: 22px; width: 100%; max-width: 820px; max-height: 92vh; box-shadow: 0 20px 50px rgba(0,0,0,0.2); overflow: hidden; display: flex; flex-direction: column; animation: modalPop 0.2s ease-out;
+        }
+        .modal-body-scroll { flex: 1; overflow-y: auto; padding: 24px; }
+        .edit-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 640px) { .edit-form-grid { grid-template-columns: 1fr; } }
 
         /* --- Modal Backdrop & Box --- */
         .admin-modal-overlay {
@@ -632,44 +656,139 @@
             </div>
 
             <!-- Published Rich Blogs Management Table -->
-            <div class="panel" style="margin-top:30px;">
-                <div class="panel-header">
-                    <h2><i class="fa-solid fa-list-check" style="color:var(--primary-color);"></i> <span>Published Articles & Real-Time Traffic</span></h2>
-                    <span style="font-size:0.85rem; color:#64748b;">Total: <strong>{{ count($blogs) }}</strong> posts</span>
+            <div class="panel" style="margin-top:30px;" id="blogsManagementPanel">
+                <div class="panel-header" style="flex-wrap:wrap; gap:12px;">
+                    <h2><i class="fa-solid fa-list-check" style="color:var(--primary-color);"></i> <span>Published Articles & Blog Management</span></h2>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <span style="font-size:0.82rem; color:#64748b; background:#f1f5f9; padding:4px 12px; border-radius:20px; border:1px solid #e2e8f0;">
+                            Total: <strong>{{ count($blogs) }}</strong> articles
+                        </span>
+                        <button type="button" onclick="scrollToCompose()" class="btn-publish" style="padding:9px 18px; font-size:0.85rem;">
+                            <i class="fa-solid fa-plus"></i> New Blog
+                        </button>
+                    </div>
                 </div>
 
-                <div class="blogs-table-card">
-                    @foreach ($blogs as $row)
-                        <div class="blog-row-item">
+                <!-- CRUD Toolbar: Search & Filter -->
+                <div class="crud-toolbar">
+                    <input type="text" id="blogSearchInput" class="crud-search" placeholder="Search by title, author, category..." oninput="filterBlogsTable()">
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <select id="statusFilterSelect" class="crud-filter-select" onchange="filterBlogsTable()">
+                            <option value="">All Status</option>
+                            <option value="published">Published</option>
+                            <option value="draft">Draft</option>
+                        </select>
+                        <select id="categoryFilterSelect" class="crud-filter-select" onchange="filterBlogsTable()">
+                            <option value="">All Categories</option>
+                            @php
+                                $uniqueCategories = $blogs->pluck('category')->filter()->unique()->sort();
+                            @endphp
+                            @foreach($uniqueCategories as $cat)
+                                <option value="{{ strtolower($cat) }}">{{ $cat }}</option>
+                            @endforeach
+                        </select>
+                        <button type="button" onclick="clearBlogFilters()" class="tb-btn" title="Reset Filters" style="padding:8px 12px;">
+                            <i class="fa-solid fa-xmark"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Header -->
+                <div style="display:flex; padding:11px 20px; background:#f8fafc; border-bottom:2px solid #e2e8f0; font-size:0.78rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.04em;">
+                    <div style="flex:1; min-width:240px;">Article</div>
+                    <div style="width:120px; text-align:center;">Status</div>
+                    <div style="width:100px; text-align:center;">Views</div>
+                    <div style="width:200px; text-align:right;">Actions</div>
+                </div>
+
+                <div class="blogs-table-card" id="blogsTableBody">
+                    @forelse ($blogs as $row)
+                        <div class="blog-row-item" 
+                             data-title="{{ strtolower($row->title) }}"
+                             data-author="{{ strtolower($row->author) }}"
+                             data-category="{{ strtolower($row->category) }}"
+                             data-status="{{ $row->status ?? 'published' }}">
+
+                            <!-- Article Info -->
                             <div style="flex:1; min-width:240px;">
-                                <h4 style="font-size:0.96rem; font-weight:700; margin:0 0 4px; color:#0f172a;">{{ $row->title }}</h4>
-                                <div style="display:flex; gap:12px; font-size:0.78rem; color:#64748b; flex-wrap:wrap;">
+                                <h4 style="font-size:0.95rem; font-weight:700; margin:0 0 5px; color:#0f172a; line-height:1.3;">{{ Str::limit($row->title, 65) }}</h4>
+                                <div style="display:flex; gap:12px; font-size:0.76rem; color:#64748b; flex-wrap:wrap; align-items:center;">
                                     <span><i class="fa-regular fa-user"></i> {{ $row->author }}</span>
                                     <span><i class="fa-regular fa-folder"></i> {{ $row->category ?: 'General' }}</span>
                                     <span><i class="fa-regular fa-calendar"></i> {{ $row->date_posted ? \Carbon\Carbon::parse($row->date_posted)->format('M d, Y') : 'Recent' }}</span>
+                                    @if($row->slug)
+                                        <span style="color:#94a3b8;">/blog/{{ $row->slug }}</span>
+                                    @endif
                                 </div>
                             </div>
 
-                            <!-- Real-Time DB View Count (Exclusively Visible to Admin) -->
-                            <div>
+                            <!-- Status Badge (click to toggle published/draft) -->
+                            <div style="width:120px; text-align:center;">
+                                <button type="button" 
+                                    onclick="toggleBlogStatus({{ $row->id }}, this.querySelector('.status-badge'), this.closest('.blog-row-item'))"
+                                    title="Click to toggle Published / Draft"
+                                    style="background:none; border:none; cursor:pointer; padding:0;">
+                                    @if(($row->status ?? 'published') === 'published')
+                                        <span class="status-badge status-published"><i class="fa-solid fa-circle" style="font-size:6px;"></i> Published</span>
+                                    @else
+                                        <span class="status-badge status-draft"><i class="fa-regular fa-clock" style="font-size:9px;"></i> Draft</span>
+                                    @endif
+                                </button>
+                            </div>
+
+                            <!-- Views -->
+                            <div style="width:100px; text-align:center;">
                                 <span class="badge-views">
-                                    <i class="fa-solid fa-eye"></i> {{ number_format($row->views ?? 0) }} Views
+                                    <i class="fa-solid fa-eye"></i> {{ number_format($row->views ?? 0) }}
                                 </span>
                             </div>
 
-                            <div style="display:flex; gap:8px; align-items:center;">
-                                <a href="{{ url('/blog/' . ($row->slug ?: $row->id)) }}" target="_blank" class="tb-btn" title="View on Live Site">
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
+                            <!-- Action Buttons -->
+                            <div style="width:200px; display:flex; gap:7px; align-items:center; justify-content:flex-end; flex-wrap:wrap;">
+                                <a href="{{ url('/blog/' . ($row->slug ?: $row->id)) }}" target="_blank" class="tb-btn" title="View on Live Site" style="padding:7px 10px;">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
-                                <a href="{{ url('/admin/dashboard?edit_id=' . $row->id) }}" class="tb-btn" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe;" title="Edit Article">
+                                <button type="button" 
+                                    onclick="openEditModal({{ $row->id }}, {{ json_encode([
+                                        'title' => $row->title,
+                                        'excerpt' => $row->excerpt,
+                                        'main_content' => $row->main_content,
+                                        'author' => $row->author,
+                                        'category' => $row->category,
+                                        'tags' => $row->tags,
+                                        'status' => $row->status ?? 'published',
+                                        'slug' => $row->slug,
+                                        'date_posted' => $row->date_posted,
+                                        'reading_time' => $row->reading_time,
+                                        'meta_title' => $row->meta_title,
+                                        'meta_description' => $row->meta_description,
+                                        'meta_keywords' => $row->meta_keywords,
+                                        'main_image' => $row->main_image,
+                                    ]) }})"
+                                    class="tb-btn" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe; padding:7px 12px;" title="Quick Edit">
                                     <i class="fa-solid fa-pen-to-square"></i> Edit
-                                </a>
-                                <a href="{{ url('/admin/blog/delete/' . $row->id) }}" class="tb-btn" style="background:#fef2f2; color:#dc2626; border-color:#fecaca;" onclick="return confirm('Permanently delete this article?');" title="Delete Article">
+                                </button>
+                                <button type="button" 
+                                    onclick="openDeleteModal({{ $row->id }}, {{ json_encode($row->title) }})"
+                                    class="tb-btn" style="background:#fef2f2; color:#dc2626; border-color:#fecaca; padding:7px 10px;" title="Delete Article">
                                     <i class="fa-solid fa-trash"></i>
-                                </a>
+                                </button>
                             </div>
                         </div>
-                    @endforeach
+                    @empty
+                        <div style="text-align:center; padding:60px 20px; color:#64748b;">
+                            <i class="fa-solid fa-newspaper" style="font-size:3rem; color:#cbd5e1; margin-bottom:16px; display:block;"></i>
+                            <h4 style="color:#0f172a; font-weight:700; margin-bottom:8px;">No Blog Articles Yet</h4>
+                            <p style="font-size:0.88rem;">Use the composer above to publish your first article.</p>
+                        </div>
+                    @endforelse
+                </div>
+
+                <!-- No Results Row -->
+                <div id="noSearchResults" style="display:none; text-align:center; padding:40px 20px; color:#64748b;">
+                    <i class="fa-solid fa-magnifying-glass" style="font-size:2rem; color:#cbd5e1; margin-bottom:12px; display:block;"></i>
+                    <p style="font-weight:600; color:#0f172a;">No articles match your search.</p>
+                    <p style="font-size:0.85rem;">Try a different keyword or reset the filters.</p>
                 </div>
             </div>
         </div>
@@ -1099,6 +1218,155 @@
         </div>
     </div>
 
+    <!-- MODAL 5: Quick Edit Blog -->
+    <div class="admin-modal-overlay" id="editBlogModal">
+        <div class="admin-modal-box-wide">
+            <form method="POST" id="editBlogForm" action="" enctype="multipart/form-data">
+                @csrf
+                <input type="hidden" name="update_mode" value="1">
+                <input type="hidden" name="ai_generated_image" id="editAiImagePath" value="">
+                <div class="modal-head">
+                    <h3 style="display:flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-pen-to-square" style="color:#2563eb;"></i>
+                        <span id="editModalTitle">Edit Article</span>
+                    </h3>
+                    <button type="button" onclick="closeEditModal()" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:#64748b; line-height:1;">✕</button>
+                </div>
+                <div class="modal-body-scroll">
+
+                    <!-- Title & Excerpt -->
+                    <div class="form-group">
+                        <label for="edit_title">Article Title *</label>
+                        <input type="text" name="title" id="edit_title" class="form-control" required placeholder="Article headline...">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_excerpt">Excerpt / Summary *</label>
+                        <textarea name="excerpt" id="edit_excerpt" rows="2" class="form-control" required placeholder="2-3 sentence summary..."></textarea>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="form-group">
+                        <label for="edit_content">Article Body Content (HTML)</label>
+                        <textarea name="content" id="edit_content" rows="8" class="form-control" style="font-family:monospace; font-size:0.87rem;" placeholder="Full article HTML body..."></textarea>
+                    </div>
+
+                    <!-- Two-column grid -->
+                    <div class="edit-form-grid">
+                        <div class="form-group">
+                            <label for="edit_author">Author</label>
+                            <input type="text" name="author" id="edit_author" class="form-control" placeholder="Author name">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit_category">Category</label>
+                            <input type="text" name="category" id="edit_category" class="form-control" list="editCategoryList" placeholder="e.g. Web Development">
+                            <datalist id="editCategoryList">
+                                <option value="Web Development">
+                                <option value="Cyber Security">
+                                <option value="Data Science & AI">
+                                <option value="Programming">
+                                <option value="Cloud Computing">
+                            </datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit_slug">URL Slug</label>
+                            <input type="text" name="slug" id="edit_slug" class="form-control" placeholder="custom-url-slug">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit_tags">Tags (comma separated)</label>
+                            <input type="text" name="tags" id="edit_tags" class="form-control" placeholder="PHP, Laravel, Tutorial">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit_date_posted">Publish Date</label>
+                            <input type="date" name="date_posted" id="edit_date_posted" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit_status">Status</label>
+                            <select name="status" id="edit_status" class="form-control">
+                                <option value="published">Published</option>
+                                <option value="draft">Draft</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit_reading_time">Reading Time (mins)</label>
+                            <input type="number" name="reading_time" id="edit_reading_time" class="form-control" min="1" max="60" placeholder="4">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit_meta_title">SEO Meta Title</label>
+                            <input type="text" name="meta_title" id="edit_meta_title" class="form-control" placeholder="Under 60 chars...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit_meta_description">SEO Meta Description</label>
+                        <textarea name="meta_description" id="edit_meta_description" rows="2" class="form-control" placeholder="Under 160 chars..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_meta_keywords">SEO Keywords</label>
+                        <input type="text" name="meta_keywords" id="edit_meta_keywords" class="form-control" placeholder="keyword1, keyword2, keyword3">
+                    </div>
+
+                    <!-- Featured Image -->
+                    <div class="form-group">
+                        <label for="edit_image">Replace Featured Image (optional)</label>
+                        <div id="editCurrentImage" style="margin-bottom:10px; display:none;">
+                            <div style="display:flex; align-items:center; gap:12px; background:#f8fafc; padding:10px; border-radius:10px; border:1px solid #e2e8f0;">
+                                <img id="editCurrentImageThumb" src="" style="width:70px; height:70px; object-fit:cover; border-radius:8px;" loading="lazy">
+                                <div>
+                                    <p style="font-size:0.82rem; font-weight:700; color:#0f172a; margin:0 0 2px;">Current Image</p>
+                                    <span id="editCurrentImagePath" style="font-size:0.75rem; color:#64748b;"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="file" name="image" id="edit_image" class="form-control" style="padding:9px;" accept="image/*">
+                    </div>
+
+                </div>
+                <div class="modal-foot">
+                    <button type="button" onclick="closeEditModal()" class="tb-btn" style="padding:11px 20px;">Cancel</button>
+                    <a id="editLiveViewLink" href="#" target="_blank" class="tb-btn" style="padding:11px 18px;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live
+                    </a>
+                    <button type="submit" class="btn-publish" id="editSubmitBtn">
+                        <i class="fa-solid fa-floppy-disk"></i> <span>Save Changes</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 6: Delete Confirmation -->
+    <div class="admin-modal-overlay" id="deleteBlogModal">
+        <div class="admin-modal-box" style="max-width:480px;">
+            <div class="modal-head" style="border-bottom:none; padding-bottom:10px;">
+                <h3 style="display:flex; align-items:center; gap:10px; color:#dc2626;">
+                    <span style="width:36px; height:36px; background:#fee2e2; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+                        <i class="fa-solid fa-trash" style="font-size:0.95rem;"></i>
+                    </span>
+                    Delete Article
+                </h3>
+                <button type="button" onclick="closeDeleteModal()" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:#64748b;">✕</button>
+            </div>
+            <div class="modal-body" style="padding-top:0;">
+                <p style="font-size:0.92rem; color:#475569; margin-bottom:14px;">You are about to permanently delete:</p>
+                <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:14px 18px; margin-bottom:18px;">
+                    <p id="deleteBlogTitle" style="font-weight:700; color:#0f172a; font-size:0.95rem; margin:0;"></p>
+                </div>
+                <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; padding:12px 16px; display:flex; gap:10px; align-items:flex-start;">
+                    <i class="fa-solid fa-triangle-exclamation" style="color:#ea580c; margin-top:1px;"></i>
+                    <p style="font-size:0.83rem; color:#9a3412; margin:0; line-height:1.5;">This action is <strong>irreversible</strong>. All blog content, sections, and associated data will be permanently removed.</p>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" onclick="closeDeleteModal()" class="tb-btn" style="padding:11px 22px;">Cancel</button>
+                <form id="deleteBlogForm" method="GET" action="" style="margin:0;">
+                    <button type="submit" class="btn-publish" style="background:linear-gradient(135deg,#dc2626,#ef4444);">
+                        <i class="fa-solid fa-trash"></i> Yes, Delete It
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script>
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
@@ -1435,6 +1703,177 @@
             if (document.getElementById('btnSecurityTab')) {
                 document.getElementById('btnSecurityTab').classList.toggle('active', tabName === 'securityTab');
             }
+        }
+
+        // ====================================================================
+        // --- CRUD: Blog Management Functions ---
+        // ====================================================================
+
+        /**
+         * Scroll to the compose/create form at the top of the CMS tab
+         */
+        function scrollToCompose() {
+            switchTab('cmsTab');
+            setTimeout(function() {
+                const panel = document.querySelector('#cmsTabSection .panel');
+                if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                const titleInput = document.getElementById('title');
+                if (titleInput) { titleInput.focus(); titleInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            }, 80);
+        }
+
+        /**
+         * Open the Edit Blog Modal and populate all fields
+         */
+        function openEditModal(blogId, data) {
+            const form = document.getElementById('editBlogForm');
+            form.action = '/admin/blog/update/' + blogId;
+
+            document.getElementById('editModalTitle').textContent = 'Edit: ' + (data.title ? data.title.substring(0, 50) + (data.title.length > 50 ? '...' : '') : 'Article');
+            document.getElementById('edit_title').value        = data.title || '';
+            document.getElementById('edit_excerpt').value      = data.excerpt || '';
+            document.getElementById('edit_content').value      = data.main_content || '';
+            document.getElementById('edit_author').value       = data.author || '';
+            document.getElementById('edit_category').value     = data.category || '';
+            document.getElementById('edit_slug').value         = data.slug || '';
+            document.getElementById('edit_tags').value         = data.tags || '';
+            document.getElementById('edit_status').value       = data.status || 'published';
+            document.getElementById('edit_reading_time').value = data.reading_time || 4;
+            document.getElementById('edit_date_posted').value  = data.date_posted || '';
+            document.getElementById('edit_meta_title').value       = data.meta_title || '';
+            document.getElementById('edit_meta_description').value = data.meta_description || '';
+            document.getElementById('edit_meta_keywords').value    = data.meta_keywords || '';
+
+            // Show current image if exists
+            const imgContainer = document.getElementById('editCurrentImage');
+            const imgThumb = document.getElementById('editCurrentImageThumb');
+            const imgPath = document.getElementById('editCurrentImagePath');
+            if (data.main_image) {
+                imgThumb.src = '/' + data.main_image;
+                imgPath.textContent = data.main_image;
+                imgContainer.style.display = 'block';
+            } else {
+                imgContainer.style.display = 'none';
+            }
+
+            // Set live view link
+            const slug = data.slug || blogId;
+            document.getElementById('editLiveViewLink').href = '/blog/' + slug;
+
+            // Show the modal
+            document.getElementById('editBlogModal').style.display = 'flex';
+            document.getElementById('edit_title').focus();
+        }
+
+        function closeEditModal() {
+            document.getElementById('editBlogModal').style.display = 'none';
+        }
+
+        /**
+         * Open the Delete Confirmation Modal
+         */
+        function openDeleteModal(blogId, title) {
+            document.getElementById('deleteBlogTitle').textContent = title;
+            document.getElementById('deleteBlogForm').action = '/admin/blog/delete/' + blogId;
+            document.getElementById('deleteBlogModal').style.display = 'flex';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteBlogModal').style.display = 'none';
+        }
+
+        /**
+         * Close any modal when clicking the backdrop overlay
+         */
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('admin-modal-overlay')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        /**
+         * Close modals on Escape key
+         */
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeEditModal();
+                closeDeleteModal();
+                closeAiModal();
+                closeKeyModal();
+                closeCreateBackupModal();
+                closeUploadBackupModal();
+            }
+        });
+
+        /**
+         * Filter the blogs table by search + status + category
+         */
+        function filterBlogsTable() {
+            const query   = (document.getElementById('blogSearchInput').value || '').toLowerCase();
+            const status  = (document.getElementById('statusFilterSelect').value || '').toLowerCase();
+            const category = (document.getElementById('categoryFilterSelect').value || '').toLowerCase();
+
+            const rows = document.querySelectorAll('#blogsTableBody .blog-row-item');
+            let visibleCount = 0;
+
+            rows.forEach(function(row) {
+                const title   = (row.dataset.title || '');
+                const author  = (row.dataset.author || '');
+                const cat     = (row.dataset.category || '');
+                const rowStatus = (row.dataset.status || '');
+
+                const matchQuery    = !query    || title.includes(query) || author.includes(query) || cat.includes(query);
+                const matchStatus   = !status   || rowStatus === status;
+                const matchCategory = !category || cat.includes(category);
+
+                if (matchQuery && matchStatus && matchCategory) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            const noResults = document.getElementById('noSearchResults');
+            if (noResults) noResults.style.display = (visibleCount === 0 && rows.length > 0) ? 'block' : 'none';
+        }
+
+        function clearBlogFilters() {
+            document.getElementById('blogSearchInput').value = '';
+            document.getElementById('statusFilterSelect').value = '';
+            document.getElementById('categoryFilterSelect').value = '';
+            filterBlogsTable();
+        }
+
+        /**
+         * Toggle blog published/draft status via AJAX (no page reload)
+         */
+        function toggleBlogStatus(blogId, statusBadgeEl, rowEl) {
+            const origHtml = statusBadgeEl.innerHTML;
+            statusBadgeEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="font-size:10px;"></i>';
+
+            fetch('/admin/blog/toggle-status/' + blogId, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    const isPublished = data.status === 'published';
+                    statusBadgeEl.className = 'status-badge ' + (isPublished ? 'status-published' : 'status-draft');
+                    statusBadgeEl.innerHTML = isPublished
+                        ? '<i class="fa-solid fa-circle" style="font-size:6px;"></i> Published'
+                        : '<i class="fa-regular fa-clock" style="font-size:9px;"></i> Draft';
+                    if (rowEl) rowEl.dataset.status = data.status;
+                } else {
+                    statusBadgeEl.innerHTML = origHtml;
+                    alert('Error: ' + (data.message || 'Could not toggle status.'));
+                }
+            })
+            .catch(() => {
+                statusBadgeEl.innerHTML = origHtml;
+                alert('Network error while toggling status.');
+            });
         }
 
         // --- Modal Handlers ---

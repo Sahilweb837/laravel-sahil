@@ -317,6 +317,26 @@ class AdminBlogController extends Controller
         }
     }
 
+    /**
+     * Toggle blog status between published and draft (AJAX endpoint)
+     */
+    public function toggleStatus(Request $request, $id)
+    {
+        try {
+            $blog = Blog::findOrFail($id);
+            $newStatus = ($blog->status === 'published') ? 'draft' : 'published';
+            $blog->update(['status' => $newStatus]);
+
+            return response()->json([
+                'success' => true,
+                'status'  => $newStatus,
+                'message' => 'Blog status updated to ' . ucfirst($newStatus),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
     public function destroySection($id)
     {
         try {
