@@ -673,10 +673,8 @@
                 <div class="crud-toolbar">
                     <input type="text" id="blogSearchInput" class="crud-search" placeholder="Search by title, author, category..." oninput="filterBlogsTable()">
                     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-                        <select id="statusFilterSelect" class="crud-filter-select" onchange="filterBlogsTable()">
-                            <option value="">All Status</option>
-                            <option value="published">Published</option>
-                            <option value="draft">Draft</option>
+                        <select id="statusFilterSelect" class="crud-filter-select" onchange="filterBlogsTable()" style="display:none;">
+                            <option value="published" selected>Published</option>
                         </select>
                         <select id="categoryFilterSelect" class="crud-filter-select" onchange="filterBlogsTable()">
                             <option value="">All Categories</option>

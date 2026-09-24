@@ -264,12 +264,18 @@ class BlogBackupService
             self::enableForeignKeys();
             DB::commit();
 
+            // Guarantee feedback is intact even if an old backup (without feedback) was restored
+            \App\Services\FeedbackArchiveService::autoRecoverIfEmpty();
+            \App\Services\FeedbackArchiveService::syncArchive();
+
+            $fbCount = Schema::hasTable('seminar_feedback') ? DB::table('seminar_feedback')->count() : 0;
+
             return [
                 'success'        => true,
                 'total_blogs'    => count($blogs),
                 'total_sections' => count($blogSections),
-                'total_feedbacks'=> count($feedbacks),
-                'message'        => "Restored " . count($blogs) . " blogs, " . count($blogSections) . " sections, " . count($feedbacks) . " feedback records preserved!"
+                'total_feedbacks'=> $fbCount,
+                'message'        => "Restored " . count($blogs) . " blogs, " . count($blogSections) . " sections. {$fbCount} feedback records safely preserved!"
             ];
         } catch (\Throwable $e) {
             DB::rollBack();
@@ -312,11 +318,17 @@ class BlogBackupService
             self::enableForeignKeys();
             DB::commit();
 
+            // Guarantee feedback is intact
+            \App\Services\FeedbackArchiveService::autoRecoverIfEmpty();
+            \App\Services\FeedbackArchiveService::syncArchive();
+
             $restoredCount = DB::table('blogs')->count();
+            $fbCount = Schema::hasTable('seminar_feedback') ? DB::table('seminar_feedback')->count() : 0;
             return [
                 'success' => true,
                 'total_blogs' => $restoredCount,
-                'message' => "Successfully restored {$restoredCount} blogs from SQL backup!"
+                'total_feedbacks' => $fbCount,
+                'message' => "Successfully restored {$restoredCount} blogs from SQL backup! {$fbCount} feedback records preserved."
             ];
         } catch (\Throwable $e) {
             DB::rollBack();
@@ -446,6 +458,8 @@ class BlogBackupService
         }
 
         $sql = "-- Table: {$tableName} (" . count($rows) . " rows)\n";
+        $driver = DB::connection()->getDriverName();
+
         foreach ($rows as $row) {
             $cols = array_keys($row);
             $escapedCols = array_map(fn($c) => "`{$c}`", $cols);
@@ -455,7 +469,14 @@ class BlogBackupService
                 return "'" . addslashes((string)$val) . "'";
             }, array_values($row));
 
-            $sql .= "INSERT INTO `{$tableName}` (" . implode(', ', $escapedCols) . ") VALUES (" . implode(', ', $escapedVals) . ");\n";
+            if ($driver === 'mysql') {
+                $updates = array_map(fn($c) => "`{$c}`=VALUES(`{$c}`)", $cols);
+                $sql .= "INSERT INTO `{$tableName}` (" . implode(', ', $escapedCols) . ") VALUES (" . implode(', ', $escapedVals) . ") ON DUPLICATE KEY UPDATE " . implode(', ', $updates) . ";\n";
+            } elseif ($driver === 'sqlite') {
+                $sql .= "INSERT OR REPLACE INTO `{$tableName}` (" . implode(', ', $escapedCols) . ") VALUES (" . implode(', ', $escapedVals) . ");\n";
+            } else {
+                $sql .= "INSERT INTO `{$tableName}` (" . implode(', ', $escapedCols) . ") VALUES (" . implode(', ', $escapedVals) . ");\n";
+            }
         }
         $sql .= "\n";
         return $sql;

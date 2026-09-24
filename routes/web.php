@@ -177,6 +177,13 @@ Route::middleware('admin.auth')->group(function () {
 
     // Admin Security & 2FA Configuration
     Route::post('/admin/security/update', [AdminAuthController::class, 'updateSecuritySettings']);
+
+    // Admin Feedback CRUD & Archive Protection Routes
+    Route::post('/admin/feedback/store', [AdminBlogController::class, 'storeFeedback'])->name('admin.feedback.store');
+    Route::post('/admin/feedback/update/{id}', [AdminBlogController::class, 'updateFeedback'])->name('admin.feedback.update');
+    Route::match(['get', 'delete', 'post'], '/admin/feedback/delete/{id}', [AdminBlogController::class, 'destroyFeedback'])->name('admin.feedback.destroy');
+    Route::post('/admin/feedback/restore', [AdminBlogController::class, 'restoreFeedback'])->name('admin.feedback.restore');
+    Route::post('/admin/feedback/backup-sync', [AdminBlogController::class, 'backupFeedback'])->name('admin.feedback.backup');
 });
 
 // Helper route to setup database tables directly via browser URL
@@ -335,6 +342,15 @@ Route::get('/setup-db', function () {
         }
     } catch (\Throwable $e) {
         $createdTables[] = 'blog_sections error: ' . $e->getMessage();
+    }
+
+    // Auto-recover Feedback table and records from permanent archive
+    try {
+        \App\Services\FeedbackArchiveService::autoRecoverIfEmpty();
+        $fbCount = \Illuminate\Support\Facades\DB::table('seminar_feedback')->count();
+        $createdTables[] = "seminar_feedback ({$fbCount} records restored/verified)";
+    } catch (\Throwable $e) {
+        $createdTables[] = 'seminar_feedback error: ' . $e->getMessage();
     }
 
     return '<div style="padding:20px;font-family:sans-serif;background:#fff;color:#333;">'

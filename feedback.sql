@@ -1,16 +1,12 @@
 -- ============================================================
 -- FILE: feedback.sql
--- PURPOSE: Create the seminar_feedback table for
+-- PURPOSE: Schema and persistent data for seminar_feedback table
 --          Netcoder Technology's Seminar/Workshop Feedback Form
--- USAGE: Run this SQL in phpMyAdmin or via MySQL CLI:
---        mysql -u root -p your_database_name < feedback.sql
+-- USAGE: Safe to run anytime. Will NOT drop existing data!
 -- ============================================================
 
--- Drop table if it already exists (safe re-run)
-DROP TABLE IF EXISTS `seminar_feedback`;
-
--- Create the seminar_feedback table
-CREATE TABLE `seminar_feedback` (
+-- Create the seminar_feedback table if it does not exist
+CREATE TABLE IF NOT EXISTS `seminar_feedback` (
     `id`                 BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     `student_name`       VARCHAR(255)    NOT NULL                    COMMENT 'Full name of the student',
     `contact_number`     VARCHAR(20)     NOT NULL                    COMMENT 'Phone number of the student',
@@ -42,41 +38,49 @@ CREATE TABLE `seminar_feedback` (
   COMMENT='Stores seminar/workshop feedback submitted by students';
 
 -- ============================================================
--- Sample data (optional – remove before production import)
+-- Persistent feedback data (Safe Upsert - ON DUPLICATE KEY UPDATE)
 -- ============================================================
 INSERT INTO `seminar_feedback`
-    (`student_name`, `contact_number`, `email`, `course`, `semester`,
+    (`id`, `student_name`, `contact_number`, `email`, `course`, `semester`,
      `heard_about`, `overall_assessment`, `seminar_length`,
      `recommend`, `team_experience`, `session_interest`,
      `suggestions`, `interested_courses`, `created_at`, `updated_at`)
 VALUES
-    ('Rahul Sharma',    '9876543210', 'rahul.sharma@gmail.com', 'Web Development',    '3rd Semester',
-     'Social Media',  'Very Satisfied', 'Satisfied',
-     'Very Likely',   'Excellent',       'Excellent',
-     'Please add more hands-on coding sessions.',
-     '["Full-Stack Development","Data Science AI & ML"]',
-     NOW(), NOW()),
+    (1, 'Test User', '9876543210', NULL, 'Full Stack', '1st',
+     'Social Media', 'Very Satisfied', 'Satisfied',
+     'Very Likely', 'Excellent', 'Excellent',
+     'Test suggestion', '["Full-Stack Development"]',
+     '2026-09-23 11:50:32', '2026-09-23 11:50:32'),
 
-    ('Priya Singh',     '9812345678', 'priya.singh@gmail.com', 'Data Science',        '2nd Semester',
-     'Word of Mouth', 'Satisfied',    'Satisfied',
-     'Likely',        'Good',          'Good',
-     'Would love industry expert guest speakers.',
-     '["Data Analytics","Data Science AI & ML","Programming in Python"]',
-     NOW(), NOW()),
+    (2, 'Testing Form User', '9876543210', NULL, 'Full-Stack Web Dev', '3rd Semester',
+     'Social Media', 'Very Satisfied', 'Satisfied',
+     'Very Likely', 'Excellent', 'Excellent',
+     'Keep doing great work!', '["Full-Stack Development","Data Science AI & ML"]',
+     '2026-09-23 12:12:04', '2026-09-23 12:12:04'),
 
-    ('Amit Verma',      '9988776655', 'Graphic Design',      '4th Semester',
-     'Advertisement', 'Neutral',      'Neutral',
-     'Neutral',       'Average',       'Good',
-     NULL,
-     '["Graphic Design","UI/UX Design"]',
-     NOW(), NOW());
+    (3, 'test', 'test', NULL, 'test', 'test',
+     'Search Engine', 'Satisfied', 'Very Satisfied',
+     'Very Likely', 'Excellent', 'Excellent',
+     'test', '["Data Science AI & ML"]',
+     '2026-09-24 05:34:45', '2026-09-24 05:34:45'),
 
--- ============================================================
--- Verify the table was created successfully
--- ============================================================
-SELECT
-    id, student_name, course, overall_assessment, created_at
-FROM
-    `seminar_feedback`
-ORDER BY
-    created_at DESC;
+    (4, 'Simulated User', '9123456789', 'simulated@netcoder.in', 'Data Science AI & ML', '4th Semester',
+     'Word of Mouth', 'Very Satisfied', 'Satisfied',
+     'Very Likely', 'Excellent', 'Excellent',
+     'Great presentation!', '["Data Science AI & ML"]',
+     '2026-09-24 06:16:12', '2026-09-24 06:16:12')
+ON DUPLICATE KEY UPDATE
+    `student_name`       = VALUES(`student_name`),
+    `contact_number`     = VALUES(`contact_number`),
+    `email`              = VALUES(`email`),
+    `course`             = VALUES(`course`),
+    `semester`           = VALUES(`semester`),
+    `heard_about`        = VALUES(`heard_about`),
+    `overall_assessment` = VALUES(`overall_assessment`),
+    `seminar_length`     = VALUES(`seminar_length`),
+    `recommend`          = VALUES(`recommend`),
+    `team_experience`    = VALUES(`team_experience`),
+    `session_interest`   = VALUES(`session_interest`),
+    `suggestions`        = VALUES(`suggestions`),
+    `interested_courses` = VALUES(`interested_courses`),
+    `updated_at`         = VALUES(`updated_at`);

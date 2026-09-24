@@ -73,6 +73,9 @@ class FeedbackController extends Controller
                 'interested_courses' => $request->interested_courses ?? [],
             ]);
 
+            // Persist to permanent archive so data is never lost
+            \App\Services\FeedbackArchiveService::syncArchive();
+
             return redirect()->route('feedback.form')
                 ->with('success', 'Thank you! Your feedback has been submitted successfully.');
         } catch (\Throwable $e) {
@@ -152,6 +155,7 @@ class FeedbackController extends Controller
             return redirect('/admin/login');
         }
         Feedback::findOrFail($id)->delete();
+        \App\Services\FeedbackArchiveService::syncArchive();
         return back()->with('success', 'Feedback record deleted.');
     }
 
@@ -203,28 +207,10 @@ class FeedbackController extends Controller
     }
 
     /**
-     * Auto-create the seminar_feedback table if it does not exist.
+     * Auto-create the seminar_feedback table if it does not exist and auto-recover data.
      */
     private function ensureTableExists()
     {
-        if (!\Illuminate\Support\Facades\Schema::hasTable('seminar_feedback')) {
-            \Illuminate\Support\Facades\Schema::create('seminar_feedback', function (\Illuminate\Database\Schema\Blueprint $table) {
-                $table->id();
-                $table->string('student_name');
-                $table->string('contact_number', 20);
-                $table->string('email')->nullable();
-                $table->string('course');
-                $table->string('semester', 50);
-                $table->string('heard_about', 100);
-                $table->string('overall_assessment', 100);
-                $table->string('seminar_length', 100);
-                $table->string('recommend', 100);
-                $table->string('team_experience', 100);
-                $table->string('session_interest', 100);
-                $table->text('suggestions')->nullable();
-                $table->json('interested_courses')->nullable();
-                $table->timestamps();
-            });
-        }
+        \App\Services\FeedbackArchiveService::autoRecoverIfEmpty();
     }
 }

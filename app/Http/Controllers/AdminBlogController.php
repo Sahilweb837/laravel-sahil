@@ -79,17 +79,17 @@ class AdminBlogController extends Controller
         }
 
         try {
-            // Real-Time DB Analytics for Blogs
-            $totalBlogs    = Blog::count();
+            // Real-Time DB Analytics for Blogs (published only)
+            $totalBlogs    = Blog::where('status', 'published')->count();
             $totalSections = BlogSection::count();
-            $totalViews    = Blog::sum('views') ?: 0;
-            $uniqueAuthors = Blog::distinct('author')->count('author');
+            $totalViews    = Blog::where('status', 'published')->sum('views') ?: 0;
+            $uniqueAuthors = Blog::where('status', 'published')->distinct('author')->count('author');
             
-            // Top viewed blogs in DB
-            $topBlogs = Blog::orderBy('views', 'desc')->limit(6)->get();
+            // Top viewed blogs in DB (published only)
+            $topBlogs = Blog::where('status', 'published')->orderBy('views', 'desc')->limit(6)->get();
 
             $tagsSet = [];
-            $blogsWithTags = Blog::select('tags')->get();
+            $blogsWithTags = Blog::where('status', 'published')->select('tags')->get();
             foreach ($blogsWithTags as $b) {
                 if ($b->tags) {
                     foreach (explode(',', $b->tags) as $t) {
@@ -102,8 +102,8 @@ class AdminBlogController extends Controller
             }
             $totalTags = count($tagsSet);
 
-            // Blogs list
-            $blogs = Blog::orderBy('id', 'desc')->get();
+            // Blogs list (published only — drafts are removed from management view)
+            $blogs = Blog::where('status', 'published')->orderBy('id', 'desc')->get();
 
             // Categories list
             $categoriesList = Schema::hasTable('categories') ? Category::all() : collect();
@@ -132,23 +132,54 @@ class AdminBlogController extends Controller
             $backups = BlogBackupService::listBackups();
 
             // ── Feedback data for inline dashboard tab ──────────────────────
+            \App\Services\FeedbackArchiveService::autoRecoverIfEmpty();
+
             $feedbackQuery = Schema::hasTable('seminar_feedback')
                 ? \App\Models\Feedback::query()
                 : null;
 
+            $fbCourseList = collect();
+
             if ($feedbackQuery) {
+                try {
+                    $fbCourseList = \App\Models\Feedback::select('course')->distinct()->pluck('course')->filter();
+                } catch (\Throwable $e) {}
+
+                // Search query: name, email, phone, course, semester, suggestions, heard_about
                 if ($request->filled('fb_search')) {
-                    $s = $request->fb_search;
+                    $s = trim($request->fb_search);
                     $feedbackQuery->where(function ($q) use ($s) {
                         $q->where('student_name', 'like', "%{$s}%")
                           ->orWhere('email', 'like', "%{$s}%")
                           ->orWhere('contact_number', 'like', "%{$s}%")
-                          ->orWhere('course', 'like', "%{$s}%");
+                          ->orWhere('course', 'like', "%{$s}%")
+                          ->orWhere('semester', 'like', "%{$s}%")
+                          ->orWhere('suggestions', 'like', "%{$s}%")
+                          ->orWhere('heard_about', 'like', "%{$s}%");
                     });
                 }
+
+                // Filter: overall assessment
                 if ($request->filled('fb_assessment')) {
                     $feedbackQuery->where('overall_assessment', $request->fb_assessment);
                 }
+
+                // Filter: course
+                if ($request->filled('fb_course')) {
+                    $feedbackQuery->where('course', $request->fb_course);
+                }
+
+                // Filter: seminar length
+                if ($request->filled('fb_length')) {
+                    $feedbackQuery->where('seminar_length', $request->fb_length);
+                }
+
+                // Filter: recommendation
+                if ($request->filled('fb_recommend')) {
+                    $feedbackQuery->where('recommend', $request->fb_recommend);
+                }
+
+                // Filter: date range
                 if ($request->filled('fb_date_from')) {
                     $feedbackQuery->whereDate('created_at', '>=', $request->fb_date_from);
                 }
@@ -156,9 +187,20 @@ class AdminBlogController extends Controller
                     $feedbackQuery->whereDate('created_at', '<=', $request->fb_date_to);
                 }
 
+                // Sorting ("resort all queries")
+                $sort = $request->get('fb_sort', 'newest');
+                match ($sort) {
+                    'oldest'      => $feedbackQuery->orderBy('created_at', 'asc'),
+                    'name_asc'    => $feedbackQuery->orderBy('student_name', 'asc'),
+                    'name_desc'   => $feedbackQuery->orderBy('student_name', 'desc'),
+                    'course_asc'  => $feedbackQuery->orderBy('course', 'asc'),
+                    'rating_desc' => $feedbackQuery->orderByRaw("FIELD(overall_assessment, 'Very Satisfied', 'Satisfied', 'Excellent', 'Good', 'Neutral', 'Average', 'Dissatisfied', 'Poor', 'Very Dissatisfied') ASC"),
+                    default       => $feedbackQuery->orderBy('created_at', 'desc'),
+                };
+
                 // Export feedback CSV
                 if ($request->get('fb_export') === 'csv') {
-                    $allFb = $feedbackQuery->orderBy('created_at', 'desc')->get();
+                    $allFb = $feedbackQuery->get();
                     $filename = 'seminar_feedback_' . date('Y-m-d') . '.csv';
                     $headers  = [
                         'Content-Type'        => 'text/csv',
@@ -169,18 +211,34 @@ class AdminBlogController extends Controller
                         fputcsv($fh, ['ID','Name','Contact','Email','Course','Semester','Heard About','Overall Assessment','Seminar Length','Recommend','Team Experience','Session Interest','Suggestions','Interested Courses','Submitted At']);
                         foreach ($allFb as $fb) {
                             $courses = is_array($fb->interested_courses) ? $fb->interested_courses : json_decode($fb->interested_courses ?? '[]', true);
-                            fputcsv($fh, [$fb->id, $fb->student_name, $fb->contact_number, $fb->email ?? '', $fb->course, $fb->semester, $fb->heard_about, $fb->overall_assessment, $fb->seminar_length, $fb->recommend, $fb->team_experience, $fb->session_interest, $fb->suggestions, implode(' | ', $courses ?? []), $fb->created_at ? $fb->created_at->format('Y-m-d H:i:s') : '']);
+                            fputcsv($fh, [
+                                $fb->id,
+                                $fb->student_name,
+                                $fb->contact_number,
+                                $fb->email ?? '',
+                                $fb->course,
+                                $fb->semester,
+                                $fb->heard_about,
+                                $fb->overall_assessment,
+                                $fb->seminar_length,
+                                $fb->recommend,
+                                $fb->team_experience,
+                                $fb->session_interest,
+                                $fb->suggestions,
+                                implode(' | ', $courses ?? []),
+                                $fb->created_at ? $fb->created_at->format('Y-m-d H:i:s') : ''
+                            ]);
                         }
                         fclose($fh);
                     }, 200, $headers);
                 }
 
-                $feedbacks        = $feedbackQuery->orderBy('created_at', 'desc')->paginate(15)->withQueryString();
+                $feedbacks        = $feedbackQuery->paginate(15)->withQueryString();
                 $totalFeedbacks   = \App\Models\Feedback::count();
-                $satisfiedCount   = \App\Models\Feedback::whereIn('overall_assessment', ['Very Satisfied','Satisfied'])->count();
-                $dissatisfiedCount = \App\Models\Feedback::whereIn('overall_assessment', ['Dissatisfied','Very Dissatisfied'])->count();
+                $satisfiedCount   = \App\Models\Feedback::whereIn('overall_assessment', ['Very Satisfied','Satisfied','Excellent','Good'])->count();
+                $dissatisfiedCount = \App\Models\Feedback::whereIn('overall_assessment', ['Dissatisfied','Very Dissatisfied','Poor'])->count();
             } else {
-                $feedbacks         = collect()->paginate(15) ?? null;
+                $feedbacks         = null;
                 $totalFeedbacks    = 0;
                 $satisfiedCount    = 0;
                 $dissatisfiedCount = 0;
@@ -203,6 +261,7 @@ class AdminBlogController extends Controller
             $totalFeedbacks    = 0;
             $satisfiedCount    = 0;
             $dissatisfiedCount = 0;
+            $fbCourseList      = collect();
             $dbStats = [
                 'users' => 0, 'courses' => 0, 'enrollments' => 0,
                 'quizzes' => 0, 'orders' => 0, 'payments' => 0, 'certificates' => 0,
@@ -214,7 +273,7 @@ class AdminBlogController extends Controller
             'blogs', 'edit_blog', 'totalBlogs', 'totalSections', 'totalViews', 'topBlogs',
             'uniqueAuthors', 'totalTags', 'dbStats', 'courses', 'courseCategories', 'categoriesList',
             'hasOpenAiKey', 'backups',
-            'feedbacks', 'totalFeedbacks', 'satisfiedCount', 'dissatisfiedCount'
+            'feedbacks', 'totalFeedbacks', 'satisfiedCount', 'dissatisfiedCount', 'fbCourseList'
         ));
     }
 
@@ -312,6 +371,11 @@ class AdminBlogController extends Controller
         try {
             $blog = Blog::findOrFail($id);
 
+            // Only allow updating published blogs (drafts are not editable)
+            if ($blog->status !== 'published') {
+                return redirect('/admin/dashboard')->with('error', 'Only published blogs can be edited.');
+            }
+
             $request->validate([
                 'title' => 'required|string|max:255',
                 'excerpt' => 'required|string',
@@ -366,6 +430,12 @@ class AdminBlogController extends Controller
     {
         try {
             $blog = Blog::findOrFail($id);
+
+            // Only allow deleting published blogs (drafts are not deletable)
+            if ($blog->status !== 'published') {
+                return redirect('/admin/dashboard')->with('error', 'Only published blogs can be deleted.');
+            }
+
             $blogTitle = $blog->title;
             $blog->delete();
 
@@ -759,6 +829,155 @@ class AdminBlogController extends Controller
             return redirect('/admin/dashboard')->with('success', 'Course removed from Online Portal successfully!');
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error deleting course: ' . $e->getMessage());
+        }
+    }
+
+    // ========================================================================
+    // Feedback Management CRUD & Archive Protection
+    // ========================================================================
+
+    /**
+     * Admin: Store / Create New Feedback Record
+     */
+    public function storeFeedback(Request $request)
+    {
+        $request->validate([
+            'student_name'       => 'required|string|max:255',
+            'contact_number'     => 'required|string|max:20',
+            'email'              => 'nullable|email|max:255',
+            'course'             => 'required|string|max:255',
+            'semester'           => 'required|string|max:50',
+            'heard_about'        => 'required|string|max:100',
+            'overall_assessment' => 'required|string|max:100',
+            'seminar_length'     => 'required|string|max:100',
+            'recommend'          => 'required|string|max:100',
+            'team_experience'    => 'required|string|max:100',
+            'session_interest'   => 'required|string|max:100',
+            'suggestions'        => 'nullable|string|max:2000',
+            'interested_courses' => 'nullable|array',
+        ]);
+
+        try {
+            \App\Services\FeedbackArchiveService::ensureTableExists();
+
+            \App\Models\Feedback::create([
+                'student_name'       => $request->student_name,
+                'contact_number'     => $request->contact_number,
+                'email'              => $request->email,
+                'course'             => $request->course,
+                'semester'           => $request->semester,
+                'heard_about'        => $request->heard_about,
+                'overall_assessment' => $request->overall_assessment,
+                'seminar_length'     => $request->seminar_length,
+                'recommend'          => $request->recommend,
+                'team_experience'    => $request->team_experience,
+                'session_interest'   => $request->session_interest,
+                'suggestions'        => $request->suggestions,
+                'interested_courses' => $request->interested_courses ?? [],
+            ]);
+
+            \App\Services\FeedbackArchiveService::syncArchive();
+
+            return redirect('/admin/dashboard#feedbackTab')->with('success', 'Feedback record created successfully and secured in permanent archive!');
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard#feedbackTab')->with('error', 'Error creating feedback: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Admin: Update Existing Feedback Record
+     */
+    public function updateFeedback(Request $request, $id)
+    {
+        $request->validate([
+            'student_name'       => 'required|string|max:255',
+            'contact_number'     => 'required|string|max:20',
+            'email'              => 'nullable|email|max:255',
+            'course'             => 'required|string|max:255',
+            'semester'           => 'required|string|max:50',
+            'heard_about'        => 'required|string|max:100',
+            'overall_assessment' => 'required|string|max:100',
+            'seminar_length'     => 'required|string|max:100',
+            'recommend'          => 'required|string|max:100',
+            'team_experience'    => 'required|string|max:100',
+            'session_interest'   => 'required|string|max:100',
+            'suggestions'        => 'nullable|string|max:2000',
+            'interested_courses' => 'nullable|array',
+        ]);
+
+        try {
+            $fb = \App\Models\Feedback::findOrFail($id);
+            $fb->update([
+                'student_name'       => $request->student_name,
+                'contact_number'     => $request->contact_number,
+                'email'              => $request->email,
+                'course'             => $request->course,
+                'semester'           => $request->semester,
+                'heard_about'        => $request->heard_about,
+                'overall_assessment' => $request->overall_assessment,
+                'seminar_length'     => $request->seminar_length,
+                'recommend'          => $request->recommend,
+                'team_experience'    => $request->team_experience,
+                'session_interest'   => $request->session_interest,
+                'suggestions'        => $request->suggestions,
+                'interested_courses' => $request->interested_courses ?? [],
+            ]);
+
+            \App\Services\FeedbackArchiveService::syncArchive();
+
+            return redirect('/admin/dashboard#feedbackTab')->with('success', 'Feedback record updated successfully and archive updated!');
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard#feedbackTab')->with('error', 'Error updating feedback: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Admin: Delete Single Feedback Record
+     */
+    public function destroyFeedback($id)
+    {
+        try {
+            $fb = \App\Models\Feedback::findOrFail($id);
+            $name = $fb->student_name;
+            $fb->delete();
+
+            \App\Services\FeedbackArchiveService::syncArchive();
+
+            return redirect('/admin/dashboard#feedbackTab')->with('success', "Feedback record for '{$name}' deleted successfully.");
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard#feedbackTab')->with('error', 'Error deleting feedback: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Admin: Restore Feedback from Permanent Archive
+     */
+    public function restoreFeedback()
+    {
+        try {
+            $res = \App\Services\FeedbackArchiveService::restoreArchive();
+            if ($res['success']) {
+                return redirect('/admin/dashboard#feedbackTab')->with('success', $res['message']);
+            }
+            return redirect('/admin/dashboard#feedbackTab')->with('error', $res['message']);
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard#feedbackTab')->with('error', 'Restore failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Admin: Manual Feedback Backup Sync
+     */
+    public function backupFeedback()
+    {
+        try {
+            $res = \App\Services\FeedbackArchiveService::syncArchive();
+            if ($res['success']) {
+                return redirect('/admin/dashboard#feedbackTab')->with('success', $res['message']);
+            }
+            return redirect('/admin/dashboard#feedbackTab')->with('error', $res['message']);
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard#feedbackTab')->with('error', 'Backup sync failed: ' . $e->getMessage());
         }
     }
 }
