@@ -291,7 +291,8 @@
                     </div>
                 </div>
 
-                <a href="{{ url('/services') }}" class="menu-link">Services</a>
+                <a href="{{ url('/services') }}" class="menu-link"><i class="fa-solid fa-briefcase"></i> Services</a>
+                <a href="{{ url('/blog') }}" class="menu-link"><i class="fa-solid fa-newspaper"></i> Blog</a>
             </div>
 
             <!-- RIGHT -->
@@ -316,6 +317,7 @@
         <nav class="side-links" role="navigation">
             <a href="{{ url('/') }}">Home</a>
             <a href="{{ url('/about') }}">About</a>
+            <a href="{{ url('/services') }}">Services</a>
 
             <!-- ON CAMPUS COURSES -->
             <div class="side-item course-campus">
