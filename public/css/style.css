@@ -4648,6 +4648,36 @@ s .optimhire {
     background-color: #fff5f3;
 }
 
+.otp-input.verifying {
+    border-color: #f59e0b;
+    background-color: #fffbeb;
+    animation: otpPulse 0.8s ease infinite alternate;
+}
+
+.otp-input.verified {
+    border-color: #22c55e;
+    background-color: #f0fdf4;
+    color: #16a34a;
+}
+
+.otp-input.otp-error {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+    animation: contactOtpShake 0.35s ease;
+}
+
+@keyframes otpPulse {
+    from { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2); }
+    to   { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35); }
+}
+
+@keyframes contactOtpShake {
+    0%,100% { transform: translateX(0); }
+    25%,75%  { transform: translateX(-4px); }
+    50%      { transform: translateX(4px); }
+}
+
+
 /* Success Message */
 .success-message {
     text-align: center;
