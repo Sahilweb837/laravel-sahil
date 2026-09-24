@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Seminar / Workshop Feedback Form</title>
+<title>Seminar / Workshop Feedback Form | Netcoder Technology</title>
+<link rel="icon" type="image/png" href="{{ asset('images/net-coder-logo icon.png') }}">
 
 <style>
     *{
@@ -27,9 +28,62 @@
         border:1px solid #ddd;
     }
 
+    .top-bar{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding-bottom:14px;
+        margin-bottom:20px;
+        border-bottom:1px solid #eaeaea;
+        font-size:14px;
+    }
+
+    .top-bar a{
+        color:#555;
+        text-decoration:none;
+        transition:.2s;
+    }
+
+    .top-bar a:hover{
+        color:#ff5532;
+    }
+
+    .top-bar .auth-links{
+        display:flex;
+        gap:14px;
+        align-items:center;
+    }
+
+    .top-bar .btn-login{
+        background:rgba(255,85,50,0.1);
+        color:#ff5532;
+        padding:6px 14px;
+        border-radius:6px;
+        font-weight:600;
+        font-size:13px;
+    }
+
+    .top-bar .btn-login:hover{
+        background:#ff5532;
+        color:#fff;
+    }
+
     .header{
         text-align:center;
         margin-bottom:25px;
+    }
+
+    .brand-logo{
+        text-align:center;
+        margin-bottom:18px;
+    }
+
+    .brand-logo img{
+        max-height:55px;
+        max-width:240px;
+        height:auto;
+        width:auto;
+        object-fit:contain;
     }
 
     .header h1{
@@ -198,6 +252,17 @@
             margin:10px auto;
         }
 
+        .top-bar{
+            font-size:13px;
+            padding-bottom:12px;
+            margin-bottom:16px;
+        }
+
+        .brand-logo img{
+            max-height:46px;
+            max-width:190px;
+        }
+
         .header h1{
             font-size:26px;
             line-height:1.25;
@@ -280,7 +345,25 @@
 
 <div class="container">
 
+    <!-- Top Utility & Login Bar -->
+    <div class="top-bar">
+        <a href="{{ url('/') }}" title="Return to Netcoder website">
+            &larr; Netcoder Home
+        </a>
+        <div class="auth-links">
+            <a href="{{ url('/student/dashboard') }}" class="btn-login" title="Student Portal">Student Login</a>
+            <a href="{{ url('/admin/feedback') }}" style="color:#777;" title="Admin Submissions">Admin</a>
+        </div>
+    </div>
+
+    <!-- Header with Netcoder Logo -->
     <div class="header">
+        <div class="brand-logo">
+            <a href="{{ url('/') }}" title="Netcoder Technology">
+                <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" loading="eager">
+            </a>
+        </div>
+
         <h1>Seminar/Workshop Feedback Form</h1>
 
         <p>
