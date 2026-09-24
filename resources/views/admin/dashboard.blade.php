@@ -1133,36 +1133,70 @@
             <div class="panel">
                 <div class="panel-header" style="flex-wrap:wrap; gap:12px;">
                     <h2><i class="fa-solid fa-table-list" style="color:var(--primary-color);"></i> <span>Seminar Feedback Records</span></h2>
-                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                        <a href="{{ url('/feedback') }}" target="_blank" class="tb-btn" style="padding:9px 16px;">
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <button type="button" onclick="openFbCreate()" class="btn-publish" style="padding:9px 18px; font-size:0.85rem; display:inline-flex; align-items:center; gap:8px;">
+                            <i class="fa-solid fa-plus"></i> Add Feedback
+                        </button>
+                        <button type="button" onclick="openFbRestore()" class="tb-btn" style="background:#f5f3ff; border-color:#ddd6fe; color:#6d28d9; padding:9px 14px;" title="Restore all feedback from permanent archive if ever erased">
+                            <i class="fa-solid fa-rotate-left"></i> Restore Data
+                        </button>
+                        <form method="POST" action="{{ url('/admin/feedback/backup-sync') }}" style="margin:0; display:inline;">
+                            @csrf
+                            <button type="submit" class="tb-btn" style="background:#f0fdf4; border-color:#bbf7d0; color:#15803d; padding:9px 14px;" title="Sync current records to permanent JSON & SQL archive">
+                                <i class="fa-solid fa-cloud-arrow-down"></i> Sync Archive
+                            </button>
+                        </form>
+                        <a href="{{ url('/feedback') }}" target="_blank" class="tb-btn" style="padding:9px 14px;">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i> Public Form
                         </a>
-                        <a href="{{ url('/admin/dashboard?fb_export=csv' . (request('fb_search')? '&fb_search='.urlencode(request('fb_search')):'') . (request('fb_assessment')? '&fb_assessment='.urlencode(request('fb_assessment')):'') ) }}#feedbackTab"
-                           class="tb-btn" style="background:#ecfdf5; border-color:#bbf7d0; color:#166534; padding:9px 16px;">
+                        <a href="{{ url('/admin/dashboard?fb_export=csv' . (request('fb_search')? '&fb_search='.urlencode(request('fb_search')):'') . (request('fb_assessment')? '&fb_assessment='.urlencode(request('fb_assessment')):'') . (request('fb_course')? '&fb_course='.urlencode(request('fb_course')):'') . (request('fb_sort')? '&fb_sort='.urlencode(request('fb_sort')):'') ) }}#feedbackTab"
+                           class="tb-btn" style="background:#ecfdf5; border-color:#bbf7d0; color:#166534; padding:9px 14px;">
                             <i class="fa-solid fa-file-csv"></i> Export CSV
                         </a>
                     </div>
                 </div>
 
-                <!-- Filter Bar -->
+                <!-- Filter Bar & Sorting (Resort All Queries) -->
                 <form method="GET" action="{{ url('/admin/dashboard') }}#feedbackTab" id="fbFilterForm">
-                    <div class="crud-toolbar" style="background:#f8fafc;">
-                        <input type="text" name="fb_search" class="crud-search"
-                            value="{{ request('fb_search') }}" placeholder="Search by name, course, contact, email…">
-                        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <div class="crud-toolbar" style="background:#f8fafc; gap:10px; flex-wrap:wrap;">
+                        <input type="text" name="fb_search" class="crud-search" style="min-width:220px;"
+                            value="{{ request('fb_search') }}" placeholder="Search by name, course, phone, email, suggestions…">
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <!-- Overall Rating -->
                             <select name="fb_assessment" class="crud-filter-select">
                                 <option value="">All Ratings</option>
                                 @foreach(['Very Satisfied','Satisfied','Neutral','Dissatisfied','Very Dissatisfied','Excellent','Good','Average','Poor'] as $r)
                                     <option value="{{ $r }}" {{ request('fb_assessment') === $r ? 'selected' : '' }}>{{ $r }}</option>
                                 @endforeach
                             </select>
+
+                            <!-- Course Filter -->
+                            <select name="fb_course" class="crud-filter-select">
+                                <option value="">All Courses</option>
+                                @if(isset($fbCourseList))
+                                    @foreach($fbCourseList as $c)
+                                        <option value="{{ $c }}" {{ request('fb_course') === $c ? 'selected' : '' }}>{{ $c }}</option>
+                                    @endforeach
+                                @endif
+                            </select>
+
+                            <!-- Sort Options ("resort all queries") -->
+                            <select name="fb_sort" class="crud-filter-select" title="Sort order">
+                                <option value="newest" {{ request('fb_sort') === 'newest' ? 'selected' : '' }}>Sort: Newest First</option>
+                                <option value="oldest" {{ request('fb_sort') === 'oldest' ? 'selected' : '' }}>Sort: Oldest First</option>
+                                <option value="name_asc" {{ request('fb_sort') === 'name_asc' ? 'selected' : '' }}>Sort: Name (A-Z)</option>
+                                <option value="name_desc" {{ request('fb_sort') === 'name_desc' ? 'selected' : '' }}>Sort: Name (Z-A)</option>
+                                <option value="rating_desc" {{ request('fb_sort') === 'rating_desc' ? 'selected' : '' }}>Sort: Highest Rating</option>
+                                <option value="course_asc" {{ request('fb_sort') === 'course_asc' ? 'selected' : '' }}>Sort: Course (A-Z)</option>
+                            </select>
+
                             <input type="date" name="fb_date_from" class="crud-filter-select" value="{{ request('fb_date_from') }}" title="Date From">
                             <input type="date" name="fb_date_to" class="crud-filter-select" value="{{ request('fb_date_to') }}" title="Date To">
                             <button type="submit" class="btn-publish" style="padding:9px 18px; font-size:0.85rem;">
                                 <i class="fa-solid fa-filter"></i> Filter
                             </button>
-                            @if(request()->hasAny(['fb_search','fb_assessment','fb_date_from','fb_date_to']))
-                            <a href="{{ url('/admin/dashboard') }}#feedbackTab" class="tb-btn" style="padding:9px 12px;">
+                            @if(request()->hasAny(['fb_search','fb_assessment','fb_course','fb_sort','fb_date_from','fb_date_to']))
+                            <a href="{{ url('/admin/dashboard') }}#feedbackTab" class="tb-btn" style="padding:9px 12px;" title="Reset all filters">
                                 <i class="fa-solid fa-xmark"></i> Clear
                             </a>
                             @endif
@@ -1178,7 +1212,7 @@
                     <div style="width:140px;">Overall Rating</div>
                     <div style="width:110px;">Heard About</div>
                     <div style="width:100px;">Submitted</div>
-                    <div style="width:110px; text-align:right;">Actions</div>
+                    <div style="width:130px; text-align:right;">Actions</div>
                 </div>
 
                 <!-- Feedback Rows -->
@@ -1226,7 +1260,7 @@
                             <div style="width:100px; font-size:0.78rem; color:#94a3b8;">
                                 {{ $fb->created_at ? $fb->created_at->format('d M Y') : '—' }}
                             </div>
-                            <div style="width:110px; display:flex; gap:6px; justify-content:flex-end;">
+                            <div style="width:130px; display:flex; gap:5px; justify-content:flex-end;">
                                 <button type="button"
                                     onclick="openFbDetail({{ json_encode([
                                         'id'                 => $fb->id,
@@ -1245,12 +1279,32 @@
                                         'interested_courses' => $fbCourses,
                                         'submitted_at'       => $fb->created_at ? $fb->created_at->format('d M Y, h:i A') : '—',
                                     ]) }})"
-                                    class="tb-btn" style="padding:7px 10px; background:#eff6ff; color:#2563eb; border-color:#bfdbfe;" title="View Full Detail">
+                                    class="tb-btn" style="padding:6px 9px; background:#eff6ff; color:#2563eb; border-color:#bfdbfe;" title="View Full Detail">
                                     <i class="fa-solid fa-eye"></i>
                                 </button>
                                 <button type="button"
+                                    onclick="openFbEdit({{ json_encode([
+                                        'id'                 => $fb->id,
+                                        'student_name'       => $fb->student_name,
+                                        'contact_number'     => $fb->contact_number,
+                                        'email'              => $fb->email,
+                                        'course'             => $fb->course,
+                                        'semester'           => $fb->semester,
+                                        'heard_about'        => $fb->heard_about,
+                                        'overall_assessment' => $fb->overall_assessment,
+                                        'seminar_length'     => $fb->seminar_length,
+                                        'recommend'          => $fb->recommend,
+                                        'team_experience'    => $fb->team_experience,
+                                        'session_interest'   => $fb->session_interest,
+                                        'suggestions'        => $fb->suggestions,
+                                        'interested_courses' => $fbCourses,
+                                    ]) }})"
+                                    class="tb-btn" style="padding:6px 9px; background:#fffbeb; color:#d97706; border-color:#fde68a;" title="Edit Record">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button type="button"
                                     onclick="openFbDelete({{ $fb->id }}, {{ json_encode($fb->student_name) }})"
-                                    class="tb-btn" style="padding:7px 10px; background:#fef2f2; color:#dc2626; border-color:#fecaca;" title="Delete Record">
+                                    class="tb-btn" style="padding:6px 9px; background:#fef2f2; color:#dc2626; border-color:#fecaca;" title="Delete Record">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </div>
@@ -1351,6 +1405,327 @@
                     @method('DELETE')
                     <button type="submit" class="btn-publish" style="background:linear-gradient(135deg,#dc2626,#ef4444);">
                         <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Add New Feedback Record (Create) -->
+    <div class="admin-modal-overlay" id="fbCreateModal">
+        <div class="admin-modal-box" style="max-width:720px; max-height:92vh; display:flex; flex-direction:column;">
+            <div class="modal-head">
+                <h3 style="display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-plus-circle" style="color:var(--primary-color);"></i>
+                    <span>Add New Feedback Record</span>
+                </h3>
+                <button type="button" onclick="closeFbCreate()" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:#64748b;">✕</button>
+            </div>
+            <form method="POST" action="{{ url('/admin/feedback/store') }}" style="display:flex; flex-direction:column; flex:1; overflow:hidden; margin:0;">
+                @csrf
+                <div class="modal-body" style="padding:24px; overflow-y:auto; flex:1;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Student Full Name *</label>
+                            <input type="text" name="student_name" required class="input-text" placeholder="e.g. John Doe">
+                        </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Contact Number (10 digits) *</label>
+                            <input type="text" name="contact_number" required class="input-text" placeholder="e.g. 9876543210" maxlength="20">
+                        </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Email Address (Optional)</label>
+                            <input type="email" name="email" class="input-text" placeholder="e.g. student@gmail.com">
+                        </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Course Name *</label>
+                            <input type="text" name="course" required class="input-text" placeholder="e.g. Full-Stack Web Development">
+                        </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Current Semester *</label>
+                            <select name="semester" required class="input-text">
+                                <option value="">Select Semester</option>
+                                <option value="1st Semester">1st Semester</option>
+                                <option value="2nd Semester">2nd Semester</option>
+                                <option value="3rd Semester">3rd Semester</option>
+                                <option value="4th Semester">4th Semester</option>
+                                <option value="5th Semester">5th Semester</option>
+                                <option value="6th Semester">6th Semester</option>
+                                <option value="7th Semester">7th Semester</option>
+                                <option value="8th Semester">8th Semester</option>
+                                <option value="Graduated">Graduated / Alumni</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">How Did You Hear About Us? *</label>
+                            <select name="heard_about" required class="input-text">
+                                <option value="Social Media">Social Media (Instagram / Facebook)</option>
+                                <option value="Word of Mouth">Word of Mouth / Friend</option>
+                                <option value="College Notice">College / University Notice</option>
+                                <option value="Advertisement">Online Advertisement</option>
+                                <option value="Search Engine">Search Engine / Google</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin-bottom:18px;">
+                        <h4 style="font-size:0.9rem; font-weight:700; color:#0f172a; margin-bottom:14px; display:flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-star" style="color:#f59e0b;"></i> Seminar Assessment Ratings
+                        </h4>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                            <div>
+                                <label style="font-size:0.82rem; font-weight:600; color:#475569; display:block; margin-bottom:5px;">Overall Assessment *</label>
+                                <select name="overall_assessment" required class="input-text">
+                                    <option value="Very Satisfied">Very Satisfied</option>
+                                    <option value="Satisfied" selected>Satisfied</option>
+                                    <option value="Neutral">Neutral</option>
+                                    <option value="Dissatisfied">Dissatisfied</option>
+                                    <option value="Very Dissatisfied">Very Dissatisfied</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:0.82rem; font-weight:600; color:#475569; display:block; margin-bottom:5px;">Seminar Length *</label>
+                                <select name="seminar_length" required class="input-text">
+                                    <option value="Very Satisfied">Very Satisfied (Just Right)</option>
+                                    <option value="Satisfied" selected>Satisfied</option>
+                                    <option value="Neutral">Neutral</option>
+                                    <option value="Dissatisfied">Dissatisfied (Too Short/Long)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:0.82rem; font-weight:600; color:#475569; display:block; margin-bottom:5px;">Would Recommend? *</label>
+                                <select name="recommend" required class="input-text">
+                                    <option value="Very Likely" selected>Very Likely</option>
+                                    <option value="Likely">Likely</option>
+                                    <option value="Neutral">Neutral</option>
+                                    <option value="Unlikely">Unlikely</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:0.82rem; font-weight:600; color:#475569; display:block; margin-bottom:5px;">Team Experience *</label>
+                                <select name="team_experience" required class="input-text">
+                                    <option value="Excellent" selected>Excellent</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Average">Average</option>
+                                    <option value="Poor">Poor</option>
+                                </select>
+                            </div>
+                            <div style="grid-column:1/-1;">
+                                <label style="font-size:0.82rem; font-weight:600; color:#475569; display:block; margin-bottom:5px;">Session Content Interest *</label>
+                                <select name="session_interest" required class="input-text">
+                                    <option value="Excellent" selected>Excellent (Very Interesting)</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Average">Average</option>
+                                    <option value="Poor">Poor</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:16px;">
+                        <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:8px; display:block;">Interested Courses</label>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
+                            @foreach([
+                                'Full-Stack Development',
+                                'Data Science AI & ML',
+                                'Web Development',
+                                'Graphic Design',
+                                'Digital Marketing',
+                                'Cyber Security & Ethical Hacking',
+                                'UI/UX Design',
+                                'Programming in Python',
+                                'MERN Stack'
+                            ] as $courseOpt)
+                            <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; cursor:pointer; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:7px 12px;">
+                                <input type="checkbox" name="interested_courses[]" value="{{ $courseOpt }}">
+                                <span>{{ $courseOpt }}</span>
+                            </label>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Student Suggestions / Feedback</label>
+                        <textarea name="suggestions" rows="3" class="input-text" placeholder="Any suggestions or questions submitted by student..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" onclick="closeFbCreate()" class="tb-btn" style="padding:11px 20px;">Cancel</button>
+                    <button type="submit" class="btn-publish" style="padding:11px 24px;">
+                        <i class="fa-solid fa-save"></i> Save Feedback
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Edit Feedback Record (Update) -->
+    <div class="admin-modal-overlay" id="fbEditModal">
+        <div class="admin-modal-box" style="max-width:720px; max-height:92vh; display:flex; flex-direction:column;">
+            <div class="modal-head">
+                <h3 style="display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-pen-to-square" style="color:#d97706;"></i>
+                    <span id="fbEditTitle">Edit Feedback Record</span>
+                </h3>
+                <button type="button" onclick="closeFbEdit()" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:#64748b;">✕</button>
+            </div>
+            <form id="fbEditForm" method="POST" action="" style="display:flex; flex-direction:column; flex:1; overflow:hidden; margin:0;">
+                @csrf
+                <div class="modal-body" style="padding:24px; overflow-y:auto; flex:1;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Student Full Name *</label>
+                            <input type="text" id="fbEdit_student_name" name="student_name" required class="input-text">
+                        </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Contact Number *</label>
+                            <input type="text" id="fbEdit_contact_number" name="contact_number" required class="input-text" maxlength="20">
+                        </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Email Address</label>
+                            <input type="email" id="fbEdit_email" name="email" class="input-text">
+                        </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Course Name *</label>
+                            <input type="text" id="fbEdit_course" name="course" required class="input-text">
+                        </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Current Semester *</label>
+                            <input type="text" id="fbEdit_semester" name="semester" required class="input-text">
+                        </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Heard About *</label>
+                            <select id="fbEdit_heard_about" name="heard_about" required class="input-text">
+                                <option value="Social Media">Social Media</option>
+                                <option value="Word of Mouth">Word of Mouth</option>
+                                <option value="College Notice">College Notice</option>
+                                <option value="Advertisement">Advertisement</option>
+                                <option value="Search Engine">Search Engine</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin-bottom:18px;">
+                        <h4 style="font-size:0.9rem; font-weight:700; color:#0f172a; margin-bottom:14px; display:flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-star" style="color:#f59e0b;"></i> Seminar Assessment Ratings
+                        </h4>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                            <div>
+                                <label style="font-size:0.82rem; font-weight:600; color:#475569; display:block; margin-bottom:5px;">Overall Assessment *</label>
+                                <select id="fbEdit_overall_assessment" name="overall_assessment" required class="input-text">
+                                    <option value="Very Satisfied">Very Satisfied</option>
+                                    <option value="Satisfied">Satisfied</option>
+                                    <option value="Neutral">Neutral</option>
+                                    <option value="Dissatisfied">Dissatisfied</option>
+                                    <option value="Very Dissatisfied">Very Dissatisfied</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:0.82rem; font-weight:600; color:#475569; display:block; margin-bottom:5px;">Seminar Length *</label>
+                                <select id="fbEdit_seminar_length" name="seminar_length" required class="input-text">
+                                    <option value="Very Satisfied">Very Satisfied</option>
+                                    <option value="Satisfied">Satisfied</option>
+                                    <option value="Neutral">Neutral</option>
+                                    <option value="Dissatisfied">Dissatisfied</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:0.82rem; font-weight:600; color:#475569; display:block; margin-bottom:5px;">Recommend *</label>
+                                <select id="fbEdit_recommend" name="recommend" required class="input-text">
+                                    <option value="Very Likely">Very Likely</option>
+                                    <option value="Likely">Likely</option>
+                                    <option value="Neutral">Neutral</option>
+                                    <option value="Unlikely">Unlikely</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:0.82rem; font-weight:600; color:#475569; display:block; margin-bottom:5px;">Team Experience *</label>
+                                <select id="fbEdit_team_experience" name="team_experience" required class="input-text">
+                                    <option value="Excellent">Excellent</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Average">Average</option>
+                                    <option value="Poor">Poor</option>
+                                </select>
+                            </div>
+                            <div style="grid-column:1/-1;">
+                                <label style="font-size:0.82rem; font-weight:600; color:#475569; display:block; margin-bottom:5px;">Session Interest *</label>
+                                <select id="fbEdit_session_interest" name="session_interest" required class="input-text">
+                                    <option value="Excellent">Excellent</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Average">Average</option>
+                                    <option value="Poor">Poor</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:16px;">
+                        <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:8px; display:block;">Interested Courses</label>
+                        <div id="fbEdit_courses_container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
+                            @foreach([
+                                'Full-Stack Development',
+                                'Data Science AI & ML',
+                                'Web Development',
+                                'Graphic Design',
+                                'Digital Marketing',
+                                'Cyber Security & Ethical Hacking',
+                                'UI/UX Design',
+                                'Programming in Python',
+                                'MERN Stack'
+                            ] as $courseOpt)
+                            <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; cursor:pointer; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:7px 12px;">
+                                <input type="checkbox" name="interested_courses[]" value="{{ $courseOpt }}" class="fbEdit_course_cb">
+                                <span>{{ $courseOpt }}</span>
+                            </label>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Suggestions</label>
+                        <textarea id="fbEdit_suggestions" name="suggestions" rows="3" class="input-text"></textarea>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" onclick="closeFbEdit()" class="tb-btn" style="padding:11px 20px;">Cancel</button>
+                    <button type="submit" class="btn-publish" style="background:linear-gradient(135deg,#d97706,#f59e0b); padding:11px 24px;">
+                        <i class="fa-solid fa-save"></i> Update Record
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Restore Feedback from Permanent Archive -->
+    <div class="admin-modal-overlay" id="fbRestoreModal">
+        <div class="admin-modal-box" style="max-width:520px;">
+            <div class="modal-head">
+                <h3 style="display:flex; align-items:center; gap:10px; color:#6d28d9;">
+                    <span style="width:36px; height:36px; background:#f5f3ff; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </span>
+                    Restore Feedback Archive
+                </h3>
+                <button type="button" onclick="closeFbRestore()" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:#64748b;">✕</button>
+            </div>
+            <div class="modal-body" style="padding:24px;">
+                <p style="font-size:0.92rem; color:#334155; line-height:1.6; margin-bottom:14px;">
+                    This will safely restore all feedback submissions from the <strong>permanent archive file</strong> (<code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">database/seeders/feedback_archive.json</code>) into your database.
+                </p>
+                <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:14px; margin-bottom:14px; font-size:0.84rem; color:#15803d; line-height:1.6;">
+                    <i class="fa-solid fa-shield-halved" style="margin-right:6px;"></i>
+                    <strong>Safe Restore:</strong> Existing records will NOT be overwritten or lost. Any missing feedback records will be recreated with their original timestamps.
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" onclick="closeFbRestore()" class="tb-btn" style="padding:11px 20px;">Cancel</button>
+                <form method="POST" action="{{ url('/admin/feedback/restore') }}" style="margin:0;">
+                    @csrf
+                    <button type="submit" class="btn-publish" style="background:linear-gradient(135deg,#7c3aed,#6d28d9); padding:11px 24px;">
+                        <i class="fa-solid fa-rotate-left"></i> Restore Feedback Now
                     </button>
                 </form>
             </div>
@@ -2271,7 +2646,6 @@
             .then(res => {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-bolt"></i> Generate Full Article';
-
                 if (res.success && res.data) {
                     const d = res.data;
                     document.getElementById('title').value = d.title || '';
@@ -2355,6 +2729,7 @@
             updateLivePreview();
 
             const hash = window.location.hash;
+            const search = window.location.search;
             if (hash === '#backupTabSection' || hash === '#backupTab') {
                 switchTab('backupTab');
             } else if (hash === '#analyticsTabSection' || hash === '#analyticsTab') {
@@ -2363,15 +2738,14 @@
                 switchTab('courseTab');
             } else if (hash === '#dbTabSection' || hash === '#dbTab') {
                 switchTab('dbTab');
-            } else if (hash === '#feedbackTab' || hash === '#feedbackTabSection') {
+            } else if (hash === '#feedbackTab' || hash === '#feedbackTabSection' || search.indexOf('fb_') !== -1) {
                 switchTab('feedbackTab');
             }
         });
-
         // ====================================================================
         // --- CRUD: Feedback Management Functions ---
         // ====================================================================
-
+        // View Detail Modal
         function openFbDetail(data) {
             document.getElementById('fbDetailName').textContent = data.student_name || 'Feedback Detail';
             const fields = [
@@ -2413,6 +2787,44 @@
             document.getElementById('fbDetailModal').style.display = 'none';
         }
 
+        // Create Modal
+        function openFbCreate() {
+            document.getElementById('fbCreateModal').style.display = 'flex';
+        }
+
+        function closeFbCreate() {
+            document.getElementById('fbCreateModal').style.display = 'none';
+        }
+
+        // Edit Modal
+        function openFbEdit(data) {
+            document.getElementById('fbEditTitle').textContent = 'Edit: ' + (data.student_name || 'Feedback Record');
+            document.getElementById('fbEditForm').action = '/admin/feedback/update/' + data.id;
+            document.getElementById('fbEdit_student_name').value = data.student_name || '';
+            document.getElementById('fbEdit_contact_number').value = data.contact_number || '';
+            document.getElementById('fbEdit_email').value = data.email || '';
+            document.getElementById('fbEdit_course').value = data.course || '';
+            document.getElementById('fbEdit_semester').value = data.semester || '';
+            document.getElementById('fbEdit_heard_about').value = data.heard_about || 'Social Media';
+            document.getElementById('fbEdit_overall_assessment').value = data.overall_assessment || 'Satisfied';
+            document.getElementById('fbEdit_seminar_length').value = data.seminar_length || 'Satisfied';
+            document.getElementById('fbEdit_recommend').value = data.recommend || 'Very Likely';
+            document.getElementById('fbEdit_team_experience').value = data.team_experience || 'Excellent';
+            document.getElementById('fbEdit_session_interest').value = data.session_interest || 'Excellent';
+            document.getElementById('fbEdit_suggestions').value = data.suggestions || '';
+            const courses = Array.isArray(data.interested_courses) ? data.interested_courses : [];
+            document.querySelectorAll('.fbEdit_course_cb').forEach(function(cb) {
+                cb.checked = courses.includes(cb.value);
+            });
+
+            document.getElementById('fbEditModal').style.display = 'flex';
+        }
+
+        function closeFbEdit() {
+            document.getElementById('fbEditModal').style.display = 'none';
+        }
+
+        // Delete Modal
         function openFbDelete(id, name) {
             document.getElementById('fbDeleteName').textContent = name;
             document.getElementById('fbDeleteForm').action = '/admin/feedback/delete/' + id;
@@ -2421,6 +2833,15 @@
 
         function closeFbDelete() {
             document.getElementById('fbDeleteModal').style.display = 'none';
+        }
+
+        // Restore Modal
+        function openFbRestore() {
+            document.getElementById('fbRestoreModal').style.display = 'flex';
+        }
+
+        function closeFbRestore() {
+            document.getElementById('fbRestoreModal').style.display = 'none';
         }
     </script>
 </body>
