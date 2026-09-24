@@ -59,7 +59,13 @@ class FeedbackController extends Controller
             return redirect()->route('feedback.form')
                 ->with('success', 'Thank you! Your feedback has been submitted successfully.');
         } catch (\Throwable $e) {
-            return back()->with('error', 'Something went wrong. Please try again.')->withInput();
+            \Illuminate\Support\Facades\Log::error('Feedback submission failed: ' . $e->getMessage(), [
+                'exception' => $e
+            ]);
+            $msg = config('app.debug') 
+                ? 'Error: ' . $e->getMessage() 
+                : 'Something went wrong. Please try again.';
+            return back()->with('error', $msg)->withInput();
         }
     }
 
@@ -182,26 +188,23 @@ class FeedbackController extends Controller
      */
     private function ensureTableExists()
     {
-        if (!DB::getSchemaBuilder()->hasTable('seminar_feedback')) {
-            DB::statement("
-                CREATE TABLE seminar_feedback (
-                    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-                    student_name VARCHAR(255) NOT NULL,
-                    contact_number VARCHAR(20) NOT NULL,
-                    course VARCHAR(255) NOT NULL,
-                    semester VARCHAR(50) NOT NULL,
-                    heard_about VARCHAR(100) NOT NULL,
-                    overall_assessment VARCHAR(100) NOT NULL,
-                    seminar_length VARCHAR(100) NOT NULL,
-                    recommend VARCHAR(100) NOT NULL,
-                    team_experience VARCHAR(100) NOT NULL,
-                    session_interest VARCHAR(100) NOT NULL,
-                    suggestions TEXT NULL,
-                    interested_courses JSON NULL,
-                    created_at TIMESTAMP NULL DEFAULT NULL,
-                    updated_at TIMESTAMP NULL DEFAULT NULL
-                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-            ");
+        if (!\Illuminate\Support\Facades\Schema::hasTable('seminar_feedback')) {
+            \Illuminate\Support\Facades\Schema::create('seminar_feedback', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->string('student_name');
+                $table->string('contact_number', 20);
+                $table->string('course');
+                $table->string('semester', 50);
+                $table->string('heard_about', 100);
+                $table->string('overall_assessment', 100);
+                $table->string('seminar_length', 100);
+                $table->string('recommend', 100);
+                $table->string('team_experience', 100);
+                $table->string('session_interest', 100);
+                $table->text('suggestions')->nullable();
+                $table->json('interested_courses')->nullable();
+                $table->timestamps();
+            });
         }
     }
 }

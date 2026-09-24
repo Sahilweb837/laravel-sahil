@@ -194,20 +194,49 @@
     @media(max-width:768px){
 
         .container{
-            padding:20px;
+            padding:20px 14px;
+            margin:10px auto;
         }
 
         .header h1{
-            font-size:30px;
+            font-size:26px;
+            line-height:1.25;
+        }
+
+        .header p{
+            font-size:14px;
+        }
+
+        .student-box{
+            padding:18px 14px;
+            border-radius:16px;
+            margin:20px 0;
         }
 
         .row{
             flex-direction:column;
-            gap:15px;
+            gap:16px;
+            margin-bottom:16px;
+        }
+
+        .field{
+            flex-direction:column;
+            align-items:flex-start;
+            gap:6px;
+            width:100%;
+        }
+
+        .field label{
+            font-size:16px;
+        }
+
+        .field input{
+            width:100%;
         }
 
         .question h3{
-            font-size:20px;
+            font-size:19px;
+            line-height:1.3;
         }
 
         .options{
@@ -215,8 +244,34 @@
             gap:12px;
         }
 
+        .options label{
+            font-size:16px;
+        }
+
+        .course-box{
+            padding:18px 14px;
+            border-radius:16px;
+            margin-top:25px;
+        }
+
+        .course-box h2{
+            font-size:22px;
+            line-height:1.3;
+        }
+
         .course-grid{
             grid-template-columns:1fr;
+            gap:14px;
+        }
+
+        .course-grid label{
+            font-size:17px;
+        }
+
+        button{
+            width:100%;
+            padding:14px 20px;
+            font-size:17px;
         }
     }
 </style>
