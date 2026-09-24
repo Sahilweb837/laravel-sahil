@@ -80,7 +80,7 @@ class AdminAuthController extends Controller
             return redirect('/admin/dashboard')->with('success', 'Welcome back to the Admin Dashboard!');
         }
 
-        return back()->with('error', 'Invalid admin credentials. Default credentials: admin / admin123');
+        return back()->with('error', 'Invalid username or password. Please try again.');
     }
 
     /**

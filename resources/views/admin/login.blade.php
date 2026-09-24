@@ -411,30 +411,14 @@
                 </div>
             @endif
 
-            <!-- 1. Firebase Google One-Click Authentication Button -->
-            <button type="button" class="btn-google" id="btnGoogleLogin" onclick="signInWithGoogle()">
-                <svg class="google-icon" viewBox="0 0 18 18">
-                    <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
-                    <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/>
-                    <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707 0-.59.102-1.167.282-1.707V4.961H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.039l3.007-2.332z"/>
-                    <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
-                </svg>
-                <span id="googleBtnText">Continue with Google (Secure 2FA)</span>
-            </button>
-
-            <!-- Divider -->
-            <div class="auth-divider">
-                <span>OR SIGN IN WITH CREDENTIALS</span>
-            </div>
-
-            <!-- 2. Standard Username & Password Form -->
+            <!-- Standard Username & Password Form -->
             <form method="POST" action="{{ url('/admin/login') }}" autocomplete="off">
                 @csrf
                 <div class="form-group">
                     <label for="username">USER PROFILE</label>
                     <div class="input-wrapper">
                         <i class="fa-regular fa-user input-icon"></i>
-                        <input type="text" id="username" name="username" class="form-control" placeholder="Admin username" value="admin" required autofocus>
+                        <input type="text" id="username" name="username" class="form-control" placeholder="Enter admin username" value="{{ old('username') }}" required autofocus>
                     </div>
                 </div>
 
@@ -442,7 +426,7 @@
                     <label for="password">SECURITY KEY</label>
                     <div class="input-wrapper">
                         <i class="fa-solid fa-key input-icon"></i>
-                        <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" value="admin123" required>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter password" required>
                         <i class="fa-regular fa-eye toggle-password" id="eyeToggle" onclick="togglePasswordVisibility()"></i>
                     </div>
                 </div>
@@ -453,33 +437,13 @@
                 </button>
             </form>
 
-            <div class="credentials-pill">
-                <i class="fa-solid fa-shield-halved"></i>
-                <span>Default Credentials: <b>admin</b> / <b>admin123</b></span>
-            </div>
-
             <div class="footer-note">
                 Return to <a href="{{ url('/') }}">Netcoder Home</a>
             </div>
         </div>
     </div>
 
-    <!-- Firebase SDK Scripts -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
     <script>
-        // Initialize Firebase once
-        if (typeof firebase !== 'undefined' && !firebase.apps.length) {
-            firebase.initializeApp({
-                apiKey: "AIzaSyDGkRvVSuIZiqvqSwFhAg0bHpsPCEzXIpk",
-                authDomain: "contactform-netcoder-website.firebaseapp.com",
-                projectId: "contactform-netcoder-website",
-                storageBucket: "contactform-netcoder-website.appspot.com",
-                messagingSenderId: "757573073513",
-                appId: "1:757573073513:web:b19b7d6d64ae32ea0c2891"
-            });
-        }
-
         // Toggle password visibility
         function togglePasswordVisibility() {
             const passwordInput = document.getElementById("password");
@@ -493,68 +457,6 @@
                 passwordInput.type = "password";
                 eyeToggle.classList.remove("fa-eye-slash");
                 eyeToggle.classList.add("fa-eye");
-            }
-        }
-
-        // Google Sign-In Handler
-        async function signInWithGoogle() {
-            const btn = document.getElementById("btnGoogleLogin");
-            const text = document.getElementById("googleBtnText");
-            const alertBox = document.getElementById("authAlert");
-
-            if (alertBox) alertBox.style.display = "none";
-
-            try {
-                btn.disabled = true;
-                text.textContent = "Connecting to Google...";
-
-                const provider = new firebase.auth.GoogleAuthProvider();
-                provider.setCustomParameters({ prompt: 'select_account' });
-                const result = await firebase.auth().signInWithPopup(provider);
-                const user = result.user;
-                const idToken = await user.getIdToken();
-
-                text.textContent = "Verifying Admin Permission...";
-
-                const response = await fetch("{{ url('/admin/login-firebase') }}", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json",
-                        "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                    },
-                    body: JSON.stringify({
-                        email: user.email,
-                        name: user.displayName,
-                        id_token: idToken
-                    })
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    text.textContent = "Authorized! Launching Dashboard...";
-                    window.location.href = data.redirect;
-                } else {
-                    showAuthError(data.message || "Unauthorized Google account.");
-                    btn.disabled = false;
-                    text.textContent = "Continue with Google (Secure 2FA)";
-                }
-            } catch (err) {
-                console.error("Google Auth error:", err);
-                btn.disabled = false;
-                text.textContent = "Continue with Google (Secure 2FA)";
-                if (err.code !== "auth/popup-closed-by-user") {
-                    showAuthError(err.message || "Google sign-in could not be completed.");
-                }
-            }
-        }
-
-        function showAuthError(msg) {
-            const alertBox = document.getElementById("authAlert");
-            if (alertBox) {
-                alertBox.style.display = "flex";
-                alertBox.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i><span>' + msg + '</span>';
             }
         }
     </script>

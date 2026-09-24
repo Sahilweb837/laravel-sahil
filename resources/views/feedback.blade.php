@@ -307,6 +307,10 @@
         }
 
         .field{
+            width:100%;
+        }
+
+        .field-row{
             flex-direction:column;
             align-items:flex-start;
             gap:6px;
@@ -410,28 +414,46 @@
 
         <div class="row">
             <div class="field">
-                <label>Name of Student</label>
-                <input type="text" name="student_name" value="{{ old('student_name') }}" required>
+                <div class="field-row">
+                    <label>Name of Student <span class="req">*</span></label>
+                    <input type="text" name="student_name" id="student_name" value="{{ old('student_name') }}" minlength="2" required placeholder="Enter student full name" class="{{ $errors->has('student_name') ? 'is-invalid' : '' }}">
+                </div>
                 @error('student_name')<span class="err">{{ $message }}</span>@enderror
             </div>
 
             <div class="field">
-                <label>Contact Number</label>
-                <input type="text" name="contact_number" value="{{ old('contact_number') }}" required>
+                <div class="field-row">
+                    <label>Contact Number <span class="req">*</span></label>
+                    <input type="tel" name="contact_number" id="contact_number" value="{{ old('contact_number') }}" required pattern="[0-9]{10}" maxlength="10" minlength="10" inputmode="numeric" placeholder="10-digit mobile number" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" title="Please enter a valid 10-digit mobile number (e.g. 9876543210)" class="{{ $errors->has('contact_number') ? 'is-invalid' : '' }}">
+                </div>
                 @error('contact_number')<span class="err">{{ $message }}</span>@enderror
             </div>
         </div>
 
         <div class="row">
             <div class="field">
-                <label>Course</label>
-                <input type="text" name="course" value="{{ old('course') }}" required>
-                @error('course')<span class="err">{{ $message }}</span>@enderror
+                <div class="field-row">
+                    <label>Email Address <span class="req">*</span></label>
+                    <input type="email" name="email" id="email" value="{{ old('email') }}" required placeholder="e.g. student@gmail.com" title="Please enter a valid email address" class="{{ $errors->has('email') ? 'is-invalid' : '' }}">
+                </div>
+                @error('email')<span class="err">{{ $message }}</span>@enderror
             </div>
 
             <div class="field">
-                <label>Semester</label>
-                <input type="text" name="semester" value="{{ old('semester') }}" required>
+                <div class="field-row">
+                    <label>Course <span class="req">*</span></label>
+                    <input type="text" name="course" id="course" value="{{ old('course') }}" required placeholder="e.g. Full-Stack Web Development" class="{{ $errors->has('course') ? 'is-invalid' : '' }}">
+                </div>
+                @error('course')<span class="err">{{ $message }}</span>@enderror
+            </div>
+        </div>
+
+        <div class="row" style="margin-bottom:0;">
+            <div class="field">
+                <div class="field-row">
+                    <label>Semester <span class="req">*</span></label>
+                    <input type="text" name="semester" id="semester" value="{{ old('semester') }}" required placeholder="e.g. 3rd Semester / Final Year" class="{{ $errors->has('semester') ? 'is-invalid' : '' }}">
+                </div>
                 @error('semester')<span class="err">{{ $message }}</span>@enderror
             </div>
         </div>
@@ -562,5 +584,46 @@
 
 </div>
 
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('form');
+        const contactInput = document.getElementById('contact_number');
+        const emailInput = document.getElementById('email');
+
+        // Allow only digits in mobile number
+        if (contactInput) {
+            contactInput.addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+            });
+        }
+
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                // Mobile validation: exactly 10 digits
+                if (contactInput) {
+                    const phone = contactInput.value.trim();
+                    if (!/^[0-9]{10}$/.test(phone)) {
+                        e.preventDefault();
+                        alert('Please enter a valid 10-digit mobile number (e.g. 9876543210).');
+                        contactInput.focus();
+                        return false;
+                    }
+                }
+
+                // Email validation: proper email format
+                if (emailInput) {
+                    const email = emailInput.value.trim();
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        e.preventDefault();
+                        alert('Please enter a valid email address (e.g. name@example.com).');
+                        emailInput.focus();
+                        return false;
+                    }
+                }
+            });
+        }
+    });
+    </script>
 </body>
 </html>
