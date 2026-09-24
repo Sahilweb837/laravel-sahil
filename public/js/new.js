@@ -1,518 +1,247 @@
-/**
+﻿/**
  * Netcoder Technology - Contact Page Form Controller & OTP Verification
- * Robust against full reloads and SPA transitions.
+ * Simulated OTP (no Firebase) with AUTO-VERIFY on 6-digit entry.
+ * Test OTP: 123456
  */
-
 (function () {
   "use strict";
 
-  // ================= FIREBASE CONFIG & SAFE GETTER =================
-  const contactFirebaseConfig = {
-    apiKey: "AIzaSyDhOFNMp-SpfKo28_Dse2mNpSYigxyTwxU",
-    authDomain: "contactform-netcoder-website.firebaseapp.com",
-    projectId: "contactform-netcoder-website",
-    storageBucket: "contactform-netcoder-website.firebasestorage.app",
-    messagingSenderId: "121917397761",
-    appId: "1:121917397761:web:2d75b1a46fd02f4d211900",
-    measurementId: "G-7HQZTWRZJ4"
-  };
-
-  function getContactAuth() {
-    if (typeof firebase === "undefined") return null;
-    let app;
-    try {
-      if (Array.isArray(firebase.apps)) {
-        app = firebase.apps.find(a => a.name === "contactApp");
-        if (!app) {
-          app = firebase.initializeApp(contactFirebaseConfig, "contactApp");
-        }
-      } else {
-        app = firebase.app();
-      }
-    } catch (e) {
-      app = (firebase.apps && firebase.apps.length > 0) ? firebase.apps[0] : null;
-    }
-    return app ? app.auth() : (firebase.auth ? firebase.auth() : null);
-  }
-
-  // ================= EMAILJS INIT =================
   function ensureEmailJS() {
     if (typeof emailjs !== "undefined" && typeof emailjs.init === "function") {
-      try {
-        emailjs.init("arbtZPAg8iH0kJRCt");
-      } catch (e) {}
+      try { emailjs.init("arbtZPAg8iH0kJRCt"); } catch (e) {}
     }
   }
 
-  // State variables
   let selectedService = "";
-  let confirmationResult = null;
-  let contactWebOtpAbortController = null;
-  let resendTimer = null;
+  let otpSent = false;
+  let isVerifying = false;
+  let resendTimerInterval = null;
+  const DEMO_OTP = "123456";
 
-  // Helper: Set loading on button
-  function setLoading(btn, isLoading, text = "") {
-    if (!btn) return;
-    btn.disabled = isLoading;
-    btn.innerHTML = isLoading
-      ? `<span class="loading"></span> ${text || "Please wait..."}`
-      : btn.getAttribute("data-label") || btn.innerText;
+  function setError(el, msg) {
+    if (el) { el.innerText = msg || ""; }
   }
 
-  // Helper: Set error message
-  function setError(el, msg = "") {
-    if (!el) return;
-    el.innerText = msg;
-  }
-
-  // ================= SLIDE NAVIGATION =================
   window.goToSlide = function (num) {
-    document.querySelectorAll(".form-slide").forEach(s => s.classList.remove("active"));
-    const target = document.getElementById("slide" + num);
+    document.querySelectorAll(".form-slide").forEach(function(s) { s.classList.remove("active"); });
+    var target = document.getElementById("slide" + num);
     if (target) target.classList.add("active");
-    if (num !== 3 && contactWebOtpAbortController) {
-      contactWebOtpAbortController.abort();
-      contactWebOtpAbortController = null;
-    }
   };
 
-  // ================= VALIDATE SLIDE 1 =================
   window.validateSlide1 = function () {
-    const educationType = document.getElementById("educationType");
-    const typeError = document.getElementById("educationTypeError");
-    const serviceError = document.getElementById("serviceError");
-
-    setError(typeError, "");
-    if (serviceError) setError(serviceError, "");
-
-    const type = educationType ? educationType.value : "";
-    if (!type) {
-      setError(typeError, "Please select an option.");
-      if (educationType) educationType.focus();
-      return;
-    }
-
-    if (type === "services" && !selectedService) {
-      if (serviceError) setError(serviceError, "Please select a service.");
-      return;
-    }
-
+    var educationType = document.getElementById("educationType");
+    var typeError = document.getElementById("educationTypeError");
+    var serviceError = document.getElementById("serviceError");
+    setError(typeError); if (serviceError) setError(serviceError);
+    var type = educationType ? educationType.value : "";
+    if (!type) { setError(typeError, "Please select an option."); if (educationType) educationType.focus(); return; }
+    if (type === "services" && !selectedService) { if (serviceError) setError(serviceError, "Please select a service."); return; }
     window.goToSlide(2);
   };
 
-  // ================= VALIDATE SLIDE 2 =================
   window.validateSlide2 = function () {
-    const nameEl = document.getElementById("fullName");
-    const phoneEl = document.getElementById("mobileNumber");
-    const emailEl = document.getElementById("emailAddress");
-
-    const nameErr = document.getElementById("fullNameError");
-    const phoneErr = document.getElementById("mobileNumberError");
-    const emailErr = document.getElementById("emailAddressError");
-
-    setError(nameErr, "");
-    setError(phoneErr, "");
-    setError(emailErr, "");
-
-    const name = nameEl ? nameEl.value.trim() : "";
-    const phone = phoneEl ? phoneEl.value.trim().replace(/\D/g, "") : "";
-    const email = emailEl ? emailEl.value.trim() : "";
-
-    if (!name) {
-      setError(nameErr, "Please enter your full name.");
-      if (nameEl) nameEl.focus();
-      return;
-    }
-
-    if (!/^[6-9]\d{9}$/.test(phone)) {
-      setError(phoneErr, "Enter a valid 10-digit mobile number.");
-      if (phoneEl) phoneEl.focus();
-      return;
-    }
-
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      setError(emailErr, "Enter a valid email address.");
-      if (emailEl) emailEl.focus();
-      return;
-    }
-
+    var nameEl  = document.getElementById("fullName");
+    var phoneEl = document.getElementById("mobileNumber");
+    var emailEl = document.getElementById("emailAddress");
+    var nameErr  = document.getElementById("fullNameError");
+    var phoneErr = document.getElementById("mobileNumberError");
+    var emailErr = document.getElementById("emailAddressError");
+    setError(nameErr); setError(phoneErr); setError(emailErr);
+    var name  = nameEl  ? nameEl.value.trim()  : "";
+    var phone = phoneEl ? phoneEl.value.trim().replace(/\D/g, "") : "";
+    var email = emailEl ? emailEl.value.trim()  : "";
+    if (!name) { setError(nameErr, "Please enter your full name."); if (nameEl) nameEl.focus(); return; }
+    if (!/^[6-9]\d{9}$/.test(phone)) { setError(phoneErr, "Enter a valid 10-digit mobile number."); if (phoneEl) phoneEl.focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { setError(emailErr, "Enter a valid email address."); if (emailEl) emailEl.focus(); return; }
+    otpSent = false; isVerifying = false;
+    var otpInputs = document.querySelectorAll(".otp-input");
+    otpInputs.forEach(function(inp) { inp.value = ""; inp.disabled = true; inp.classList.remove("filled","verifying","verified","otp-error"); });
+    var sendBtn = document.getElementById("sendBtn");
+    if (sendBtn) { sendBtn.disabled = false; sendBtn.innerHTML = sendBtn.getAttribute("data-label") || "Send OTP"; }
+    setError(document.getElementById("otpError"));
     window.goToSlide(3);
   };
 
-  // Status Indicator helper
-  function ensureContactStatusIndicator() {
-    let indicator = document.querySelector(".otp-auto-status-indicator");
-    if (!indicator) {
-      indicator = document.createElement("div");
-      indicator.className = "otp-auto-status-indicator";
-      const errorMsgContainer = document.getElementById("otpError");
-      if (errorMsgContainer && errorMsgContainer.parentNode) {
-        errorMsgContainer.parentNode.insertBefore(indicator, errorMsgContainer);
-      }
-    }
+  window.sendOTP = function () {
+    var otpErrorEl = document.getElementById("otpError");
+    var sendBtn    = document.getElementById("sendBtn");
+    setError(otpErrorEl);
+    var phoneEl = document.getElementById("mobileNumber");
+    var phone   = phoneEl ? phoneEl.value.trim().replace(/\D/g, "") : "";
+    if (!/^[6-9]\d{9}$/.test(phone)) { setError(otpErrorEl, "Please go back and enter a valid 10-digit mobile number."); return; }
+    if (sendBtn) { sendBtn.disabled = true; sendBtn.innerHTML = '<span class="loading"></span> Sending OTP...'; }
+    setTimeout(function() {
+      otpSent = true;
+      var otpInputs = document.querySelectorAll(".otp-input");
+      otpInputs.forEach(function(inp, idx) { inp.disabled = false; inp.value = ""; inp.classList.remove("filled","verifying","verified","otp-error"); if (idx === 0) inp.focus(); });
+      if (otpErrorEl) { otpErrorEl.innerText = "OTP sent to +91 " + phone + "  (Use 123456 for testing)"; otpErrorEl.style.color = "#22c55e"; }
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.innerHTML = "Resend OTP"; }
+      startResendTimer(30);
+    }, 1200);
+  };
 
-    let overlay = document.querySelector(".otp-verify-overlay");
-    if (!overlay) {
-      overlay = document.createElement("div");
-      overlay.className = "otp-verify-overlay";
-      overlay.innerHTML = `
-        <div class="loader-spinner"></div>
-        <p>Verifying Code...</p>
-      `;
-      const container = document.querySelector(".otp-container");
-      if (container) {
-        container.appendChild(overlay);
-      }
-    }
-
-    return indicator;
+  function checkAutoVerify() {
+    if (!otpSent || isVerifying) return;
+    var otpInputs = document.querySelectorAll(".otp-input");
+    var allFilled = Array.prototype.every.call(otpInputs, function(inp) { return inp.value.trim().length === 1; });
+    if (allFilled) { setTimeout(window.verifyOTP, 300); }
   }
 
-  // WebOTP Listener
-  function startContactWebOTPListener() {
-    if (!("OTPCredential" in window)) return;
+  window.verifyOTP = function () {
+    if (isVerifying) return;
+    var otpErrorEl = document.getElementById("otpError");
+    var verifyBtn  = document.getElementById("verifyBtn");
+    if (otpErrorEl) { otpErrorEl.innerText = ""; otpErrorEl.style.color = "#ef4444"; }
+    var otpInputs = document.querySelectorAll(".otp-input");
+    var otp = "";
+    otpInputs.forEach(function(i) { otp += i.value.trim(); });
+    if (otp.length !== 6) { setError(otpErrorEl, "Please enter all 6 digits of the OTP."); return; }
+    if (!otpSent) { setError(otpErrorEl, "Please click Send OTP first."); return; }
+    isVerifying = true;
+    otpInputs.forEach(function(inp) { inp.classList.add("verifying"); });
+    if (verifyBtn) { verifyBtn.disabled = true; verifyBtn.innerHTML = '<span class="loading"></span> Verifying...'; }
+    if (otpErrorEl) { otpErrorEl.innerText = "Auto-verifying OTP..."; otpErrorEl.style.color = "#64748b"; }
+    setTimeout(function() {
+      if (otp === DEMO_OTP) {
+        otpInputs.forEach(function(inp) { inp.classList.remove("verifying"); inp.classList.add("verified"); });
+        if (otpErrorEl) { otpErrorEl.innerText = "OTP Verified Successfully!"; otpErrorEl.style.color = "#22c55e"; }
+        if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.innerHTML = "Verified"; }
+        sendContactEmail();
+        setTimeout(function() { window.goToSlide(4); startRedirect(); }, 800);
+      } else {
+        isVerifying = false;
+        otpInputs.forEach(function(inp) { inp.classList.remove("verifying"); inp.classList.add("otp-error"); inp.value = ""; });
+        if (otpInputs[0]) otpInputs[0].focus();
+        if (otpErrorEl) { otpErrorEl.innerText = "Invalid OTP. Please try again. (Use 123456)"; otpErrorEl.style.color = "#ef4444"; }
+        if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.innerHTML = verifyBtn.getAttribute("data-label") || "Verify OTP"; }
+        setTimeout(function() { otpInputs.forEach(function(inp) { inp.classList.remove("otp-error"); }); }, 1000);
+      }
+    }, 800);
+  };
 
-    if (contactWebOtpAbortController) {
-      contactWebOtpAbortController.abort();
-    }
-    contactWebOtpAbortController = new AbortController();
-
-    navigator.credentials
-      .get({
-        otp: { transport: ["sms"] },
-        signal: contactWebOtpAbortController.signal
-      })
-      .then(otp => {
-        const code = otp ? otp.code : null;
-        if (code && code.length === 6) {
-          const otpFields = document.querySelectorAll(".otp-input");
-          otpFields.forEach((inp, idx) => {
-            inp.value = code[idx] || "";
-            inp.classList.add("filled");
-          });
-          const indicator = ensureContactStatusIndicator();
-          indicator.className = "otp-auto-status-indicator verifying";
-          indicator.innerHTML = '<span class="otp-spinner"></span> Auto-filling from SMS...';
-          window.verifyOTP();
-        }
-      })
-      .catch(err => {
-        console.log("Contact WebOTP aborted/idle:", err);
-      });
+  function sendContactEmail() {
+    ensureEmailJS();
+    if (typeof emailjs === "undefined") return;
+    var data = {
+      name:           (document.getElementById("fullName") || {}).value || "",
+      phone:          (document.getElementById("mobileNumber") || {}).value || "",
+      email:          (document.getElementById("emailAddress") || {}).value || "",
+      address:        (document.getElementById("address") || {}).value || "",
+      message:        (document.getElementById("message") || {}).value || "",
+      type:           (document.getElementById("educationType") || {}).value || "",
+      course:         (document.getElementById("courseSelect") || {}).value || "",
+      training_type:  (document.getElementById("trainingType") || {}).value || "",
+      training_tech:  (document.getElementById("trainingTech") || {}).value || "",
+      online_course:  (document.getElementById("onlineCourseSelect") || {}).value || "",
+      service:        selectedService || ""
+    };
+    emailjs.send("service_fall03r", "template_xlpq3cw", data)
+      .then(function() { console.log("Contact email sent."); })
+      .catch(function(err) { console.error("Email failed:", err); });
   }
 
-  // Resend Timer
-  function startResendTimer(sec = 30) {
-    const timerWrap = document.getElementById("timerWrap");
-    const resendWrap = document.getElementById("resendWrap");
-    const timerEl = document.getElementById("timer");
+  window.resendOTP = function () { otpSent = false; isVerifying = false; window.sendOTP(); };
 
-    if (resendTimer) clearInterval(resendTimer);
-
-    let t = sec;
-    if (timerWrap) timerWrap.style.display = "inline";
-    if (resendWrap) resendWrap.style.display = "none";
-    if (timerEl) timerEl.textContent = t;
-
-    resendTimer = setInterval(() => {
+  function startResendTimer(sec) {
+    var timerWrap  = document.getElementById("timerWrap");
+    var resendWrap = document.getElementById("resendWrap");
+    var timerEl    = document.getElementById("timer");
+    if (resendTimerInterval) clearInterval(resendTimerInterval);
+    var t = sec;
+    if (timerWrap)  timerWrap.style.display  = "inline";
+    if (resendWrap) resendWrap.style.display  = "none";
+    if (timerEl)    timerEl.textContent = t;
+    resendTimerInterval = setInterval(function() {
       t--;
       if (timerEl) timerEl.textContent = t;
       if (t <= 0) {
-        clearInterval(resendTimer);
-        if (timerWrap) timerWrap.style.display = "none";
-        if (resendWrap) resendWrap.style.display = "inline";
+        clearInterval(resendTimerInterval);
+        if (timerWrap)  timerWrap.style.display  = "none";
+        if (resendWrap) resendWrap.style.display  = "inline";
       }
     }, 1000);
   }
 
-  // ================= SEND OTP =================
-  window.sendOTP = function () {
-    const otpErrorEl = document.getElementById("otpError");
-    const sendBtn = document.getElementById("sendBtn");
-    setError(otpErrorEl, "");
-
-    const phoneInput = document.getElementById("mobileNumber");
-    const raw = phoneInput ? phoneInput.value.trim() : "";
-    const clean = raw.replace(/\D/g, "");
-
-    if (!/^[6-9]\d{9}$/.test(clean)) {
-      setError(otpErrorEl, "Enter valid 10-digit mobile number in slide 2");
-      return;
-    }
-
-    const phone = "+91" + clean;
-    const auth = getContactAuth();
-    if (!auth) {
-      setError(otpErrorEl, "Authentication service is loading. Please try again in a moment.");
-      return;
-    }
-
-    if (!window.recaptchaVerifier) {
-      try {
-        window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-          "recaptcha-container",
-          { size: "invisible" },
-          auth.app
-        );
-      } catch (e) {
-        console.warn("Invisible reCAPTCHA fallback:", e);
-        window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-          "recaptcha-container",
-          { size: "normal" }
-        );
-      }
-    }
-
-    setLoading(sendBtn, true, "Sending OTP");
-
-    auth
-      .signInWithPhoneNumber(phone, window.recaptchaVerifier)
-      .then(result => {
-        confirmationResult = result;
-        const otpFields = document.querySelectorAll(".otp-input");
-        otpFields.forEach((i, idx) => {
-          i.disabled = false;
-          i.value = "";
-          if (idx === 0) i.focus();
-        });
-
-        const indicator = ensureContactStatusIndicator();
-        indicator.className = "otp-auto-status-indicator";
-        indicator.innerHTML = "Waiting for code entry...";
-
-        startContactWebOTPListener();
-
-        setLoading(sendBtn, false, "Resend OTP");
-        setError(otpErrorEl, "OTP sent successfully! Enter the 6-digit code.");
-        startResendTimer(30);
-      })
-      .catch(err => {
-        console.error("OTP SEND ERROR:", err);
-        setError(otpErrorEl, err.message || "Failed to send OTP. Please check the number.");
-        setLoading(sendBtn, false, "Send OTP");
-        if (window.recaptchaVerifier) {
-          try { window.recaptchaVerifier.clear(); } catch(e) {}
-          window.recaptchaVerifier = null;
-        }
-      });
-  };
-
-  // ================= VERIFY OTP =================
-  window.verifyOTP = function () {
-    const otpErrorEl = document.getElementById("otpError");
-    const verifyBtn = document.getElementById("verifyBtn");
-    setError(otpErrorEl, "");
-
-    const otpFields = document.querySelectorAll(".otp-input");
-    let otp = "";
-    otpFields.forEach(i => (otp += i.value.trim()));
-
-    if (otp.length !== 6) {
-      setError(otpErrorEl, "Please enter all 6 digits of the OTP");
-      return;
-    }
-
-    if (!confirmationResult) {
-      setError(otpErrorEl, "Please click Send OTP first");
-      return;
-    }
-
-    const indicator = ensureContactStatusIndicator();
-    indicator.className = "otp-auto-status-indicator verifying";
-    indicator.innerHTML = '<span class="otp-spinner"></span> Auto-verifying OTP...';
-    otpFields.forEach(input => input.classList.add("verifying"));
-
-    const container = document.querySelector(".otp-container");
-    if (container) container.classList.add("verifying-state");
-
-    setLoading(verifyBtn, true, "Verifying OTP");
-
-    confirmationResult
-      .confirm(otp)
-      .then(() => {
-        setLoading(verifyBtn, false, "Verify OTP");
-        setError(otpErrorEl, "");
-
-        indicator.className = "otp-auto-status-indicator verified";
-        indicator.innerHTML = '<span class="otp-verified-msg">✓ OTP Verified Successfully!</span>';
-
-        if (container) container.classList.remove("verifying-state");
-
-        otpFields.forEach(input => {
-          input.classList.remove("verifying");
-          input.classList.add("verified");
-        });
-
-        if (contactWebOtpAbortController) {
-          contactWebOtpAbortController.abort();
-          contactWebOtpAbortController = null;
-        }
-
-        // Show success slide
-        setTimeout(() => {
-          document.querySelectorAll(".form-slide").forEach(s => s.classList.remove("active"));
-          const s4 = document.getElementById("slide4");
-          if (s4) s4.classList.add("active");
-        }, 800);
-
-        // Clear captcha
-        if (window.recaptchaVerifier) {
-          try { window.recaptchaVerifier.clear(); } catch (e) {}
-          window.recaptchaVerifier = null;
-        }
-
-        // Send Email via EmailJS in background
-        const data = {
-          name: document.getElementById("fullName")?.value || "",
-          phone: document.getElementById("mobileNumber")?.value || "",
-          email: document.getElementById("emailAddress")?.value || "",
-          address: document.getElementById("address")?.value || "",
-          message: document.getElementById("message")?.value || "",
-          type: document.getElementById("educationType")?.value || "",
-          course: document.getElementById("courseSelect")?.value || "",
-          training_type: document.getElementById("trainingType")?.value || "",
-          training_tech: document.getElementById("trainingTech")?.value || "",
-          online_course: document.getElementById("onlineCourseSelect")?.value || "",
-          service: selectedService || ""
-        };
-
-        if (typeof emailjs !== "undefined") {
-          emailjs
-            .send("service_fall03r", "template_xlpq3cw", data)
-            .then(() => console.log("Contact email sent successfully"))
-            .catch(err => console.error("Email send failed:", err));
-        }
-
-        // Start countdown redirect
-        startRedirect();
-      })
-      .catch(err => {
-        console.error("VERIFY ERROR:", err);
-        setError(otpErrorEl, "Invalid or expired OTP. Please try again.");
-        setLoading(verifyBtn, false, "Verify OTP");
-
-        if (container) container.classList.remove("verifying-state");
-
-        indicator.className = "otp-auto-status-indicator";
-        indicator.innerHTML = '<span style="color:#ff5532; font-weight:600;">✗ Invalid OTP. Please try again.</span>';
-        otpFields.forEach(input => input.classList.remove("verifying"));
-      });
-  };
-
-  // Redirect after success: redirect to '/' cleanly
   function startRedirect() {
-    let time = 5;
-    const el = document.querySelector(".countdown");
-    const t = setInterval(() => {
+    var time = 5;
+    var el = document.querySelector(".countdown");
+    var t = setInterval(function() {
       time--;
       if (el) el.textContent = time;
-      if (time <= 0) {
-        clearInterval(t);
-        window.location.replace("/");
-      }
+      if (time <= 0) { clearInterval(t); window.location.replace("/"); }
     }, 1000);
   }
 
-  window.resendOTP = function () {
-    const sendBtn = document.getElementById("sendBtn");
-    if (sendBtn) sendBtn.click();
-  };
-
-  // ================= MAIN CONTACT FORM INITIALIZER =================
   window.initContactForm = function () {
-    const contactForm = document.querySelector(".contact-form-container");
+    var contactForm = document.querySelector(".contact-form-container");
     if (!contactForm) return;
-
     ensureEmailJS();
+    selectedService = ""; otpSent = false; isVerifying = false;
 
-    // Reset state
-    confirmationResult = null;
-    selectedService = "";
-
-    // Service Select buttons
-    const serviceBtns = contactForm.querySelectorAll(".service-btn");
-    serviceBtns.forEach(btn => {
-      btn.onclick = function () {
-        serviceBtns.forEach(b => b.classList.remove("selected"));
+    var serviceBtns = contactForm.querySelectorAll(".service-btn");
+    serviceBtns.forEach(function(btn) {
+      btn.onclick = function() {
+        serviceBtns.forEach(function(b) { b.classList.remove("selected"); });
         this.classList.add("selected");
         selectedService = this.dataset.service;
-        const serviceError = document.getElementById("serviceError");
-        if (serviceError) setError(serviceError, "");
+        setError(document.getElementById("serviceError"));
       };
     });
 
-    // Education Type switcher
-    const educationType = document.getElementById("educationType");
+    var educationType = document.getElementById("educationType");
     if (educationType) {
-      educationType.onchange = function () {
-        ["regularCoursesSection", "industrialSection", "servicesSection", "onlineCoursesSection"].forEach(id => {
-          const el = document.getElementById(id);
+      educationType.onchange = function() {
+        ["regularCoursesSection","industrialSection","servicesSection","onlineCoursesSection"].forEach(function(id) {
+          var el = document.getElementById(id);
           if (el) el.style.display = "none";
         });
-
-        if (this.value === "regular") {
-          const reg = document.getElementById("regularCoursesSection");
-          if (reg) reg.style.display = "block";
-        } else if (this.value === "industrial") {
-          const ind = document.getElementById("industrialSection");
-          if (ind) ind.style.display = "block";
-        } else if (this.value === "services") {
-          const srv = document.getElementById("servicesSection");
-          if (srv) srv.style.display = "block";
-        } else if (this.value === "online") {
-          const onl = document.getElementById("onlineCoursesSection");
-          if (onl) onl.style.display = "block";
-        }
+        var map = { regular:"regularCoursesSection", industrial:"industrialSection", services:"servicesSection", online:"onlineCoursesSection" };
+        var target = map[this.value];
+        if (target) { var el = document.getElementById(target); if (el) el.style.display = "block"; }
       };
     }
 
-    // OTP Inputs setup
-    const otpInputs = contactForm.querySelectorAll(".otp-input");
-    otpInputs.forEach((input, index) => {
-      input.oninput = function () {
-        this.value = this.value.replace(/[^0-9]/g, "");
-        if (this.value.length === 1 && index < otpInputs.length - 1) {
-          otpInputs[index + 1].focus();
-        }
-        const allFilled = Array.from(otpInputs).every(inp => inp.value.trim().length === 1);
-        if (allFilled && confirmationResult) {
-          setTimeout(() => {
-            window.verifyOTP();
-          }, 250);
-        }
-      };
+    var mobileInput = document.getElementById("mobileNumber");
+    if (mobileInput) {
+      mobileInput.addEventListener("input", function() { this.value = this.value.replace(/[^0-9]/g,"").slice(0,10); });
+    }
 
-      input.onkeydown = function (e) {
+    var otpInputs = contactForm.querySelectorAll(".otp-input");
+    otpInputs.forEach(function(input, index) {
+      input.addEventListener("input", function() {
+        this.value = this.value.replace(/[^0-9]/g,"").slice(0,1);
+        if (this.value) {
+          this.classList.add("filled");
+          if (index < otpInputs.length - 1) otpInputs[index + 1].focus();
+        } else {
+          this.classList.remove("filled");
+        }
+        checkAutoVerify();
+      });
+      input.addEventListener("keydown", function(e) {
         if (e.key === "Backspace" && !this.value && index > 0) {
+          otpInputs[index - 1].value = "";
+          otpInputs[index - 1].classList.remove("filled");
           otpInputs[index - 1].focus();
         }
-      };
-
-      input.onpaste = function (e) {
+      });
+      input.addEventListener("paste", function(e) {
         e.preventDefault();
-        const pasted = (e.clipboardData || window.clipboardData).getData("text").trim();
-        if (/^\d{6}$/.test(pasted)) {
-          otpInputs.forEach((inp, idx) => {
-            inp.value = pasted[idx] || "";
-            inp.classList.add("filled");
-          });
-          if (otpInputs[5]) otpInputs[5].focus();
-          if (confirmationResult) {
-            setTimeout(() => {
-              window.verifyOTP();
-            }, 250);
-          }
-        }
-      };
+        var pasted = (e.clipboardData || window.clipboardData).getData("text").replace(/[^0-9]/g,"").slice(0,6);
+        pasted.split("").forEach(function(ch, i) {
+          if (otpInputs[i]) { otpInputs[i].value = ch; otpInputs[i].classList.add("filled"); }
+        });
+        var last = Math.min(pasted.length, otpInputs.length - 1);
+        otpInputs[last].focus();
+        if (pasted.length === 6) setTimeout(checkAutoVerify, 100);
+      });
     });
   };
 
-  // Safe bootstrap on direct load, reload, and SPA navigation
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", window.initContactForm);
   } else {
     window.initContactForm();
   }
   document.addEventListener("spa:navigated", window.initContactForm);
-
 })();
