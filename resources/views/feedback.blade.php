@@ -139,8 +139,14 @@
     .field{
         flex:1;
         display:flex;
+        flex-direction:column;
+    }
+
+    .field-row{
+        display:flex;
         align-items:center;
         gap:10px;
+        width:100%;
     }
 
     .field label{
@@ -155,6 +161,22 @@
         border-bottom:2px solid #777;
         outline:none;
         padding:5px;
+        font-size:16px;
+        background:transparent;
+        transition:border-color .2s;
+    }
+
+    .field input:focus{
+        border-bottom-color:#ff5532;
+    }
+
+    .field input.is-invalid{
+        border-bottom-color:#dc3545;
+    }
+
+    .req{
+        color:#ff5532;
+        font-weight:700;
     }
 
     .question{

@@ -22,19 +22,35 @@ class FeedbackController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'student_name'    => 'required|string|max:255',
-            'contact_number'  => 'required|string|max:20',
-            'course'          => 'required|string|max:255',
-            'semester'        => 'required|string|max:50',
-            'heard_about'     => 'required|string|max:100',
+            'student_name'       => 'required|string|min:2|max:255',
+            'contact_number'     => ['required', 'regex:/^[0-9]{10}$/'],
+            'email'              => 'required|email|max:255',
+            'course'             => 'required|string|max:255',
+            'semester'           => 'required|string|max:50',
+            'heard_about'        => 'required|string|max:100',
             'overall_assessment' => 'required|string|max:100',
-            'seminar_length'  => 'required|string|max:100',
-            'recommend'       => 'required|string|max:100',
-            'team_experience' => 'required|string|max:100',
-            'session_interest'=> 'required|string|max:100',
-            'suggestions'     => 'nullable|string|max:2000',
+            'seminar_length'     => 'required|string|max:100',
+            'recommend'          => 'required|string|max:100',
+            'team_experience'    => 'required|string|max:100',
+            'session_interest'   => 'required|string|max:100',
+            'suggestions'        => 'nullable|string|max:2000',
             'interested_courses' => 'nullable|array',
             'interested_courses.*' => 'string|max:100',
+        ], [
+            'contact_number.required' => 'Please enter your 10-digit mobile number.',
+            'contact_number.regex'    => 'Mobile number must be exactly 10 digits (e.g. 9876543210).',
+            'email.required'          => 'Please enter your email address.',
+            'email.email'             => 'Please enter a valid email address (e.g. name@example.com).',
+            'student_name.required'   => 'Please enter your full name.',
+            'student_name.min'        => 'Name must be at least 2 characters long.',
+            'course.required'         => 'Please enter your course.',
+            'semester.required'       => 'Please enter your semester.',
+            'heard_about.required'    => 'Please select how you heard about the seminar.',
+            'overall_assessment.required' => 'Please select your overall assessment.',
+            'seminar_length.required' => 'Please select seminar length rating.',
+            'recommend.required'      => 'Please select recommendation likelihood.',
+            'team_experience.required'=> 'Please select team experience rating.',
+            'session_interest.required'=> 'Please select session interest rating.',
         ]);
 
         try {
@@ -44,6 +60,7 @@ class FeedbackController extends Controller
             Feedback::create([
                 'student_name'       => $request->student_name,
                 'contact_number'     => $request->contact_number,
+                'email'              => $request->email,
                 'course'             => $request->course,
                 'semester'           => $request->semester,
                 'heard_about'        => $request->heard_about,
@@ -83,13 +100,14 @@ class FeedbackController extends Controller
 
         $query = Feedback::query();
 
-        // Filter: search by name or course
+        // Filter: search by name, email, contact, or course
         if ($request->filled('search')) {
             $s = $request->search;
             $query->where(function ($q) use ($s) {
                 $q->where('student_name', 'like', "%{$s}%")
-                  ->orWhere('course', 'like', "%{$s}%")
-                  ->orWhere('contact_number', 'like', "%{$s}%");
+                  ->orWhere('email', 'like', "%{$s}%")
+                  ->orWhere('contact_number', 'like', "%{$s}%")
+                  ->orWhere('course', 'like', "%{$s}%");
             });
         }
 
@@ -152,7 +170,7 @@ class FeedbackController extends Controller
             $fh = fopen('php://output', 'w');
             // Header row
             fputcsv($fh, [
-                'ID', 'Name', 'Contact', 'Course', 'Semester',
+                'ID', 'Name', 'Contact', 'Email', 'Course', 'Semester',
                 'Heard About', 'Overall Assessment', 'Seminar Length',
                 'Recommend', 'Team Experience', 'Session Interest',
                 'Suggestions', 'Interested Courses', 'Submitted At',
@@ -162,6 +180,7 @@ class FeedbackController extends Controller
                     $fb->id,
                     $fb->student_name,
                     $fb->contact_number,
+                    $fb->email ?? '—',
                     $fb->course,
                     $fb->semester,
                     $fb->heard_about,
@@ -193,6 +212,7 @@ class FeedbackController extends Controller
                 $table->id();
                 $table->string('student_name');
                 $table->string('contact_number', 20);
+                $table->string('email')->nullable();
                 $table->string('course');
                 $table->string('semester', 50);
                 $table->string('heard_about', 100);

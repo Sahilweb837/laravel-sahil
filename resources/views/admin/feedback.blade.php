@@ -367,6 +367,7 @@ tbody td { padding:14px 16px; font-size:.88rem; vertical-align:middle; }
                         <td style="font-weight:700;color:var(--muted);font-size:.8rem;">{{ $fb->id }}</td>
                         <td>
                             <div style="font-weight:700;font-size:.9rem;">{{ $fb->student_name }}</div>
+                            <div style="font-size:.76rem;color:var(--muted);"><i class="fa-regular fa-envelope" style="font-size:.7rem;"></i> {{ $fb->email ?? '—' }}</div>
                         </td>
                         <td>{{ $fb->contact_number }}</td>
                         <td>
@@ -404,6 +405,7 @@ tbody td { padding:14px 16px; font-size:.88rem; vertical-align:middle; }
                                     onclick="openDetail({{ $fb->id }},{{ json_encode([
                                         'student_name'       => $fb->student_name,
                                         'contact_number'     => $fb->contact_number,
+                                        'email'              => $fb->email,
                                         'course'             => $fb->course,
                                         'semester'           => $fb->semester,
                                         'heard_about'        => $fb->heard_about,
@@ -478,6 +480,7 @@ function openDetail(id, data) {
     const fields = [
         { label:'Student Name',        key:'student_name' },
         { label:'Contact Number',      key:'contact_number' },
+        { label:'Email Address',       key:'email' },
         { label:'Course',              key:'course' },
         { label:'Semester',            key:'semester' },
         { label:'Submitted At',        key:'submitted_at' },

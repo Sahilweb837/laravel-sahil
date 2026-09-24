@@ -11,6 +11,7 @@ class Feedback extends Model
     protected $fillable = [
         'student_name',
         'contact_number',
+        'email',
         'course',
         'semester',
         'heard_about',
