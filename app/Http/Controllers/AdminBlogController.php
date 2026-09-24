@@ -371,11 +371,6 @@ class AdminBlogController extends Controller
         try {
             $blog = Blog::findOrFail($id);
 
-            // Only allow updating published blogs (drafts are not editable)
-            if ($blog->status !== 'published') {
-                return redirect('/admin/dashboard')->with('error', 'Only published blogs can be edited.');
-            }
-
             $request->validate([
                 'title' => 'required|string|max:255',
                 'excerpt' => 'required|string',
@@ -430,21 +425,47 @@ class AdminBlogController extends Controller
     {
         try {
             $blog = Blog::findOrFail($id);
-
-            // Only allow deleting published blogs (drafts are not deletable)
-            if ($blog->status !== 'published') {
-                return redirect('/admin/dashboard')->with('error', 'Only published blogs can be deleted.');
-            }
-
             $blogTitle = $blog->title;
+
+            // Clean up related sections and tags
+            BlogSection::where('blog_id', $blog->id)->delete();
+            DB::table('blog_tag')->where('blog_id', $blog->id)->delete();
+
             $blog->delete();
 
             // Automated backup on blog deletion
             BlogBackupService::createBackup('auto_delete', "Blog Deleted: " . $blogTitle);
 
-            return redirect('/admin/dashboard')->with('success', 'Blog article deleted successfully!');
+            return redirect('/admin/dashboard')->with('success', "Blog article '{$blogTitle}' deleted successfully!");
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error deleting blog: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Admin: Bulk Delete Multiple or All Blogs
+     */
+    public function bulkDestroy(Request $request)
+    {
+        try {
+            $ids = $request->input('blog_ids', []);
+            if (empty($ids) && $request->input('delete_all') == '1') {
+                $ids = Blog::pluck('id')->toArray();
+            }
+
+            if (empty($ids)) {
+                return redirect('/admin/dashboard')->with('error', 'No blogs selected for deletion.');
+            }
+
+            BlogBackupService::createBackup('bulk_delete', "Bulk deleted " . count($ids) . " blogs");
+
+            BlogSection::whereIn('blog_id', $ids)->delete();
+            DB::table('blog_tag')->whereIn('blog_id', $ids)->delete();
+            Blog::whereIn('id', $ids)->delete();
+
+            return redirect('/admin/dashboard')->with('success', count($ids) . ' blog article(s) deleted successfully!');
+        } catch (\Throwable $e) {
+            return redirect('/admin/dashboard')->with('error', 'Error deleting blogs: ' . $e->getMessage());
         }
     }
 
