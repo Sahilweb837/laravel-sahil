@@ -292,7 +292,7 @@ class AdminBlogController extends Controller
                 'content' => 'nullable|string',
                 'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
                 'ai_generated_image' => 'nullable|string',
-                'slug' => 'nullable|string|max:255|unique:blogs,slug',
+                'slug' => 'nullable|string|max:255',
                 'status' => 'nullable|in:published,draft',
                 'date_posted' => 'nullable|date',
                 'reading_time' => 'nullable|integer|min:1|max:60',
@@ -304,7 +304,7 @@ class AdminBlogController extends Controller
             }
 
             $imagePath = null;
-            if ($request->hasFile('image')) {
+            if ($request->hasFile('image') && $request->file('image')->isValid()) {
                 $file = $request->file('image');
                 $filename = time() . '_' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $file->getClientOriginalExtension();
                 $file->move($uploadDir, $filename);
@@ -313,67 +313,113 @@ class AdminBlogController extends Controller
                 $imagePath = $request->ai_generated_image;
             }
 
+            // Generate clean, resilient unique slug
             $slug = $request->filled('slug') ? Str::slug($request->slug) : Str::slug($request->title);
-            // Ensure unique slug
-            if (Blog::where('slug', $slug)->exists()) {
-                $slug .= '-' . rand(100, 999);
+            if (empty($slug)) {
+                $slug = 'article-' . time();
+            }
+            $baseSlug = $slug;
+            $counter = 1;
+            while (Blog::where('slug', $slug)->exists()) {
+                $slug = $baseSlug . '-' . $counter;
+                $counter++;
             }
 
-            $blogData = [
-                'title' => $request->title,
-                'slug' => $slug,
-                'excerpt' => $request->excerpt,
-                'main_content' => $request->content ?: '',
-                'main_image' => $imagePath,
-                'author' => $request->author ?: 'Netcoder Admin',
-                'category' => $request->category ?: 'Technology',
-                'tags' => $request->tags ?: '',
-                'reading_time' => $request->reading_time ?: 4,
-                'meta_title' => $request->meta_title ?: $request->title,
-                'meta_description' => $request->meta_description ?: Str::limit(strip_tags($request->excerpt), 160),
-                'meta_keywords' => $request->meta_keywords ?: '',
-                'date_posted' => $request->date_posted ?: now()->format('Y-m-d'),
-                'status' => $request->input('status', 'published'),
-            ];
-            if ($this->blogHasPublishedAtColumn()) {
-                $blogData['published_at'] = $request->input('status', 'published') === 'published' ? now() : null;
+            // Sync category relation if table exists
+            $categoryId = null;
+            $categoryName = trim($request->category ?: 'Technology');
+            if (Schema::hasTable('categories') && !empty($categoryName)) {
+                try {
+                    $catModel = Category::firstOrCreate(
+                        ['name' => $categoryName],
+                        ['slug' => Str::slug($categoryName), 'status' => 'active']
+                    );
+                    $categoryId = $catModel->id;
+                } catch (\Throwable $e) {}
             }
-            $blog = Blog::create($blogData);
 
-            // Save rich dynamic sections (H1, H2, H3, Paragraphs, Images, Video URLs)
-            if ($request->has('section_titles')) {
-                $titles = $request->section_titles;
-                $contents = $request->section_contents ?? [];
-                $videoUrls = $request->section_video_urls ?? [];
-                $images = $request->file('section_images') ?? [];
+            $status = $request->input('status', 'published');
 
-                foreach ($titles as $index => $sTitle) {
-                    if (trim($sTitle) !== '') {
-                        $sImagePath = null;
-                        if (isset($images[$index]) && $images[$index]->isValid()) {
-                            $sFile = $images[$index];
-                            $sFilename = time() . '_sec_' . $index . '_' . Str::slug(pathinfo($sFile->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $sFile->getClientOriginalExtension();
-                            $sFile->move($uploadDir, $sFilename);
-                            $sImagePath = 'uploads/blogs/' . $sFilename;
+            $blog = DB::transaction(function () use ($request, $slug, $imagePath, $categoryName, $categoryId, $status, $uploadDir) {
+                $blogData = [
+                    'title' => $request->title,
+                    'slug' => $slug,
+                    'excerpt' => $request->excerpt,
+                    'main_content' => $request->content ?: '',
+                    'main_image' => $imagePath,
+                    'author' => $request->author ?: 'Netcoder Admin',
+                    'category' => $categoryName,
+                    'category_id' => $categoryId,
+                    'tags' => $request->tags ?: '',
+                    'reading_time' => $request->reading_time ?: 4,
+                    'meta_title' => $request->meta_title ?: $request->title,
+                    'meta_description' => $request->meta_description ?: Str::limit(strip_tags($request->excerpt), 160),
+                    'meta_keywords' => $request->meta_keywords ?: '',
+                    'date_posted' => $request->date_posted ?: now()->format('Y-m-d'),
+                    'status' => $status,
+                ];
+
+                if ($this->blogHasPublishedAtColumn()) {
+                    $blogData['published_at'] = ($status === 'published') ? now() : null;
+                }
+
+                $newBlog = Blog::create($blogData);
+
+                // Save rich dynamic sections if provided
+                if ($request->has('section_titles')) {
+                    $titles = $request->section_titles;
+                    $contents = $request->section_contents ?? [];
+                    $videoUrls = $request->section_video_urls ?? [];
+                    $images = $request->file('section_images') ?? [];
+
+                    foreach ($titles as $index => $sTitle) {
+                        if (trim($sTitle) !== '') {
+                            $sImagePath = null;
+                            if (isset($images[$index]) && $images[$index]->isValid()) {
+                                $sFile = $images[$index];
+                                $sFilename = time() . '_sec_' . $index . '_' . Str::slug(pathinfo($sFile->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $sFile->getClientOriginalExtension();
+                                $sFile->move($uploadDir, $sFilename);
+                                $sImagePath = 'uploads/blogs/' . $sFilename;
+                            }
+
+                            $hTag = $request->section_heading_types[$index] ?? 'h2';
+                            $formattedTitle = "<{$hTag}>" . htmlspecialchars($sTitle) . "</{$hTag}>";
+
+                            BlogSection::create([
+                                'blog_id' => $newBlog->id,
+                                'section_title' => $formattedTitle,
+                                'section_content' => ($contents[$index] ?? '') . (isset($videoUrls[$index]) && !empty($videoUrls[$index]) ? '<div class="video-embed"><iframe src="' . htmlspecialchars($videoUrls[$index]) . '" frameborder="0" allowfullscreen></iframe></div>' : ''),
+                                'section_image' => $sImagePath,
+                            ]);
                         }
-
-                        $hTag = $request->section_heading_types[$index] ?? 'h2';
-                        $formattedTitle = "<{$hTag}>" . htmlspecialchars($sTitle) . "</{$hTag}>";
-
-                        BlogSection::create([
-                            'blog_id' => $blog->id,
-                            'section_title' => $formattedTitle,
-                            'section_content' => ($contents[$index] ?? '') . (isset($videoUrls[$index]) && !empty($videoUrls[$index]) ? '<div class="video-embed"><iframe src="' . htmlspecialchars($videoUrls[$index]) . '" frameborder="0" allowfullscreen></iframe></div>' : ''),
-                            'section_image' => $sImagePath,
-                        ]);
                     }
                 }
-            }
 
-            // Automated backup creation on blog publish
-            BlogBackupService::createBackup('auto_publish', "Blog Published: " . $blog->title);
+                // Sync tags pivot table if exists
+                if (Schema::hasTable('tags') && Schema::hasTable('blog_tag') && !empty($request->tags)) {
+                    try {
+                        $tagNames = array_filter(array_map('trim', explode(',', $request->tags)));
+                        $tagIds = [];
+                        foreach ($tagNames as $tName) {
+                            $tagModel = Tag::firstOrCreate(
+                                ['name' => $tName],
+                                ['slug' => Str::slug($tName)]
+                            );
+                            $tagIds[] = $tagModel->id;
+                        }
+                        $newBlog->tagRelations()->sync($tagIds);
+                    } catch (\Throwable $e) {}
+                }
 
-            return redirect('/admin/dashboard')->with('success', 'Rich Blog Article published & automated backup created successfully!');
+                return $newBlog;
+            });
+
+            // Automated backup creation on blog publish (safely isolated)
+            try {
+                BlogBackupService::createBackup('auto_publish', "Blog Published: " . $blog->title);
+            } catch (\Throwable $e) {}
+
+            return redirect('/admin/dashboard')->with('success', 'Rich Blog Article "' . $blog->title . '" created and published successfully!');
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error creating blog: ' . $e->getMessage());
         }
@@ -389,7 +435,7 @@ class AdminBlogController extends Controller
                 'excerpt' => 'required|string',
                 'content' => 'nullable|string',
                 'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
-                'slug' => 'nullable|string|max:255|unique:blogs,slug,' . $id,
+                'slug' => 'nullable|string|max:255',
                 'status' => 'nullable|in:published,draft',
                 'date_posted' => 'nullable|date',
                 'reading_time' => 'nullable|integer|min:1|max:60',
@@ -401,7 +447,7 @@ class AdminBlogController extends Controller
             }
 
             $imagePath = $blog->main_image;
-            if ($request->hasFile('image')) {
+            if ($request->hasFile('image') && $request->file('image')->isValid()) {
                 $file = $request->file('image');
                 $filename = time() . '_' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $file->getClientOriginalExtension();
                 $file->move($uploadDir, $filename);
@@ -410,34 +456,112 @@ class AdminBlogController extends Controller
                 $imagePath = $request->ai_generated_image;
             }
 
-            $slug = $request->filled('slug') ? Str::slug($request->slug) : $blog->slug;
-            $status = $request->input('status', $blog->status);
-
-            $blogData = [
-                'title' => $request->title,
-                'slug' => $slug ?: Str::slug($request->title),
-                'excerpt' => $request->excerpt,
-                'main_content' => $request->content ?: '',
-                'main_image' => $imagePath,
-                'author' => $request->author ?: $blog->author,
-                'category' => $request->category ?: $blog->category,
-                'tags' => $request->tags ?: $blog->tags,
-                'reading_time' => $request->reading_time ?: ($blog->reading_time ?? 4),
-                'meta_title' => $request->meta_title ?: $request->title,
-                'meta_description' => $request->meta_description ?: Str::limit(strip_tags($request->excerpt), 160),
-                'meta_keywords' => $request->meta_keywords ?: $blog->meta_keywords,
-                'date_posted' => $request->date_posted ?: $blog->date_posted,
-                'status' => $status,
-            ];
-            if ($this->blogHasPublishedAtColumn()) {
-                $blogData['published_at'] = $status === 'published' ? ($blog->published_at ?: now()) : null;
+            // Unique slug ignoring current blog
+            $slug = $request->filled('slug') ? Str::slug($request->slug) : ($blog->slug ?: Str::slug($request->title));
+            if (empty($slug)) {
+                $slug = 'article-' . $blog->id;
             }
-            $blog->update($blogData);
+            $baseSlug = $slug;
+            $counter = 1;
+            while (Blog::where('slug', $slug)->where('id', '!=', $blog->id)->exists()) {
+                $slug = $baseSlug . '-' . $counter;
+                $counter++;
+            }
 
-            // Automated backup creation on blog update
-            BlogBackupService::createBackup('auto_update', "Blog Updated: " . $blog->title);
+            $status = $request->input('status', $blog->status);
+            $categoryName = trim($request->category ?: ($blog->category ?: 'Technology'));
 
-            return redirect('/admin/dashboard')->with('success', 'Blog article updated & automated backup saved successfully!');
+            // Sync category relation if table exists
+            $categoryId = $blog->category_id;
+            if (Schema::hasTable('categories') && !empty($categoryName)) {
+                try {
+                    $catModel = Category::firstOrCreate(
+                        ['name' => $categoryName],
+                        ['slug' => Str::slug($categoryName), 'status' => 'active']
+                    );
+                    $categoryId = $catModel->id;
+                } catch (\Throwable $e) {}
+            }
+
+            DB::transaction(function () use ($blog, $request, $slug, $status, $imagePath, $categoryName, $categoryId, $uploadDir) {
+                $blogData = [
+                    'title' => $request->title,
+                    'slug' => $slug,
+                    'excerpt' => $request->excerpt,
+                    'main_content' => $request->content ?: '',
+                    'main_image' => $imagePath,
+                    'author' => $request->author ?: $blog->author,
+                    'category' => $categoryName,
+                    'category_id' => $categoryId,
+                    'tags' => $request->tags ?: $blog->tags,
+                    'reading_time' => $request->reading_time ?: ($blog->reading_time ?? 4),
+                    'meta_title' => $request->meta_title ?: $request->title,
+                    'meta_description' => $request->meta_description ?: Str::limit(strip_tags($request->excerpt), 160),
+                    'meta_keywords' => $request->meta_keywords ?: $blog->meta_keywords,
+                    'date_posted' => $request->date_posted ?: $blog->date_posted,
+                    'status' => $status,
+                ];
+
+                if ($this->blogHasPublishedAtColumn()) {
+                    $blogData['published_at'] = ($status === 'published') ? ($blog->published_at ?: now()) : null;
+                }
+
+                $blog->update($blogData);
+
+                // Update dynamic sections if submitted (e.g. from studio editor)
+                if ($request->has('section_titles')) {
+                    BlogSection::where('blog_id', $blog->id)->delete();
+                    $titles = $request->section_titles;
+                    $contents = $request->section_contents ?? [];
+                    $videoUrls = $request->section_video_urls ?? [];
+                    $images = $request->file('section_images') ?? [];
+
+                    foreach ($titles as $index => $sTitle) {
+                        if (trim($sTitle) !== '') {
+                            $sImagePath = null;
+                            if (isset($images[$index]) && $images[$index]->isValid()) {
+                                $sFile = $images[$index];
+                                $sFilename = time() . '_sec_' . $index . '_' . Str::slug(pathinfo($sFile->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $sFile->getClientOriginalExtension();
+                                $sFile->move($uploadDir, $sFilename);
+                                $sImagePath = 'uploads/blogs/' . $sFilename;
+                            }
+
+                            $hTag = $request->section_heading_types[$index] ?? 'h2';
+                            $formattedTitle = "<{$hTag}>" . htmlspecialchars($sTitle) . "</{$hTag}>";
+
+                            BlogSection::create([
+                                'blog_id' => $blog->id,
+                                'section_title' => $formattedTitle,
+                                'section_content' => ($contents[$index] ?? '') . (isset($videoUrls[$index]) && !empty($videoUrls[$index]) ? '<div class="video-embed"><iframe src="' . htmlspecialchars($videoUrls[$index]) . '" frameborder="0" allowfullscreen></iframe></div>' : ''),
+                                'section_image' => $sImagePath,
+                            ]);
+                        }
+                    }
+                }
+
+                // Sync tags pivot table if exists
+                if (Schema::hasTable('tags') && Schema::hasTable('blog_tag') && !empty($request->tags)) {
+                    try {
+                        $tagNames = array_filter(array_map('trim', explode(',', $request->tags)));
+                        $tagIds = [];
+                        foreach ($tagNames as $tName) {
+                            $tagModel = Tag::firstOrCreate(
+                                ['name' => $tName],
+                                ['slug' => Str::slug($tName)]
+                            );
+                            $tagIds[] = $tagModel->id;
+                        }
+                        $blog->tagRelations()->sync($tagIds);
+                    } catch (\Throwable $e) {}
+                }
+            });
+
+            // Automated backup creation on blog update (safely isolated)
+            try {
+                BlogBackupService::createBackup('auto_update', "Blog Updated: " . $blog->title);
+            } catch (\Throwable $e) {}
+
+            return redirect('/admin/dashboard')->with('success', 'Blog article "' . $blog->title . '" updated successfully!');
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error updating blog: ' . $e->getMessage());
         }
@@ -449,14 +573,20 @@ class AdminBlogController extends Controller
             $blog = Blog::findOrFail($id);
             $blogTitle = $blog->title;
 
-            // Clean up related sections and tags
-            BlogSection::where('blog_id', $blog->id)->delete();
-            DB::table('blog_tag')->where('blog_id', $blog->id)->delete();
+            DB::transaction(function () use ($blog) {
+                // Clean up related sections and tags
+                BlogSection::where('blog_id', $blog->id)->delete();
+                if (Schema::hasTable('blog_tag')) {
+                    DB::table('blog_tag')->where('blog_id', $blog->id)->delete();
+                }
 
-            $blog->delete();
+                $blog->delete();
+            });
 
-            // Automated backup on blog deletion
-            BlogBackupService::createBackup('auto_delete', "Blog Deleted: " . $blogTitle);
+            // Automated backup on blog deletion (safely isolated)
+            try {
+                BlogBackupService::createBackup('auto_delete', "Blog Deleted: " . $blogTitle);
+            } catch (\Throwable $e) {}
 
             return redirect('/admin/dashboard')->with('success', "Blog article '{$blogTitle}' deleted successfully!");
         } catch (\Throwable $e) {
@@ -472,7 +602,7 @@ class AdminBlogController extends Controller
         try {
             $validated = $request->validate([
                 'blog_ids' => 'nullable|array',
-                'blog_ids.*' => 'integer|exists:blogs,id',
+                'blog_ids.*' => 'integer',
                 'delete_all' => 'nullable|boolean',
             ]);
             $ids = $validated['blog_ids'] ?? [];
@@ -484,13 +614,21 @@ class AdminBlogController extends Controller
                 return redirect('/admin/dashboard')->with('error', 'No blogs selected for deletion.');
             }
 
-            BlogBackupService::createBackup('bulk_delete', "Bulk deleted " . count($ids) . " blogs");
+            $count = count($ids);
 
-            BlogSection::whereIn('blog_id', $ids)->delete();
-            DB::table('blog_tag')->whereIn('blog_id', $ids)->delete();
-            Blog::whereIn('id', $ids)->delete();
+            DB::transaction(function () use ($ids) {
+                BlogSection::whereIn('blog_id', $ids)->delete();
+                if (Schema::hasTable('blog_tag')) {
+                    DB::table('blog_tag')->whereIn('blog_id', $ids)->delete();
+                }
+                Blog::whereIn('id', $ids)->delete();
+            });
 
-            return redirect('/admin/dashboard')->with('success', count($ids) . ' blog article(s) deleted successfully!');
+            try {
+                BlogBackupService::createBackup('bulk_delete', "Bulk deleted " . $count . " blogs");
+            } catch (\Throwable $e) {}
+
+            return redirect('/admin/dashboard')->with('success', $count . ' blog article(s) permanently deleted!');
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error deleting blogs: ' . $e->getMessage());
         }
@@ -508,7 +646,7 @@ class AdminBlogController extends Controller
                 'status' => $newStatus,
             ];
             if ($this->blogHasPublishedAtColumn()) {
-                $statusData['published_at'] = $newStatus === 'published' ? ($blog->published_at ?: now()) : null;
+                $statusData['published_at'] = ($newStatus === 'published') ? ($blog->published_at ?: now()) : null;
             }
             $blog->update($statusData);
 

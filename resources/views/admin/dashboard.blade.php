@@ -2060,6 +2060,9 @@
                 </div>
                 <div class="modal-foot">
                     <button type="button" onclick="closeEditModal()" class="tb-btn" style="padding:11px 20px;">Cancel</button>
+                    <a id="editFullEditorLink" href="#" class="tb-btn" style="padding:11px 18px; background:#f0fdf4; color:#15803d; border-color:#bbf7d0;" title="Edit with full Quill WYSIWYG & dynamic sections">
+                        <i class="fa-solid fa-pen-to-square"></i> Full Studio Editor
+                    </a>
                     <a id="editLiveViewLink" href="#" target="_blank" class="tb-btn" style="padding:11px 18px;">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live
                     </a>
@@ -2219,6 +2222,17 @@
 
                 updateLivePreview();
                 updateWordCount();
+
+                // Ensure Quill content is synced on form submit
+                const bForm = document.getElementById('blogForm');
+                if (bForm) {
+                    bForm.addEventListener('submit', function() {
+                        if (quill && !isSourceMode) {
+                            const html = quill.root.innerHTML;
+                            document.getElementById('content').value = (html === '<p><br></p>') ? '' : html;
+                        }
+                    });
+                }
             }
         });
 
@@ -2578,9 +2592,13 @@
                 imgContainer.style.display = 'none';
             }
 
-            // Set live view link
+            // Set live view link & full editor link
             const slug = data.slug || blogId;
             document.getElementById('editLiveViewLink').href = '/blog/' + slug;
+            const fullEditLink = document.getElementById('editFullEditorLink');
+            if (fullEditLink) {
+                fullEditLink.href = '/admin/dashboard?edit_id=' + blogId;
+            }
 
             // Show the modal
             document.getElementById('editBlogModal').style.display = 'flex';
