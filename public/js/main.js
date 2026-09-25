@@ -3,20 +3,6 @@ const EMAILJS_PUBLIC_KEY = "KWfyzx9eYKtFBBsFI";
 const EMAILJS_SERVICE_ID = "service_z9h61fa";
 const EMAILJS_TEMPLATE_ID = "template_a9tmzua";
 
-// =====================================================================
-// ready() — Bulletproof DOM-ready helper
-// Works whether DOM is already parsed OR not yet ready.
-// Fixes: "JS works after refresh but not on first load"
-// Also works correctly with SPA navigation.
-// =====================================================================
-function ready(fn) {
-    if (document.readyState !== 'loading') {
-        fn(); // DOM already parsed — run immediately
-    } else {
-        document.addEventListener('DOMContentLoaded', fn, { once: true });
-    }
-}
-
 function initEmailJS() {
     if (window.emailjs && typeof emailjs.init === "function") {
         emailjs.init(EMAILJS_PUBLIC_KEY);
@@ -29,7 +15,7 @@ if (!initEmailJS()) {
     window.addEventListener("load", initEmailJS);
 }
 
-ready(() => {
+document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll(".logo-track").forEach((track) => {
         if (track.dataset.loopReady === "true") return;
@@ -39,102 +25,61 @@ ready(() => {
         track.dataset.loopReady = "true";
     });
 
-        // ================= MOBILE MENU =================
+    // ================= MOBILE MENU =================
     const openMenu = document.getElementById("openMenu"); 
     const closeMenu = document.getElementById("closeMenu");
     const mobileMenu = document.getElementById("mobileMenu");
-    const sideOverlay = document.getElementById("sideOverlay") || document.querySelector(".side-overlay");
 
-    function openSidebar() {
-        if (mobileMenu) {
+    if (openMenu && closeMenu && mobileMenu) {
+        openMenu.addEventListener("click", () => {
             mobileMenu.classList.add("active");
-            mobileMenu.setAttribute('aria-hidden', 'false');
-            openMenu?.setAttribute('aria-expanded', 'true');
-        }
-        if (sideOverlay) sideOverlay.classList.add("active");
-        document.body.style.overflow = "hidden";
-    }
+        });
 
-    function closeSidebar() {
-        if (mobileMenu) {
+        closeMenu.addEventListener("click", () => {
             mobileMenu.classList.remove("active");
-            mobileMenu.setAttribute('aria-hidden', 'true');
-            openMenu?.setAttribute('aria-expanded', 'false');
-        }
-        if (sideOverlay) sideOverlay.classList.remove("active");
-        document.body.style.overflow = "";
-        // Close all dropdowns when closing sidebar
-        document.querySelectorAll('.side-item.active').forEach(item => {
-            item.classList.remove('active');
-            const btn = item.querySelector('.side-title');
-            if (btn) btn.setAttribute('aria-expanded', 'false');
         });
     }
-
-    if (openMenu) openMenu.addEventListener("click", openSidebar);
-    if (closeMenu) closeMenu.addEventListener("click", closeSidebar);
-    if (sideOverlay) sideOverlay.addEventListener("click", closeSidebar);
-
-    // Close sidebar on escape key
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && mobileMenu?.classList.contains('active')) {
-            closeSidebar();
-            openMenu?.focus();
-        }
-    });
 
     // ================= MOBILE DROPDOWN (ACCORDION) =================
     const sideItems = document.querySelectorAll(".side-item");
 
     sideItems.forEach(item => {
-        const titleBtn = item.querySelector(".side-title");
-        const dropdown = item.querySelector(".side-dropdown");
-        if (titleBtn && dropdown) {
-            const dropdownId = dropdown.id;
-            titleBtn.setAttribute('aria-controls', dropdownId);
-            titleBtn.setAttribute('aria-expanded', 'false');
-            
-            titleBtn.addEventListener("click", (e) => {
-                e.preventDefault();
-                e.stopPropagation();
+        item.addEventListener("click", (e) => {
 
-                const isActive = item.classList.contains('active');
-                
-                // close other dropdowns
-                sideItems.forEach(other => {
-                    if (other !== item) {
-                        other.classList.remove("active");
-                        const otherBtn = other.querySelector('.side-title');
-                        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
-                    }
-                });
+            // prevent closing when clicking links inside dropdown
+            if (e.target.tagName === "A") return;
 
-                // toggle current dropdown
-                item.classList.toggle("active");
-                titleBtn.setAttribute('aria-expanded', (!isActive).toString());
-            });
-            
-            // Keyboard support for dropdown
-            titleBtn.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    titleBtn.click();
+            // close other dropdowns
+            sideItems.forEach(other => {
+                if (other !== item) {
+                    other.classList.remove("active");
                 }
             });
-        }
+
+            // toggle current dropdown
+            item.classList.toggle("active");
+        });
     });
 
 });
-// Slider vars set inside ready() below
+{/* end */ }
+// addEventListener('resize', removeStyle)
+
+var slides = document.querySelectorAll('.slide');
+var btns = document.querySelectorAll('.btn');
+let currentSlide = 1;
+
 
 // //////    card slider
-ready(function () {
+document.addEventListener("DOMContentLoaded", function () {
     const carousel = document.querySelector(".carousel");
     const arrowBtns = document.querySelectorAll(".wrapper svg");
     const wrapper = document.querySelector(".wrapper");
 
     const firstCard = carousel ? carousel.querySelector(".card") : null;
     const firstCardWidth = firstCard ? firstCard.offsetWidth : 0;
+
+    if (!carousel || !wrapper) return;
 
     let isDragging = false,
         startX,
@@ -189,27 +134,24 @@ ready(function () {
             carousel.scrollLeft += firstCardWidth, 2500);
     };
 
-    if (carousel && wrapper) {
-        carousel.addEventListener("mousedown", dragStart);
-        carousel.addEventListener("mousemove", dragging);
-        document.addEventListener("mouseup", dragStop);
-        wrapper.addEventListener("mouseenter", () =>
-            clearTimeout(timeoutId));
-        wrapper.addEventListener("mouseleave", autoPlay);
+    carousel.addEventListener("mousedown", dragStart);
+    carousel.addEventListener("mousemove", dragging);
+    document.addEventListener("mouseup", dragStop);
+    wrapper.addEventListener("mouseenter", () =>
+        clearTimeout(timeoutId));
+    wrapper.addEventListener("mouseleave", autoPlay);
 
-        arrowBtns.forEach(btn => {
-            btn.addEventListener("click", () => {
-                carousel.scrollLeft += btn.id === "left" ?
-                    -firstCardWidth : firstCardWidth;
-            });
+    arrowBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            carousel.scrollLeft += btn.id === "left" ?
+                -firstCardWidth : firstCardWidth;
         });
-    }
+    });
 });
 // slider js
-ready(function () {
-    var slides = document.querySelectorAll('.slide');
-    var btns = document.querySelectorAll('.btn');
-    let sliderSlide = 0;
+var slides = document.querySelectorAll('.slide');
+var btns = document.querySelectorAll('.btn');
+let sliderSlide = 1;
 
 // Javascript for image slider manual navigation
 var manualNav = function (manual) {
@@ -252,14 +194,18 @@ autoPlaySlider();
 // pause on hover (optional but better UX)
 const sliderContainer = document.querySelector('.slider'); // parent of slides
 
-    if (sliderContainer) {
-        sliderContainer.addEventListener("mouseenter", () => { clearInterval(autoPlayInterval); });
-        sliderContainer.addEventListener("mouseleave", () => { autoPlaySlider(); });
-    }
-}); // end slider ready()
+if (sliderContainer) {
+    sliderContainer.addEventListener("mouseenter", () => {
+        clearInterval(autoPlayInterval);
+    });
+
+    sliderContainer.addEventListener("mouseleave", () => {
+        autoPlaySlider();
+    });
+}
 
 // ================= HOME CAREER HERO =================
-ready(() => {
+document.addEventListener("DOMContentLoaded", () => {
     const home = document.querySelector(".index-page");
     if (!home) return;
 
@@ -367,43 +313,51 @@ ready(() => {
     counters.forEach((counter) => counterObserver.observe(counter));
 });
 
-// ================= SHARED NAVBAR SCROLL STATE + FAQ =================
-ready(function () {
-    const sharedNavbar = document.querySelector(".main-nav");
-    function updateSharedNavbar() {
-        if (sharedNavbar) sharedNavbar.classList.toggle("is-scrolled", window.scrollY > 24);
-    }
-    updateSharedNavbar();
-    window.addEventListener("scroll", updateSharedNavbar, { passive: true });
+// ================= SHARED NAVBAR SCROLL STATE =================
+const sharedNavbar = document.querySelector(".main-nav");
+function updateSharedNavbar() {
+    if (sharedNavbar) sharedNavbar.classList.toggle("is-scrolled", window.scrollY > 24);
+}
+updateSharedNavbar();
+window.addEventListener("scroll", updateSharedNavbar, { passive: true });
 
-    // FAQs / Accordion
-    const headers = document.querySelectorAll(".accordion-header");
-    headers.forEach(header => {
-        header.addEventListener("click", () => {
-            const openItem = document.querySelector(".accordion-header.active");
-            if (openItem && openItem !== header) {
-                openItem.classList.remove("active");
-                openItem.nextElementSibling.style.maxHeight = null;
-                openItem.nextElementSibling.classList.remove("show");
-            }
-            header.classList.toggle("active");
-            const content = header.nextElementSibling;
-            if (header.classList.contains("active")) {
-                content.style.maxHeight = content.scrollHeight + "px";
-                content.classList.add("show");
-            } else {
-                content.style.maxHeight = null;
-                content.classList.remove("show");
-            }
-        });
+// FAQs
+const headers = document.querySelectorAll(".accordion-header");
+
+headers.forEach(header => {
+    header.addEventListener("click", () => {
+        const openItem = document.querySelector(".accordion-header.active");
+
+
+        if (openItem && openItem !== header) {
+            openItem.classList.remove("active");
+            openItem.nextElementSibling.style.maxHeight = null;
+            openItem.nextElementSibling.classList.remove("show");
+        }
+
+        header.classList.toggle("active");
+        const content = header.nextElementSibling;
+
+        if (header.classList.contains("active")) {
+            content.style.maxHeight = content.scrollHeight + "px";
+            content.classList.add("show");
+        } else {
+            content.style.maxHeight = null;
+            content.classList.remove("show");
+        }
     });
-    const firstHeader = document.querySelector(".accordion-header.active");
-    if (firstHeader) {
-        const firstContent = firstHeader.nextElementSibling;
-        firstContent.style.maxHeight = firstContent.scrollHeight + "px";
-        firstContent.classList.add("show");
-    }
-}); // end navbar + FAQ ready()
+});
+
+
+const firstHeader = document.querySelector(".accordion-header.active");
+if (firstHeader) {
+    const firstContent = firstHeader.nextElementSibling;
+    firstContent.style.maxHeight = firstContent.scrollHeight + "px";
+    firstContent.classList.add("show");
+}
+
+
+// CHATBOT  
 
 
 // Netcoder.in Data Extraction Helper
@@ -1268,7 +1222,7 @@ window.addEventListener("scroll", () => {
 
 
 // milestone cards
-ready(() => {
+document.addEventListener("DOMContentLoaded", () => {
 
     const milestones = document.querySelectorAll(".milestone-container");
 
@@ -1333,16 +1287,18 @@ ready(() => {
 
 });
 
-// call advisor function - direct dial without confirm popup
+// call advisor function
 function callAdvisor() {
-    window.location.href = "tel:+919816732055";
+    if (confirm("Call Advisor now?")) {
+        window.location.href = "tel:9816132055";
+    }
 }
 
 document.querySelectorAll(".course-single").forEach((courseHero) => {
     const courseContent = courseHero.children[1];
     const demoButton = courseContent?.querySelector(".color-btn");
 
-    if (!courseContent || !demoButton || courseContent.querySelector(".advisor-btn") || courseContent.querySelector(".campus-hero-actions")) {
+    if (!courseContent || !demoButton || courseContent.querySelector(".advisor-btn")) {
         return;
     }
 
@@ -1351,18 +1307,12 @@ document.querySelectorAll(".course-single").forEach((courseHero) => {
     demoButton.parentNode.insertBefore(actions, demoButton);
     actions.append(demoButton);
 
-    // Ensure demo button has calendar icon if missing
-    if (!demoButton.querySelector("i")) {
-        const text = demoButton.textContent.trim();
-        demoButton.innerHTML = `<i class="fa-regular fa-calendar-check" style="margin-right:6px;"></i> ${text}`;
-    }
-
     const isServicesPage = Boolean(document.querySelector(".services"));
-    const advisorButton = document.createElement("a");
+    const advisorButton = document.createElement("button");
     advisorButton.className = "color-btn outline advisor-btn";
-    advisorButton.href = "tel:+919816732055";
-    advisorButton.setAttribute("aria-label", isServicesPage ? "Call +91 9816732055 to schedule an appointment" : "Call +91 9816732055 to talk to advisor");
-    advisorButton.innerHTML = `<i class="fa-solid fa-phone" style="margin-right:6px;"></i> ${isServicesPage ? "Schedule an appointment" : "Talk to Advisor"}`;
+    advisorButton.type = "button";
+    advisorButton.textContent = isServicesPage ? "Schedule an appointment" : "Talk to Advisor";
+    advisorButton.addEventListener("click", callAdvisor);
     actions.append(advisorButton);
 
     const sourceStats = document.querySelectorAll(".stats-grid .stat-card");
@@ -1879,18 +1829,36 @@ window.addEventListener('resize',()=>{
 
 // 
 // ----- 3. Success stories (video testimonials) -----
-(function() {
     const testimonials = [
       { name: "Pallvi Sharma", videoId: "pxlXyaw5Hag" },
       { name: "Shivani", videoId: "9xIhO56gEsY" }
     ];
-
+    const grid = document.getElementById('testimonialsGrid');
     const playIcon = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
 
+    testimonials.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'video-card';
+      card.innerHTML = `
+        <img src="https://img.youtube.com/vi/${t.videoId}/hqdefault.jpg" alt="${t.name} testimonial video thumbnail">
+        <div class="watch-row">
+          <div class="play-badge">${playIcon}</div>
+          <span class="watch-label">Watch video</span>
+        </div>
+        <div class="card-footer">
+          <p class="person-name">${t.name}</p>
+        </div>
+      `;
+      card.addEventListener('click', () => openPopup(t.videoId, t.name));
+      grid.appendChild(card);
+    });
+
+    // popup
+    const popupOverlay = document.getElementById('popupOverlay');
+    const popupBox = document.getElementById('popupBox');
+    const popupClose = document.getElementById('popupClose');
+
     function openPopup(videoId, name) {
-      const popupOverlay = document.getElementById('popupOverlay');
-      const popupBox = document.getElementById('popupBox');
-      if (!popupOverlay || !popupBox) return;
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
       iframe.title = name + ' testimonial video';
@@ -1905,8 +1873,6 @@ window.addEventListener('resize',()=>{
     }
 
     function showPopupError(name) {
-      const popupBox = document.getElementById('popupBox');
-      if (!popupBox) return;
       popupBox.querySelectorAll('iframe').forEach(el => el.remove());
       const msg = document.createElement('p');
       msg.className = 'popup-msg';
@@ -1915,51 +1881,14 @@ window.addEventListener('resize',()=>{
     }
 
     function closePopup() {
-      const popupOverlay = document.getElementById('popupOverlay');
-      const popupBox = document.getElementById('popupBox');
-      if (!popupOverlay || !popupBox) return;
       popupOverlay.classList.remove('open');
       popupBox.querySelectorAll('iframe, .popup-msg').forEach(el => el.remove());
     }
 
-    function initTestimonials() {
-      const grid = document.getElementById('testimonialsGrid');
-      if (!grid) return;
-      if (grid.children.length > 0) return; // already rendered
-
-      testimonials.forEach(t => {
-        const card = document.createElement('div');
-        card.className = 'video-card';
-        card.innerHTML = `
-          <img src="https://img.youtube.com/vi/${t.videoId}/hqdefault.jpg" alt="${t.name} testimonial video thumbnail" loading="lazy" decoding="async">
-          <div class="watch-row">
-            <div class="play-badge">${playIcon}</div>
-            <span class="watch-label">Watch video</span>
-          </div>
-          <div class="card-footer">
-            <p class="person-name">${t.name}</p>
-          </div>
-        `;
-        card.addEventListener('click', () => openPopup(t.videoId, t.name));
-        grid.appendChild(card);
-      });
-
-      const popupClose = document.getElementById('popupClose');
-      const popupOverlay = document.getElementById('popupOverlay');
-      if (popupClose) popupClose.onclick = closePopup;
-      if (popupOverlay) popupOverlay.onclick = (e) => {
-        if (e.target === popupOverlay) closePopup();
-      };
-    }
-
+    popupClose.addEventListener('click', closePopup);
+    popupOverlay.addEventListener('click', (e) => {
+      if (e.target === popupOverlay) closePopup();
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closePopup();
     });
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initTestimonials);
-    } else {
-      initTestimonials();
-    }
-    document.addEventListener('spa:navigated', initTestimonials);
-}());
