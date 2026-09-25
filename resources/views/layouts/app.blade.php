@@ -108,6 +108,7 @@
 
     <!-- css -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/blog.css') }}">
     <style>
         /* Keep the primary header navigation text-only; icons remain available in page content. */
         .main-header .menu-link > i,
