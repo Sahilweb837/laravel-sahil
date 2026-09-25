@@ -7,6 +7,7 @@ use App\Models\BlogSection;
 use App\Models\Category;
 use App\Models\Course;
 use App\Models\CourseCategory;
+use App\Models\Tag;
 use App\Services\BlogBackupService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -330,9 +331,10 @@ class AdminBlogController extends Controller
             $categoryName = trim($request->category ?: 'Technology');
             if (Schema::hasTable('categories') && !empty($categoryName)) {
                 try {
+                    $categorySlug = Str::slug($categoryName) ?: 'uncategorized';
                     $catModel = Category::firstOrCreate(
-                        ['name' => $categoryName],
-                        ['slug' => Str::slug($categoryName), 'status' => 'active']
+                        ['slug' => $categorySlug],
+                        ['name' => $categoryName, 'status' => 'active']
                     );
                     $categoryId = $catModel->id;
                 } catch (\Throwable $e) {}
@@ -422,7 +424,11 @@ class AdminBlogController extends Controller
                 BlogBackupService::createBackup('auto_publish', "Blog Published: " . $blog->title);
             } catch (\Throwable $e) {}
 
-            return redirect('/admin/dashboard')->with('success', 'Rich Blog Article "' . $blog->title . '" created and published successfully!');
+            $message = $status === 'published'
+                ? 'Blog article "' . $blog->title . '" published successfully!'
+                : 'Blog article "' . $blog->title . '" saved as a draft.';
+
+            return redirect('/admin/dashboard')->with('success', $message);
         } catch (\Throwable $e) {
             return redirect('/admin/dashboard')->with('error', 'Error creating blog: ' . $e->getMessage());
         }
@@ -478,9 +484,10 @@ class AdminBlogController extends Controller
             $categoryId = $blog->category_id;
             if (Schema::hasTable('categories') && !empty($categoryName)) {
                 try {
+                    $categorySlug = Str::slug($categoryName) ?: 'uncategorized';
                     $catModel = Category::firstOrCreate(
-                        ['name' => $categoryName],
-                        ['slug' => Str::slug($categoryName), 'status' => 'active']
+                        ['slug' => $categorySlug],
+                        ['name' => $categoryName, 'status' => 'active']
                     );
                     $categoryId = $catModel->id;
                 } catch (\Throwable $e) {}
