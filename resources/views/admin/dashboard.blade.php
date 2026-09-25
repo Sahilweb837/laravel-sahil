@@ -824,7 +824,7 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                                 <button type="button" 
-                                    onclick="openEditModal({{ $row->id }}, {{ json_encode([
+                                    data-blog-data="{{ json_encode([
                                         'title' => $row->title,
                                         'excerpt' => $row->excerpt,
                                         'main_content' => $row->main_content,
@@ -839,12 +839,14 @@
                                         'meta_description' => $row->meta_description,
                                         'meta_keywords' => $row->meta_keywords,
                                         'main_image' => $row->main_image,
-                                    ]) }})"
+                                    ]) }}"
+                                    onclick="openEditModal({{ $row->id }}, JSON.parse(this.dataset.blogData))"
                                     class="tb-btn" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe; padding:7px 12px; font-weight:600;" title="Quick Edit">
                                     <i class="fa-solid fa-pen-to-square"></i> Edit
                                 </button>
                                 <button type="button" 
-                                    onclick="openDeleteModal({{ $row->id }}, {{ json_encode($row->title) }})"
+                                    data-title="{{ $row->title }}"
+                                    onclick="openDeleteModal({{ $row->id }}, this.dataset.title)"
                                     class="tb-btn" style="background:#fef2f2; color:#dc2626; border-color:#fecaca; padding:7px 11px;" title="Delete Article">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
@@ -1353,7 +1355,7 @@
                             </div>
                             <div style="width:130px; display:flex; gap:5px; justify-content:flex-end;">
                                 <button type="button"
-                                    onclick="openFbDetail({{ json_encode([
+                                    data-fb-data="{{ json_encode([
                                         'id'                 => $fb->id,
                                         'student_name'       => $fb->student_name,
                                         'contact_number'     => $fb->contact_number,
@@ -1369,12 +1371,13 @@
                                         'suggestions'        => $fb->suggestions,
                                         'interested_courses' => $fbCourses,
                                         'submitted_at'       => $fb->created_at ? $fb->created_at->format('d M Y, h:i A') : '—',
-                                    ]) }})"
+                                    ]) }}"
+                                    onclick="openFbDetail(JSON.parse(this.dataset.fbData))"
                                     class="tb-btn" style="padding:6px 9px; background:#eff6ff; color:#2563eb; border-color:#bfdbfe;" title="View Full Detail">
                                     <i class="fa-solid fa-eye"></i>
                                 </button>
                                 <button type="button"
-                                    onclick="openFbEdit({{ json_encode([
+                                    data-fb-data="{{ json_encode([
                                         'id'                 => $fb->id,
                                         'student_name'       => $fb->student_name,
                                         'contact_number'     => $fb->contact_number,
@@ -1389,12 +1392,14 @@
                                         'session_interest'   => $fb->session_interest,
                                         'suggestions'        => $fb->suggestions,
                                         'interested_courses' => $fbCourses,
-                                    ]) }})"
+                                    ]) }}"
+                                    onclick="openFbEdit(JSON.parse(this.dataset.fbData))"
                                     class="tb-btn" style="padding:6px 9px; background:#fffbeb; color:#d97706; border-color:#fde68a;" title="Edit Record">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </button>
                                 <button type="button"
-                                    onclick="openFbDelete({{ $fb->id }}, {{ json_encode($fb->student_name) }})"
+                                    data-student-name="{{ $fb->student_name }}"
+                                    onclick="openFbDelete({{ $fb->id }}, this.dataset.studentName)"
                                     class="tb-btn" style="padding:6px 9px; background:#fef2f2; color:#dc2626; border-color:#fecaca;" title="Delete Record">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
