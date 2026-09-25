@@ -689,8 +689,8 @@
             <div class="panel" style="margin-top:30px;" id="blogsManagementPanel">
                 <div class="panel-header" style="flex-wrap:wrap; gap:12px;">
                     <div>
-                        <h2><i class="fa-solid fa-list-check" style="color:var(--primary-color);"></i> <span>Published Articles & Blog Management</span></h2>
-                        <p style="font-size:0.82rem; color:#64748b; margin:2px 0 0;">Manage live articles, draft posts, quick edit metadata, or bulk remove items.</p>
+                        <h2><span>All Articles & Blog Management</span></h2>
+                        <p style="font-size:0.82rem; color:#64748b; margin:2px 0 0;">Manage published articles and private drafts, edit content, change status, or delete selected posts.</p>
                     </div>
                     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
                         <span style="font-size:0.82rem; color:#64748b; background:#f1f5f9; padding:5px 12px; border-radius:20px; border:1px solid #e2e8f0; display:inline-flex; align-items:center; gap:8px;">

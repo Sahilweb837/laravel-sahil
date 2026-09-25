@@ -130,33 +130,11 @@ Route::get('/admin/logout', [AdminAuthController::class, 'logout']);
 
 // Admin CRUD Dashboard (Protected)
 Route::middleware('admin.auth')->group(function () {
-    Route::get('/admin/dashboard', function(\Illuminate\Http\Request $request) {
-        try {
-            return app(AdminBlogController::class)->index($request);
-        } catch (\Throwable $e) {
-            return response('<div style="padding:20px;font-family:sans-serif;background:#fff;color:#333;">'
-                .'<h2>Admin Dashboard Error:</h2>'
-                .'<p style="color:red;font-weight:bold;">'.htmlspecialchars($e->getMessage()).'</p>'
-                .'<p><b>File:</b> '.htmlspecialchars($e->getFile()).' (Line '.$e->getLine().')</p>'
-                .'<pre style="background:#f4f4f4;padding:15px;overflow:auto;">'.htmlspecialchars($e->getTraceAsString()).'</pre>'
-                .'</div>', 500);
-        }
-    });
-    Route::post('/admin/blog/store', function(\Illuminate\Http\Request $request) {
-        try {
-            return app(AdminBlogController::class)->store($request);
-        } catch (\Throwable $e) {
-            return response('<div style="padding:20px;font-family:sans-serif;background:#fff;color:#333;">'
-                .'<h2>Admin Store Error:</h2>'
-                .'<p style="color:red;font-weight:bold;">'.htmlspecialchars($e->getMessage()).'</p>'
-                .'<p><b>File:</b> '.htmlspecialchars($e->getFile()).' (Line '.$e->getLine().')</p>'
-                .'<pre style="background:#f4f4f4;padding:15px;overflow:auto;">'.htmlspecialchars($e->getTraceAsString()).'</pre>'
-                .'</div>', 500);
-        }
-    });
+    Route::get('/admin/dashboard', [AdminBlogController::class, 'index']);
+    Route::post('/admin/blog/store', [AdminBlogController::class, 'store']);
     Route::post('/admin/blog/update/{id}', [AdminBlogController::class, 'update']);
     Route::post('/admin/blog/toggle-status/{id}', [AdminBlogController::class, 'toggleStatus']);
-    Route::match(['get', 'post', 'delete'], '/admin/blog/delete/{id}', [AdminBlogController::class, 'destroy']);
+    Route::post('/admin/blog/delete/{id}', [AdminBlogController::class, 'destroy']);
     Route::post('/admin/blog/bulk-delete', [AdminBlogController::class, 'bulkDestroy']);
     Route::get('/admin/blog/section/delete/{id}', [AdminBlogController::class, 'destroySection']);
 
@@ -412,4 +390,3 @@ Route::get('/{slug}', function($slug) {
 Route::fallback(function () {
     return response()->view('errors.404', [], 404);
 });
-

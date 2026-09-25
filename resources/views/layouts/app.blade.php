@@ -108,6 +108,13 @@
 
     <!-- css -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <style>
+        /* Keep the primary header navigation text-only; icons remain available in page content. */
+        .main-header .menu-link > i,
+        .main-header .side-title > i {
+            display: none;
+        }
+    </style>
     <link rel="stylesheet" href="{{ asset('css/form.css') }}">
     <link rel="stylesheet" href="{{ asset('css/spa-skeleton.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">

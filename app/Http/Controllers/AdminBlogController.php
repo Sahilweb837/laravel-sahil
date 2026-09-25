@@ -102,8 +102,8 @@ class AdminBlogController extends Controller
             }
             $totalTags = count($tagsSet);
 
-            // Blogs list (published only — drafts are removed from management view)
-            $blogs = Blog::where('status', 'published')->orderBy('id', 'desc')->get();
+            // The admin must be able to manage both published articles and drafts.
+            $blogs = Blog::orderBy('id', 'desc')->get();
 
             // Categories list
             $categoriesList = Schema::hasTable('categories') ? Category::all() : collect();
@@ -287,6 +287,10 @@ class AdminBlogController extends Controller
                 'content' => 'nullable|string',
                 'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
                 'ai_generated_image' => 'nullable|string',
+                'slug' => 'nullable|string|max:255|unique:blogs,slug',
+                'status' => 'nullable|in:published,draft',
+                'date_posted' => 'nullable|date',
+                'reading_time' => 'nullable|integer|min:1|max:60',
             ]);
 
             $uploadDir = public_path('uploads/blogs');
@@ -324,7 +328,8 @@ class AdminBlogController extends Controller
                 'meta_description' => $request->meta_description ?: Str::limit(strip_tags($request->excerpt), 160),
                 'meta_keywords' => $request->meta_keywords ?: '',
                 'date_posted' => $request->date_posted ?: now()->format('Y-m-d'),
-                'status' => $request->status ?: 'published',
+                'status' => $request->input('status', 'published'),
+                'published_at' => $request->input('status', 'published') === 'published' ? now() : null,
             ]);
 
             // Save rich dynamic sections (H1, H2, H3, Paragraphs, Images, Video URLs)
@@ -376,6 +381,10 @@ class AdminBlogController extends Controller
                 'excerpt' => 'required|string',
                 'content' => 'nullable|string',
                 'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+                'slug' => 'nullable|string|max:255|unique:blogs,slug,' . $id,
+                'status' => 'nullable|in:published,draft',
+                'date_posted' => 'nullable|date',
+                'reading_time' => 'nullable|integer|min:1|max:60',
             ]);
 
             $uploadDir = public_path('uploads/blogs');
@@ -394,6 +403,7 @@ class AdminBlogController extends Controller
             }
 
             $slug = $request->filled('slug') ? Str::slug($request->slug) : $blog->slug;
+            $status = $request->input('status', $blog->status);
 
             $blog->update([
                 'title' => $request->title,
@@ -409,7 +419,8 @@ class AdminBlogController extends Controller
                 'meta_description' => $request->meta_description ?: Str::limit(strip_tags($request->excerpt), 160),
                 'meta_keywords' => $request->meta_keywords ?: $blog->meta_keywords,
                 'date_posted' => $request->date_posted ?: $blog->date_posted,
-                'status' => $request->status ?: $blog->status,
+                'status' => $status,
+                'published_at' => $status === 'published' ? ($blog->published_at ?: now()) : null,
             ]);
 
             // Automated backup creation on blog update
@@ -448,8 +459,13 @@ class AdminBlogController extends Controller
     public function bulkDestroy(Request $request)
     {
         try {
-            $ids = $request->input('blog_ids', []);
-            if (empty($ids) && $request->input('delete_all') == '1') {
+            $validated = $request->validate([
+                'blog_ids' => 'nullable|array',
+                'blog_ids.*' => 'integer|exists:blogs,id',
+                'delete_all' => 'nullable|boolean',
+            ]);
+            $ids = $validated['blog_ids'] ?? [];
+            if (empty($ids) && $request->boolean('delete_all')) {
                 $ids = Blog::pluck('id')->toArray();
             }
 
@@ -477,7 +493,10 @@ class AdminBlogController extends Controller
         try {
             $blog = Blog::findOrFail($id);
             $newStatus = ($blog->status === 'published') ? 'draft' : 'published';
-            $blog->update(['status' => $newStatus]);
+            $blog->update([
+                'status' => $newStatus,
+                'published_at' => $newStatus === 'published' ? ($blog->published_at ?: now()) : null,
+            ]);
 
             return response()->json([
                 'success' => true,
