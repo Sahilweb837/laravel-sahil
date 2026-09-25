@@ -9351,3 +9351,18 @@ body:has(.services) .nc-home-roadmap .timeline-card p {
         text-align: center;
     }
 }
+
+/* Hide Services in side-menu on desktop */
+@media (min-width: 992px) {
+  .side-menu .mobile-only-link {
+    display: none !important;
+  }
+}
+
+
+/* Hide Services in side-menu on desktop */
+@media (min-width: 992px) {
+  .side-menu .mobile-only-link {
+    display: none !important;
+  }
+}

@@ -1,5 +1,4 @@
-@extends('layouts.app')
-
+ 
 @section('title', 'Netcoder Technology Blog | Insights on IT Training, Trends, and Tips')
 @section('meta_description', 'Explore the Netcoder Technology blog for expert insights on IT training, industry trends, programming, ethical hacking, digital marketing, and more.')
 @section('canonical')
