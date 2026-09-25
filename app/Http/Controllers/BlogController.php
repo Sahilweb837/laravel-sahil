@@ -69,7 +69,7 @@ class BlogController extends Controller
             return view('frontend.blog.index', compact('blogs', 'search', 'categorySlug', 'categories', 'recentBlogs'));
         }
 
-        return view('blog', compact('blogs', 'search', 'categorySlug', 'categories', 'recentBlogs'));
+        return view('blogs.index', compact('blogs', 'search', 'categorySlug', 'categories', 'recentBlogs'));
     }
 
     /**
