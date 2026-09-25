@@ -349,7 +349,6 @@ class AdminBlogController extends Controller
                     'main_image' => $imagePath,
                     'author' => $request->author ?: 'Netcoder Admin',
                     'category' => $categoryName,
-                    'category_id' => $categoryId,
                     'tags' => $request->tags ?: '',
                     'reading_time' => $request->reading_time ?: 4,
                     'meta_title' => $request->meta_title ?: $request->title,
@@ -358,6 +357,10 @@ class AdminBlogController extends Controller
                     'date_posted' => $request->date_posted ?: now()->format('Y-m-d'),
                     'status' => $status,
                 ];
+
+                if (Schema::hasColumn('blogs', 'category_id')) {
+                    $blogData['category_id'] = $categoryId;
+                }
 
                 if ($this->blogHasPublishedAtColumn()) {
                     $blogData['published_at'] = ($status === 'published') ? now() : null;
@@ -492,7 +495,6 @@ class AdminBlogController extends Controller
                     'main_image' => $imagePath,
                     'author' => $request->author ?: $blog->author,
                     'category' => $categoryName,
-                    'category_id' => $categoryId,
                     'tags' => $request->tags ?: $blog->tags,
                     'reading_time' => $request->reading_time ?: ($blog->reading_time ?? 4),
                     'meta_title' => $request->meta_title ?: $request->title,
@@ -501,6 +503,10 @@ class AdminBlogController extends Controller
                     'date_posted' => $request->date_posted ?: $blog->date_posted,
                     'status' => $status,
                 ];
+
+                if (Schema::hasColumn('blogs', 'category_id')) {
+                    $blogData['category_id'] = $categoryId;
+                }
 
                 if ($this->blogHasPublishedAtColumn()) {
                     $blogData['published_at'] = ($status === 'published') ? ($blog->published_at ?: now()) : null;
