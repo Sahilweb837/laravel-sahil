@@ -17,6 +17,11 @@ use Illuminate\Support\Facades\File;
 
 class AdminBlogController extends Controller
 {
+    private function blogHasPublishedAtColumn(): bool
+    {
+        return Schema::hasColumn('blogs', 'published_at');
+    }
+
     /**
      * Path for storing local admin settings (e.g. OpenAI API Key)
      */
@@ -314,7 +319,7 @@ class AdminBlogController extends Controller
                 $slug .= '-' . rand(100, 999);
             }
 
-            $blog = Blog::create([
+            $blogData = [
                 'title' => $request->title,
                 'slug' => $slug,
                 'excerpt' => $request->excerpt,
@@ -329,8 +334,11 @@ class AdminBlogController extends Controller
                 'meta_keywords' => $request->meta_keywords ?: '',
                 'date_posted' => $request->date_posted ?: now()->format('Y-m-d'),
                 'status' => $request->input('status', 'published'),
-                'published_at' => $request->input('status', 'published') === 'published' ? now() : null,
-            ]);
+            ];
+            if ($this->blogHasPublishedAtColumn()) {
+                $blogData['published_at'] = $request->input('status', 'published') === 'published' ? now() : null;
+            }
+            $blog = Blog::create($blogData);
 
             // Save rich dynamic sections (H1, H2, H3, Paragraphs, Images, Video URLs)
             if ($request->has('section_titles')) {
@@ -405,7 +413,7 @@ class AdminBlogController extends Controller
             $slug = $request->filled('slug') ? Str::slug($request->slug) : $blog->slug;
             $status = $request->input('status', $blog->status);
 
-            $blog->update([
+            $blogData = [
                 'title' => $request->title,
                 'slug' => $slug ?: Str::slug($request->title),
                 'excerpt' => $request->excerpt,
@@ -420,8 +428,11 @@ class AdminBlogController extends Controller
                 'meta_keywords' => $request->meta_keywords ?: $blog->meta_keywords,
                 'date_posted' => $request->date_posted ?: $blog->date_posted,
                 'status' => $status,
-                'published_at' => $status === 'published' ? ($blog->published_at ?: now()) : null,
-            ]);
+            ];
+            if ($this->blogHasPublishedAtColumn()) {
+                $blogData['published_at'] = $status === 'published' ? ($blog->published_at ?: now()) : null;
+            }
+            $blog->update($blogData);
 
             // Automated backup creation on blog update
             BlogBackupService::createBackup('auto_update', "Blog Updated: " . $blog->title);
@@ -493,10 +504,13 @@ class AdminBlogController extends Controller
         try {
             $blog = Blog::findOrFail($id);
             $newStatus = ($blog->status === 'published') ? 'draft' : 'published';
-            $blog->update([
+            $statusData = [
                 'status' => $newStatus,
-                'published_at' => $newStatus === 'published' ? ($blog->published_at ?: now()) : null,
-            ]);
+            ];
+            if ($this->blogHasPublishedAtColumn()) {
+                $statusData['published_at'] = $newStatus === 'published' ? ($blog->published_at ?: now()) : null;
+            }
+            $blog->update($statusData);
 
             return response()->json([
                 'success' => true,
