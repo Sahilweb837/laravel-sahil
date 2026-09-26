@@ -875,20 +875,20 @@
             window.blogDataStore = {};
             @foreach($blogs as $row)
                 window.blogDataStore[{{ $row->id }}] = {
-                    title: {{ json_encode($row->title) }},
-                    excerpt: {{ json_encode($row->excerpt) }},
-                    main_content: {{ json_encode($row->main_content) }},
-                    author: {{ json_encode($row->author) }},
-                    category: {{ json_encode($row->category) }},
-                    tags: {{ json_encode($row->tags) }},
-                    status: {{ json_encode($row->status ?? 'published') }},
-                    slug: {{ json_encode($row->slug) }},
-                    date_posted: {{ json_encode($row->date_posted) }},
-                    reading_time: {{ json_encode($row->reading_time) }},
-                    meta_title: {{ json_encode($row->meta_title) }},
-                    meta_description: {{ json_encode($row->meta_description) }},
-                    meta_keywords: {{ json_encode($row->meta_keywords) }},
-                    main_image: {{ json_encode($row->main_image) }},
+                    title: @json($row->title),
+                    excerpt: @json($row->excerpt),
+                    main_content: @json($row->main_content),
+                    author: @json($row->author),
+                    category: @json($row->category),
+                    tags: @json($row->tags),
+                    status: @json($row->status ?? 'published'),
+                    slug: @json($row->slug),
+                    date_posted: @json($row->date_posted),
+                    reading_time: @json($row->reading_time),
+                    meta_title: @json($row->meta_title),
+                    meta_description: @json($row->meta_description),
+                    meta_keywords: @json($row->meta_keywords),
+                    main_image: @json($row->main_image),
                 };
             @endforeach
         </script>
