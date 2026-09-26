@@ -441,7 +441,9 @@ input:focus {
 
 /* logo */
 .brand-logo img {
-    height: 50px;
+    height: 100px;
+    width: 100px;
+    object-fit: contain;
 }
 
 /* Shared centered glass navbar */
