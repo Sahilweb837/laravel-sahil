@@ -132,12 +132,22 @@
             margin-left: 270px; flex: 1; padding: 2.5rem; position: relative; z-index: 10; width: calc(100% - 270px);
         }
 
-        .workspace-header {
+.workspace-header {
             display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 18px;
         }
-        .header-title h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 700; color: #0f172a; }
-        .header-title p { font-size: 0.9rem; color: #64748b; margin-top: 4px; }
+        .header-title { display: flex; align-items: center; gap: 12px; }
+        .header-brand { display: flex; align-items: center; gap: 10px; }
+        .header-brand h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.2rem, 2.5vw, 1.7rem); font-weight: 700; color: #0f172a; margin: 0; line-height: 1.2; }
+        .header-brand p { font-size: 0.8rem; color: #64748b; margin: 2px 0 0; line-height: 1.2; }
+        .header-brand img { height: 36px; width: auto; object-fit: contain; }
         .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+        .sidebar-toggle {
+            display: none; background: #ffffff; border: 1px solid var(--border-color); color: var(--text-main);
+            padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 1.1rem;
+            align-items: center; justify-content: center; transition: 0.2s ease;
+        }
+        .sidebar-toggle:hover { border-color: var(--primary-color); color: var(--primary-color); background: #fff8f5; }
 
         .btn-action-top {
             background: #ffffff; border: 1px solid var(--border-color); color: var(--text-main);
@@ -295,9 +305,27 @@
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        @media (max-width: 1024px) {
+        @media (max-width: 1117px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
             .workspace { margin-left: 0; width: 100%; padding: 1.5rem; }
-            .sidebar { display: none; }
+            .sidebar-overlay {
+                display: block;
+                position: fixed; inset: 0; background: rgba(15,23,42,0.5); backdrop-filter: blur(4px);
+                z-index: 99; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+            }
+            .sidebar-overlay.visible { opacity: 1; visibility: visible; }
+            .sidebar-toggle { display: flex !important; }
+        }
+        @media (min-width: 1118px) {
+            .sidebar-overlay { display: none !important; }
+            .sidebar { transform: none !important; }
         }
     </style>
 </head>
@@ -307,8 +335,11 @@
     <div class="glowing-circle circle-1"></div>
     <div class="glowing-circle circle-2"></div>
 
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
     <!-- Sidebar Layout -->
-    <div class="sidebar">
+    <div class="sidebar" id="sidebar">
         <div class="sidebar-brand">
             <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="admin-brand-logo-img" loading="lazy" decoding="async">
         </div>
@@ -387,8 +418,16 @@
         <!-- Top Bar -->
         <div class="workspace-header">
             <div class="header-title">
-                <h1>Blog CMS & AI Studio Control</h1>
-                <p>Compose rich SEO-friendly articles, generate AI content & images, and monitor real-time DB traffic.</p>
+                <button type="button" class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="header-brand" style="display:flex; align-items:center; gap:10px;">
+                    <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" style="height:36px; width:auto; object-fit:contain;" loading="lazy" decoding="async">
+                    <div>
+                        <h1 style="font-family:'Outfit',sans-serif; font-size:clamp(1.2rem,2.5vw,1.7rem); font-weight:700; color:#0f172a; margin:0; line-height:1.2;">Netcoder Admin</h1>
+                        <p style="font-size:0.8rem; color:#64748b; margin:2px 0 0;">Blog CMS & AI Studio Control</p>
+                    </div>
+                </div>
             </div>
             <div class="header-actions">
                 <button type="button" onclick="openAiModal()" class="btn-ai-sparkle">
@@ -2638,15 +2677,20 @@
          * Open the Edit Blog Modal and populate all fields
          */
         function openEditModal(blogId) {
+            console.log('Opening edit modal for blogId:', blogId);
+            console.log('Available data store keys:', Object.keys(window.blogDataStore || {}));
+            
             const data = window.blogDataStore[blogId];
             if (!data) {
                 console.error('Blog data not found for ID:', blogId);
                 alert('Error: Could not load blog data. Please refresh the page and try again.');
                 return;
             }
+            console.log('Blog data loaded:', data);
 
             const form = document.getElementById('editBlogForm');
             form.action = '/admin/blog/update/' + blogId;
+            console.log('Form action set to:', form.action);
 
             document.getElementById('editModalTitle').textContent = 'Edit: ' + (data.title ? data.title.substring(0, 50) + (data.title.length > 50 ? '...' : '') : 'Article');
             document.getElementById('edit_title').value        = data.title || '';
@@ -2727,6 +2771,35 @@
                 closeKeyModal();
                 closeCreateBackupModal();
                 closeUploadBackupModal();
+                closeSidebar();
+            }
+        });
+
+        // ====================================================================
+        // --- Sidebar Toggle (Mobile/Tablet) ---
+        // ====================================================================
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const isOpen = sidebar.classList.toggle('open');
+            overlay.classList.toggle('visible', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('visible');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Close sidebar when clicking a menu link on mobile
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.menu-link')) {
+                closeSidebar();
             }
         });
 
