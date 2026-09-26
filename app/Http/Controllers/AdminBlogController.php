@@ -175,6 +175,11 @@ class AdminBlogController extends Controller
                     $feedbackQuery->where('course', $request->fb_course);
                 }
 
+                // Filter: status
+                if ($request->filled('fb_status')) {
+                    $feedbackQuery->where('status', $request->fb_status);
+                }
+
                 // Filter: seminar length
                 if ($request->filled('fb_length')) {
                     $feedbackQuery->where('seminar_length', $request->fb_length);
@@ -214,7 +219,7 @@ class AdminBlogController extends Controller
                     ];
                     return response()->stream(function () use ($allFb) {
                         $fh = fopen('php://output', 'w');
-                        fputcsv($fh, ['ID','Name','Contact','Email','Course','Semester','Heard About','Overall Assessment','Seminar Length','Recommend','Team Experience','Session Interest','Suggestions','Interested Courses','Submitted At']);
+                        fputcsv($fh, ['ID','Name','Contact','Email','Course','Semester','Heard About','Overall Assessment','Seminar Length','Recommend','Team Experience','Session Interest','Suggestions','Interested Courses','Status','Submitted At']);
                         foreach ($allFb as $fb) {
                             $courses = is_array($fb->interested_courses) ? $fb->interested_courses : json_decode($fb->interested_courses ?? '[]', true);
                             fputcsv($fh, [
@@ -232,6 +237,7 @@ class AdminBlogController extends Controller
                                 $fb->session_interest,
                                 $fb->suggestions,
                                 implode(' | ', $courses ?? []),
+                                $fb->status ?? 'published',
                                 $fb->created_at ? $fb->created_at->format('Y-m-d H:i:s') : ''
                             ]);
                         }
@@ -1090,6 +1096,7 @@ class AdminBlogController extends Controller
             'session_interest'   => 'required|string|max:100',
             'suggestions'        => 'nullable|string|max:2000',
             'interested_courses' => 'nullable|array',
+            'status'             => 'nullable|in:published,draft,archived',
         ]);
 
         try {
@@ -1109,6 +1116,7 @@ class AdminBlogController extends Controller
                 'session_interest'   => $request->session_interest,
                 'suggestions'        => $request->suggestions,
                 'interested_courses' => $request->interested_courses ?? [],
+                'status'             => $request->status ?? 'published',
             ]);
 
             \App\Services\FeedbackArchiveService::syncArchive();
@@ -1138,6 +1146,7 @@ class AdminBlogController extends Controller
             'session_interest'   => 'required|string|max:100',
             'suggestions'        => 'nullable|string|max:2000',
             'interested_courses' => 'nullable|array',
+            'status'             => 'nullable|in:published,draft,archived',
         ]);
 
         try {
@@ -1156,6 +1165,7 @@ class AdminBlogController extends Controller
                 'session_interest'   => $request->session_interest,
                 'suggestions'        => $request->suggestions,
                 'interested_courses' => $request->interested_courses ?? [],
+                'status'             => $request->status ?? 'published',
             ]);
 
             \App\Services\FeedbackArchiveService::syncArchive();

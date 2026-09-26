@@ -22,6 +22,7 @@ class Feedback extends Model
         'session_interest',
         'suggestions',
         'interested_courses',
+        'status',
     ];
 
     protected $casts = [

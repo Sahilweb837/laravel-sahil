@@ -1273,6 +1273,14 @@
                                 @endif
                             </select>
 
+                            <!-- Status Filter -->
+                            <select name="fb_status" class="crud-filter-select">
+                                <option value="">All Status</option>
+                                <option value="published" {{ request('fb_status') === 'published' ? 'selected' : '' }}>Published</option>
+                                <option value="draft" {{ request('fb_status') === 'draft' ? 'selected' : '' }}>Draft</option>
+                                <option value="archived" {{ request('fb_status') === 'archived' ? 'selected' : '' }}>Archived</option>
+                            </select>
+
                             <!-- Sort Options ("resort all queries") -->
                             <select name="fb_sort" class="crud-filter-select" title="Sort order">
                                 <option value="newest" {{ request('fb_sort') === 'newest' ? 'selected' : '' }}>Sort: Newest First</option>
@@ -1303,6 +1311,7 @@
                     <div style="flex:1; min-width:180px;">Student</div>
                     <div style="width:130px;">Course / Sem.</div>
                     <div style="width:140px;">Overall Rating</div>
+                    <div style="width:100px;">Status</div>
                     <div style="width:110px;">Heard About</div>
                     <div style="width:100px;">Submitted</div>
                     <div style="width:130px; text-align:right;">Actions</div>
@@ -1349,6 +1358,42 @@
                                     {{ Str::limit($fb->overall_assessment, 18) }}
                                 </span>
                             </div>
+                            <div style="width:100px;">
+                                @php
+                                    $sClass = match($fb->status ?? 'published') {
+                                        'published' => 'status-published',
+                                        'draft' => 'status-draft',
+                                        'archived' => 'status-draft',
+                                        default => 'status-published'
+                                    };
+                                    $sLabel = match($fb->status ?? 'published') {
+                                        'published' => 'Published',
+                                        'draft' => 'Draft',
+                                        'archived' => 'Archived',
+                                        default => 'Published'
+                                    };
+                                    $sIcon = match($fb->status ?? 'published') {
+                                        'published' => 'fa-circle',
+                                        'draft' => 'fa-clock',
+                                        'archived' => 'fa-box-archive',
+                                        default => 'fa-circle'
+                                    };
+                                    $sIconSize = match($fb->status ?? 'published') {
+                                        'published' => '6px',
+                                        'draft' => '9px',
+                                        'archived' => '9px',
+                                        default => '6px'
+                                    };
+                                @endphp
+                                <span class="status-badge {{ $sClass }}">
+                                    @if($sIcon === 'fa-circle')
+                                        <i class="fa-solid {{ $sIcon }}" style="font-size:{{ $sIconSize }};"></i>
+                                    @else
+                                        <i class="fa-regular {{ $sIcon }}" style="font-size:{{ $sIconSize }};"></i>
+                                    @endif
+                                    {{ $sLabel }}
+                                </span>
+                            </div>
                             <div style="width:110px; font-size:0.82rem; color:#64748b;">{{ Str::limit($fb->heard_about, 18) }}</div>
                             <div style="width:100px; font-size:0.78rem; color:#94a3b8;">
                                 {{ $fb->created_at ? $fb->created_at->format('d M Y') : '—' }}
@@ -1392,6 +1437,7 @@
                                         'session_interest'   => $fb->session_interest,
                                         'suggestions'        => $fb->suggestions,
                                         'interested_courses' => $fbCourses,
+                                        'status'             => $fb->status ?? 'published',
                                     ]) }}"
                                     onclick="openFbEdit(JSON.parse(this.dataset.fbData))"
                                     class="tb-btn" style="padding:6px 9px; background:#fffbeb; color:#d97706; border-color:#fde68a;" title="Edit Record">
@@ -1564,6 +1610,14 @@
                                 <option value="Other">Other</option>
                             </select>
                         </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Status *</label>
+                            <select name="status" required class="input-text">
+                                <option value="published" selected>Published (Visible)</option>
+                                <option value="draft">Draft (Hidden)</option>
+                                <option value="archived">Archived</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin-bottom:18px;">
@@ -1700,6 +1754,14 @@
                                 <option value="Advertisement">Advertisement</option>
                                 <option value="Search Engine">Search Engine</option>
                                 <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="label" style="font-weight:600; font-size:0.85rem; margin-bottom:6px; display:block;">Status *</label>
+                            <select id="fbEdit_status" name="status" required class="input-text">
+                                <option value="published">Published (Visible)</option>
+                                <option value="draft">Draft (Hidden)</option>
+                                <option value="archived">Archived</option>
                             </select>
                         </div>
                     </div>
@@ -3150,6 +3212,7 @@
             document.getElementById('fbEdit_recommend').value = data.recommend || 'Very Likely';
             document.getElementById('fbEdit_team_experience').value = data.team_experience || 'Excellent';
             document.getElementById('fbEdit_session_interest').value = data.session_interest || 'Excellent';
+            document.getElementById('fbEdit_status').value = data.status || 'published';
             document.getElementById('fbEdit_suggestions').value = data.suggestions || '';
             const courses = Array.isArray(data.interested_courses) ? data.interested_courses : [];
             document.querySelectorAll('.fbEdit_course_cb').forEach(function(cb) {

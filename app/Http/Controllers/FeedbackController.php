@@ -71,6 +71,7 @@ class FeedbackController extends Controller
                 'session_interest'   => $request->session_interest,
                 'suggestions'        => $request->suggestions,
                 'interested_courses' => $request->interested_courses ?? [],
+                'status'             => 'published',
             ]);
 
             // Persist to permanent archive so data is never lost
