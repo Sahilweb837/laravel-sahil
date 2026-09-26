@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', ($blog->title ?? 'Blog Post') . ' | Netcoder Technology')
-@section('meta_description', Str::limit(strip_tags($blog->meta_description ?: ($blog->excerpt ?: $blog->main_content)), 160))
+@section('meta_description', Str::limit(strip_tags((string)($blog->meta_description ?: ($blog->excerpt ?: $blog->main_content))), 160))
 @if(!empty($blog->meta_keywords))
 @section('meta_keywords', $blog->meta_keywords)
 @endif
@@ -15,7 +15,7 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="{{ url('/blog/' . ($blog->slug ?: $blog->id)) }}">
     <meta property="og:title" content="{{ $blog->title }} | Netcoder Technology">
-    <meta property="og:description" content="{{ Str::limit(strip_tags($blog->excerpt ?: $blog->main_content), 160) }}">
+    <meta property="og:description" content="{{ Str::limit(strip_tags((string)($blog->excerpt ?: $blog->main_content)), 160) }}">
     @if(!empty($blog->main_image))
         <meta property="og:image" content="{{ asset($blog->main_image) }}">
     @endif
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="{{ url('/blog/' . ($blog->slug ?: $blog->id)) }}">
     <meta name="twitter:title" content="{{ $blog->title }} | Netcoder Technology">
-    <meta name="twitter:description" content="{{ Str::limit(strip_tags($blog->excerpt ?: $blog->main_content), 160) }}">
+    <meta name="twitter:description" content="{{ Str::limit(strip_tags((string)($blog->excerpt ?: $blog->main_content)), 160) }}">
     @if(!empty($blog->main_image))
         <meta name="twitter:image" content="{{ asset($blog->main_image) }}">
     @endif

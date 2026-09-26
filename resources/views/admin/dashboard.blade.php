@@ -69,19 +69,19 @@
             gap: 6px;
         }
         :root {
-            --bg-color: #f8fafc;
+            --bg-color: #f1f5f9;
             --sidebar-bg: #ffffff;
             --card-bg: #ffffff;
-            --border-color: #e2e8f0;
-            --primary-color: #ff5532;
-            --primary-gradient: linear-gradient(135deg, #ff5532 0%, #ff8568 100%);
-            --ai-gradient: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            --border-color: #cbd5e1;
+            --primary-color: #ea580c; /* richer orange */
+            --primary-gradient: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            --ai-gradient: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
             --text-main: #0f172a;
-            --text-muted: #64748b;
-            --success: #10b981;
-            --indigo: #6366f1;
-            --teal: #14b8a6;
-            --purple: #8b5cf6;
+            --text-muted: #475569;
+            --success: #059669;
+            --indigo: #4f46e5;
+            --teal: #0d9488;
+            --purple: #9333ea;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }

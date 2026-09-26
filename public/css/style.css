@@ -815,6 +815,12 @@ a {
     }
 }
 
+@media (min-width: 1118px) {
+    .side-links > a[href*="services"] {
+        display: none;
+    }
+}
+
 /* SIDE DROPDOWN COLUMN FIX */
 .side-col {
     display: flex;
