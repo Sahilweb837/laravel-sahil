@@ -824,29 +824,15 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                                 <button type="button" 
-                                    data-blog-data="{{ json_encode([
-                                        'title' => $row->title,
-                                        'excerpt' => $row->excerpt,
-                                        'main_content' => $row->main_content,
-                                        'author' => $row->author,
-                                        'category' => $row->category,
-                                        'tags' => $row->tags,
-                                        'status' => $row->status ?? 'published',
-                                        'slug' => $row->slug,
-                                        'date_posted' => $row->date_posted,
-                                        'reading_time' => $row->reading_time,
-                                        'meta_title' => $row->meta_title,
-                                        'meta_description' => $row->meta_description,
-                                        'meta_keywords' => $row->meta_keywords,
-                                        'main_image' => $row->main_image,
-                                    ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) }}"
-                                    onclick="openEditModal({{ $row->id }}, JSON.parse(this.dataset.blogData))"
+                                    data-blog-id="{{ $row->id }}"
+                                    onclick="openEditModal(this.dataset.blogId)"
                                     class="tb-btn" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe; padding:7px 12px; font-weight:600;" title="Quick Edit">
                                     <i class="fa-solid fa-pen-to-square"></i> Edit
                                 </button>
                                 <button type="button" 
+                                    data-blog-id="{{ $row->id }}"
                                     data-title="{{ htmlspecialchars($row->title, ENT_QUOTES, 'UTF-8') }}"
-                                    onclick="openDeleteModal({{ $row->id }}, this.dataset.title)"
+                                    onclick="openDeleteModal(this.dataset.blogId, this.dataset.title)"
                                     class="tb-btn" style="background:#fef2f2; color:#dc2626; border-color:#fecaca; padding:7px 11px;" title="Delete Article">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
@@ -883,6 +869,29 @@
                 </div>
             </div>
         </div>
+
+        <!-- Blog Data Store for Edit Modal -->
+        <script>
+            window.blogDataStore = {};
+            @foreach($blogs as $row)
+                window.blogDataStore[{{ $row->id }}] = {
+                    title: {{ json_encode($row->title) }},
+                    excerpt: {{ json_encode($row->excerpt) }},
+                    main_content: {{ json_encode($row->main_content) }},
+                    author: {{ json_encode($row->author) }},
+                    category: {{ json_encode($row->category) }},
+                    tags: {{ json_encode($row->tags) }},
+                    status: {{ json_encode($row->status ?? 'published') }},
+                    slug: {{ json_encode($row->slug) }},
+                    date_posted: {{ json_encode($row->date_posted) }},
+                    reading_time: {{ json_encode($row->reading_time) }},
+                    meta_title: {{ json_encode($row->meta_title) }},
+                    meta_description: {{ json_encode($row->meta_description) }},
+                    meta_keywords: {{ json_encode($row->meta_keywords) }},
+                    main_image: {{ json_encode($row->main_image) }},
+                };
+            @endforeach
+        </script>
 
         <!-- TAB 2: DB Analytics Leaderboard & View Tracking -->
         <div id="analyticsTabSection" style="display:none;">
@@ -2628,7 +2637,14 @@
         /**
          * Open the Edit Blog Modal and populate all fields
          */
-        function openEditModal(blogId, data) {
+        function openEditModal(blogId) {
+            const data = window.blogDataStore[blogId];
+            if (!data) {
+                console.error('Blog data not found for ID:', blogId);
+                alert('Error: Could not load blog data. Please refresh the page and try again.');
+                return;
+            }
+
             const form = document.getElementById('editBlogForm');
             form.action = '/admin/blog/update/' + blogId;
 
