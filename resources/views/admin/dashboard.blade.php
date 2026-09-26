@@ -3334,6 +3334,72 @@
         function closeFbRestore() {
             document.getElementById('fbRestoreModal').style.display = 'none';
         }
+
+        // ====================================================================
+        // --- CSRF Token Auto-Refresh (Fixes 419 Page Expired) ---
+        // ====================================================================
+        (function() {
+            const CSRF_META_SELECTOR = 'meta[name="csrf-token"]';
+            const FORMS_SELECTOR = 'form[method="POST"]:not([data-csrf-bound])';
+            
+            function getFreshToken() {
+                const meta = document.querySelector(CSRF_META_SELECTOR);
+                return meta ? meta.content : '';
+            }
+
+            function bindCsrfToForms() {
+                const forms = document.querySelectorAll(FORMS_SELECTOR);
+                forms.forEach(form => {
+                    form.dataset.csrfBound = 'true';
+                    
+                    // Ensure hidden _token input exists and is fresh
+                    let tokenInput = form.querySelector('input[name="_token"]');
+                    if (!tokenInput) {
+                        tokenInput = document.createElement('input');
+                        tokenInput.type = 'hidden';
+                        tokenInput.name = '_token';
+                        form.prepend(tokenInput);
+                    }
+                    
+                    // Update token before submit
+                    form.addEventListener('submit', function() {
+                        const freshToken = getFreshToken();
+                        if (freshToken) {
+                            tokenInput.value = freshToken;
+                        }
+                    });
+                });
+            }
+
+            // Initial bind
+            bindCsrfToForms();
+
+            // Re-bind when new forms are added (e.g., modals)
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    mutation.addedNodes.forEach(function(node) {
+                        if (node.nodeType === 1) { // Element node
+                            if (node.matches && node.matches(FORMS_SELECTOR)) {
+                                bindCsrfToForms();
+                            }
+                            const forms = node.querySelectorAll ? node.querySelectorAll(FORMS_SELECTOR) : [];
+                            forms.forEach(f => bindCsrfToForms());
+                        }
+                    });
+                });
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
+
+            // Periodic token refresh (every 5 minutes)
+            setInterval(function() {
+                const token = getFreshToken();
+                if (token) {
+                    document.querySelectorAll('input[name="_token"]').forEach(input => {
+                        input.value = token;
+                    });
+                }
+            }, 5 * 60 * 1000);
+        })();
     </script>
 </body>
 </html>
