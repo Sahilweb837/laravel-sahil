@@ -839,13 +839,13 @@
                                         'meta_description' => $row->meta_description,
                                         'meta_keywords' => $row->meta_keywords,
                                         'main_image' => $row->main_image,
-                                    ]) }}"
+                                    ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) }}"
                                     onclick="openEditModal({{ $row->id }}, JSON.parse(this.dataset.blogData))"
                                     class="tb-btn" style="background:#eff6ff; color:#2563eb; border-color:#bfdbfe; padding:7px 12px; font-weight:600;" title="Quick Edit">
                                     <i class="fa-solid fa-pen-to-square"></i> Edit
                                 </button>
                                 <button type="button" 
-                                    data-title="{{ $row->title }}"
+                                    data-title="{{ htmlspecialchars($row->title, ENT_QUOTES, 'UTF-8') }}"
                                     onclick="openDeleteModal({{ $row->id }}, this.dataset.title)"
                                     class="tb-btn" style="background:#fef2f2; color:#dc2626; border-color:#fecaca; padding:7px 11px;" title="Delete Article">
                                     <i class="fa-solid fa-trash"></i>
@@ -1416,7 +1416,7 @@
                                         'suggestions'        => $fb->suggestions,
                                         'interested_courses' => $fbCourses,
                                         'submitted_at'       => $fb->created_at ? $fb->created_at->format('d M Y, h:i A') : '—',
-                                    ]) }}"
+                                    ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) }}"
                                     onclick="openFbDetail(JSON.parse(this.dataset.fbData))"
                                     class="tb-btn" style="padding:6px 9px; background:#eff6ff; color:#2563eb; border-color:#bfdbfe;" title="View Full Detail">
                                     <i class="fa-solid fa-eye"></i>
@@ -1438,13 +1438,13 @@
                                         'suggestions'        => $fb->suggestions,
                                         'interested_courses' => $fbCourses,
                                         'status'             => $fb->status ?? 'published',
-                                    ]) }}"
+                                    ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) }}"
                                     onclick="openFbEdit(JSON.parse(this.dataset.fbData))"
                                     class="tb-btn" style="padding:6px 9px; background:#fffbeb; color:#d97706; border-color:#fde68a;" title="Edit Record">
                                     <i class="fa-solid fa-pen-to-square"></i>
                                 </button>
                                 <button type="button"
-                                    data-student-name="{{ $fb->student_name }}"
+                                    data-student-name="{{ htmlspecialchars($fb->student_name, ENT_QUOTES, 'UTF-8') }}"
                                     onclick="openFbDelete({{ $fb->id }}, this.dataset.studentName)"
                                     class="tb-btn" style="padding:6px 9px; background:#fef2f2; color:#dc2626; border-color:#fecaca;" title="Delete Record">
                                     <i class="fa-solid fa-trash"></i>
