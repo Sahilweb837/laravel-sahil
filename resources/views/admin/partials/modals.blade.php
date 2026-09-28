@@ -82,7 +82,7 @@
                     <button type="button" class="btn-action-top" onclick="closeKeyModal()"><i class="fa-solid fa-xmark"></i> Cancel</button>
                     <button type="submit" class="btn-publish" id="keySubmitBtn"><i class="fa-solid fa-save"></i> Save Key</button>
                 </div>
-            </form
+            </form>
             {{-- Show current status --}}
             @if($hasOpenAiKey)
             <div style="margin-top: 16px; padding: 12px; background: #ecfdf5; border: 1px solid #bbf7d0; border-radius: 10px; display: flex; align-items: center; gap: 10px;">
@@ -99,58 +99,6 @@
 
 @include('admin.components.edit-blog-modal')
 @include('admin.components.delete-blog-modal')
-
-{{-- 3. BULK DELETE MODAL --}}
-<div class="admin-modal-overlay" id="bulkDeleteModal">
-    <div class="admin-modal-box">
-        <div class="modal-head">
-            <h3><i class="fa-solid fa-trash" style="color: #ef4444;"></i> Bulk Delete Blogs</h3>
-            <button class="modal-close" onclick="closeBulkDeleteModal()"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="modal-body">
-            <p style="margin-bottom: 16px; color: var(--text-muted);">You have selected <strong id="bulkCount">0</strong> blog(s) for deletion.</p>
-            <form method="POST" action="{{ url('/admin/blog/bulk-delete') }}" id="bulkDeleteForm" onsubmit="return handleBulkDeleteSubmit(event)">
-                @csrf
-                <input type="hidden" name="blog_ids" id="bulkDeleteIds">
-                <div class="modal-foot">
-                    <button type="button" class="btn-action-top" onclick="closeBulkDeleteModal()"><i class="fa-solid fa-xmark"></i> Cancel</button>
-                    <button type="submit" class="btn-publish" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);"><i class="fa-solid fa-trash"></i> Delete Selected</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-{{-- 4. DELETE ALL MODAL --}}
-<div class="admin-modal-overlay" id="deleteAllModal">
-    <div class="admin-modal-box">
-        <div class="modal-head">
-            <h3><i class="fa-solid fa-skull-crossbones" style="color: #ef4444;"></i> Delete ALL Blogs</h3>
-            <button class="modal-close" onclick="closeDeleteAllModal()"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="modal-body">
-            <div style="background: #fef2f2; border: 2px solid #fecaca; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
-                <h4 style="color: #991b1b; font-size: 1rem; margin-bottom: 10px;"><i class="fa-solid fa-triangle-exclamation"></i> DANGER ZONE</h4>
-                <p style="color: #7f1d1d; line-height: 1.6;">This will <strong>permanently delete ALL blog articles</strong>, their sections, and associated data. This action is <strong>irreversible</strong>.</p>
-                <p style="color: #7f1d1d; margin-top: 10px;">Total blogs to be deleted: <strong id="totalBlogsCount">{{ $blogs->count() }}</strong></p>
-            </div>
-            <form method="POST" action="{{ url('/admin/blog/bulk-delete') }}" id="deleteAllForm" onsubmit="return handleDeleteAllSubmit(event)">
-                @csrf
-                <input type="hidden" name="delete_all" value="1">
-                <div style="margin-bottom: 16px;">
-                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                        <input type="checkbox" name="confirm_delete_all" id="confirmDeleteAll" required style="width: 18px; height: 18px; accent-color: #ef4444;">
-                        <span style="font-weight: 600; color: var(--text-main);">I understand this will permanently delete ALL blogs and cannot be undone</span>
-                    </label>
-                </div>
-                <div class="modal-foot">
-                    <button type="button" class="btn-action-top" onclick="closeDeleteAllModal()"><i class="fa-solid fa-xmark"></i> Cancel</button>
-                    <button type="submit" class="btn-publish" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);" disabled id="deleteAllSubmitBtn"><i class="fa-solid fa-skull-crossbones"></i> DELETE ALL BLOGS</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 
 {{-- 5. BACKUP MODALS --}}
 <div class="admin-modal-overlay" id="createBackupModal">
