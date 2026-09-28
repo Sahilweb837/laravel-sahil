@@ -1661,23 +1661,29 @@ a {
 }
 
 .blogs .blog-col {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 380px));
+    gap: 30px;
+    justify-content: flex-start;
 }
 
 .blogs .blog-col .blog-card {
-    padding: 20px;
-    box-shadow: var(--shadow);
-    flex-basis: 250px;
-    flex-grow: 1;
-    border-radius: 8px;
-    margin-top: 20px;
+    max-width: 380px;
+    width: 100%;
+    margin-top: 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    border-radius: 16px;
+    flex-grow: 0;
 }
 
-.blogs .blog-col .blog-card img {
-    border-radius: 4px;
-    height: 300px;
+.blogs .blog-col .blog-card:not(:has(.blog-card-content)) {
+    padding: 20px;
+}
+
+.blogs .blog-col .blog-card:not(:has(.blog-card-thumb)) img {
+    border-radius: 10px;
+    height: 220px;
+    width: 100%;
     object-fit: cover;
 }
 

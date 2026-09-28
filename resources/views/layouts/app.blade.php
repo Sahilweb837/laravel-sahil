@@ -365,7 +365,7 @@
 
                             <div class="mega-col">
                                 <a href="{{ url('/data-analytics-online') }}">Data Analytics</a>
-                                <a href="{{ url('/Ethical-hacking-online') }}">Ethical Hacking</a>
+                                <a href="{{ url('/ethical-hacking-online') }}">Ethical Hacking</a>
                             </div>
 
                         </div>
