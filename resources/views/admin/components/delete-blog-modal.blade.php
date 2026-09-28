@@ -35,7 +35,7 @@
         </div>
         <div class="modal-body">
             <p style="margin-bottom: 16px; color: var(--text-muted);">You have selected <strong id="bulkCount">0</strong> blog(s) for deletion.</p>
-            <form method="POST" action="{{ url('/admin/blog/bulk-delete') }}" id="bulkDeleteForm" onsubmit="return handleBulkDeleteSubmit(event)">
+            <form method="POST" action="/admin/blog/bulk-delete" id="bulkDeleteForm" onsubmit="return handleBulkDeleteSubmit(event)">
                 @csrf
                 <input type="hidden" name="blog_ids" id="bulkDeleteIds">
                 <div class="modal-foot">
@@ -60,7 +60,7 @@
                 <p style="color: #7f1d1d; line-height: 1.6;">This will <strong>permanently delete ALL blog articles</strong>, their sections, and associated data. This action is <strong>irreversible</strong>.</p>
                 <p style="color: #7f1d1d; margin-top: 10px;">Total blogs to be deleted: <strong id="totalBlogsCount">{{ $blogs->count() }}</strong></p>
             </div>
-            <form method="POST" action="{{ url('/admin/blog/bulk-delete') }}" id="deleteAllForm" onsubmit="return handleDeleteAllSubmit(event)">
+            <form method="POST" action="/admin/blog/bulk-delete" id="deleteAllForm" onsubmit="return handleDeleteAllSubmit(event)">
                 @csrf
                 <input type="hidden" name="delete_all" value="1">
                 <div style="margin-bottom: 16px;">
@@ -110,7 +110,7 @@
         document.getElementById('deleteBlogMeta').textContent = blogData 
             ? `Status: ${blogData.status} | Category: ${blogData.category} | Views: ${blogData.views}` 
             : '';
-        document.getElementById('deleteForm').action = '{{ url("/admin/blog/delete") }}' + '/' + blogId;
+        document.getElementById('deleteForm').action = '/admin/blog/delete/' + blogId;
         document.getElementById('deleteModal').style.display = 'flex';
         document.body.style.overflow = 'hidden';
     }
@@ -132,7 +132,8 @@
         try {
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content 
                 || form.querySelector('input[name="_token"]')?.value || '';
-            const response = await fetch(form.action, {
+            const targetUrl = '/admin/blog/delete/' + blogId;
+            const response = await fetch(targetUrl, {
                 method: 'POST',
                 body: formData,
                 headers: {
@@ -157,7 +158,9 @@
                 showToast('error', 'Delete Failed', errMsg);
             }
         } catch (error) {
-            showToast('error', 'Error', 'Failed to delete: ' + error.message);
+            console.error('Delete error, falling back to form submit:', error);
+            showToast('info', 'Processing...', 'Completing deletion via standard submit...');
+            form.submit();
         } finally {
             setButtonLoading(btn, false);
         }
@@ -203,7 +206,8 @@
         try {
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content 
                 || form.querySelector('input[name="_token"]')?.value || '';
-            const response = await fetch(form.action, {
+            const targetUrl = '/admin/blog/bulk-delete';
+            const response = await fetch(targetUrl, {
                 method: 'POST',
                 body: formData,
                 headers: {
@@ -259,7 +263,8 @@
         try {
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content 
                 || form.querySelector('input[name="_token"]')?.value || '';
-            const response = await fetch(form.action, {
+            const targetUrl = '/admin/blog/bulk-delete';
+            const response = await fetch(targetUrl, {
                 method: 'POST',
                 body: formData,
                 headers: {

@@ -189,7 +189,7 @@
         }
         
         // Update form action
-        document.getElementById('editBlogForm').action = '{{ url("/admin/blog/update") }}' + '/' + blogData.id;
+        document.getElementById('editBlogForm').action = '/admin/blog/update/' + blogData.id;
         
         document.getElementById('editBlogModal').style.display = 'flex';
         document.body.style.overflow = 'hidden';
@@ -230,7 +230,7 @@
             
             // 2. Fallback: fetch from API
             showToast('info', 'Loading Article', 'Fetching blog data for edit...');
-            const res = await fetch('{{ url("/admin/blog/data") }}/' + blogId, {
+            const res = await fetch('/admin/blog/data/' + blogId, {
                 headers: {
                     'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest'
@@ -287,7 +287,8 @@
         try {
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content 
                 || form.querySelector('input[name="_token"]')?.value || '';
-            const response = await fetch(form.action, {
+            const targetUrl = '/admin/blog/update/' + blogId;
+            const response = await fetch(targetUrl, {
                 method: 'POST',
                 body: formData,
                 headers: {
@@ -512,7 +513,7 @@
     // Load existing sections when opening edit modal
     function loadEditBlogSections(blogId) {
         // Fetch sections from server
-        fetch('{{ url("/admin/blog/sections") }}' + '/' + blogId)
+        fetch('/admin/blog/sections/' + blogId)
             .then(response => response.json())
             .then(data => {
                 if (data.success && data.sections) {
