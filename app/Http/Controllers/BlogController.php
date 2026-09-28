@@ -125,15 +125,30 @@ class BlogController extends Controller
             $recentBlogs = collect();
         }
 
+        // Fetch categories for sidebar
+        try {
+            $categories = Category::where('status', 'active')->get();
+            if ($categories->isEmpty()) {
+                $categories = Blog::where('status', 'published')
+                    ->whereNotNull('category')
+                    ->where('category', '!=', '')
+                    ->distinct()
+                    ->select('category as name', 'category as slug')
+                    ->get();
+            }
+        } catch (\Throwable $e) {
+            $categories = collect();
+        }
+
         if (view()->exists('frontend.blog.show')) {
-            return view('frontend.blog.show', compact('blog', 'recentBlogs'));
+            return view('frontend.blog.show', compact('blog', 'recentBlogs', 'categories'));
         }
 
         if (view()->exists('blogs.show')) {
-            return view('blogs.show', compact('blog', 'recentBlogs'));
+            return view('blogs.show', compact('blog', 'recentBlogs', 'categories'));
         }
 
-        return view('post', compact('blog', 'recentBlogs'));
+        return view('post', compact('blog', 'recentBlogs', 'categories'));
     }
 
     /**

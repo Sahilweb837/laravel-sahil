@@ -461,7 +461,38 @@
     height: 100%;
 }
 
-/* Single Blog Page */
+/* Single Blog Details Page Layout & Styling (Ad-Free, Responsive) */
+.blog-detail-wrapper-page {
+    padding: 35px 0 85px;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+.blog-inner-container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 36px;
+    align-items: start;
+}
+.blog-article-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 42px 46px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.04);
+    min-width: 0;
+}
+.blog-sidebar-col {
+    position: sticky;
+    top: 95px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+/* Legacy Single Blog Support */
 .single-blog-header {
     text-align: center;
     max-width: 900px;
@@ -594,9 +625,29 @@
 }
 
 /* Responsive */
+@media (max-width: 1080px) {
+    .blog-inner-container {
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 26px;
+        padding: 0 18px;
+    }
+    .blog-article-card {
+        padding: 34px 28px;
+    }
+}
 @media (max-width: 991px) {
     .blog-grid-layout {
         grid-template-columns: 1fr;
+    }
+    .blog-inner-container {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+    .blog-sidebar-col {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
     }
     .page-hero .page-title div {
         font-size: 2.6rem;
@@ -617,6 +668,20 @@
         font-size: 0.85rem;
         padding: 6px 18px;
     }
+    .blog-detail-wrapper-page {
+        padding: 22px 0 60px;
+    }
+    .blog-inner-container {
+        padding: 0 14px;
+        gap: 24px;
+    }
+    .blog-article-card {
+        padding: 24px 18px;
+        border-radius: 14px;
+    }
+    .blog-sidebar-col {
+        grid-template-columns: 1fr;
+    }
 }
 @media (max-width: 640px) {
     .blog-col,
@@ -627,5 +692,13 @@
     .blog-card,
     .blogs .blog-col .blog-card {
         max-width: 100% !important;
+    }
+}
+@media (max-width: 480px) {
+    .blog-inner-container {
+        padding: 0 10px;
+    }
+    .blog-article-card {
+        padding: 20px 14px;
     }
 }
