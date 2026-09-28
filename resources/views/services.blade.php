@@ -464,17 +464,11 @@
         <img src="{{ asset('images/query.png') }}" alt="Start a digital partnership with Netcoder Technology" loading="lazy" decoding="async">
         <div>
             <h2>Ready to make an impact?</h2>
-            <div style="margin-top: 18px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px;">
-                <button type="button" class="white-btn" onclick="openServiceModal()" style="border:none; cursor:pointer; background:#fff; color:#ff5532; font-weight:600; padding:12px 22px; border-radius:8px; display:inline-flex; align-items:center; gap:8px;" aria-label="Open project inquiry form">
-                    <i class="fa-solid fa-paper-plane"></i> Start Your Project
-                </button>
-                <a href="tel:+919816732055" class="white-btn" style="display: inline-flex; align-items: center; gap: 8px;" aria-label="Call +91 9816732055 to schedule an appointment">
-                    <i class="fa-solid fa-phone"></i> Schedule an appointment
-                </a>
-                <a href="https://wa.me/919816732055?text=Hi%20Netcoder%2C%20I%20want%20to%20discuss%20a%20project%20for%20digital%20services" target="_blank" rel="noopener" class="white-btn" style="display: inline-flex; align-items: center; gap: 8px;">
-                    <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
-                </a>
-            </div>
+               <p>
+        Yes, we create custom business websites, corporate websites, portfolio websites,
+        e-commerce platforms, educational portals, and responsive web applications tailored
+        to your requirements.
+      </p>
         </div>
     </div>
 
