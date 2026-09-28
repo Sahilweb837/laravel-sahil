@@ -134,9 +134,12 @@ Route::middleware('admin.auth')->group(function () {
     Route::post('/admin/blog/store', [AdminBlogController::class, 'store']);
     Route::post('/admin/blog/update/{id}', [AdminBlogController::class, 'update']);
     Route::post('/admin/blog/toggle-status/{id}', [AdminBlogController::class, 'toggleStatus']);
-    Route::post('/admin/blog/delete/{id}', [AdminBlogController::class, 'destroy']);
-    Route::post('/admin/blog/bulk-delete', [AdminBlogController::class, 'bulkDestroy']);
+    Route::match(['post', 'delete'], '/admin/blog/delete/{id}', [AdminBlogController::class, 'destroy']);
+    Route::match(['post', 'delete'], '/admin/blog/bulk-delete', [AdminBlogController::class, 'bulkDestroy']);
     Route::get('/admin/blog/section/delete/{id}', [AdminBlogController::class, 'destroySection']);
+    Route::get('/admin/blog/sections/{id}', [AdminBlogController::class, 'getSections']);
+    Route::get('/admin/blog/data/{id}', [AdminBlogController::class, 'getBlogData']);
+    Route::post('/admin/blog/preview', [AdminBlogController::class, 'previewBlog']);
 
     // AI Generation & Settings API Endpoints
     Route::post('/admin/api/ai/generate-blog', [AdminBlogController::class, 'generateAiBlog']);

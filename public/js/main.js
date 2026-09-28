@@ -3,9 +3,12 @@ const EMAILJS_PUBLIC_KEY = "KWfyzx9eYKtFBBsFI";
 const EMAILJS_SERVICE_ID = "service_z9h61fa";
 const EMAILJS_TEMPLATE_ID = "template_a9tmzua";
 
+let emailJsInitialized = false;
 function initEmailJS() {
+    if (emailJsInitialized) return true;
     if (window.emailjs && typeof emailjs.init === "function") {
         emailjs.init(EMAILJS_PUBLIC_KEY);
+        emailJsInitialized = true;
         return true;
     }
     return false;
@@ -29,15 +32,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const openMenu = document.getElementById("openMenu"); 
     const closeMenu = document.getElementById("closeMenu");
     const mobileMenu = document.getElementById("mobileMenu");
+    const sideOverlay = document.getElementById("sideOverlay");
 
     if (openMenu && closeMenu && mobileMenu) {
         openMenu.addEventListener("click", () => {
             mobileMenu.classList.add("active");
+            if (sideOverlay) sideOverlay.classList.add("active");
         });
 
         closeMenu.addEventListener("click", () => {
             mobileMenu.classList.remove("active");
+            if (sideOverlay) sideOverlay.classList.remove("active");
         });
+
+        if (sideOverlay) {
+            sideOverlay.addEventListener("click", () => {
+                mobileMenu.classList.remove("active");
+                sideOverlay.classList.remove("active");
+            });
+        }
     }
 
     // ================= MOBILE DROPDOWN (ACCORDION) =================
@@ -1836,22 +1849,24 @@ window.addEventListener('resize',()=>{
     const grid = document.getElementById('testimonialsGrid');
     const playIcon = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
 
-    testimonials.forEach(t => {
-      const card = document.createElement('div');
-      card.className = 'video-card';
-      card.innerHTML = `
-        <img src="https://img.youtube.com/vi/${t.videoId}/hqdefault.jpg" alt="${t.name} testimonial video thumbnail">
-        <div class="watch-row">
-          <div class="play-badge">${playIcon}</div>
-          <span class="watch-label">Watch video</span>
-        </div>
-        <div class="card-footer">
-          <p class="person-name">${t.name}</p>
-        </div>
-      `;
-      card.addEventListener('click', () => openPopup(t.videoId, t.name));
-      grid.appendChild(card);
-    });
+    if (grid) {
+        testimonials.forEach(t => {
+          const card = document.createElement('div');
+          card.className = 'video-card';
+          card.innerHTML = `
+            <img src="https://img.youtube.com/vi/${t.videoId}/hqdefault.jpg" alt="${t.name} testimonial video thumbnail">
+            <div class="watch-row">
+              <div class="play-badge">${playIcon}</div>
+              <span class="watch-label">Watch video</span>
+            </div>
+            <div class="card-footer">
+              <p class="person-name">${t.name}</p>
+            </div>
+          `;
+          card.addEventListener('click', () => openPopup(t.videoId, t.name));
+          grid.appendChild(card);
+        });
+    }
 
     // popup
     const popupOverlay = document.getElementById('popupOverlay');

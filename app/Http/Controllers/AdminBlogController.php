@@ -221,7 +221,7 @@ class AdminBlogController extends Controller
                         $fh = fopen('php://output', 'w');
                         fputcsv($fh, ['ID','Name','Contact','Email','Course','Semester','Heard About','Overall Assessment','Seminar Length','Recommend','Team Experience','Session Interest','Suggestions','Interested Courses','Status','Submitted At']);
                         foreach ($allFb as $fb) {
-                            $courses = is_array($fb->interested_courses) ? $fb->interested_courses : json_decode($fb->interested_courses ?? '[]', true);
+                            $interestedCourses = is_array($fb->interested_courses) ? $fb->interested_courses : json_decode($fb->interested_courses ?? '[]', true);
                             fputcsv($fh, [
                                 $fb->id,
                                 $fb->student_name,
@@ -236,7 +236,7 @@ class AdminBlogController extends Controller
                                 $fb->team_experience,
                                 $fb->session_interest,
                                 $fb->suggestions,
-                                implode(' | ', $courses ?? []),
+                                implode(' | ', $interestedCourses ?? []),
                                 $fb->status ?? 'published',
                                 $fb->created_at ? $fb->created_at->format('Y-m-d H:i:s') : ''
                             ]);
@@ -249,6 +249,69 @@ class AdminBlogController extends Controller
                 $totalFeedbacks   = \App\Models\Feedback::count();
                 $satisfiedCount   = \App\Models\Feedback::whereIn('overall_assessment', ['Very Satisfied','Satisfied','Excellent','Good'])->count();
                 $dissatisfiedCount = \App\Models\Feedback::whereIn('overall_assessment', ['Dissatisfied','Very Dissatisfied','Poor'])->count();
+
+                // Prepare feedback JSON data for modal
+                $ratingClassMap = [
+                    'Very Satisfied'    => 'rb-vs',
+                    'Satisfied'         => 'rb-s',
+                    'Neutral'           => 'rb-n',
+                    'Dissatisfied'      => 'rb-d',
+                    'Very Dissatisfied' => 'rb-vd',
+                    'Excellent'         => 'rb-e',
+                    'Good'              => 'rb-g',
+                    'Average'           => 'rb-a',
+                    'Poor'              => 'rb-p',
+                    'Very Poor'         => 'rb-p',
+                ];
+                $ratingIconMap = [
+                    'Very Satisfied'    => 'fa-face-grin-stars',
+                    'Satisfied'         => 'fa-face-smile',
+                    'Neutral'           => 'fa-face-meh',
+                    'Dissatisfied'      => 'fa-face-frown',
+                    'Very Dissatisfied' => 'fa-face-angry',
+                    'Excellent'         => 'fa-trophy',
+                    'Good'              => 'fa-star',
+                    'Average'           => 'fa-star-half-stroke',
+                    'Poor'              => 'fa-thumbs-down',
+                    'Very Poor'         => 'fa-thumbs-down',
+                ];
+
+                $feedbackJsonData = [];
+                $feedbackRatings = [];
+                $feedbackCourses = [];
+                foreach ($feedbacks as $fb) {
+                    $interestedCourses = is_array($fb->interested_courses) ? $fb->interested_courses : json_decode($fb->interested_courses ?? '[]', true);
+                    $feedbackJsonData[$fb->id] = json_encode([
+                        'student_name'       => $fb->student_name,
+                        'contact_number'     => $fb->contact_number,
+                        'email'              => $fb->email,
+                        'course'             => $fb->course,
+                        'semester'           => $fb->semester,
+                        'heard_about'        => $fb->heard_about,
+                        'overall_assessment' => $fb->overall_assessment,
+                        'seminar_length'     => $fb->seminar_length,
+                        'recommend'          => $fb->recommend,
+                        'team_experience'    => $fb->team_experience,
+                        'session_interest'   => $fb->session_interest,
+                        'suggestions'        => $fb->suggestions,
+                        'interested_courses' => $interestedCourses,
+                        'submitted_at'       => $fb->created_at ? $fb->created_at->format('d M Y, h:i A') : '—',
+                    ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
+                    $feedbackRatings[$fb->id] = [
+                        'class' => $ratingClassMap[$fb->overall_assessment] ?? 'rb-n',
+                        'icon'  => $ratingIconMap[$fb->overall_assessment] ?? 'fa-circle-dot',
+                    ];
+                    $feedbackCourses[$fb->id] = $interestedCourses;
+                }
+
+                // Add computed properties to each feedback for Blade
+                $feedbacks->getCollection()->transform(function ($fb) use ($feedbackRatings, $feedbackCourses) {
+                    $fb->rating_class = $feedbackRatings[$fb->id]['class'] ?? 'rb-n';
+                    $fb->rating_icon = $feedbackRatings[$fb->id]['icon'] ?? 'fa-circle-dot';
+                    $fb->interested_courses_array = $feedbackCourses[$fb->id] ?? [];
+                    $fb->has_interested_courses = !empty($feedbackCourses[$fb->id] ?? []);
+                    return $fb;
+                });
             } else {
                 $feedbacks         = null;
                 $totalFeedbacks    = 0;
@@ -285,7 +348,8 @@ class AdminBlogController extends Controller
             'blogs', 'edit_blog', 'totalBlogs', 'totalSections', 'totalViews', 'topBlogs',
             'uniqueAuthors', 'totalTags', 'dbStats', 'courses', 'courseCategories', 'categoriesList',
             'hasOpenAiKey', 'backups',
-            'feedbacks', 'totalFeedbacks', 'satisfiedCount', 'dissatisfiedCount', 'fbCourseList'
+            'feedbacks', 'totalFeedbacks', 'satisfiedCount', 'dissatisfiedCount', 'fbCourseList',
+            'feedbackJsonData', 'feedbackRatings', 'feedbackCourses'
         ));
     }
 
@@ -580,13 +644,27 @@ class AdminBlogController extends Controller
                 BlogBackupService::createBackup('auto_update', "Blog Updated: " . $blog->title);
             } catch (\Throwable $e) {}
 
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Blog article "' . $blog->title . '" updated successfully!',
+                    'blog'    => $blog
+                ]);
+            }
+
             return redirect('/admin/dashboard')->with('success', 'Blog article "' . $blog->title . '" updated successfully!');
         } catch (\Throwable $e) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error updating blog: ' . $e->getMessage()
+                ], 422);
+            }
             return redirect('/admin/dashboard')->with('error', 'Error updating blog: ' . $e->getMessage());
         }
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
         try {
             $blog = Blog::findOrFail($id);
@@ -607,8 +685,21 @@ class AdminBlogController extends Controller
                 BlogBackupService::createBackup('auto_delete', "Blog Deleted: " . $blogTitle);
             } catch (\Throwable $e) {}
 
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => "Blog article '{$blogTitle}' deleted successfully!"
+                ]);
+            }
+
             return redirect('/admin/dashboard')->with('success', "Blog article '{$blogTitle}' deleted successfully!");
         } catch (\Throwable $e) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error deleting blog: ' . $e->getMessage()
+                ], 500);
+            }
             return redirect('/admin/dashboard')->with('error', 'Error deleting blog: ' . $e->getMessage());
         }
     }
@@ -619,17 +710,20 @@ class AdminBlogController extends Controller
     public function bulkDestroy(Request $request)
     {
         try {
-            $validated = $request->validate([
-                'blog_ids' => 'nullable|array',
-                'blog_ids.*' => 'integer',
-                'delete_all' => 'nullable|boolean',
-            ]);
-            $ids = $validated['blog_ids'] ?? [];
-            if (empty($ids) && $request->boolean('delete_all')) {
+            $rawIds = $request->input('blog_ids');
+            if (is_string($rawIds)) {
+                $rawIds = array_filter(array_map('trim', explode(',', $rawIds)));
+            }
+            $ids = is_array($rawIds) ? array_map('intval', $rawIds) : [];
+
+            if (empty($ids) && ($request->boolean('delete_all') || $request->input('delete_all') == 1)) {
                 $ids = Blog::pluck('id')->toArray();
             }
 
             if (empty($ids)) {
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json(['success' => false, 'message' => 'No blogs selected for deletion.'], 422);
+                }
                 return redirect('/admin/dashboard')->with('error', 'No blogs selected for deletion.');
             }
 
@@ -647,8 +741,21 @@ class AdminBlogController extends Controller
                 BlogBackupService::createBackup('bulk_delete', "Bulk deleted " . $count . " blogs");
             } catch (\Throwable $e) {}
 
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => $count . ' blog article(s) permanently deleted!'
+                ]);
+            }
+
             return redirect('/admin/dashboard')->with('success', $count . ' blog article(s) permanently deleted!');
         } catch (\Throwable $e) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error deleting blogs: ' . $e->getMessage()
+                ], 500);
+            }
             return redirect('/admin/dashboard')->with('error', 'Error deleting blogs: ' . $e->getMessage());
         }
     }
@@ -682,33 +789,9 @@ class AdminBlogController extends Controller
 
     public function bulkDelete(Request $request)
     {
-        try {
-            if ($request->has('delete_all') && $request->delete_all == 1) {
-                DB::transaction(function () {
-                    BlogSection::truncate();
-                    if (Schema::hasTable('blog_tag')) { DB::table('blog_tag')->truncate(); }
-                    Blog::truncate();
-                });
-                try { BlogBackupService::createBackup('auto_delete', 'All Blogs Wiped'); } catch (Throwable $e) {}
-                return redirect('/admin/dashboard')->with('success', 'All blogs have been successfully deleted.');
-            }
-
-            $ids = $request->input('ids');
-            if (!empty($ids) && is_array($ids)) {
-                DB::transaction(function () use ($ids) {
-                    BlogSection::whereIn('blog_id', $ids)->delete();
-                    if (Schema::hasTable('blog_tag')) { DB::table('blog_tag')->whereIn('blog_id', $ids)->delete(); }
-                    Blog::whereIn('id', $ids)->delete();
-                });
-                try { BlogBackupService::createBackup('auto_delete', 'Bulk Blogs Deleted'); } catch (Throwable $e) {}
-                return redirect('/admin/dashboard')->with('success', count($ids) . ' blogs successfully deleted.');
-            }
-
-            return redirect('/admin/dashboard')->with('error', 'No blogs were selected for deletion.');
-        } catch (Throwable $e) {
-            return redirect('/admin/dashboard')->with('error', 'Error during bulk deletion: ' . $e->getMessage());
-        }
+        return $this->bulkDestroy($request);
     }
+
     public function destroySection($id)
     {
         try {
@@ -717,6 +800,77 @@ class AdminBlogController extends Controller
             return response()->json(['success' => true]);
         } catch (\Throwable $e) {
             return response()->json(['success' => false, 'error' => $e->getMessage()]);
+        }
+    }
+
+    /**
+     * Get blog sections for edit modal
+     */
+    public function getSections($id)
+    {
+        try {
+            $blog = Blog::findOrFail($id);
+            $sections = BlogSection::where('blog_id', $id)
+                ->orderBy('id', 'asc')
+                ->get()
+                ->map(function ($section) {
+                    return [
+                        'section_title' => $section->section_title,
+                        'section_content' => $section->section_content,
+                        'section_image' => $section->section_image,
+                        'section_video_url' => $section->section_video_url ?? '',
+                        'section_heading_type' => $section->section_heading_type ?? 'h2',
+                    ];
+                });
+
+            return response()->json(['success' => true, 'sections' => $sections]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'error' => $e->getMessage()]);
+        }
+    }
+
+    /**
+     * Get single blog data with sections for edit modal
+     */
+    public function getBlogData($id)
+    {
+        try {
+            $blog = Blog::with(['sections'])->findOrFail($id);
+            return response()->json([
+                'success' => true,
+                'blog' => [
+                    'id'               => $blog->id,
+                    'title'            => $blog->title,
+                    'slug'             => $blog->slug,
+                    'excerpt'          => $blog->excerpt,
+                    'main_content'     => $blog->main_content ?? '',
+                    'main_image'       => $blog->main_image ?? '',
+                    'author'           => $blog->author,
+                    'category'         => $blog->category,
+                    'category_id'      => $blog->category_id,
+                    'tags'             => $blog->tags ?? '',
+                    'status'           => $blog->status,
+                    'views'            => $blog->views ?? 0,
+                    'reading_time'     => $blog->reading_time ?? 4,
+                    'meta_title'       => $blog->meta_title ?? '',
+                    'meta_description' => $blog->meta_description ?? '',
+                    'meta_keywords'    => $blog->meta_keywords ?? '',
+                    'canonical_url'    => $blog->canonical_url ?? '',
+                    'og_image'         => $blog->og_image ?? '',
+                    'date_posted'      => $blog->date_posted ? (is_string($blog->date_posted) ? explode(' ', $blog->date_posted)[0] : $blog->date_posted->format('Y-m-d')) : '',
+                    'sections'         => $blog->sections->map(function ($sec) {
+                        return [
+                            'title'        => $sec->section_title,
+                            'content'      => $sec->section_content,
+                            'image'        => $sec->section_image,
+                            'video_url'    => $sec->section_video_url ?? '',
+                            'heading_type' => $sec->section_heading_type ?? 'h2',
+                        ];
+                    }),
+                ]
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'error' => $e->getMessage()], 404);
         }
     }
 
@@ -952,6 +1106,187 @@ class AdminBlogController extends Controller
 
         } catch (\Throwable $e) {
             return response()->json(['success' => false, 'message' => 'AI Generation Error: ' . $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Preview Blog - Returns HTML preview of blog article
+     */
+    public function previewBlog(Request $request)
+    {
+        try {
+            $title = $request->input('title', 'Untitled Blog');
+            $excerpt = $request->input('excerpt', '');
+            $content = $request->input('content', '');
+            $mainImage = $request->input('main_image', '');
+            $aiGeneratedImage = $request->input('ai_generated_image', '');
+            $author = $request->input('author', 'Netcoder Admin');
+            $category = $request->input('category', 'Technology');
+            $tags = $request->input('tags', '');
+            $readingTime = $request->input('reading_time', 4);
+            $datePosted = $request->input('date_posted', now()->format('Y-m-d'));
+
+            $image = $aiGeneratedImage ?: $mainImage;
+
+            $tagsHtml = '';
+            if ($tags) {
+                $tagArray = array_filter(array_map('trim', explode(',', $tags)));
+                $tagsHtml = '<div class="blog-tags" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">';
+                foreach ($tagArray as $tag) {
+                    $tagsHtml .= '<span style="background: rgba(234, 88, 12, 0.1); color: #ea580c; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">' . htmlspecialchars($tag) . '</span>';
+                }
+                $tagsHtml .= '</div>';
+            }
+
+            $heroSection = '';
+            if ($image) {
+                $heroSection = '
+                <header class="blog-hero" style="
+                    position: relative;
+                    background: linear-gradient(135deg, #ea580c 0%, #f97316 50%, #fb923c 100%);
+                    color: white;
+                    padding: 80px 20px 60px;
+                    margin: -40px -40px 40px -40px;
+                    border-radius: 20px 20px 0 0;
+                    overflow: hidden;
+                ">
+                    <div style="position: absolute; inset: 0; background: url(' . htmlspecialchars($image) . ') center/cover; opacity: 0.15;"></div>
+                    <div style="position: relative; max-width: 800px; margin: 0 auto; text-align: center;">
+                        <span style="
+                            display: inline-block;
+                            background: rgba(255,255,255,0.2);
+                            backdrop-filter: blur(10px);
+                            padding: 6px 16px;
+                            border-radius: 30px;
+                            font-size: 0.8rem;
+                            font-weight: 600;
+                            margin-bottom: 16px;
+                            border: 1px solid rgba(255,255,255,0.3);
+                        ">' . htmlspecialchars($category) . '</span>
+                        <h1 style="
+                            font-family: \"Outfit\", sans-serif;
+                            font-size: clamp(1.8rem, 4vw, 3rem);
+                            font-weight: 800;
+                            line-height: 1.2;
+                            margin-bottom: 16px;
+                            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+                        ">' . htmlspecialchars($title) . '</h1>
+                        <p style="
+                            font-size: clamp(1rem, 2vw, 1.2rem);
+                            opacity: 0.95;
+                            max-width: 600px;
+                            margin: 0 auto 24px;
+                            line-height: 1.6;
+                        ">' . htmlspecialchars($excerpt) . '</p>
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; opacity: 0.9;">
+                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-user"></i> ' . htmlspecialchars($author) . '</span>
+                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-calendar"></i> ' . date('F j, Y', strtotime($datePosted)) . '</span>
+                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-clock"></i> ' . (int)$readingTime . ' min read</span>
+                        </div>
+                    </div>
+                </header>';
+            } else {
+                $heroSection = '
+                <header class="blog-hero" style="
+                    position: relative;
+                    background: linear-gradient(135deg, #ea580c 0%, #f97316 50%, #fb923c 100%);
+                    color: white;
+                    padding: 60px 20px 40px;
+                    margin: -40px -40px 40px -40px;
+                    border-radius: 20px 20px 0 0;
+                    overflow: hidden;
+                ">
+                    <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 70%);"></div>
+                    <div style="position: relative; max-width: 800px; margin: 0 auto; text-align: center;">
+                        <span style="
+                            display: inline-block;
+                            background: rgba(255,255,255,0.2);
+                            backdrop-filter: blur(10px);
+                            padding: 6px 16px;
+                            border-radius: 30px;
+                            font-size: 0.8rem;
+                            font-weight: 600;
+                            margin-bottom: 16px;
+                            border: 1px solid rgba(255,255,255,0.3);
+                        ">' . htmlspecialchars($category) . '</span>
+                        <h1 style="
+                            font-family: \"Outfit\", sans-serif;
+                            font-size: clamp(1.8rem, 4vw, 3rem);
+                            font-weight: 800;
+                            line-height: 1.2;
+                            margin-bottom: 16px;
+                            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+                        ">' . htmlspecialchars($title) . '</h1>
+                        <p style="
+                            font-size: clamp(1rem, 2vw, 1.2rem);
+                            opacity: 0.95;
+                            max-width: 600px;
+                            margin: 0 auto 24px;
+                            line-height: 1.6;
+                        ">' . htmlspecialchars($excerpt) . '</p>
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; opacity: 0.9;">
+                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-user"></i> ' . htmlspecialchars($author) . '</span>
+                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-calendar"></i> ' . date('F j, Y', strtotime($datePosted)) . '</span>
+                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-clock"></i> ' . (int)$readingTime . ' min read</span>
+                        </div>
+                    </div>
+                </header>';
+            }
+
+            $html = '<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>' . htmlspecialchars($title) . ' | Netcoder Technology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Inter", system-ui, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.7; }
+        .blog-container { max-width: 900px; margin: 0 auto; background: white; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border-radius: 20px; overflow: hidden; }
+        .blog-content { padding: 40px; }
+        .blog-content h2 { font-family: "Outfit", sans-serif; font-size: 1.75rem; font-weight: 700; color: #0f172a; margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #ea580c; }
+        .blog-content h3 { font-family: "Outfit", sans-serif; font-size: 1.35rem; font-weight: 600; color: #1e293b; margin: 32px 0 12px; }
+        .blog-content h4 { font-family: "Outfit", sans-serif; font-size: 1.15rem; font-weight: 600; color: #334155; margin: 24px 0 10px; }
+        .blog-content p { margin-bottom: 1.2rem; color: #334155; font-size: 1.02rem; }
+        .blog-content ul, .blog-content ol { margin: 1rem 0 1.5rem 1.5rem; color: #334155; }
+        .blog-content li { margin-bottom: 0.5rem; }
+        .blog-content blockquote { border-left: 4px solid #ea580c; padding: 1rem 1.5rem; margin: 1.5rem 0; background: #fff7ed; border-radius: 0 12px 12px 0; font-style: italic; color: #9a3412; }
+        .blog-content pre { background: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; font-size: 0.9rem; line-height: 1.6; }
+        .blog-content code { font-family: "Fira Code", "JetBrains Mono", monospace; font-size: 0.9em; }
+        .blog-content pre code { background: none; padding: 0; color: inherit; }
+        .blog-content img { max-width: 100%; height: auto; border-radius: 12px; margin: 1.5rem 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .blog-content a { color: #ea580c; text-decoration: none; font-weight: 500; }
+        .blog-content a:hover { text-decoration: underline; }
+        .blog-content .video-embed { position: relative; padding-bottom: 56.25%; height: 0; margin: 1.5rem 0; border-radius: 12px; overflow: hidden; }
+        .blog-content .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 12px; }
+        .blog-meta { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; padding: 20px 0; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; margin: 24px 0; font-size: 0.9rem; color: #64748b; }
+        .blog-meta span { display: flex; align-items: center; gap: 6px; }
+        .blog-meta i { color: #ea580c; }
+        @media (max-width: 640px) {
+            .blog-content { padding: 24px; }
+            .blog-hero { padding: 40px 16px 30px; margin: -24px -24px 24px -24px; border-radius: 12px 12px 0 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="blog-container">
+        ' . $heroSection . '
+        <article class="blog-content">
+            ' . $content . '
+            ' . $tagsHtml . '
+        </article>
+        <footer style="padding: 30px 40px; background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center; color: #64748b; font-size: 0.85rem;">
+            <p>Published on Netcoder Technology Blog</p>
+        </footer>
+    </div>
+</body>
+</html>';
+
+            return response($html)->header('Content-Type', 'text/html');
+        } catch (\Throwable $e) {
+            return response('<html><body style="font-family:sans-serif;padding:40px;text-align:center;"><h2 style="color:red;">Preview Error</h2><p>' . htmlspecialchars($e->getMessage()) . '</p></body></html>', 500)->header('Content-Type', 'text/html');
         }
     }
 

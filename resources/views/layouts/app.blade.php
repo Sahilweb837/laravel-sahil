@@ -115,6 +115,68 @@
         .main-header .side-title > i {
             display: none;
         }
+
+        /* Mobile sidebar header with brand logo & close button */
+        .side-menu-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding-bottom: 16px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .side-menu-logo {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .side-menu-logo img {
+            height: 46px;
+            width: auto;
+            max-width: 160px;
+            object-fit: contain;
+            display: block;
+        }
+        .side-menu-header .close-icon {
+            position: static;
+            font-size: 18px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .side-menu-header .close-icon:hover {
+            background: var(--first-color, #ff5532);
+            color: #ffffff;
+            border-color: var(--first-color, #ff5532);
+            transform: rotate(90deg);
+        }
+        .side-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 998;
+        }
+        .side-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
     </style>
     <link rel="stylesheet" href="{{ asset('css/form.css') }}">
     <link rel="stylesheet" href="{{ asset('css/spa-skeleton.css') }}">
@@ -326,7 +388,13 @@
     <!-- side menu -->
     <div class="side-menu" id="mobileMenu">
 
-        <div class="close-icon" id="closeMenu">✕</div>
+        <!-- Side Menu Header (Logo & Close) -->
+        <div class="side-menu-header">
+            <a href="{{ url('/') }}" class="side-menu-logo" title="Netcoder Technology">
+                <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" loading="lazy" decoding="async">
+            </a>
+            <div class="close-icon" id="closeMenu" aria-label="Close Menu">✕</div>
+        </div>
 
         <div class="side-links">
 
