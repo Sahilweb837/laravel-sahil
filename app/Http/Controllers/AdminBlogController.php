@@ -1110,183 +1110,121 @@ class AdminBlogController extends Controller
     }
 
     /**
-     * Preview Blog - Returns HTML preview of blog article
+     * Preview Blog - Real Frontend Layout Renderer for Live Multi-Device Preview
+     * Accepts GET or POST form inputs, constructs a transient preview Blog model, and renders the real frontend layout.
      */
     public function previewBlog(Request $request)
     {
         try {
-            $title = $request->input('title', 'Untitled Blog');
-            $excerpt = $request->input('excerpt', '');
-            $content = $request->input('content', '');
-            $mainImage = $request->input('main_image', '');
-            $aiGeneratedImage = $request->input('ai_generated_image', '');
-            $author = $request->input('author', 'Netcoder Admin');
-            $category = $request->input('category', 'Technology');
-            $tags = $request->input('tags', '');
-            $readingTime = $request->input('reading_time', 4);
-            $datePosted = $request->input('date_posted', now()->format('Y-m-d'));
-
-            $image = $aiGeneratedImage ?: $mainImage;
-
-            $tagsHtml = '';
-            if ($tags) {
-                $tagArray = array_filter(array_map('trim', explode(',', $tags)));
-                $tagsHtml = '<div class="blog-tags" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;">';
-                foreach ($tagArray as $tag) {
-                    $tagsHtml .= '<span style="background: rgba(234, 88, 12, 0.1); color: #ea580c; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">' . htmlspecialchars($tag) . '</span>';
-                }
-                $tagsHtml .= '</div>';
-            }
-
-            $heroSection = '';
-            if ($image) {
-                $heroSection = '
-                <header class="blog-hero" style="
-                    position: relative;
-                    background: linear-gradient(135deg, #ea580c 0%, #f97316 50%, #fb923c 100%);
-                    color: white;
-                    padding: 80px 20px 60px;
-                    margin: -40px -40px 40px -40px;
-                    border-radius: 20px 20px 0 0;
-                    overflow: hidden;
-                ">
-                    <div style="position: absolute; inset: 0; background: url(' . htmlspecialchars($image) . ') center/cover; opacity: 0.15;"></div>
-                    <div style="position: relative; max-width: 800px; margin: 0 auto; text-align: center;">
-                        <span style="
-                            display: inline-block;
-                            background: rgba(255,255,255,0.2);
-                            backdrop-filter: blur(10px);
-                            padding: 6px 16px;
-                            border-radius: 30px;
-                            font-size: 0.8rem;
-                            font-weight: 600;
-                            margin-bottom: 16px;
-                            border: 1px solid rgba(255,255,255,0.3);
-                        ">' . htmlspecialchars($category) . '</span>
-                        <h1 style="
-                            font-family: \"Outfit\", sans-serif;
-                            font-size: clamp(1.8rem, 4vw, 3rem);
-                            font-weight: 800;
-                            line-height: 1.2;
-                            margin-bottom: 16px;
-                            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
-                        ">' . htmlspecialchars($title) . '</h1>
-                        <p style="
-                            font-size: clamp(1rem, 2vw, 1.2rem);
-                            opacity: 0.95;
-                            max-width: 600px;
-                            margin: 0 auto 24px;
-                            line-height: 1.6;
-                        ">' . htmlspecialchars($excerpt) . '</p>
-                        <div style="display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; opacity: 0.9;">
-                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-user"></i> ' . htmlspecialchars($author) . '</span>
-                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-calendar"></i> ' . date('F j, Y', strtotime($datePosted)) . '</span>
-                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-clock"></i> ' . (int)$readingTime . ' min read</span>
-                        </div>
-                    </div>
-                </header>';
+            $blog = new \App\Models\Blog();
+            $blog->id = (int) $request->input('id', 9999);
+            
+            $inputTitle = trim((string) $request->input('title', ''));
+            $blog->title = !empty($inputTitle) ? $inputTitle : 'Preview: How Modern Tech Accelerates Careers';
+            
+            $inputSlug = trim((string) $request->input('slug', ''));
+            $blog->slug = !empty($inputSlug) ? $inputSlug : \Illuminate\Support\Str::slug($blog->title);
+            
+            $inputExcerpt = trim((string) $request->input('excerpt', ''));
+            $blog->excerpt = !empty($inputExcerpt) 
+                ? $inputExcerpt 
+                : 'Explore hands-on insights, modern programming workflows, and career roadmaps in this live preview article.';
+            
+            $inputContent = $request->input('content') ?: ($request->input('main_content') ?: '');
+            if (empty(trim(strip_tags((string) $inputContent)))) {
+                $blog->main_content = '<p>Welcome to the <strong>Live Article Preview</strong>! As you type in the editor, your content will immediately update here in real-time.</p>'
+                    . '<h2>Mastering Practical IT Skills in 2026</h2>'
+                    . '<p>Netcoder Technology provides students with industry-standard development experience, modern frameworks, and real projects.</p>'
+                    . '<blockquote>"Learning by doing is the fastest path to mastery in modern software engineering."</blockquote>'
+                    . '<p>Add headings, code snippets, lists, and images in the admin form to preview them instantly across Desktop, Tablet, and Mobile screens.</p>';
             } else {
-                $heroSection = '
-                <header class="blog-hero" style="
-                    position: relative;
-                    background: linear-gradient(135deg, #ea580c 0%, #f97316 50%, #fb923c 100%);
-                    color: white;
-                    padding: 60px 20px 40px;
-                    margin: -40px -40px 40px -40px;
-                    border-radius: 20px 20px 0 0;
-                    overflow: hidden;
-                ">
-                    <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, transparent 70%);"></div>
-                    <div style="position: relative; max-width: 800px; margin: 0 auto; text-align: center;">
-                        <span style="
-                            display: inline-block;
-                            background: rgba(255,255,255,0.2);
-                            backdrop-filter: blur(10px);
-                            padding: 6px 16px;
-                            border-radius: 30px;
-                            font-size: 0.8rem;
-                            font-weight: 600;
-                            margin-bottom: 16px;
-                            border: 1px solid rgba(255,255,255,0.3);
-                        ">' . htmlspecialchars($category) . '</span>
-                        <h1 style="
-                            font-family: \"Outfit\", sans-serif;
-                            font-size: clamp(1.8rem, 4vw, 3rem);
-                            font-weight: 800;
-                            line-height: 1.2;
-                            margin-bottom: 16px;
-                            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
-                        ">' . htmlspecialchars($title) . '</h1>
-                        <p style="
-                            font-size: clamp(1rem, 2vw, 1.2rem);
-                            opacity: 0.95;
-                            max-width: 600px;
-                            margin: 0 auto 24px;
-                            line-height: 1.6;
-                        ">' . htmlspecialchars($excerpt) . '</p>
-                        <div style="display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; opacity: 0.9;">
-                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-user"></i> ' . htmlspecialchars($author) . '</span>
-                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-calendar"></i> ' . date('F j, Y', strtotime($datePosted)) . '</span>
-                            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500;"><i class="fa-solid fa-clock"></i> ' . (int)$readingTime . ' min read</span>
-                        </div>
-                    </div>
-                </header>';
+                $blog->main_content = $inputContent;
+            }
+            
+            $blog->author = trim((string) $request->input('author', '')) ?: 'Netcoder Editorial';
+            $blog->category = trim((string) $request->input('category', '')) ?: 'Web Development';
+            $blog->tags = trim((string) $request->input('tags', '')) ?: 'technology, coding, tutorial';
+            $blog->reading_time = max(1, (int) $request->input('reading_time', 4));
+            $blog->date_posted = $request->input('date_posted') ?: date('Y-m-d');
+            $blog->status = $request->input('status', 'published');
+            $blog->meta_title = $request->input('meta_title', $blog->title);
+            $blog->meta_description = $request->input('meta_description', $blog->excerpt);
+            $blog->meta_keywords = $request->input('meta_keywords', '');
+
+            // Handle preview image (uploaded file -> data URI, or AI URL, or existing)
+            if ($request->hasFile('image') && $request->file('image')->isValid()) {
+                $file = $request->file('image');
+                $mime = $file->getMimeType();
+                $base64 = base64_encode(file_get_contents($file->getRealPath()));
+                $blog->main_image = 'data:' . $mime . ';base64,' . $base64;
+            } elseif ($request->filled('preview_image_base64')) {
+                $blog->main_image = $request->input('preview_image_base64');
+            } elseif ($request->filled('ai_generated_image')) {
+                $blog->main_image = $request->input('ai_generated_image');
+            } elseif ($request->filled('existing_image')) {
+                $blog->main_image = $request->input('existing_image');
+            } else {
+                $blog->main_image = 'images/web-dev-blog.jpg';
             }
 
-            $html = '<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>' . htmlspecialchars($title) . ' | Netcoder Technology</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: "Inter", system-ui, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.7; }
-        .blog-container { max-width: 900px; margin: 0 auto; background: white; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border-radius: 20px; overflow: hidden; }
-        .blog-content { padding: 40px; }
-        .blog-content h2 { font-family: "Outfit", sans-serif; font-size: 1.75rem; font-weight: 700; color: #0f172a; margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #ea580c; }
-        .blog-content h3 { font-family: "Outfit", sans-serif; font-size: 1.35rem; font-weight: 600; color: #1e293b; margin: 32px 0 12px; }
-        .blog-content h4 { font-family: "Outfit", sans-serif; font-size: 1.15rem; font-weight: 600; color: #334155; margin: 24px 0 10px; }
-        .blog-content p { margin-bottom: 1.2rem; color: #334155; font-size: 1.02rem; }
-        .blog-content ul, .blog-content ol { margin: 1rem 0 1.5rem 1.5rem; color: #334155; }
-        .blog-content li { margin-bottom: 0.5rem; }
-        .blog-content blockquote { border-left: 4px solid #ea580c; padding: 1rem 1.5rem; margin: 1.5rem 0; background: #fff7ed; border-radius: 0 12px 12px 0; font-style: italic; color: #9a3412; }
-        .blog-content pre { background: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; font-size: 0.9rem; line-height: 1.6; }
-        .blog-content code { font-family: "Fira Code", "JetBrains Mono", monospace; font-size: 0.9em; }
-        .blog-content pre code { background: none; padding: 0; color: inherit; }
-        .blog-content img { max-width: 100%; height: auto; border-radius: 12px; margin: 1.5rem 0; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
-        .blog-content a { color: #ea580c; text-decoration: none; font-weight: 500; }
-        .blog-content a:hover { text-decoration: underline; }
-        .blog-content .video-embed { position: relative; padding-bottom: 56.25%; height: 0; margin: 1.5rem 0; border-radius: 12px; overflow: hidden; }
-        .blog-content .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 12px; }
-        .blog-meta { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; padding: 20px 0; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; margin: 24px 0; font-size: 0.9rem; color: #64748b; }
-        .blog-meta span { display: flex; align-items: center; gap: 6px; }
-        .blog-meta i { color: #ea580c; }
-        @media (max-width: 640px) {
-            .blog-content { padding: 24px; }
-            .blog-hero { padding: 40px 16px 30px; margin: -24px -24px 24px -24px; border-radius: 12px 12px 0 0; }
-        }
-    </style>
-</head>
-<body>
-    <div class="blog-container">
-        ' . $heroSection . '
-        <article class="blog-content">
-            ' . $content . '
-            ' . $tagsHtml . '
-        </article>
-        <footer style="padding: 30px 40px; background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center; color: #64748b; font-size: 0.85rem;">
-            <p>Published on Netcoder Technology Blog</p>
-        </footer>
-    </div>
-</body>
-</html>';
+            // Virtual Sub-Sections
+            $rawSections = $request->input('sections', []);
+            if (is_string($rawSections)) {
+                $rawSections = json_decode($rawSections, true) ?: [];
+            }
+            $sectionsCollection = collect();
+            if (is_array($rawSections)) {
+                foreach ($rawSections as $sec) {
+                    $secObj = new \stdClass();
+                    $secObj->section_title = $sec['title'] ?? ($sec['section_title'] ?? '');
+                    $secObj->section_content = $sec['content'] ?? ($sec['section_content'] ?? '');
+                    $secObj->section_image = $sec['image'] ?? ($sec['section_image'] ?? null);
+                    if (!empty($secObj->section_title) || !empty($secObj->section_content) || !empty($secObj->section_image)) {
+                        $sectionsCollection->push($secObj);
+                    }
+                }
+            }
+            $blog->setRelation('sections', $sectionsCollection);
 
-            return response($html)->header('Content-Type', 'text/html');
+            // Fetch recent blogs for the sidebar
+            $recentBlogs = \App\Models\Blog::where('status', 'published')
+                ->where('id', '!=', $blog->id)
+                ->orderBy('date_posted', 'desc')
+                ->limit(4)
+                ->get();
+
+            // Fetch categories for the sidebar
+            $categories = \App\Models\Category::where('status', 'active')->limit(6)->get();
+            if ($categories->isEmpty()) {
+                $categories = \App\Models\Blog::where('status', 'published')
+                    ->whereNotNull('category')
+                    ->where('category', '!=', '')
+                    ->distinct()
+                    ->select('category as name', 'category as slug')
+                    ->limit(6)
+                    ->get();
+            }
+
+            $previewNotice = '<div style="position:sticky; top:0; z-index:999999; background:linear-gradient(90deg, #ea580c 0%, #f97316 100%); color:#ffffff; padding:9px 18px; font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif; font-size:12px; font-weight:700; display:flex; justify-content:space-between; align-items:center; box-shadow:0 3px 12px rgba(234,88,12,0.25); letter-spacing:0.3px;">'
+                . '<span><i class="fa-solid fa-eye" style="margin-right:7px;"></i> REAL-TIME LIVE PREVIEW</span>'
+                . '<span style="background:rgba(255,255,255,0.25); padding:2px 10px; border-radius:12px; font-size:11px; text-transform:uppercase;">Unpublished Draft</span>'
+                . '</div>';
+
+            $viewName = view()->exists('frontend.blog.show') ? 'frontend.blog.show' : 'blogs.show';
+            $html = view($viewName, compact('blog', 'recentBlogs', 'categories'))->render();
+
+            if (strpos($html, '<body') !== false) {
+                $html = preg_replace('/(<body[^>]*>)/i', '$1' . $previewNotice, $html, 1);
+            } else {
+                $html = $previewNotice . $html;
+            }
+
+            return response($html)->header('Content-Type', 'text/html; charset=UTF-8');
         } catch (\Throwable $e) {
-            return response('<html><body style="font-family:sans-serif;padding:40px;text-align:center;"><h2 style="color:red;">Preview Error</h2><p>' . htmlspecialchars($e->getMessage()) . '</p></body></html>', 500)->header('Content-Type', 'text/html');
+            return response('<div style="padding:40px 20px; font-family:sans-serif; text-align:center; color:#ef4444; background:#fff;">'
+                . '<h3 style="margin-bottom:8px;">Live Preview Render Error</h3>'
+                . '<p style="color:#64748b; font-size:14px;">' . htmlspecialchars($e->getMessage()) . '</p>'
+                . '</div>', 500);
         }
     }
 

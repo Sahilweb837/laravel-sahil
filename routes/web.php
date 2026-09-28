@@ -108,6 +108,7 @@ Route::get('/blog', [BlogController::class, 'index']);
 Route::get('/blog/search', [BlogController::class, 'search']);
 Route::get('/blog/category/{slug}', [BlogController::class, 'category']);
 Route::get('/blog/tag/{slug}', [BlogController::class, 'tag']);
+Route::match(['get', 'post'], '/blog/preview', [AdminBlogController::class, 'previewBlog']);
 Route::get('/blog/{slug}', [BlogController::class, 'show']);
 
 // Dynamic XML Sitemap & Robots for SEO
@@ -139,7 +140,7 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('/admin/blog/section/delete/{id}', [AdminBlogController::class, 'destroySection']);
     Route::get('/admin/blog/sections/{id}', [AdminBlogController::class, 'getSections']);
     Route::get('/admin/blog/data/{id}', [AdminBlogController::class, 'getBlogData']);
-    Route::post('/admin/blog/preview', [AdminBlogController::class, 'previewBlog']);
+    Route::match(['get', 'post'], '/admin/blog/preview', [AdminBlogController::class, 'previewBlog']);
 
     // AI Generation & Settings API Endpoints
     Route::post('/admin/api/ai/generate-blog', [AdminBlogController::class, 'generateAiBlog']);

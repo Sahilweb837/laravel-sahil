@@ -115,6 +115,7 @@
                 </div>
                 
                 <div class="modal-foot">
+                    <button type="button" class="btn-action-top" onclick="syncLivePreview(); openFullscreenPreview();"><i class="fa-solid fa-eye"></i> Live Preview</button>
                     <button type="button" class="btn-action-top" onclick="closeEditModal()"><i class="fa-solid fa-xmark"></i> Cancel</button>
                     <button type="submit" class="btn-publish" id="editSubmitBtn"><i class="fa-solid fa-save"></i> Update Article</button>
                 </div>
@@ -144,8 +145,13 @@
                 placeholder: 'Edit your blog content here...'
             });
             
+            window.editQuill = editQuill;
+            
             editQuill.on('text-change', function() {
                 document.getElementById('editQuillContent').value = editQuill.root.innerHTML;
+                if (typeof triggerDebouncedPreview === 'function') {
+                    triggerDebouncedPreview();
+                }
             });
         }
     }
