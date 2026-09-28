@@ -666,6 +666,7 @@
             if (e.key === 'Escape') {
                 closeSidebar();
                 document.querySelectorAll('.admin-modal-overlay').forEach(m => m.style.display = 'none');
+                document.body.style.overflow = '';
             }
         });
 
@@ -673,6 +674,7 @@
         document.addEventListener('click', function(e) {
             if (e.target.classList.contains('admin-modal-overlay')) {
                 e.target.style.display = 'none';
+                document.body.style.overflow = '';
             }
         });
 
@@ -1016,7 +1018,7 @@
             if (!confirm('Are you sure you want to restore this backup? This will overwrite current data.')) return;
             if (btnElement) setButtonLoading(btnElement, true);
             try {
-                const response = await fetch('{{ url("/admin/blog/backup/restore") }}' + '/' + encodeURIComponent(filename), {
+                const response = await fetch('/admin/blog/backup/restore/' + encodeURIComponent(filename), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
                     body: JSON.stringify({})
@@ -1040,14 +1042,14 @@
         }
         
         function downloadBackup(filename) {
-            window.location.href = '{{ url("/admin/blog/backup/download") }}' + '/' + encodeURIComponent(filename);
+            window.location.href = '/admin/blog/backup/download/' + encodeURIComponent(filename);
         }
         
         async function deleteBackup(filename, btnElement) {
             if (!confirm('Are you sure you want to delete this backup?')) return;
             if (btnElement) setButtonLoading(btnElement, true);
             try {
-                const response = await fetch('{{ url("/admin/blog/backup/delete") }}' + '/' + encodeURIComponent(filename), {
+                const response = await fetch('/admin/blog/backup/delete/' + encodeURIComponent(filename), {
                     method: 'GET',
                     headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content }
                 });

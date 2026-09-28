@@ -147,7 +147,7 @@
         showToast('info', 'Restoring...', 'Please wait while we restore the backup');
         
         try {
-            const response = await fetch('{{ url("/admin/blog/backup/restore") }}' + '/' + encodeURIComponent(filename), {
+            const response = await fetch('/admin/blog/backup/restore/' + encodeURIComponent(filename), {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -170,7 +170,7 @@
     
     async function downloadBackup(filename) {
         try {
-            const response = await fetch('{{ url("/admin/blog/backup/download") }}' + '/' + encodeURIComponent(filename));
+            const response = await fetch('/admin/blog/backup/download/' + encodeURIComponent(filename));
             if (response.ok) {
                 const blob = await response.blob();
                 const url = window.URL.createObjectURL(blob);
@@ -194,7 +194,7 @@
         if (!confirm('Are you sure you want to delete this backup file? This cannot be undone.')) return;
         
         try {
-            const response = await fetch('{{ url("/admin/blog/backup/delete") }}' + '/' + encodeURIComponent(filename), {
+            const response = await fetch('/admin/blog/backup/delete/' + encodeURIComponent(filename), {
                 method: 'GET',
                 headers: {
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content

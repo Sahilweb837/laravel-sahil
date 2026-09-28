@@ -75,7 +75,7 @@
         formData.append('date_posted', document.getElementById('blogDatePosted')?.value || document.getElementById('editDatePosted')?.value || '');
         formData.append('_token', document.querySelector('meta[name="csrf-token"]').content);
         
-        fetch('{{ url("/admin/blog/preview") }}', {
+        fetch('/admin/blog/preview', {
             method: 'POST',
             body: formData
         })

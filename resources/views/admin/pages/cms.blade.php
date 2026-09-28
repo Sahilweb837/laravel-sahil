@@ -119,7 +119,7 @@
         
         try {
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
-            const response = await fetch('{{ url("/admin/blog/toggle-status") }}' + '/' + blogId, {
+            const response = await fetch('/admin/blog/toggle-status/' + blogId, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

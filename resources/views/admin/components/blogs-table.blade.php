@@ -94,33 +94,34 @@
     </div>
 
     {{-- Store all blogs data for JS filtering --}}
+    @php
+        $allBlogsJson = $blogs->map(function($blog) {
+            return [
+                'id' => $blog->id,
+                'title' => $blog->title,
+                'slug' => $blog->slug,
+                'excerpt' => $blog->excerpt,
+                'main_content' => $blog->main_content ?? '',
+                'main_image' => $blog->main_image ?? '',
+                'author' => $blog->author,
+                'category' => $blog->category,
+                'category_id' => $blog->category_id ? (int)$blog->category_id : null,
+                'tags' => $blog->tags ?? '',
+                'status' => $blog->status,
+                'views' => (int)($blog->views ?? 0),
+                'reading_time' => (int)($blog->reading_time ?? 4),
+                'meta_title' => $blog->meta_title ?? '',
+                'meta_description' => $blog->meta_description ?? '',
+                'meta_keywords' => $blog->meta_keywords ?? '',
+                'canonical_url' => $blog->canonical_url ?? '',
+                'og_image' => $blog->og_image ?? '',
+                'date_posted' => $blog->date_posted ?? '',
+                'created_at' => $blog->created_at ? $blog->created_at->format('Y-m-d H:i:s') : '',
+                'updated_at' => $blog->updated_at ? $blog->updated_at->format('Y-m-d H:i:s') : '',
+            ];
+        })->values();
+    @endphp
     <script>
-        window.allBlogsData = [
-            @foreach($blogs as $blog)
-                {
-                    'id': {{ $blog->id }},
-                    'title': {{ json_encode($blog->title) }},
-                    'slug': {{ json_encode($blog->slug) }},
-                    'excerpt': {{ json_encode($blog->excerpt) }},
-                    'main_content': {{ json_encode($blog->main_content ?? '') }},
-                    'main_image': {{ json_encode($blog->main_image ?? '') }},
-                    'author': {{ json_encode($blog->author) }},
-                    'category': {{ json_encode($blog->category) }},
-                    'category_id': {{ $blog->category_id ?? 'null' }},
-                    'tags': {{ json_encode($blog->tags ?? '') }},
-                    'status': {{ json_encode($blog->status) }},
-                    'views': {{ $blog->views ?? 0 }},
-                    'reading_time': {{ $blog->reading_time ?? 4 }},
-                    'meta_title': {{ json_encode($blog->meta_title ?? '') }},
-                    'meta_description': {{ json_encode($blog->meta_description ?? '') }},
-                    'meta_keywords': {{ json_encode($blog->meta_keywords ?? '') }},
-                    'canonical_url': {{ json_encode($blog->canonical_url ?? '') }},
-                    'og_image': {{ json_encode($blog->og_image ?? '') }},
-                    'date_posted': {{ json_encode($blog->date_posted ?? '') }},
-                    'created_at': {{ json_encode($blog->created_at ? $blog->created_at->format('Y-m-d H:i:s') : '') }},
-                    'updated_at': {{ json_encode($blog->updated_at ? $blog->updated_at->format('Y-m-d H:i:s') : '') }},
-                }@unless($loop->last),@endunless
-            @endforeach
-        ];
+        window.allBlogsData = @json($allBlogsJson);
     </script>
 </div>
