@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Online Data Science, Machine Learning & AI Course  in India')
+@section('title', 'Online Data Science, Machine Learning & AI Course in Himachal Pradesh & pan India')
 @section('meta_description', 'Join Netcoder Technology’s Online Data Science, Machine Learning & AI Course and learn Python, AI, machine learning, Power BI, SQL, and analytics through live practical training and real-world projects.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/data-science-online/">
+    <link rel="canonical" href="https://www.netcoder.in/data-science-online">
 @endsection
 @section('schema')
 <script type="application/ld+json">
