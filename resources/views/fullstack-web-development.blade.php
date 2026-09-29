@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'MERN & Full Stack Development Training | Netcoder Technology')
+@section('title', 'MERN & Full Stack Development Training in Dharamshala, Kangra, H.P. | Netcoder Technology')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/fullstack-web-development">
 @endsection
