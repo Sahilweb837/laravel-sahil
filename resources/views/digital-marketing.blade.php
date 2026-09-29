@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Digital Marketing Course in Dharamshala | Netcoder Technology')
+@section('title', 'Best Digital Marketing Course in Dharamshala, Kangra, H.P. | Netcoder Technology')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/digital-marketing">
 @endsection
@@ -11,7 +11,7 @@
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "Professional Digital Marketing Training Program",
-  "description": "Professional Digital Marketing training covering SEO, Google Ads, Meta Ads, branding, social media marketing, analytics, and performance marketing with practical learning.",
+  "description": "Professional Digital Marketing training in Himachal covering SEO, Google Ads, Meta Ads, branding, social media marketing, analytics, and performance marketing with practical learning.",
   "provider": {
     "@type": "Organization",
     "name": "Netcoder Technology",
