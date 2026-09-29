@@ -3,7 +3,7 @@
 @section('title', 'Gallery | Netcoder Technology - Explore Our IT Training, workshops, activities Moments')
 @section('meta_description', 'Explore the Netcoder Technology gallery to see highlights from our IT training programs, student projects, workshops, and events in Dharamshala. Discover the vibrant learning community we foster')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/gallery/">
+    <link rel="canonical" href="https://www.netcoder.in/gallery">
 @endsection
 @section('content')
 <section class="page-hero">

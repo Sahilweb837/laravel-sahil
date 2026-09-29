@@ -3,7 +3,7 @@
 @section('title', 'Online Digital Marketing Training Program in India')
 @section('meta_description', 'Join Netcoder Technology’s Online Digital Marketing Course and learn SEO, social media marketing, Google Ads, Meta Ads, content marketing, branding, and performance marketing through live practical training.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/digital-marketing-online.php">
+    <link rel="canonical" href="https://www.netcoder.in/digital-marketing-online">
 @endsection
 @section('schema')
 <script type="application/ld+json">

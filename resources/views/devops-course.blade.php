@@ -2,7 +2,7 @@
 
 @section('title', 'DevOps Course in Dharamshala | DevOps Training Program')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/devops-course.html">
+    <link rel="canonical" href="https://www.netcoder.in/devops-course">
 @endsection
 @section('schema')
 <script type="application/ld+json">

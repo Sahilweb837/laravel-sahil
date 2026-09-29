@@ -2,7 +2,7 @@
 
 @section('title', 'Graphic & Web Designing Course in Dharamshala , Himachal Pradesh')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/graphic-and-web-designing/">
+    <link rel="canonical" href="https://www.netcoder.in/graphic-and-web-designing">
 @endsection
 @section('schema')
 <script type="application/ld+json">

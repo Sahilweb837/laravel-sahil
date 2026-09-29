@@ -2,7 +2,7 @@
 
 @section('title', 'Animation Course in Dharamshala | Netcoder Technology – Animation Training Institute')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/animation/">
+    <link rel="canonical" href="https://www.netcoder.in/animation">
 @endsection
 @section('schema')
 <script type="application/ld+json">

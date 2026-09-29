@@ -2,7 +2,7 @@
 
 @section('title', 'Data Science, Machine Learning & AI Course in Dharamshala')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/machine-learning/">
+    <link rel="canonical" href="https://www.netcoder.in/machine-learning">
 @endsection
 @section('schema')
 <script type="application/ld+json">

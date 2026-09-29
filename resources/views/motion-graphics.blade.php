@@ -2,7 +2,7 @@
 
 @section('title', 'Motion Graphics Course in Dharamshala | Netcoder Technology')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/motion-graphics/">
+    <link rel="canonical" href="https://www.netcoder.in/motion-graphics">
 @endsection
 @section('schema')
 <script type="application/ld+json">

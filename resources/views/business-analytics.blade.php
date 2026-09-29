@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Data Science & Business Analytics Course in Dharamshala – Netcoder Technology')
+@section('title', 'Data Science & Business Analytics Course in Dharamshala Kangra H.P – Netcoder Technology')
 @section('meta_description', 'Learn Data Science, Business Analytics, Python, Power BI, SQL, machine learning, and data visualization with practical training and real-world projects at Netcoder Technology.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/business-analytics/">
@@ -11,7 +11,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Course",
-  "name": "Data Science & Business Analytics Course in Dharamshala – Netcoder Technology",
+  "name": "Data Science & Business Analytics Course in Dharamshala, Kangra H.P – Netcoder Technology",
   "description": "Professional training program covering Python, Power BI, SQL, machine learning, data visualization, and business analytics with practical learning.",
   "provider": {
     "@type": "Organization",

@@ -2,7 +2,7 @@
 
 @section('title', 'System Design & Operating System Course in Dharamshala')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/system-design/">
+    <link rel="canonical" href="https://www.netcoder.in/system-design">
 @endsection
 @section('schema')
 <script type="application/ld+json">

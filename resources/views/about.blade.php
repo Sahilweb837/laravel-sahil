@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'About Netcoder Technology | IT Training Institute in Dharamshala')
+@section('title', 'About Netcoder Technology | IT Training Institute & IT Services Provider in Dharamshala Kangra H.P.')
 @section('meta_description', 'Learn about Netcoder Technology, a career-focused EdTech and IT training institute in Dharamshala offering professional programs, online mentorship, and digital services across India.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/about/">

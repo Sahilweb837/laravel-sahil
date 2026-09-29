@@ -2,7 +2,7 @@
 
 @section('title', 'Cyber Security Course in Dharamshala | Ethical Hacking Training"')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/cyber-security/">
+    <link rel="canonical" href="https://www.netcoder.in/cyber-security">
 @endsection
 @section('schema')
 <script type="application/ld+json">

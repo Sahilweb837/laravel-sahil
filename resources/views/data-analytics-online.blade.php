@@ -3,7 +3,7 @@
 @section('title', 'Online Data Analytics Course | Power BI & SQL Training')
 @section('meta_description', 'Join Netcoder Technology’s Online Data Analytics Course and learn Power BI, SQL, Excel, dashboard creation, reporting, and data visualization through live online training and practical projects.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.data-analytics-online.php">
+    <link rel="canonical" href="https://www.netcoder.data-analytics-online">
 @endsection
 @section('schema')
 <script type="application/ld+json">

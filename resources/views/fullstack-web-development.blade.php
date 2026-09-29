@@ -2,7 +2,7 @@
 
 @section('title', 'MERN & Full Stack Development Training | Netcoder Technology')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/fullstack-web-development/">
+    <link rel="canonical" href="https://www.netcoder.in/fullstack-web-development">
 @endsection
 @section('schema')
 <script type="application/ld+json">

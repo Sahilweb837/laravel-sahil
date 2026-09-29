@@ -3,7 +3,7 @@
 @section('title', 'Industrial Training & Internship in Dharamshala')
 @section('meta_description', 'Join Netcoder Technology’s Industrial Training & Internship program in Dharamshala for BCA, MCA, B.Tech, Polytechnic, MBA, and IT students with live projects and practical training.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/career/">
+    <link rel="canonical" href="https://www.netcoder.in/career">
 @endsection
 @section('schema')
 <script type="application/ld+json">

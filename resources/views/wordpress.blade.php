@@ -2,7 +2,7 @@
 
 @section('title', 'WordPress Course in Dharamshala | WordPress Training')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/wordpress/">
+    <link rel="canonical" href="https://www.netcoder.in/wordpress">
 @endsection
 @section('schema')
 <script type="application/ld+json">

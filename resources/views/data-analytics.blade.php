@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Data Analytics Course in Dharamshala | Power BI & SQL Training')
-@section('meta_description', 'Join Netcoder Technology’s Data Analytics Course in Dharamshala and learn Power BI, SQL, Excel, dashboard creation, data visualization, and business analytics with practical training.')
+@section('title', 'Data Analytics Training in Dharamshala, Kangra, H.P | Power BI & SQL Training')
+@section('meta_description', 'Join Netcoder Technology’s Data Analytics Course in Dharamshala, Kangra, H.P and learn Power BI, SQL, Excel, dashboard creation, data visualization, and business analytics with practical training.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/data-analytics.html/">
+    <link rel="canonical" href="https://www.netcoder.in/data-analytics">
 @endsection
 @section('schema')
 <script type="application/ld+json">

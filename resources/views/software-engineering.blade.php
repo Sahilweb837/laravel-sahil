@@ -2,7 +2,7 @@
 
 @section('title', 'Software Engineering with Python Course in Dharamshala')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/software-engineering/">
+    <link rel="canonical" href="https://www.netcoder.in/software-engineering">
 @endsection
 @section('schema')
 <script type="application/ld+json">

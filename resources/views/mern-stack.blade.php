@@ -2,7 +2,7 @@
 
 @section('title', 'MERN Stack Development Course in Dharamshala')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/mern-stack/">
+    <link rel="canonical" href="https://www.netcoder.in/mern-stack">
 @endsection
 @section('schema')
 <script type="application/ld+json">

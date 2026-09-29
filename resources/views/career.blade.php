@@ -3,7 +3,7 @@
 @section('title', 'Netcoder Technology | Career')
 @section('meta_description', 'Discover Netcoder Technology, a premier IT training institute in Dharamshala. Learn about our mission to empower students with essential tech skills, expert instruction, and real-world experience for a successful career in IT.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/career/">
+    <link rel="canonical" href="https://www.netcoder.in/career">
 @endsection
 
 @section('content')

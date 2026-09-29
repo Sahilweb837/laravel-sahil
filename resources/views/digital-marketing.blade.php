@@ -2,7 +2,7 @@
 
 @section('title', 'Digital Marketing Course in Dharamshala | Netcoder Technology')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/digital-marketing.html/">
+    <link rel="canonical" href="https://www.netcoder.in/digital-marketing">
 @endsection
 @section('schema')
 <script type="application/ld+json">

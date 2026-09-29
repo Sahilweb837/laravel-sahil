@@ -2,7 +2,7 @@
 
 @section('title', 'Web Development Course in Dharamshala | Web Developer Training')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/web-development/">
+    <link rel="canonical" href="https://www.netcoder.in/web-development">
 @endsection
 @section('schema')
 <script type="application/ld+json">

@@ -4,7 +4,7 @@
 @section('meta_description', 'Explore 26+ career-focused On-Campus courses and 6-Month Accelerator Bootcamps in Dharamshala at Netcoder Technology. Practical training, live projects, 1-on-1 mentorship & 100% placement support.')
 
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/on-campus-courses/">
+    <link rel="canonical" href="https://www.netcoder.in/on-campus-courses">
 @endsection
 
 @section('schema')

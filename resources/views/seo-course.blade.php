@@ -2,7 +2,7 @@
 
 @section('title', 'SEO Course in Dharamshala | Search Engine Optimization Training')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/seo-course/">
+    <link rel="canonical" href="https://www.netcoder.in/seo-course">
 @endsection
 @section('schema')
 <script type="application/ld+json">

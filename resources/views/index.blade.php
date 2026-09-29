@@ -3,7 +3,7 @@
 @section('title', 'Best IT Training Institute in Dharamshala | Netcoder Technology')
 
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/">
+    <link rel="canonical" href="https://www.netcoder.in">
 @endsection
 
 @section('schema')
@@ -13,7 +13,7 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Netcoder Technology",
-  "url": "https://www.netcoder.in/",
+  "url": "https://www.netcoder.in",
   "logo": "https://www.netcoder.in/images/logo.png",
   "description": "Netcoder Technology is an EdTech and IT services company in Dharamshala, Himachal Pradesh, offering professional training in Data Science, AI, Cyber Security, Full Stack Development, Digital Marketing, UI/UX Design, Animation, AutoCAD, and other industry-focused programs.",
   "foundingDate": "2016",
@@ -102,7 +102,7 @@
   "image": "https://www.netcoder.in/images/logo.png",
   "url": "https://www.netcoder.in/",
   "telephone": "+91-9816732055",
-  "description": "Netcoder Technology is an EdTech and IT services company in Dharamshala, Himachal Pradesh, offering professional training programs and digital solutions in Data Science, AI, Cyber Security, Full Stack Development, Digital Marketing, UI/UX Design, Animation, Multimedia, and Content Creation.",
+  "description": "Netcoder Technology is an EdTech and IT services company in Dharamshala,Kangra, Himachal Pradesh, offering professional training programs and digital solutions in Data Science, AI, Cyber Security, Full Stack Development, Digital Marketing, UI/UX Design, Animation, Multimedia, and Content Creation.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "1st Floor, above Gramin Bank, near Govt. ITI, Dari",
@@ -134,7 +134,7 @@
     "https://www.instagram.com/",
     "https://www.linkedin.com/"
   ],
-  "priceRange": "₹₹"
+  "priceRange": "₹"
 }
 </script>
 @endverbatim

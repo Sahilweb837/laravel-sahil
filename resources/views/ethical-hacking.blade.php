@@ -2,7 +2,7 @@
 
 @section('title', 'No.1 Ethical Hacking Training Institute in Dharamshala, Himachal Pradesh.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/ethical-hacking.html/">
+    <link rel="canonical" href="https://www.netcoder.in/ethical-hacking">
 @endsection
 @section('schema')
 <script type="application/ld+json">

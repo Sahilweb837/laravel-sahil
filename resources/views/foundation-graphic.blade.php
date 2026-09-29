@@ -3,7 +3,7 @@
 @section('title', 'Graphic Design Course in Dharamshala | Netcoder Technology')
 @section('meta_description', 'Join Netcoder Technology’s Graphic Design Course in Dharamshala and learn Photoshop, Illustrator, branding, visual design, typography, and creative design skills through practical training and projects.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/foundation-graphic.html/">
+    <link rel="canonical" href="https://www.netcoder.in/foundation-graphic">
 @endsection
 @section('schema')
 <script type="application/ld+json">

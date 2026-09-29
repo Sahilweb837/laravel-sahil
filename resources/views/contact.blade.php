@@ -3,7 +3,7 @@
 @section('title', 'Contact Us | Netcoder Technology - Reach Out for IT Training Inquiries')
 @section('meta_description', 'Get in touch with Netcoder Technology for any inquiries about our IT training programs, courses, and internships. We')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/contact/">
+    <link rel="canonical" href="https://www.netcoder.in/contact">
 @endsection
 @section('content')
 <section class="page-hero">

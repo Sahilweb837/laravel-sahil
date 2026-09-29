@@ -2,7 +2,7 @@
 
 @section('title', 'UI/UX Design Course in Dharamshala | UI UX Training')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/ui&ux/">
+    <link rel="canonical" href="https://www.netcoder.in/ui&ux">
 @endsection
 @section('schema')
 <script type="application/ld+json">
