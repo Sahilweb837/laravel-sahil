@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Data Science, Machine Learning & AI Course in Dharamshala')
+@section('title', 'Data Science, Machine Learning & AI Course in Dharamshala, Kangra H.P.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/machine-learning">
 @endsection
