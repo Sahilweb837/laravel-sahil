@@ -282,16 +282,17 @@
                         <h3 class="slide-title">Verify Mobile Number</h3>
 
                         <div class="otp-inputs">
-                            <input type="text" class="otp-input" maxlength="1" data-index="0" disabled>
-                            <input type="text" class="otp-input" maxlength="1" data-index="1" disabled>
-                            <input type="text" class="otp-input" maxlength="1" data-index="2" disabled>
-                            <input type="text" class="otp-input" maxlength="1" data-index="3" disabled>
-                            <input type="text" class="otp-input" maxlength="1" data-index="4" disabled>
-                            <input type="text" class="otp-input" maxlength="1" data-index="5" disabled>
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" autocomplete="one-time-code" data-index="0" disabled>
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="1" disabled>
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="2" disabled>
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="3" disabled>
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="4" disabled>
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="5" disabled>
                         </div>
 
                         <div class="error-message" id="otpError"></div>
-
+    
+                        <div id="contact-recaptcha-container"></div>
                         <div id="recaptcha-container"></div>
 
                         <button type="button" id="sendBtn" class="form-btn otp-btn" data-label="Send OTP" onclick="sendOTP()">Send OTP</button>
