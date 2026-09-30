@@ -4,7 +4,10 @@
 <div class="panel">
     <div class="panel-header">
         <h2><i class="fa-solid fa-clock-rotate-left" style="color: var(--primary-color);"></i> Blog Backups & Restore</h2>
-        <div style="display: flex; gap: 10px;">
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button type="button" class="btn-publish" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-color: #059669; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);" onclick="recoverAllBlogs(this)" title="Instantly restore all 6 articles from the master archive">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> One-Click Recover All Blogs
+            </button>
             <button type="button" class="btn-action-top" onclick="openUploadBackupModal()"><i class="fa-solid fa-upload"></i> Upload Backup</button>
             <button type="button" class="btn-publish" onclick="openCreateBackupModal()"><i class="fa-solid fa-plus"></i> Create Backup</button>
         </div>
@@ -38,7 +41,11 @@
                         </div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                        @if($backup['total_blogs'] !== 'N/A')
+                        @if($backup['total_blogs'] !== 'N/A' && (int)$backup['total_blogs'] === 6)
+                            <span class="badge-views" style="background: #dcfce7; color: #166534; font-weight: 700;"><i class="fa-solid fa-check"></i> Complete (6 blogs)</span>
+                        @elseif($backup['total_blogs'] !== 'N/A' && (int)$backup['total_blogs'] === 0)
+                            <span class="badge-views" style="background: #fee2e2; color: #991b1b;"><i class="fa-solid fa-triangle-exclamation"></i> 0 blogs</span>
+                        @elseif($backup['total_blogs'] !== 'N/A')
                             <span class="badge-views"><i class="fa-solid fa-square-rss"></i> {{ $backup['total_blogs'] }} blogs</span>
                         @endif
                         @if($backup['total_sections'] !== 'N/A')
@@ -47,7 +54,7 @@
                         <span class="badge-views" style="background: #fef3c7; color: #92400e;"><i class="fa-solid fa-comment-dots"></i> {{ $backup['total_feedbacks'] ?? 0 }} feedbacks</span>
                         <div style="display: flex; gap: 6px;">
                             <a href="{{ url('/admin/blog/backup/download') }}?file={{ urlencode($backup['filename']) }}" class="tb-btn" title="Download"><i class="fa-solid fa-download"></i></a>
-                            <button type="button" class="tb-btn" onclick="restoreBackup('{{ $backup['filename'] }}', this)" title="Restore"><i class="fa-solid fa-rotate-left"></i></button>
+                            <button type="button" class="tb-btn" onclick="restoreBackup('{{ $backup['filename'] }}', this, {{ is_numeric($backup['total_blogs']) ? $backup['total_blogs'] : -1 }})" title="Restore"><i class="fa-solid fa-rotate-left"></i></button>
                             <button type="button" class="tb-btn" onclick="deleteBackup('{{ $backup['filename'] }}', this)" title="Delete" style="color: #ef4444; border-color: #fecaca;"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>

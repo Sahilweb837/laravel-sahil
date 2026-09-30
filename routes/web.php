@@ -151,6 +151,7 @@ Route::middleware('admin.auth')->group(function () {
     Route::match(['get', 'post'], '/admin/blog/backup/create', [AdminBlogController::class, 'createBackup']);
     Route::match(['get', 'post'], '/admin/blog/backup/restore/{filename?}', [AdminBlogController::class, 'restoreBackup']);
     Route::match(['get', 'post'], '/admin/blog/backup/restore', [AdminBlogController::class, 'restoreBackup']);
+    Route::match(['get', 'post'], '/admin/blog/backup/recover-all', [AdminBlogController::class, 'recoverAllBlogs']);
     Route::post('/admin/blog/backup/upload-restore', [AdminBlogController::class, 'uploadAndRestoreBackup']);
     Route::match(['get', 'post'], '/admin/blog/backup/download/{filename?}', [AdminBlogController::class, 'downloadBackup']);
     Route::match(['get', 'post'], '/admin/blog/backup/download', [AdminBlogController::class, 'downloadBackup']);

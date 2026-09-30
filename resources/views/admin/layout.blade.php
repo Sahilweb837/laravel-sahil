@@ -1014,8 +1014,39 @@
         }
 
         // Backup Actions
-        async function restoreBackup(filename, btnElement) {
-            if (!confirm('Are you sure you want to restore this backup? This will overwrite current data.')) return;
+        async function recoverAllBlogs(btnElement) {
+            if (!confirm('Recover all original 6 blog articles from the master backup archive? This will safely restore all articles and sections into the SQL database.')) return;
+            if (btnElement) setButtonLoading(btnElement, true);
+            showToast('info', 'Recovering...', 'Restoring all blogs from master archive...');
+            try {
+                const response = await fetch('/admin/blog/backup/recover-all', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]') ? document.querySelector('meta[name="csrf-token"]').content : ''
+                    }
+                });
+                const data = await response.json().catch(() => null);
+                if (data && data.success) {
+                    showToast('success', 'Blogs Recovered', data.message || 'All blogs recovered successfully!');
+                    setTimeout(() => location.reload(), 1200);
+                } else {
+                    showToast('error', 'Recovery Failed', (data && data.message) ? data.message : 'Could not recover blogs');
+                }
+            } catch (error) {
+                showToast('error', 'Error', 'Failed to recover: ' + error.message);
+            } finally {
+                if (btnElement) setButtonLoading(btnElement, false);
+            }
+        }
+
+        async function restoreBackup(filename, btnElement, totalBlogs) {
+            let msg = 'Are you sure you want to restore this backup? This will replace current blog data.';
+            if (totalBlogs === 0) {
+                msg = '⚠️ ATTENTION: This backup snapshot contains 0 blogs! Restoring it will wipe the active articles. Are you sure? (If you want to recover your blogs, click "One-Click Recover All Blogs" instead.)';
+            }
+            if (!confirm(msg)) return;
             if (btnElement) setButtonLoading(btnElement, true);
             showToast('info', 'Restoring...', 'Please wait while we restore the backup');
             try {

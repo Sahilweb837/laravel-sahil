@@ -933,6 +933,30 @@ class AdminBlogController extends Controller
     }
 
     /**
+     * Backup Action: One-click recover all 6 blogs from master archive / healthy backup
+     */
+    public function recoverAllBlogs(Request $request)
+    {
+        try {
+            $res = BlogBackupService::recoverAllBlogs();
+
+            if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                return response()->json($res, ($res['success'] ?? false) ? 200 : 400);
+            }
+
+            if ($res['success']) {
+                return redirect('/admin/dashboard#backupTabSection')->with('success', $res['message']);
+            }
+            return redirect('/admin/dashboard#backupTabSection')->with('error', $res['message']);
+        } catch (\Throwable $e) {
+            if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                return response()->json(['success' => false, 'message' => 'Recovery failed: ' . $e->getMessage()], 500);
+            }
+            return redirect('/admin/dashboard#backupTabSection')->with('error', 'Recovery failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
      * Backup Action: Upload a custom SQL or JSON backup file and restore
      */
     public function uploadAndRestoreBackup(Request $request)

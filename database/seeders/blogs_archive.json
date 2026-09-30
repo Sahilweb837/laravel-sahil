@@ -1,0 +1,347 @@
+{
+    "_comment": "Permanent Netcoder Blog Archive. Automatically managed. Do NOT delete.",
+    "last_synced": "2026-09-30T11:14:35+00:00",
+    "total_blogs": 6,
+    "total_sections": 1,
+    "categories": [
+        {
+            "id": 1,
+            "name": "Web Development",
+            "slug": "web-development",
+            "description": "Web Development tutorials and trends.",
+            "status": "active",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 2,
+            "name": "Digital Marketing",
+            "slug": "digital-marketing",
+            "description": "Digital Marketing tutorials and trends.",
+            "status": "active",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 3,
+            "name": "Data Science",
+            "slug": "data-science",
+            "description": "Data Science tutorials and trends.",
+            "status": "active",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 4,
+            "name": "Ethical Hacking",
+            "slug": "ethical-hacking",
+            "description": "Ethical Hacking tutorials and trends.",
+            "status": "active",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 5,
+            "name": "UI\/UX Design",
+            "slug": "uiux-design",
+            "description": "UI\/UX Design tutorials and trends.",
+            "status": "active",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 6,
+            "name": "Software Engineering",
+            "slug": "software-engineering",
+            "description": "Software Engineering tutorials and trends.",
+            "status": "active",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 7,
+            "name": "test",
+            "slug": "test",
+            "description": null,
+            "status": "active",
+            "created_at": "2026-09-28 05:00:56",
+            "updated_at": "2026-09-28 05:00:56"
+        },
+        {
+            "id": 8,
+            "name": "AI & Technology",
+            "slug": "ai-technology",
+            "description": "Artificial intelligence insights.",
+            "status": "active",
+            "created_at": "2026-09-28 09:28:24",
+            "updated_at": "2026-09-28 09:28:24"
+        },
+        {
+            "id": 9,
+            "name": "Cyber Security",
+            "slug": "cyber-security",
+            "description": "Ethical hacking and security.",
+            "status": "active",
+            "created_at": "2026-09-28 09:28:24",
+            "updated_at": "2026-09-28 09:28:24"
+        }
+    ],
+    "tags": [
+        {
+            "id": 1,
+            "name": "Laravel",
+            "slug": "laravel",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 2,
+            "name": "PHP",
+            "slug": "php",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 3,
+            "name": "JavaScript",
+            "slug": "javascript",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 4,
+            "name": "SEO",
+            "slug": "seo",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 5,
+            "name": "Security",
+            "slug": "security",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 6,
+            "name": "Design",
+            "slug": "design",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 7,
+            "name": "Python",
+            "slug": "python",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 8,
+            "name": "AI",
+            "slug": "ai",
+            "created_at": "2026-09-26 10:50:56",
+            "updated_at": "2026-09-26 10:50:56"
+        },
+        {
+            "id": 9,
+            "name": "test",
+            "slug": "test",
+            "created_at": "2026-09-27 08:16:39",
+            "updated_at": "2026-09-27 08:16:39"
+        },
+        {
+            "id": 10,
+            "name": "admin",
+            "slug": "admin",
+            "created_at": "2026-09-28 05:56:24",
+            "updated_at": "2026-09-28 05:56:24"
+        },
+        {
+            "id": 11,
+            "name": "Tutorial",
+            "slug": "tutorial",
+            "created_at": "2026-09-28 05:56:24",
+            "updated_at": "2026-09-28 05:56:24"
+        },
+        {
+            "id": 12,
+            "name": "IT",
+            "slug": "it",
+            "created_at": "2026-09-28 05:56:24",
+            "updated_at": "2026-09-28 05:56:24"
+        },
+        {
+            "id": 13,
+            "name": "Coding",
+            "slug": "coding",
+            "created_at": "2026-09-28 05:56:24",
+            "updated_at": "2026-09-28 05:56:24"
+        },
+        {
+            "id": 14,
+            "name": "updated",
+            "slug": "updated",
+            "created_at": "2026-09-28 06:58:39",
+            "updated_at": "2026-09-28 06:58:39"
+        }
+    ],
+    "blogs": [
+        {
+            "id": 1,
+            "title": "Complete Full Stack Web Development Guide for 2026",
+            "slug": "full-stack-web-development-guide-2026",
+            "excerpt": "Learn MERN Stack, PHP Laravel, and modern web application architecture for career growth.",
+            "main_content": "<h1>Full Stack Web Development in 2026<\/h1><p>Full Stack Web Development combines front-end design with back-end engineering. Netcoder Technology provides hands-on practical training on MERN Stack, React.js, Node.js, and Laravel framework.<\/p>",
+            "main_image": null,
+            "author": "Netcoder Technology",
+            "tags": "FullStack, MERN, Laravel, Coding",
+            "category": "Web Development",
+            "status": "published",
+            "views": 5,
+            "reading_time": 3,
+            "meta_title": null,
+            "meta_description": null,
+            "meta_keywords": null,
+            "canonical_url": null,
+            "date_posted": "2026-08-18",
+            "created_at": "2026-08-18 16:08:30",
+            "updated_at": "2026-08-18 16:08:30",
+            "published_at": null,
+            "category_id": null,
+            "og_image": null
+        },
+        {
+            "id": 2,
+            "title": "Career Opportunities in Cyber Security & Ethical Hacking",
+            "slug": "cyber-security-ethical-hacking-careers",
+            "excerpt": "Explore the growing demand for certified ethical hackers and security engineers in modern IT.",
+            "main_content": "<h1>Cyber Security & Hacking Careers<\/h1><p>With digital expansion comes the critical need for cyber defense. Ethical hackers test software vulnerabilities to protect enterprise infrastructure.<\/p>",
+            "main_image": null,
+            "author": "Security Team",
+            "tags": "CyberSecurity, EthicalHacking, IT",
+            "category": "Cyber Security",
+            "status": "published",
+            "views": 17,
+            "reading_time": 3,
+            "meta_title": null,
+            "meta_description": null,
+            "meta_keywords": null,
+            "canonical_url": null,
+            "date_posted": "2026-08-18",
+            "created_at": "2026-08-18 16:08:32",
+            "updated_at": "2026-08-18 16:08:32",
+            "published_at": null,
+            "category_id": null,
+            "og_image": null
+        },
+        {
+            "id": 3,
+            "title": "Mastering Data Science and Machine Learning",
+            "slug": "mastering-data-science-machine-learning",
+            "excerpt": "Python, AI models, data analytics, and real-world industrial projects in Dharamshala.",
+            "main_content": "<h1>Data Science & AI Revolution<\/h1><p>Data Science enables companies to make data-driven decisions. Learn Python, Machine Learning models, and Pandas analytics with Netcoder Technology.<\/p>",
+            "main_image": null,
+            "author": "Data Science Team",
+            "tags": "DataScience, Python, AI, MachineLearning",
+            "category": "Data Science",
+            "status": "published",
+            "views": 24,
+            "reading_time": 3,
+            "meta_title": null,
+            "meta_description": null,
+            "meta_keywords": null,
+            "canonical_url": null,
+            "date_posted": "2026-08-18",
+            "created_at": "2026-08-18 16:08:32",
+            "updated_at": "2026-08-18 16:08:32",
+            "published_at": null,
+            "category_id": null,
+            "og_image": null
+        },
+        {
+            "id": 4,
+            "title": "sahilsandhu39234@gmail.com - Complete Guide 2026",
+            "slug": "sahilsandhu39234-at-gmailcom",
+            "excerpt": "Explore the ultimate practical guide to sahilsandhu39234@gmail.com. Learn industry best practices, architecture concepts, and real-world implementation.",
+            "main_content": "<h2>Why sahilsandhu39234@gmail.com Matters in 2026<\/h2>\r\n<p>The technology landscape is transforming rapidly. Mastering sahilsandhu39234@gmail.com gives developers and tech enthusiasts a competitive advantage in modern software engineering and IT industries.<\/p>\r\n<blockquote>\"Continuous learning and hands-on practical implementation are the keys to staying ahead in modern computing.\"<\/blockquote>\r\n<h2>Key Core Concepts You Must Know<\/h2>\r\n<p>To build a solid foundation, focus on these essential building blocks:<\/p>\r\n<ul>\r\n  <li><strong>Fundamentals & Best Practices:<\/strong> Understanding architecture, clean coding standards, and system logic.<\/li>\r\n  <li><strong>Real-World Project Building:<\/strong> Transforming theoretical knowledge into working enterprise applications.<\/li>\r\n  <li><strong>Performance & Optimization:<\/strong> Ensuring scalability, fast rendering, and clean execution.<\/li>\r\n<\/ul>\r\n<h2>Step-by-Step Practical Implementation<\/h2>\r\n<p>Here is a recommended roadmap to get started with hands-on practice:<\/p>\r\n<pre><code>\/\/ Example initialization snippet\r\nconsole.log('Exploring sahilsandhu39234@gmail.com with Netcoder Technology');<\/code><\/pre>\r\n<h2>Conclusion & Next Steps<\/h2>\r\n<p>Start building real-world projects today. For comprehensive guidance and industrial training with 100% placement support, explore courses at Netcoder Technology.<\/p>",
+            "main_image": null,
+            "author": "Netcoder Team",
+            "tags": "",
+            "category": "Web Development",
+            "status": "published",
+            "views": 21,
+            "reading_time": 4,
+            "meta_title": "sahilsandhu39234@gmail.com Guide | Netcoder Technology",
+            "meta_description": "Learn sahilsandhu39234@gmail.com with expert tips, real-world examples, and industrial best practices at Netcoder Technology.",
+            "meta_keywords": "sahilsandhu39234@gmail.com, IT training, Netcoder Technology, coding, tech guide 2026",
+            "canonical_url": null,
+            "date_posted": "2026-08-18",
+            "created_at": "2026-08-18 16:37:20",
+            "updated_at": "2026-08-18 16:37:20",
+            "published_at": null,
+            "category_id": null,
+            "og_image": null
+        },
+        {
+            "id": 8,
+            "title": "Complete CRUD Test Article",
+            "slug": "crud-test-1790333893",
+            "excerpt": "This is a test summary for the CRUD test.",
+            "main_content": "<p>Rich content body for CRUD testing.<\/p>",
+            "main_image": null,
+            "author": "Netcoder Admin",
+            "tags": "PHP, Laravel, Testing",
+            "category": "Web Development",
+            "status": "published",
+            "views": 0,
+            "reading_time": 5,
+            "meta_title": "Complete CRUD Test Article",
+            "meta_description": "This is a test summary for the CRUD test.",
+            "meta_keywords": "",
+            "canonical_url": null,
+            "date_posted": "2026-09-25",
+            "created_at": "2026-09-25 10:58:13",
+            "updated_at": "2026-09-25 10:58:13",
+            "published_at": "2026-09-25 10:58:13",
+            "category_id": null,
+            "og_image": null
+        },
+        {
+            "id": 9,
+            "title": "test",
+            "slug": "test",
+            "excerpt": "est",
+            "main_content": "<p>test<\/p>",
+            "main_image": null,
+            "author": "Netcoder Admin",
+            "tags": "test",
+            "category": "test",
+            "status": "published",
+            "views": 0,
+            "reading_time": 4,
+            "meta_title": "test",
+            "meta_description": "test",
+            "meta_keywords": "test",
+            "canonical_url": null,
+            "date_posted": "2026-09-28",
+            "created_at": "2026-09-28 06:04:22",
+            "updated_at": "2026-09-28 06:04:22",
+            "published_at": "2026-09-28 06:04:22",
+            "category_id": 7,
+            "og_image": null
+        }
+    ],
+    "blog_sections": [
+        {
+            "id": 1,
+            "blog_id": 9,
+            "section_title": "<h2>test<\/h2>",
+            "section_content": "<p><strong>test<\/strong><\/p>",
+            "section_image": null,
+            "created_at": "2026-09-28 06:04:22",
+            "updated_at": "2026-09-28 06:04:22"
+        }
+    ],
+    "blog_tag": []
+}

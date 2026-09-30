@@ -180,17 +180,59 @@ class BlogBackupService
             if ($extension === 'json') {
                 return self::restoreFromJson($filePath);
             } elseif ($extension === 'sql') {
-                // Check if matching JSON exists for higher fidelity
-                $jsonPartner = preg_replace('/\.sql$/i', '.json', $filePath);
-                if (File::exists($jsonPartner)) {
-                    return self::restoreFromJson($jsonPartner);
-                }
                 return self::restoreFromSql($filePath);
             } else {
                 return ['success' => false, 'message' => 'Unsupported backup format. Please select a .sql or .json backup file.'];
             }
         } catch (\Throwable $e) {
             return ['success' => false, 'message' => 'Restore failed: ' . $e->getMessage()];
+        }
+    }
+
+    /**
+     * One-click master recovery: Recovers all 6 blogs from the permanent master archive
+     * or the latest healthy backup snapshot, guaranteeing blogs are always recoverable.
+     */
+    public static function recoverAllBlogs(): array
+    {
+        try {
+            $archivePath = database_path('seeders/blogs_archive.json');
+            if (File::exists($archivePath)) {
+                $content = File::get($archivePath);
+                $json = json_decode($content, true);
+                if (is_array($json) && !empty($json['blogs'])) {
+                    $res = self::restoreFromJsonData($json);
+                    if ($res['success']) {
+                        try {
+                            self::createBackup('recovery', 'One-click full recovery from master archive');
+                        } catch (\Throwable $e) {}
+                        return [
+                            'success' => true,
+                            'total_blogs' => $res['total_blogs'],
+                            'message' => "Successfully recovered all {$res['total_blogs']} blog articles and sections into the SQL database!"
+                        ];
+                    }
+                }
+            }
+
+            // Fallback: search backups for the latest backup with >= 4 blogs
+            $backups = self::listBackups();
+            foreach ($backups as $b) {
+                if (isset($b['total_blogs']) && is_numeric($b['total_blogs']) && (int)$b['total_blogs'] >= 4) {
+                    $res = self::restoreBackup($b['filename']);
+                    if ($res['success']) {
+                        return [
+                            'success' => true,
+                            'total_blogs' => $res['total_blogs'] ?? (int)$b['total_blogs'],
+                            'message' => "Successfully recovered {$res['total_blogs']} blog articles from snapshot '{$b['base_name']}'!"
+                        ];
+                    }
+                }
+            }
+
+            return ['success' => false, 'message' => 'No healthy backup archive found to recover blogs.'];
+        } catch (\Throwable $e) {
+            return ['success' => false, 'message' => 'Recovery failed: ' . $e->getMessage()];
         }
     }
 
@@ -213,28 +255,42 @@ class BlogBackupService
     }
 
     /**
-     * Restore from JSON data safely inside a database transaction
+     * Restore from JSON file safely inside a database transaction
      */
     public static function restoreFromJson(string $filePath): array
     {
         $content = File::get($filePath);
         $json = json_decode($content, true);
 
-        if (!is_array($json) || !isset($json['data'])) {
+        if (!is_array($json)) {
             return ['success' => false, 'message' => 'Invalid JSON backup format.'];
         }
 
-        $data        = $json['data'];
-        $categories  = $data['categories']    ?? [];
-        $tags        = $data['tags']          ?? [];
-        $blogs       = $data['blogs']         ?? [];
-        $blogSections= $data['blog_sections'] ?? [];
-        $blogTag     = $data['blog_tag']      ?? [];
-        $feedbacks   = $data['seminar_feedback'] ?? []; // preserved from backup
+        return self::restoreFromJsonData($json);
+    }
+
+    /**
+     * Restore from decoded JSON data array safely inside a database transaction with column filtering
+     */
+    public static function restoreFromJsonData(array $json): array
+    {
+        $data = $json['data'] ?? $json;
+        $categories   = $data['categories']    ?? [];
+        $tags         = $data['tags']          ?? [];
+        $blogs        = $data['blogs']         ?? [];
+        $blogSections = $data['blog_sections'] ?? [];
+        $blogTag      = $data['blog_tag']      ?? [];
+        $feedbacks    = $data['seminar_feedback'] ?? [];
+
+        $catCols  = Schema::hasTable('categories')       ? Schema::getColumnListing('categories')       : [];
+        $tagCols  = Schema::hasTable('tags')             ? Schema::getColumnListing('tags')             : [];
+        $blogCols = Schema::hasTable('blogs')            ? Schema::getColumnListing('blogs')            : [];
+        $secCols  = Schema::hasTable('blog_sections')    ? Schema::getColumnListing('blog_sections')    : [];
+        $btCols   = Schema::hasTable('blog_tag')         ? Schema::getColumnListing('blog_tag')         : [];
+        $fbCols   = Schema::hasTable('seminar_feedback') ? Schema::getColumnListing('seminar_feedback') : [];
 
         DB::beginTransaction();
         try {
-            // Temporarily disable foreign keys if MySQL or SQLite
             self::disableForeignKeys();
 
             // Clear ONLY blog tables safely without TRUNCATE foreign-key failures — NEVER wipe feedback
@@ -243,50 +299,56 @@ class BlogBackupService
             if (Schema::hasTable('blogs'))         DB::table('blogs')->delete();
 
             // Restore Categories (upsert)
-            if (Schema::hasTable('categories') && !empty($categories)) {
+            if (!empty($catCols) && !empty($categories)) {
                 foreach ($categories as $cat) {
-                    $cat = (array)$cat;
-                    DB::table('categories')->updateOrInsert(['id' => $cat['id']], $cat);
+                    $catArr = array_intersect_key((array)$cat, array_flip($catCols));
+                    if (isset($catArr['id'])) {
+                        DB::table('categories')->updateOrInsert(['id' => $catArr['id']], $catArr);
+                    }
                 }
             }
 
             // Restore Tags (upsert)
-            if (Schema::hasTable('tags') && !empty($tags)) {
+            if (!empty($tagCols) && !empty($tags)) {
                 foreach ($tags as $t) {
-                    $t = (array)$t;
-                    DB::table('tags')->updateOrInsert(['id' => $t['id']], $t);
+                    $tArr = array_intersect_key((array)$t, array_flip($tagCols));
+                    if (isset($tArr['id'])) {
+                        DB::table('tags')->updateOrInsert(['id' => $tArr['id']], $tArr);
+                    }
                 }
             }
 
             // Restore Blogs
-            if (Schema::hasTable('blogs') && !empty($blogs)) {
+            if (!empty($blogCols) && !empty($blogs)) {
                 foreach ($blogs as $b) {
-                    $b = (array)$b;
-                    DB::table('blogs')->insert($b);
+                    $bArr = array_intersect_key((array)$b, array_flip($blogCols));
+                    DB::table('blogs')->insert($bArr);
                 }
             }
 
             // Restore Blog Sections
-            if (Schema::hasTable('blog_sections') && !empty($blogSections)) {
+            if (!empty($secCols) && !empty($blogSections)) {
                 foreach ($blogSections as $sec) {
-                    $sec = (array)$sec;
-                    DB::table('blog_sections')->insert($sec);
+                    $secArr = array_intersect_key((array)$sec, array_flip($secCols));
+                    DB::table('blog_sections')->insert($secArr);
                 }
             }
 
             // Restore Blog Tags Pivot
-            if (Schema::hasTable('blog_tag') && !empty($blogTag)) {
+            if (!empty($btCols) && !empty($blogTag)) {
                 foreach ($blogTag as $bt) {
-                    $bt = (array)$bt;
-                    DB::table('blog_tag')->insert($bt);
+                    $btArr = array_intersect_key((array)$bt, array_flip($btCols));
+                    DB::table('blog_tag')->insert($btArr);
                 }
             }
 
-            // Restore Feedback — upsert so existing records are not duplicated
-            if (!empty($feedbacks) && Schema::hasTable('seminar_feedback')) {
+            // Restore Feedback — upsert so existing records are never duplicated
+            if (!empty($fbCols) && !empty($feedbacks)) {
                 foreach ($feedbacks as $fb) {
-                    $fb = (array)$fb;
-                    DB::table('seminar_feedback')->updateOrInsert(['id' => $fb['id']], $fb);
+                    $fbArr = array_intersect_key((array)$fb, array_flip($fbCols));
+                    if (isset($fbArr['id'])) {
+                        DB::table('seminar_feedback')->updateOrInsert(['id' => $fbArr['id']], $fbArr);
+                    }
                 }
             }
 
