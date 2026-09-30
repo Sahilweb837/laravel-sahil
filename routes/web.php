@@ -148,11 +148,11 @@ Route::middleware('admin.auth')->group(function () {
     Route::post('/admin/api/ai/save-key', [AdminBlogController::class, 'saveOpenAiKey']);
 
     // Blog Backup & Restore Management Routes
-    Route::post('/admin/blog/backup/create', [AdminBlogController::class, 'createBackup']);
-    Route::post('/admin/blog/backup/restore/{filename}', [AdminBlogController::class, 'restoreBackup']);
+    Route::match(['get', 'post'], '/admin/blog/backup/create', [AdminBlogController::class, 'createBackup']);
+    Route::match(['get', 'post'], '/admin/blog/backup/restore/{filename}', [AdminBlogController::class, 'restoreBackup']);
     Route::post('/admin/blog/backup/upload-restore', [AdminBlogController::class, 'uploadAndRestoreBackup']);
     Route::get('/admin/blog/backup/download/{filename}', [AdminBlogController::class, 'downloadBackup']);
-    Route::get('/admin/blog/backup/delete/{filename}', [AdminBlogController::class, 'deleteBackup']);
+    Route::match(['get', 'post', 'delete'], '/admin/blog/backup/delete/{filename}', [AdminBlogController::class, 'deleteBackup']);
 
     // Admin Online Portal Course Management Routes
     Route::match(['get', 'post'], '/admin/course/store', [AdminBlogController::class, 'storeCourse']);

@@ -1020,19 +1020,19 @@
             try {
                 const response = await fetch('/admin/blog/backup/restore/' + encodeURIComponent(filename), {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    },
                     body: JSON.stringify({})
                 });
-                if (response.redirected) {
-                    window.location.href = response.url;
-                    return;
-                }
-                const text = await response.text();
-                if (text.includes('success')) {
-                    showToast('success', 'Backup Restored', 'Backup restored successfully!');
-                    setTimeout(() => location.reload(), 1000);
+                const data = await response.json().catch(() => null);
+                if (data && data.success) {
+                    showToast('success', 'Backup Restored', data.message || 'Backup restored successfully!');
+                    setTimeout(() => location.reload(), 1200);
                 } else {
-                    showToast('error', 'Error', 'Failed to restore backup');
+                    showToast('error', 'Error', (data && data.message) ? data.message : 'Failed to restore backup');
                 }
             } catch (error) {
                 showToast('error', 'Error', 'Failed to restore backup: ' + error.message);
@@ -1051,18 +1051,17 @@
             try {
                 const response = await fetch('/admin/blog/backup/delete/' + encodeURIComponent(filename), {
                     method: 'GET',
-                    headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content }
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    }
                 });
-                if (response.redirected) {
-                    window.location.href = response.url;
-                    return;
-                }
-                const text = await response.text();
-                if (text.includes('success')) {
-                    showToast('success', 'Backup Deleted', 'Backup deleted successfully!');
+                const data = await response.json().catch(() => null);
+                if (data && data.success) {
+                    showToast('success', 'Backup Deleted', data.message || 'Backup deleted successfully!');
                     setTimeout(() => location.reload(), 1000);
                 } else {
-                    showToast('error', 'Error', 'Failed to delete backup');
+                    showToast('error', 'Error', (data && data.message) ? data.message : 'Failed to delete backup');
                 }
             } catch (error) {
                 showToast('error', 'Error', 'Failed to delete backup: ' + error.message);

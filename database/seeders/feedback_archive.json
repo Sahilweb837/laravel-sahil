@@ -1,7 +1,7 @@
 {
     "_comment": "Permanent Netcoder Seminar Feedback Archive. Automatically managed. Do NOT delete.",
-    "last_synced": "2026-09-28T06:53:01+00:00",
-    "total_rows": 5,
+    "last_synced": "2026-09-30T09:24:35+00:00",
+    "total_rows": 6,
     "data": [
         {
             "id": 1,
@@ -58,6 +58,25 @@
             "created_at": "2026-09-24 05:34:45",
             "updated_at": "2026-09-24 05:34:45",
             "email": null,
+            "status": "published"
+        },
+        {
+            "id": 4,
+            "student_name": "Simulated User",
+            "contact_number": "9123456789",
+            "course": "Data Science AI & ML",
+            "semester": "4th Semester",
+            "heard_about": "Word of Mouth",
+            "overall_assessment": "Very Satisfied",
+            "seminar_length": "Satisfied",
+            "recommend": "Very Likely",
+            "team_experience": "Excellent",
+            "session_interest": "Excellent",
+            "suggestions": "Great presentation!",
+            "interested_courses": "[\"Data Science AI & ML\"]",
+            "created_at": "2026-09-24 06:16:12",
+            "updated_at": "2026-09-24 06:16:12",
+            "email": "simulated@netcoder.in",
             "status": "published"
         },
         {

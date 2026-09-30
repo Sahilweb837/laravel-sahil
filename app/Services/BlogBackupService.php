@@ -208,10 +208,10 @@ class BlogBackupService
             // Temporarily disable foreign keys if MySQL or SQLite
             self::disableForeignKeys();
 
-            // Clear ONLY blog tables — NEVER wipe feedback
-            if (Schema::hasTable('blog_sections')) DB::table('blog_sections')->truncate();
-            if (Schema::hasTable('blog_tag'))      DB::table('blog_tag')->truncate();
-            if (Schema::hasTable('blogs'))         DB::table('blogs')->truncate();
+            // Clear ONLY blog tables safely without TRUNCATE foreign-key failures — NEVER wipe feedback
+            if (Schema::hasTable('blog_sections')) DB::table('blog_sections')->delete();
+            if (Schema::hasTable('blog_tag'))      DB::table('blog_tag')->delete();
+            if (Schema::hasTable('blogs'))         DB::table('blogs')->delete();
 
             // Restore Categories (upsert)
             if (Schema::hasTable('categories') && !empty($categories)) {
@@ -298,21 +298,34 @@ class BlogBackupService
         try {
             self::disableForeignKeys();
 
-            // Clear ONLY blog tables — feedback is preserved
-            if (Schema::hasTable('blog_sections')) DB::table('blog_sections')->truncate();
-            if (Schema::hasTable('blog_tag'))      DB::table('blog_tag')->truncate();
-            if (Schema::hasTable('blogs'))         DB::table('blogs')->truncate();
+            // Clear ONLY blog tables safely without TRUNCATE foreign-key failures — feedback is preserved
+            if (Schema::hasTable('blog_sections')) DB::table('blog_sections')->delete();
+            if (Schema::hasTable('blog_tag'))      DB::table('blog_tag')->delete();
+            if (Schema::hasTable('blogs'))         DB::table('blogs')->delete();
 
-            // Split and run SQL statements
-            $statements = array_filter(
-                array_map('trim', explode(";\n", $sql)),
-                fn($s) => !empty($s) && !Str::startsWith($s, '--')
-            );
+            // Parse SQL statements safely handling multiline quotes and comments
+            $statements = self::splitSqlStatements($sql);
+            $driver = DB::connection()->getDriverName();
 
             foreach ($statements as $stmt) {
-                if (!empty($stmt)) {
-                    DB::unprepared($stmt);
+                if (empty($stmt)) continue;
+
+                $stmtFixed = $stmt;
+                if ($driver === 'sqlite') {
+                    // Fix legacy addslashes escaping (\' -> '')
+                    $stmtFixed = preg_replace("/(?<!\\\\)\\\\'/", "''", $stmtFixed);
+                    $stmtFixed = str_replace(['\"', "\\\\"], ['"', "\\"], $stmtFixed);
+                    if (preg_match('/ON DUPLICATE KEY UPDATE/i', $stmtFixed)) {
+                        $stmtFixed = preg_replace('/ON DUPLICATE KEY UPDATE.*$/is', '', $stmtFixed);
+                        $stmtFixed = preg_replace('/^INSERT INTO/i', 'INSERT OR REPLACE INTO', $stmtFixed);
+                    }
+                } elseif ($driver === 'mysql') {
+                    if (preg_match('/^INSERT OR REPLACE INTO/i', $stmtFixed)) {
+                        $stmtFixed = preg_replace('/^INSERT OR REPLACE INTO/i', 'REPLACE INTO', $stmtFixed);
+                    }
                 }
+
+                DB::unprepared($stmtFixed);
             }
 
             self::enableForeignKeys();
@@ -466,7 +479,8 @@ class BlogBackupService
             $escapedVals = array_map(function ($val) {
                 if (is_null($val)) return 'NULL';
                 if (is_numeric($val) && !is_string($val)) return $val;
-                return "'" . addslashes((string)$val) . "'";
+                // Standard ANSI SQL quote escaping (doubling single quotes) is universal across SQLite, MySQL, and PostgreSQL
+                return "'" . str_replace("'", "''", (string)$val) . "'";
             }, array_values($row));
 
             if ($driver === 'mysql') {
@@ -480,6 +494,68 @@ class BlogBackupService
         }
         $sql .= "\n";
         return $sql;
+    }
+
+    /**
+     * Helper: Parse SQL into individual statements safely handling multiline strings and quotes
+     */
+    public static function splitSqlStatements(string $sql): array
+    {
+        $statements = [];
+        $current = '';
+        $len = strlen($sql);
+        $inString = false;
+        $stringChar = '';
+        $escaped = false;
+
+        for ($i = 0; $i < $len; $i++) {
+            $ch = $sql[$i];
+
+            if ($inString) {
+                $current .= $ch;
+                if ($escaped) {
+                    $escaped = false;
+                } elseif ($ch === '\\') {
+                    $escaped = true;
+                } elseif ($ch === $stringChar) {
+                    // Check for double quote escape ('' or "")
+                    if ($i + 1 < $len && $sql[$i + 1] === $stringChar) {
+                        $current .= $sql[$i + 1];
+                        $i++;
+                    } else {
+                        $inString = false;
+                    }
+                }
+            } else {
+                // Line comment
+                if ($ch === '-' && $i + 1 < $len && $sql[$i + 1] === '-') {
+                    while ($i < $len && $sql[$i] !== "\n") {
+                        $i++;
+                    }
+                    continue;
+                }
+                if ($ch === "'" || $ch === '"') {
+                    $inString = true;
+                    $stringChar = $ch;
+                    $current .= $ch;
+                } elseif ($ch === ';') {
+                    $trimmed = trim($current);
+                    if (!empty($trimmed)) {
+                        $statements[] = $trimmed;
+                    }
+                    $current = '';
+                } else {
+                    $current .= $ch;
+                }
+            }
+        }
+
+        $trimmed = trim($current);
+        if (!empty($trimmed)) {
+            $statements[] = $trimmed;
+        }
+
+        return $statements;
     }
 
     /**

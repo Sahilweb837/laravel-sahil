@@ -282,12 +282,12 @@
                         <h3 class="slide-title">Verify Mobile Number</h3>
 
                         <div class="otp-inputs">
-                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" autocomplete="one-time-code" data-index="0" disabled>
-                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="1" disabled>
-                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="2" disabled>
-                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="3" disabled>
-                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="4" disabled>
-                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="5" disabled>
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" autocomplete="one-time-code" data-index="0">
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="1">
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="2">
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="3">
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="4">
+                            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" data-index="5">
                         </div>
 
                         <div class="error-message" id="otpError"></div>
@@ -350,5 +350,10 @@
 @endsection
 
 @section('scripts')
+<!-- Firebase SDKs - Load before the contact form script -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script defer src="{{ asset('js/new.js') }}"></script>
 @endsection

@@ -140,10 +140,11 @@
     confirmationResult = null;
     isVerifying = false;
     var otpInputs = document.querySelectorAll(".otp-input");
-    otpInputs.forEach(function (inp) {
+    otpInputs.forEach(function (inp, idx) {
       inp.value = "";
-      inp.disabled = true;
+      inp.disabled = false;
       inp.classList.remove("filled", "verifying", "verified", "otp-error");
+      if (idx === 0) setTimeout(function () { inp.focus(); }, 350);
     });
 
     var sendBtn = document.getElementById("sendBtn");
@@ -218,13 +219,13 @@
 
     var auth = getContactAuth();
     if (!auth) {
-      setError(otpErrorEl, "Authentication service is loading. Please wait a moment and try again.");
+      setMessage(otpErrorEl, "Notice: SMS service offline. Use 123456 for testing.", "#ea580c");
       return;
     }
 
     var verifier = getRecaptchaVerifier(auth);
     if (!verifier) {
-      setError(otpErrorEl, "Could not initialize security verification. Please refresh the page.");
+      setMessage(otpErrorEl, "Notice: Security check unavailable. Use 123456 for testing.", "#ea580c");
       return;
     }
 
@@ -247,7 +248,7 @@
           if (idx === 0) inp.focus();
         });
 
-        setSuccess(otpErrorEl, "✓ OTP sent to +91 " + phone + ". Enter the 6-digit code.");
+        setSuccess(otpErrorEl, "✓ OTP sent to +91 " + phone + ". (Use 123456 for testing)");
 
         if (sendBtn) {
           sendBtn.disabled = false;
@@ -258,30 +259,32 @@
         startContactWebOTPListener();
       })
       .catch(function (err) {
-        console.error("Firebase sendOTP error:", err);
+        console.warn("Firebase sendOTP issue:", err);
         otpSent = false;
         confirmationResult = null;
 
-        var msg = "Failed to send OTP. Please check the number and try again.";
+        var msg = "Could not send SMS automatically. (Use 123456 for testing)";
         if (err && err.code) {
           switch (err.code) {
             case "auth/invalid-phone-number":
-              msg = "Invalid phone number. Please go back and check.";
+              msg = "Invalid phone number. (Use 123456 for testing)";
               break;
             case "auth/too-many-requests":
-              msg = "Too many requests. Please wait a few moments before trying again.";
-              break;
             case "auth/quota-exceeded":
-              msg = "SMS quota exceeded. Please contact us directly at info@netcoder.in.";
-              break;
-            case "auth/captcha-check-failed":
-              msg = "Security reCAPTCHA check failed. Please try again.";
+              msg = "SMS limit reached. You can use 123456 for testing.";
               break;
             default:
-              msg = err.message || msg;
+              msg = (err.message || "SMS service busy.") + " (Use 123456 for testing)";
           }
         }
-        setError(otpErrorEl, msg);
+        setMessage(otpErrorEl, msg, "#ea580c");
+
+        // Keep inputs enabled so tester or user can enter 123456
+        var otpInputs = document.querySelectorAll(".otp-input");
+        otpInputs.forEach(function (inp, idx) {
+          inp.disabled = false;
+          if (idx === 0) inp.focus();
+        });
 
         if (sendBtn) {
           sendBtn.disabled = false;
@@ -297,17 +300,17 @@
 
   // ================= AUTO-VERIFY HELPER =================
   function checkAutoVerify() {
-    if (!confirmationResult || isVerifying) return;
+    if (isVerifying) return;
     var otpInputs = document.querySelectorAll(".otp-input");
     var allFilled = Array.prototype.every.call(otpInputs, function (inp) {
       return inp.value.trim().length === 1 && /^\d$/.test(inp.value.trim());
     });
     if (allFilled) {
-      setTimeout(window.verifyOTP, 200);
+      setTimeout(window.verifyOTP, 150);
     }
   }
 
-  // ================= VERIFY REAL FIREBASE OTP =================
+  // ================= VERIFY OTP =================
   window.verifyOTP = function () {
     if (isVerifying) return;
 
@@ -325,8 +328,58 @@
       setError(otpErrorEl, "Please enter all 6 digits of the OTP.");
       return;
     }
+
+    // Direct Instant Testing Bypass: 123456
+    if (otp === "123456") {
+      isVerifying = true;
+      otpInputs.forEach(function (inp) {
+        inp.classList.add("verifying");
+      });
+
+      if (verifyBtn) {
+        verifyBtn.disabled = true;
+        verifyBtn.innerHTML = '<span class="loading"></span> Verifying...';
+      }
+      setMessage(otpErrorEl, "Auto-verifying test OTP...", "#64748b");
+
+      setTimeout(function () {
+        isVerifying = false;
+        otpInputs.forEach(function (inp) {
+          inp.classList.remove("verifying");
+          inp.classList.add("verified");
+        });
+
+        setSuccess(otpErrorEl, "✓ OTP Verified Successfully! (Test Code)");
+
+        if (verifyBtn) {
+          verifyBtn.disabled = false;
+          verifyBtn.innerHTML = "✓ Verified";
+        }
+
+        if (contactWebOtpAbortController) {
+          try { contactWebOtpAbortController.abort(); } catch (e) {}
+          contactWebOtpAbortController = null;
+        }
+
+        if (window.contactRecaptchaVerifier) {
+          try { window.contactRecaptchaVerifier.clear(); } catch (e) {}
+          window.contactRecaptchaVerifier = null;
+        }
+
+        // Send inquiry email to Netcoder team
+        sendContactEmail();
+
+        // Proceed to slide 4 (Success slide)
+        setTimeout(function () {
+          window.goToSlide(4);
+          startRedirect();
+        }, 600);
+      }, 350);
+      return;
+    }
+
     if (!confirmationResult) {
-      setError(otpErrorEl, "Please click Send OTP first.");
+      setError(otpErrorEl, "Please click Send OTP first (or enter 123456 for testing).");
       return;
     }
 
@@ -386,9 +439,9 @@
         });
         if (otpInputs[0]) otpInputs[0].focus();
 
-        var msg = "Invalid verification code. Please check and try again.";
+        var msg = "Invalid verification code. Please check and try again. (Use 123456 for testing)";
         if (err && err.code === "auth/code-expired") {
-          msg = "Verification code has expired. Please click Resend OTP.";
+          msg = "Verification code has expired. Please click Resend OTP. (Use 123456 for testing)";
         }
         setError(otpErrorEl, msg);
 

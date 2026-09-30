@@ -883,11 +883,18 @@ class AdminBlogController extends Controller
             $note = $request->input('note', 'Manual snapshot from Admin Panel');
             $res = BlogBackupService::createBackup('manual', $note);
 
+            if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                return response()->json($res, ($res['success'] ?? false) ? 200 : 400);
+            }
+
             if ($res['success']) {
                 return redirect('/admin/dashboard#backupTabSection')->with('success', $res['message']);
             }
             return redirect('/admin/dashboard#backupTabSection')->with('error', $res['message']);
         } catch (\Throwable $e) {
+            if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                return response()->json(['success' => false, 'message' => 'Backup failed: ' . $e->getMessage()], 500);
+            }
             return redirect('/admin/dashboard#backupTabSection')->with('error', 'Backup failed: ' . $e->getMessage());
         }
     }
@@ -899,11 +906,19 @@ class AdminBlogController extends Controller
     {
         try {
             $res = BlogBackupService::restoreBackup($filename);
+
+            if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                return response()->json($res, ($res['success'] ?? false) ? 200 : 400);
+            }
+
             if ($res['success']) {
                 return redirect('/admin/dashboard#backupTabSection')->with('success', $res['message']);
             }
             return redirect('/admin/dashboard#backupTabSection')->with('error', $res['message']);
         } catch (\Throwable $e) {
+            if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                return response()->json(['success' => false, 'message' => 'Restore failed: ' . $e->getMessage()], 500);
+            }
             return redirect('/admin/dashboard#backupTabSection')->with('error', 'Restore failed: ' . $e->getMessage());
         }
     }
@@ -922,6 +937,9 @@ class AdminBlogController extends Controller
             $ext = strtolower($file->getClientOriginalExtension());
 
             if (!in_array($ext, ['sql', 'json'])) {
+                if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                    return response()->json(['success' => false, 'message' => 'Invalid file type. Please upload a .sql or .json backup file.'], 422);
+                }
                 return redirect('/admin/dashboard#backupTabSection')->with('error', 'Invalid file type. Please upload a .sql or .json backup file.');
             }
 
@@ -930,11 +948,19 @@ class AdminBlogController extends Controller
             $file->move($dir, $filename);
 
             $res = BlogBackupService::restoreBackup($filename);
+
+            if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                return response()->json($res, ($res['success'] ?? false) ? 200 : 400);
+            }
+
             if ($res['success']) {
                 return redirect('/admin/dashboard#backupTabSection')->with('success', 'Backup uploaded & restored successfully! ' . $res['message']);
             }
             return redirect('/admin/dashboard#backupTabSection')->with('error', 'Restore from uploaded file failed: ' . $res['message']);
         } catch (\Throwable $e) {
+            if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                return response()->json(['success' => false, 'message' => 'Upload failed: ' . $e->getMessage()], 500);
+            }
             return redirect('/admin/dashboard#backupTabSection')->with('error', 'Upload failed: ' . $e->getMessage());
         }
     }
@@ -961,15 +987,26 @@ class AdminBlogController extends Controller
     /**
      * Backup Action: Delete backup file
      */
-    public function deleteBackup($filename)
+    public function deleteBackup(Request $request, $filename)
     {
         try {
             $deleted = BlogBackupService::deleteBackup($filename);
+
+            if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                return response()->json([
+                    'success' => $deleted,
+                    'message' => $deleted ? 'Backup snapshot removed successfully.' : 'Could not delete backup file.'
+                ], $deleted ? 200 : 400);
+            }
+
             if ($deleted) {
                 return redirect('/admin/dashboard#backupTabSection')->with('success', 'Backup snapshot removed successfully.');
             }
             return redirect('/admin/dashboard#backupTabSection')->with('error', 'Could not delete backup file.');
         } catch (\Throwable $e) {
+            if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                return response()->json(['success' => false, 'message' => 'Delete error: ' . $e->getMessage()], 500);
+            }
             return redirect('/admin/dashboard#backupTabSection')->with('error', 'Delete error: ' . $e->getMessage());
         }
     }

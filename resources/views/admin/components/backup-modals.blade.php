@@ -83,18 +83,19 @@
                 method: 'POST',
                 body: formData,
                 headers: {
+                    'Accept': 'application/json',
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
                 }
             });
             
-            const data = await response.json();
+            const data = await response.json().catch(() => null);
             
-            if (data.success) {
-                showToast('success', 'Backup Created', data.message);
+            if (data && data.success) {
+                showToast('success', 'Backup Created', data.message || 'Backup snapshot created successfully!');
                 closeCreateBackupModal();
-                setTimeout(() => location.reload(), 1500);
+                setTimeout(() => location.reload(), 1200);
             } else {
-                showToast('error', 'Backup Failed', data.message);
+                showToast('error', 'Backup Failed', (data && data.message) ? data.message : 'Failed to create backup');
             }
         } catch (error) {
             showToast('error', 'Error', 'Failed to create backup: ' + error.message);
@@ -118,18 +119,19 @@
                 method: 'POST',
                 body: formData,
                 headers: {
+                    'Accept': 'application/json',
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
                 }
             });
             
-            const data = await response.json();
+            const data = await response.json().catch(() => null);
             
-            if (data.success) {
-                showToast('success', 'Restore Complete', data.message);
+            if (data && data.success) {
+                showToast('success', 'Restore Complete', data.message || 'Backup uploaded & restored successfully!');
                 closeUploadBackupModal();
-                setTimeout(() => location.reload(), 1500);
+                setTimeout(() => location.reload(), 1200);
             } else {
-                showToast('error', 'Restore Failed', data.message);
+                showToast('error', 'Restore Failed', (data && data.message) ? data.message : 'Restore from uploaded file failed');
             }
         } catch (error) {
             showToast('error', 'Error', 'Failed to restore backup: ' + error.message);
@@ -141,9 +143,10 @@
     }
     
     // Backup action functions
-    async function restoreBackup(filename) {
+    async function restoreBackup(filename, btnElement) {
         if (!confirm('Are you sure you want to restore from this backup? Current blog data will be replaced.')) return;
         
+        if (btnElement) setButtonLoading(btnElement, true);
         showToast('info', 'Restoring...', 'Please wait while we restore the backup');
         
         try {
@@ -151,66 +154,56 @@
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    'Accept': 'application/json',
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                }
+                },
+                body: JSON.stringify({})
             });
             
-            const data = await response.json();
+            const data = await response.json().catch(() => null);
             
-            if (data.success) {
-                showToast('success', 'Restore Complete', data.message);
-                setTimeout(() => location.reload(), 1500);
+            if (data && data.success) {
+                showToast('success', 'Restore Complete', data.message || 'Backup restored successfully!');
+                setTimeout(() => location.reload(), 1200);
             } else {
-                showToast('error', 'Restore Failed', data.message);
+                showToast('error', 'Restore Failed', (data && data.message) ? data.message : 'Failed to restore backup');
             }
         } catch (error) {
             showToast('error', 'Error', 'Failed to restore: ' + error.message);
+        } finally {
+            if (btnElement) setButtonLoading(btnElement, false);
         }
     }
     
     async function downloadBackup(filename) {
-        try {
-            const response = await fetch('/admin/blog/backup/download/' + encodeURIComponent(filename));
-            if (response.ok) {
-                const blob = await response.blob();
-                const url = window.URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = filename;
-                document.body.appendChild(a);
-                a.click();
-                window.URL.revokeObjectURL(url);
-                document.body.removeChild(a);
-                showToast('success', 'Download Started', 'Backup file downloaded successfully');
-            } else {
-                showToast('error', 'Download Failed', 'Could not download backup file');
-            }
-        } catch (error) {
-            showToast('error', 'Error', 'Download failed: ' + error.message);
-        }
+        window.location.href = '/admin/blog/backup/download/' + encodeURIComponent(filename);
     }
     
-    async function deleteBackup(filename) {
+    async function deleteBackup(filename, btnElement) {
         if (!confirm('Are you sure you want to delete this backup file? This cannot be undone.')) return;
         
+        if (btnElement) setButtonLoading(btnElement, true);
         try {
             const response = await fetch('/admin/blog/backup/delete/' + encodeURIComponent(filename), {
                 method: 'GET',
                 headers: {
+                    'Accept': 'application/json',
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
                 }
             });
             
-            const data = await response.json();
+            const data = await response.json().catch(() => null);
             
-            if (data.success) {
-                showToast('success', 'Backup Deleted', 'Backup file removed successfully');
+            if (data && data.success) {
+                showToast('success', 'Backup Deleted', data.message || 'Backup file removed successfully');
                 setTimeout(() => location.reload(), 1000);
             } else {
-                showToast('error', 'Delete Failed', data.message);
+                showToast('error', 'Delete Failed', (data && data.message) ? data.message : 'Could not delete backup');
             }
         } catch (error) {
             showToast('error', 'Error', 'Failed to delete: ' + error.message);
+        } finally {
+            if (btnElement) setButtonLoading(btnElement, false);
         }
     }
 </script>
