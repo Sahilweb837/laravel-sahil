@@ -200,6 +200,7 @@
       try { window.contactRecaptchaVerifier.clear(); } catch (e) {}
       window.contactRecaptchaVerifier = null;
     }
+    container.innerHTML = "";
 
     var targetApp = (auth && auth.app) ? auth.app : (contactAuthApp || (window.firebase && firebase.apps.length ? firebase.app() : null));
 
