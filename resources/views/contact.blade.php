@@ -293,7 +293,6 @@
                         <div class="error-message" id="otpError"></div>
     
                         <div id="contact-recaptcha-container"></div>
-                        <div id="recaptcha-container"></div>
 
                         <button type="button" id="sendBtn" class="form-btn otp-btn" data-label="Send OTP" onclick="sendOTP()">Send OTP</button>
 
@@ -350,10 +349,6 @@
 @endsection
 
 @section('scripts')
-<!-- Firebase SDKs - Load before the contact form script -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <!-- EmailJS SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script defer src="{{ asset('js/new.js') }}"></script>
 @endsection

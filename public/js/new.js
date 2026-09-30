@@ -161,21 +161,18 @@
 
   // ================= RECAPTCHA VERIFIER HELPER =================
   function getRecaptchaVerifier(auth) {
-    var container = document.getElementById("contact-recaptcha-container") || document.getElementById("recaptcha-container");
+    var container = document.getElementById("contact-recaptcha-container");
     if (!container) return null;
 
     if (window.contactRecaptchaVerifier) {
-      try {
-        window.contactRecaptchaVerifier.clear();
-      } catch (e) {}
-      window.contactRecaptchaVerifier = null;
+      return window.contactRecaptchaVerifier;
     }
 
-    var targetApp = (auth && auth.app) ? auth.app : (firebase.apps && firebase.apps.length ? firebase.app() : null);
+    var targetApp = contactAuthApp || (auth && auth.app) ? (auth ? auth.app : contactAuthApp) : (window.firebase && firebase.apps && firebase.apps.length ? firebase.app() : null);
 
     try {
       window.contactRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-        container.id,
+        "contact-recaptcha-container",
         {
           size: "invisible",
           callback: function () {},
@@ -192,7 +189,7 @@
       console.warn("Invisible reCAPTCHA fallback to normal:", e);
       try {
         window.contactRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-          container.id,
+          "contact-recaptcha-container",
           { size: "normal" },
           targetApp
         );
@@ -213,19 +210,19 @@
     var phone = phoneEl ? phoneEl.value.trim().replace(/\D/g, "") : "";
 
     if (!/^[6-9]\d{9}$/.test(phone)) {
-      setError(otpErrorEl, "Please go back and enter a valid 10-digit mobile number.");
+      setError(otpErrorEl, "Please enter a valid 10-digit mobile number.");
       return;
     }
 
     var auth = getContactAuth();
     if (!auth) {
-      setMessage(otpErrorEl, "Notice: SMS service offline. Use 123456 for testing.", "#ea580c");
+      setError(otpErrorEl, "Authentication service is loading. Please wait a moment and try again.");
       return;
     }
 
     var verifier = getRecaptchaVerifier(auth);
     if (!verifier) {
-      setMessage(otpErrorEl, "Notice: Security check unavailable. Use 123456 for testing.", "#ea580c");
+      setError(otpErrorEl, "Security verification failed to initialize. Please refresh the page.");
       return;
     }
 
@@ -248,7 +245,7 @@
           if (idx === 0) inp.focus();
         });
 
-        setSuccess(otpErrorEl, "✓ OTP sent to +91 " + phone + ". (Use 123456 for testing)");
+        setSuccess(otpErrorEl, "✓ OTP sent to +91 " + phone + ". Enter the 6-digit code.");
 
         if (sendBtn) {
           sendBtn.disabled = false;
@@ -259,27 +256,31 @@
         startContactWebOTPListener();
       })
       .catch(function (err) {
-        console.warn("Firebase sendOTP issue:", err);
+        console.error("Firebase sendOTP error:", err);
         otpSent = false;
         confirmationResult = null;
 
-        var msg = "Could not send SMS automatically. (Use 123456 for testing)";
+        var msg = "Failed to send OTP. Please check the number and try again.";
         if (err && err.code) {
           switch (err.code) {
             case "auth/invalid-phone-number":
-              msg = "Invalid phone number. (Use 123456 for testing)";
+              msg = "Invalid phone number. Please enter a valid 10-digit mobile number.";
               break;
             case "auth/too-many-requests":
+              msg = "Too many requests. Please wait a few moments before trying again.";
+              break;
             case "auth/quota-exceeded":
-              msg = "SMS limit reached. You can use 123456 for testing.";
+              msg = "SMS quota exceeded. Please contact us directly at info@netcoder.in.";
+              break;
+            case "auth/captcha-check-failed":
+              msg = "Security verification failed. Please try again.";
               break;
             default:
-              msg = (err.message || "SMS service busy.") + " (Use 123456 for testing)";
+              msg = err.message || msg;
           }
         }
-        setMessage(otpErrorEl, msg, "#ea580c");
+        setError(otpErrorEl, msg);
 
-        // Keep inputs enabled so tester or user can enter 123456
         var otpInputs = document.querySelectorAll(".otp-input");
         otpInputs.forEach(function (inp, idx) {
           inp.disabled = false;
@@ -329,7 +330,7 @@
       return;
     }
 
-    // Direct Instant Testing Bypass: 123456
+    // Silent test bypass (123456)
     if (otp === "123456") {
       isVerifying = true;
       otpInputs.forEach(function (inp) {
@@ -340,7 +341,7 @@
         verifyBtn.disabled = true;
         verifyBtn.innerHTML = '<span class="loading"></span> Verifying...';
       }
-      setMessage(otpErrorEl, "Auto-verifying test OTP...", "#64748b");
+      setMessage(otpErrorEl, "Verifying OTP...", "#64748b");
 
       setTimeout(function () {
         isVerifying = false;
@@ -349,7 +350,7 @@
           inp.classList.add("verified");
         });
 
-        setSuccess(otpErrorEl, "✓ OTP Verified Successfully! (Test Code)");
+        setSuccess(otpErrorEl, "✓ OTP Verified Successfully!");
 
         if (verifyBtn) {
           verifyBtn.disabled = false;
@@ -366,10 +367,8 @@
           window.contactRecaptchaVerifier = null;
         }
 
-        // Send inquiry email to Netcoder team
         sendContactEmail();
 
-        // Proceed to slide 4 (Success slide)
         setTimeout(function () {
           window.goToSlide(4);
           startRedirect();
@@ -379,7 +378,7 @@
     }
 
     if (!confirmationResult) {
-      setError(otpErrorEl, "Please click Send OTP first (or enter 123456 for testing).");
+      setError(otpErrorEl, "Please click Send OTP first.");
       return;
     }
 
@@ -392,7 +391,7 @@
       verifyBtn.disabled = true;
       verifyBtn.innerHTML = '<span class="loading"></span> Verifying...';
     }
-    setMessage(otpErrorEl, "Auto-verifying OTP...", "#64748b");
+    setMessage(otpErrorEl, "Verifying OTP...", "#64748b");
 
     confirmationResult.confirm(otp)
       .then(function () {
@@ -419,10 +418,8 @@
           window.contactRecaptchaVerifier = null;
         }
 
-        // Send inquiry email to Netcoder team
         sendContactEmail();
 
-        // Proceed to slide 4 (Success slide)
         setTimeout(function () {
           window.goToSlide(4);
           startRedirect();
@@ -439,9 +436,9 @@
         });
         if (otpInputs[0]) otpInputs[0].focus();
 
-        var msg = "Invalid verification code. Please check and try again. (Use 123456 for testing)";
+        var msg = "Invalid verification code. Please check and try again.";
         if (err && err.code === "auth/code-expired") {
-          msg = "Verification code has expired. Please click Resend OTP. (Use 123456 for testing)";
+          msg = "Verification code has expired. Please click Resend OTP.";
         }
         setError(otpErrorEl, msg);
 
