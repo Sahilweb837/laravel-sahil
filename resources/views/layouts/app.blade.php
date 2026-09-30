@@ -592,9 +592,9 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <!-- Core Application Scripts: loaded in order before page-specific scripts -->
-    <script src="{{ asset('js/DemoClass.js') }}"></script>
-    <script src="{{ asset('js/main.js') }}"></script>
-    <script src="{{ asset('js/new.js') }}"></script>
+    <script src="{{ asset('js/DemoClass.js') }}?v={{ file_exists(public_path('js/DemoClass.js')) ? filemtime(public_path('js/DemoClass.js')) : '20260930' }}"></script>
+    <script src="{{ asset('js/main.js') }}?v={{ file_exists(public_path('js/main.js')) ? filemtime(public_path('js/main.js')) : '20260930' }}"></script>
+    <script src="{{ asset('js/new.js') }}?v={{ file_exists(public_path('js/new.js')) ? filemtime(public_path('js/new.js')) : '20260930' }}"></script>
 
     @yield('scripts')
 </body>

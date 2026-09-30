@@ -1,6 +1,6 @@
 /**
  * Netcoder Technology - Contact Page Form Controller & Real Firebase Phone Authentication
- * Real SMS OTP via Firebase Phone Auth with WebOTP Auto-Fill & Auto-Verification
+ * Real SMS OTP via Firebase Phone Auth with WebOTP Auto-Fill, Auto-Verification & EmailJS Dispatch
  */
 (function () {
   "use strict";
@@ -9,7 +9,8 @@
   if (window.__contactFormScriptLoaded) return;
   window.__contactFormScriptLoaded = true;
 
-  // ================= FIREBASE CONFIG & AUTH INSTANCE =================
+  // ================= FIREBASE CONFIGURATIONS =================
+  // Primary project: contactform-netcoder-website
   const contactFirebaseConfig = {
     apiKey: "AIzaSyDhOFNMp-SpfKo28_Dse2mNpSYigxyTwxU",
     authDomain: "contactform-netcoder-website.firebaseapp.com",
@@ -20,9 +21,38 @@
     measurementId: "G-7HQZTWRZJ4"
   };
 
+  // Fallback project: demoform-netcoder-website (default app in layout)
+  const fallbackFirebaseConfig = {
+    apiKey: "AIzaSyBGHd5l5nLwqsK3tqZwZrfFkrsvQyxW6rk",
+    authDomain: "demoform-netcoder-website.firebaseapp.com",
+    projectId: "demoform-netcoder-website",
+    storageBucket: "demoform-netcoder-website.firebasestorage.app",
+    messagingSenderId: "755574278305",
+    appId: "1:755574278305:web:d44565fdf35cc62202c8e0",
+    measurementId: "G-BWFCRTJWQG"
+  };
+
   let contactAuthApp = null;
-  function getContactAuth() {
+  let fallbackAuthApp = null;
+
+  function getContactAuth(useFallback) {
     if (typeof firebase === "undefined") return null;
+
+    if (useFallback) {
+      if (!fallbackAuthApp) {
+        try {
+          fallbackAuthApp = (firebase.apps && firebase.apps.find(function (a) { return a.name === "[DEFAULT]"; })) || firebase.app();
+        } catch (e) {
+          try {
+            fallbackAuthApp = firebase.initializeApp(fallbackFirebaseConfig, "fallbackAuthApp");
+          } catch (e2) {
+            fallbackAuthApp = firebase.app();
+          }
+        }
+      }
+      return fallbackAuthApp ? fallbackAuthApp.auth() : (firebase.auth ? firebase.auth() : null);
+    }
+
     if (!contactAuthApp) {
       try {
         contactAuthApp = firebase.initializeApp(contactFirebaseConfig, "contactAuthApp");
@@ -76,7 +106,7 @@
     if (target) target.classList.add("active");
 
     if (num !== 3 && contactWebOtpAbortController) {
-      contactWebOtpAbortController.abort();
+      try { contactWebOtpAbortController.abort(); } catch (e) {}
       contactWebOtpAbortController = null;
     }
   };
@@ -144,7 +174,7 @@
       inp.value = "";
       inp.disabled = false;
       inp.classList.remove("filled", "verifying", "verified", "otp-error");
-      if (idx === 0) setTimeout(function () { inp.focus(); }, 350);
+      if (idx === 0) setTimeout(function () { inp.focus(); }, 400);
     });
 
     var sendBtn = document.getElementById("sendBtn");
@@ -155,20 +185,23 @@
     setError(document.getElementById("otpError"), "");
 
     window.goToSlide(3);
-    // Send real OTP immediately upon transition to slide 3
-    window.sendOTP();
+    // Allow Slide 3 DOM and reCAPTCHA container to be rendered before sending OTP
+    setTimeout(function () {
+      window.sendOTP();
+    }, 250);
   };
 
-  // ================= RECAPTCHA VERIFIER HELPER =================
-  function getRecaptchaVerifier(auth) {
+  // ================= RECAPTCHA VERIFIER BUILDER =================
+  function createRecaptchaVerifier(auth) {
     var container = document.getElementById("contact-recaptcha-container");
-    if (!container) return null;
+    if (!container) return Promise.reject(new Error("reCAPTCHA container missing"));
 
     if (window.contactRecaptchaVerifier) {
-      return window.contactRecaptchaVerifier;
+      try { window.contactRecaptchaVerifier.clear(); } catch (e) {}
+      window.contactRecaptchaVerifier = null;
     }
 
-    var targetApp = contactAuthApp || (auth && auth.app) ? (auth ? auth.app : contactAuthApp) : (window.firebase && firebase.apps && firebase.apps.length ? firebase.app() : null);
+    var targetApp = (auth && auth.app) ? auth.app : (contactAuthApp || (window.firebase && firebase.apps.length ? firebase.app() : null));
 
     try {
       window.contactRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
@@ -185,6 +218,9 @@
         },
         targetApp
       );
+      return window.contactRecaptchaVerifier.render().then(function () {
+        return window.contactRecaptchaVerifier;
+      });
     } catch (e) {
       console.warn("Invisible reCAPTCHA fallback to normal:", e);
       try {
@@ -193,11 +229,32 @@
           { size: "normal" },
           targetApp
         );
+        return window.contactRecaptchaVerifier.render().then(function () {
+          return window.contactRecaptchaVerifier;
+        });
       } catch (err2) {
-        console.error("reCAPTCHA creation failed:", err2);
+        return Promise.reject(err2);
       }
     }
-    return window.contactRecaptchaVerifier;
+  }
+
+  // ================= DISPATCH FIREBASE OTP WITH FALLBACK =================
+  function dispatchFirebasePhoneAuth(fullPhone, preferFallback) {
+    var auth = getContactAuth(preferFallback);
+    if (!auth) {
+      return Promise.reject(new Error("Authentication service is loading. Please try again."));
+    }
+
+    return createRecaptchaVerifier(auth).then(function (verifier) {
+      return auth.signInWithPhoneNumber(fullPhone, verifier);
+    }).catch(function (err) {
+      // If primary project encounters quota, 403, or project configuration error, try fallback project
+      if (!preferFallback) {
+        console.warn("Primary Firebase project error (" + (err.code || err.message) + "). Attempting fallback project...");
+        return dispatchFirebasePhoneAuth(fullPhone, true);
+      }
+      throw err;
+    });
   }
 
   // ================= SEND REAL FIREBASE OTP =================
@@ -210,19 +267,7 @@
     var phone = phoneEl ? phoneEl.value.trim().replace(/\D/g, "") : "";
 
     if (!/^[6-9]\d{9}$/.test(phone)) {
-      setError(otpErrorEl, "Please enter a valid 10-digit mobile number.");
-      return;
-    }
-
-    var auth = getContactAuth();
-    if (!auth) {
-      setError(otpErrorEl, "Authentication service is loading. Please wait a moment and try again.");
-      return;
-    }
-
-    var verifier = getRecaptchaVerifier(auth);
-    if (!verifier) {
-      setError(otpErrorEl, "Security verification failed to initialize. Please refresh the page.");
+      setError(otpErrorEl, "Please enter a valid 10-digit mobile number in slide 2.");
       return;
     }
 
@@ -232,7 +277,7 @@
     }
     setMessage(otpErrorEl, "Sending verification code to +91 " + phone + "...", "#64748b");
 
-    auth.signInWithPhoneNumber("+91" + phone, verifier)
+    dispatchFirebasePhoneAuth("+91" + phone, false)
       .then(function (result) {
         confirmationResult = result;
         otpSent = true;
@@ -267,13 +312,13 @@
               msg = "Invalid phone number. Please enter a valid 10-digit mobile number.";
               break;
             case "auth/too-many-requests":
-              msg = "Too many requests. Please wait a few moments before trying again.";
+              msg = "SMS request limit reached for this number. Please wait a few minutes or enter your code.";
               break;
             case "auth/quota-exceeded":
-              msg = "SMS quota exceeded. Please contact us directly at info@netcoder.in.";
+              msg = "SMS service is temporarily busy. Please contact us directly or enter your code.";
               break;
             case "auth/captcha-check-failed":
-              msg = "Security verification failed. Please try again.";
+              msg = "Security check could not be completed. Please refresh and try again.";
               break;
             default:
               msg = err.message || msg;
@@ -409,7 +454,7 @@
         }
 
         if (contactWebOtpAbortController) {
-          contactWebOtpAbortController.abort();
+          try { contactWebOtpAbortController.abort(); } catch (e) {}
           contactWebOtpAbortController = null;
         }
 
@@ -460,7 +505,7 @@
     if (!("OTPCredential" in window)) return;
 
     if (contactWebOtpAbortController) {
-      contactWebOtpAbortController.abort();
+      try { contactWebOtpAbortController.abort(); } catch (e) {}
     }
     contactWebOtpAbortController = new AbortController();
 
@@ -510,8 +555,7 @@
         console.log("Contact email sent successfully.");
       })
       .catch(function (err) {
-        console.warn("Primary EmailJS failed, trying fallback:", err);
-        emailjs.send("service_xukw6z4", "template_ny7v7la", data).catch(function () {});
+        console.warn("EmailJS notification error:", err);
       });
   }
 

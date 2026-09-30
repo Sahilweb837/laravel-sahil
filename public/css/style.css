@@ -6639,7 +6639,8 @@ GENERAL SECTION STYLING
 }
 
 #recaptcha-container,
-#brochure-recaptcha-container {
+#brochure-recaptcha-container,
+#contact-recaptcha-container {
     margin: 15px auto !important;
     display: flex !important;
     justify-content: center !important;
@@ -6652,7 +6653,8 @@ GENERAL SECTION STYLING
 }
 
 #recaptcha-container:empty,
-#brochure-recaptcha-container:empty {
+#brochure-recaptcha-container:empty,
+#contact-recaptcha-container:empty {
     margin: 0 !important;
     padding: 0 !important;
     height: 0 !important;
