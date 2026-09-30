@@ -46,7 +46,7 @@
                         @endif
                         <span class="badge-views" style="background: #fef3c7; color: #92400e;"><i class="fa-solid fa-comment-dots"></i> {{ $backup['total_feedbacks'] ?? 0 }} feedbacks</span>
                         <div style="display: flex; gap: 6px;">
-                            <a href="{{ url('/admin/blog/backup/download/' . $backup['filename']) }}" class="tb-btn" title="Download"><i class="fa-solid fa-download"></i></a>
+                            <a href="{{ url('/admin/blog/backup/download') }}?file={{ urlencode($backup['filename']) }}" class="tb-btn" title="Download"><i class="fa-solid fa-download"></i></a>
                             <button type="button" class="tb-btn" onclick="restoreBackup('{{ $backup['filename'] }}', this)" title="Restore"><i class="fa-solid fa-rotate-left"></i></button>
                             <button type="button" class="tb-btn" onclick="deleteBackup('{{ $backup['filename'] }}', this)" title="Delete" style="color: #ef4444; border-color: #fecaca;"><i class="fa-solid fa-trash"></i></button>
                         </div>

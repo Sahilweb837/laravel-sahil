@@ -1017,15 +1017,16 @@
         async function restoreBackup(filename, btnElement) {
             if (!confirm('Are you sure you want to restore this backup? This will overwrite current data.')) return;
             if (btnElement) setButtonLoading(btnElement, true);
+            showToast('info', 'Restoring...', 'Please wait while we restore the backup');
             try {
-                const response = await fetch('/admin/blog/backup/restore/' + encodeURIComponent(filename), {
+                const response = await fetch('/admin/blog/backup/restore', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]') ? document.querySelector('meta[name="csrf-token"]').content : ''
                     },
-                    body: JSON.stringify({})
+                    body: JSON.stringify({ filename: filename })
                 });
                 const data = await response.json().catch(() => null);
                 if (data && data.success) {
@@ -1042,19 +1043,21 @@
         }
         
         function downloadBackup(filename) {
-            window.location.href = '/admin/blog/backup/download/' + encodeURIComponent(filename);
+            window.location.href = '/admin/blog/backup/download?file=' + encodeURIComponent(filename);
         }
         
         async function deleteBackup(filename, btnElement) {
             if (!confirm('Are you sure you want to delete this backup?')) return;
             if (btnElement) setButtonLoading(btnElement, true);
             try {
-                const response = await fetch('/admin/blog/backup/delete/' + encodeURIComponent(filename), {
-                    method: 'GET',
+                const response = await fetch('/admin/blog/backup/delete', {
+                    method: 'POST',
                     headers: {
+                        'Content-Type': 'application/json',
                         'Accept': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                    }
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]') ? document.querySelector('meta[name="csrf-token"]').content : ''
+                    },
+                    body: JSON.stringify({ filename: filename })
                 });
                 const data = await response.json().catch(() => null);
                 if (data && data.success) {

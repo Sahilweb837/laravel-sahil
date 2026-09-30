@@ -902,10 +902,19 @@ class AdminBlogController extends Controller
     /**
      * Backup Action: Restore from an existing backup file
      */
-    public function restoreBackup(Request $request, $filename)
+    public function restoreBackup(Request $request, $filename = null)
     {
         try {
-            $res = BlogBackupService::restoreBackup($filename);
+            $target = $filename ?: $request->input('filename') ?: $request->input('base_name') ?: $request->query('file') ?: $request->query('filename');
+
+            if (empty($target)) {
+                if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                    return response()->json(['success' => false, 'message' => 'No backup file specified for restore.'], 400);
+                }
+                return redirect('/admin/dashboard#backupTabSection')->with('error', 'No backup file specified for restore.');
+            }
+
+            $res = BlogBackupService::restoreBackup($target);
 
             if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
                 return response()->json($res, ($res['success'] ?? false) ? 200 : 400);
@@ -968,13 +977,18 @@ class AdminBlogController extends Controller
     /**
      * Backup Action: Download backup file
      */
-    public function downloadBackup($filename)
+    public function downloadBackup(Request $request, $filename = null)
     {
         try {
-            $dir = BlogBackupService::getBackupDirectory();
-            $filePath = $dir . DIRECTORY_SEPARATOR . basename($filename);
+            $target = $filename ?: $request->query('file') ?: $request->query('filename') ?: $request->input('filename');
 
-            if (!File::exists($filePath)) {
+            if (empty($target)) {
+                return redirect('/admin/dashboard#backupTabSection')->with('error', 'No backup file specified.');
+            }
+
+            $filePath = BlogBackupService::getBackupFilePath($target);
+
+            if (!$filePath || !File::exists($filePath)) {
                 return redirect('/admin/dashboard#backupTabSection')->with('error', 'Backup file not found.');
             }
 
@@ -987,10 +1001,19 @@ class AdminBlogController extends Controller
     /**
      * Backup Action: Delete backup file
      */
-    public function deleteBackup(Request $request, $filename)
+    public function deleteBackup(Request $request, $filename = null)
     {
         try {
-            $deleted = BlogBackupService::deleteBackup($filename);
+            $target = $filename ?: $request->input('filename') ?: $request->input('base_name') ?: $request->query('file') ?: $request->query('filename');
+
+            if (empty($target)) {
+                if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                    return response()->json(['success' => false, 'message' => 'No backup file specified.'], 400);
+                }
+                return redirect('/admin/dashboard#backupTabSection')->with('error', 'No backup file specified.');
+            }
+
+            $deleted = BlogBackupService::deleteBackup($target);
 
             if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
                 return response()->json([

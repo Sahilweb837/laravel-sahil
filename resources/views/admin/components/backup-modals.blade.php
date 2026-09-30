@@ -150,14 +150,14 @@
         showToast('info', 'Restoring...', 'Please wait while we restore the backup');
         
         try {
-            const response = await fetch('/admin/blog/backup/restore/' + encodeURIComponent(filename), {
+            const response = await fetch('/admin/blog/backup/restore', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]') ? document.querySelector('meta[name="csrf-token"]').content : ''
                 },
-                body: JSON.stringify({})
+                body: JSON.stringify({ filename: filename })
             });
             
             const data = await response.json().catch(() => null);
@@ -175,8 +175,8 @@
         }
     }
     
-    async function downloadBackup(filename) {
-        window.location.href = '/admin/blog/backup/download/' + encodeURIComponent(filename);
+    function downloadBackup(filename) {
+        window.location.href = '/admin/blog/backup/download?file=' + encodeURIComponent(filename);
     }
     
     async function deleteBackup(filename, btnElement) {
@@ -184,12 +184,14 @@
         
         if (btnElement) setButtonLoading(btnElement, true);
         try {
-            const response = await fetch('/admin/blog/backup/delete/' + encodeURIComponent(filename), {
-                method: 'GET',
+            const response = await fetch('/admin/blog/backup/delete', {
+                method: 'POST',
                 headers: {
+                    'Content-Type': 'application/json',
                     'Accept': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                }
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]') ? document.querySelector('meta[name="csrf-token"]').content : ''
+                },
+                body: JSON.stringify({ filename: filename })
             });
             
             const data = await response.json().catch(() => null);

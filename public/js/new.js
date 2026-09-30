@@ -376,53 +376,6 @@
       return;
     }
 
-    // Silent test bypass (123456)
-    if (otp === "123456") {
-      isVerifying = true;
-      otpInputs.forEach(function (inp) {
-        inp.classList.add("verifying");
-      });
-
-      if (verifyBtn) {
-        verifyBtn.disabled = true;
-        verifyBtn.innerHTML = '<span class="loading"></span> Verifying...';
-      }
-      setMessage(otpErrorEl, "Verifying OTP...", "#64748b");
-
-      setTimeout(function () {
-        isVerifying = false;
-        otpInputs.forEach(function (inp) {
-          inp.classList.remove("verifying");
-          inp.classList.add("verified");
-        });
-
-        setSuccess(otpErrorEl, "✓ OTP Verified Successfully!");
-
-        if (verifyBtn) {
-          verifyBtn.disabled = false;
-          verifyBtn.innerHTML = "✓ Verified";
-        }
-
-        if (contactWebOtpAbortController) {
-          try { contactWebOtpAbortController.abort(); } catch (e) {}
-          contactWebOtpAbortController = null;
-        }
-
-        if (window.contactRecaptchaVerifier) {
-          try { window.contactRecaptchaVerifier.clear(); } catch (e) {}
-          window.contactRecaptchaVerifier = null;
-        }
-
-        sendContactEmail();
-
-        setTimeout(function () {
-          window.goToSlide(4);
-          startRedirect();
-        }, 600);
-      }, 350);
-      return;
-    }
-
     if (!confirmationResult) {
       setError(otpErrorEl, "Please click Send OTP first.");
       return;

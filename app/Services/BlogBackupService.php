@@ -158,7 +158,18 @@ class BlogBackupService
     {
         try {
             $dir = self::getBackupDirectory();
-            $filePath = $dir . DIRECTORY_SEPARATOR . basename($filename);
+            $cleanName = basename($filename);
+
+            // If passed without extension (or base_name), find matching file (prefer JSON, fallback to SQL)
+            if (!str_ends_with($cleanName, '.json') && !str_ends_with($cleanName, '.sql')) {
+                if (File::exists($dir . DIRECTORY_SEPARATOR . $cleanName . '.json')) {
+                    $cleanName .= '.json';
+                } elseif (File::exists($dir . DIRECTORY_SEPARATOR . $cleanName . '.sql')) {
+                    $cleanName .= '.sql';
+                }
+            }
+
+            $filePath = $dir . DIRECTORY_SEPARATOR . $cleanName;
 
             if (!File::exists($filePath)) {
                 return ['success' => false, 'message' => "Backup file '{$filename}' not found."];
@@ -181,6 +192,24 @@ class BlogBackupService
         } catch (\Throwable $e) {
             return ['success' => false, 'message' => 'Restore failed: ' . $e->getMessage()];
         }
+    }
+
+    /**
+     * Get absolute path for a backup file by name or base name
+     */
+    public static function getBackupFilePath(string $filename): ?string
+    {
+        $dir = self::getBackupDirectory();
+        $clean = basename($filename);
+        if (!str_ends_with($clean, '.json') && !str_ends_with($clean, '.sql')) {
+            if (File::exists($dir . DIRECTORY_SEPARATOR . $clean . '.sql')) {
+                return $dir . DIRECTORY_SEPARATOR . $clean . '.sql';
+            } elseif (File::exists($dir . DIRECTORY_SEPARATOR . $clean . '.json')) {
+                return $dir . DIRECTORY_SEPARATOR . $clean . '.json';
+            }
+        }
+        $path = $dir . DIRECTORY_SEPARATOR . $clean;
+        return File::exists($path) ? $path : null;
     }
 
     /**
@@ -389,7 +418,7 @@ class BlogBackupService
         uasort($grouped, fn($a, $b) => $b['mtime'] <=> $a['mtime']);
 
         foreach ($grouped as $b) {
-            $primaryFilename = $b['sql_file'] ?: $b['json_file'];
+            $primaryFilename = $b['json_file'] ?: $b['sql_file'];
             $meta = self::extractBackupMetadata($dir, $b);
 
             $backups[] = [
