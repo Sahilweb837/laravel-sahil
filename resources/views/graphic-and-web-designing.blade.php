@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Graphic & Web Designing Course in Dharamshala , Himachal Pradesh')
+@section('title', 'Graphic & Web Designing Course in Dharamshala, Kangra, Himachal Pradesh')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/graphic-and-web-designing">
 @endsection

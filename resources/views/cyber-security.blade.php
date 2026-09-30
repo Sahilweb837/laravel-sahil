@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Cyber Security Course in Dharamshala | Ethical Hacking Training"')
+@section('title', 'Cyber Security Course in Dharamshala, Kangra, H.P | Ethical Hacking Training"')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/cyber-security">
 @endsection

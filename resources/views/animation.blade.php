@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Animation Course in Dharamshala | Netcoder Technology – Animation Training Institute')
+@section('title', 'Animation Course in Dharamshala, Kangra H.P. | Netcoder Technology – Animation Training Institute')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/animation">
 @endsection

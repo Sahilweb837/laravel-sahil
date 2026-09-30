@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'AutoCAD Course in Dharamshala | CAD Training at Netcoder Technology')
+@section('title', 'AutoCAD Course in Dharamshala, Kangra, H.P | CAD Training at Netcoder Technology')
 @section('meta_description', 'Join Netcoder Technology’s AutoCAD Course in Dharamshala and learn 2D drafting, 3D modeling, CAD design, rendering, and technical drawing with practical training and real-world projects.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/autocad">

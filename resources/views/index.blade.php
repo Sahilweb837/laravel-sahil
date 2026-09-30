@@ -50,6 +50,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
       "@type": "Question",
       "name": "What Makes Netcoder Different?",
       "acceptedAnswer": {
@@ -70,7 +71,7 @@
       "name": "Which Programs Does Netcoder Offer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We offer training in Data Science & AI, Data Analytics, Cyber Security, Full Stack Development, Digital Marketing, UI/UX Design, Graphic Design, Animation, Multimedia, and Content Creation."
+        "text": "We offer training in Data Science & AI, Data Analytics, Cyber Security, Full Stack Development, Python, Digital Marketing, UI/UX Design, Graphic Design, Animation, AutoCAD, and Content Creation."
       }
     },
     {
@@ -87,6 +88,46 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Our programs are suitable for students, graduates, working professionals, freelancers, entrepreneurs, and anyone looking to build technical, creative, or digital skills for career growth or business development."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I Need Prior Technical Knowledge to Join?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Many of our beginner-level programs are designed for students and freshers with no prior technical background. Our trainers guide learners from fundamentals to advanced concepts through structured learning paths."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Classes Available Online and Offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Netcoder Technology offers both online and classroom-based training programs, allowing learners to choose the mode that best fits their schedule, location, and learning preferences."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I Work on Live Projects During Training?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. We emphasize hands-on learning through live projects, practical assignments, case studies, and portfolio-building activities that help learners gain real industry exposure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do You Provide Certificates After Course Completion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, learners receive a course completion certificate after successfully finishing their training, projects, and assessments, helping strengthen their professional profile and career opportunities."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Can I Enroll in a Course at Netcoder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can enroll by contacting our team through the website, visiting our training center, or submitting an inquiry form. Our counselors will help you choose the right program based on your career goals and interests."
       }
     }
   ]
