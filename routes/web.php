@@ -109,6 +109,7 @@ Route::get('/blog/search', [BlogController::class, 'search']);
 Route::get('/blog/category/{slug}', [BlogController::class, 'category']);
 Route::get('/blog/tag/{slug}', [BlogController::class, 'tag']);
 Route::match(['get', 'post'], '/blog/preview', [AdminBlogController::class, 'previewBlog']);
+Route::get('/blog-details.php', [BlogController::class, 'legacyShow']);
 Route::get('/blog/{slug}', [BlogController::class, 'show']);
 
 // Dynamic XML Sitemap & Robots for SEO

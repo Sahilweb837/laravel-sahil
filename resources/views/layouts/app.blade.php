@@ -373,6 +373,7 @@
                 </div>
 
                 <a href="{{ url('/services') }}" class="menu-link">Services</a>
+                <a href="{{ url('/blog') }}" class="menu-link">Blog</a>
             </div>
 
             <!-- RIGHT -->

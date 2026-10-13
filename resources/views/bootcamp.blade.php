@@ -8,7 +8,6 @@
   <meta name="description"
     content="Become a job-ready front-end developer in 6 months with HTML, CSS, JavaScript, React, real projects, mentorship and placement support." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap"
     rel="stylesheet" />
@@ -30,13 +29,13 @@
   </nav>
 
   <!-- ===== HERO ===== -->
-  <section id="hero">
+<section id="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Frontend Developer Bootcamp</span>
-        <h1>Build Interfaces People <em>Love to Use</em></h1>
-        <p class="sub">Learn to turn ideas into fast, responsive websites and React products through guided practice,
-          real client briefs, code reviews, a portfolio you can show recruiters, and dedicated career support.</p>
+         <span class="eyebrow"><i class="fa-solid fa-bolt icon-small"></i> 6-Month Career Accelerator</span>
+        <h1>Launch Your Tech Career in Just <em>6 Months</em></h1>
+        <p class="sub">Master industry-demand skills through practical training, live client projects, expert
+          mentorship, internship opportunities, career guidance, and placement preparation.</p>
         <div class="hero-ctas">
           <a href="#" class="btn btn-primary" id="applyNowBtn">Apply Now <i class="fa-solid fa-arrow-right"></i></a>
           <a href="https://wa.me/917590832055?text=Hi%20Netcoder%2C%20I%20want%20to%20book%20free%20career%20counselling"
@@ -55,11 +54,13 @@
                 class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> 4.9/5 average rating</span>
           </div>
         </div>
-        <div class="trust-row">
-          <div class="trust-item"><i class="fa-solid fa-layer-group"></i> Responsive UI Systems</div>
-          <div class="trust-item"><i class="fa-solid fa-code-branch"></i> Git-Based Workflows</div>
-          <div class="trust-item"><i class="fa-solid fa-briefcase"></i> Portfolio &amp; Placement Support</div>
-        </div>
+         <div class="trust-row">
+          <div class="trust-item"><i class="fa-solid fa-diagram-project"></i> 50+ Live Projects</div>
+          <div class="trust-item"><i class="fa-solid fa-chalkboard-user"></i> Industry Mentors</div>
+          <div class="trust-item"><i class="fa-solid fa-briefcase"></i> Internship Support</div>
+        </div>         
+
+
       </div>
 
       <div class="hero-visual">
@@ -240,19 +241,22 @@
     </div>
   </section>
 
+
+
   <!-- ===== PROGRAMS ===== -->
   <section class="section" id="programs">
     <div class="container">
       <div class="section-head reveal">
         <div><span class="eyebrow">choose your track</span>
-          <h2 class="section-title">Frontend <b>Learning Tracks</b></h2>
+          <h2 class="section-title">Bootcamp <b>Programs</b></h2>
         </div>
-        <p class="section-sub">A focused path from your first semantic page to a deployed React portfolio, with
-          mentorship and placement support at every stage.</p>
+        <p class="section-sub">Twelve specialised tracks, one shared foundation: live projects, mentorship, and
+          placement support.</p>
       </div>
       <div class="programs-grid stagger" id="programsGrid"></div>
     </div>
   </section>
+
 
   <!-- ===== WHY NETCODER ===== -->
   <section class="section" id="why">
@@ -556,9 +560,8 @@
       </div>
       <div class="cert-grid stagger">
         <div class="cert-card card reveal" style="--i:0">
-            <div class="cert-face cert-face--training" style="background-image: url('{{ asset('bootcampimages/traning.png') }}');">
-              <!-- <i class="fa-solid fa-award"></i><span class="ct">Certificate</span><span
-              class="cn">Training Completion</span> -->
+            <div class="cert-face cert-face--training">
+              <img src="{{ asset('bootcampimages/traning.png') }}" alt="Training certificate example" loading="lazy" />
             </div>
           <div class="cert-info">
             <h4>Training Certificate</h4>
@@ -566,9 +569,8 @@
           </div>
         </div>
         <div class="cert-card card reveal" style="--i:1">
-            <div class="cert-face cert-face--internship" style="background-image: url('{{ asset('bootcampimages/internship.png') }}');">
-              <!-- <i class="fa-solid fa-briefcase"></i><span class="ct">Certificate</span><span
-              class="cn">Internship Experience</span> -->
+            <div class="cert-face cert-face--internship">
+              <img src="{{ asset('bootcampimages/internship.png') }}" alt="Internship certificate example" loading="lazy" />
             </div>
           <div class="cert-info">
             <h4>Internship Certificate</h4>
@@ -762,40 +764,10 @@
     </div>
   </section>
 
-  <!-- ===== URGENCY ===== -->
-  <section class="section" id="urgency">
-    <div class="container">
-      <div class="urgency-badge"><span class="blip"></span> Limited Seats - Next Batch Starting Soon</div>
-      <h2>Every Week You Wait Is a Week a Peer Spends Building Their Portfolio.</h2>
-      <p class="sub">Applications for the next cohort close soon. Secure your seat and start your 6-month accelerator on
-        schedule.</p>
-      <div class="countdown" id="countdown">
-        <div class="cd-box">
-          <div class="n" id="cd-d">00</div>
-          <div class="l">Days</div>
-        </div>
-        <div class="cd-box">
-          <div class="n" id="cd-h">00</div>
-          <div class="l">Hours</div>
-        </div>
-        <div class="cd-box">
-          <div class="n" id="cd-m">00</div>
-          <div class="l">Mins</div>
-        </div>
-        <div class="cd-box">
-          <div class="n" id="cd-s">00</div>
-          <div class="l">Secs</div>
-        </div>
-      </div>
-      <a href="#leadform" class="btn">Reserve My Seat <i class="fa-solid fa-arrow-right"></i></a>
-      <div class="urgency-metas">
-        <div><i class="fa-solid fa-users"></i> Only a few seats left this batch</div>
-        <div><i class="fa-solid fa-calendar-days"></i> Rolling admissions, weekly cohorts</div>
-      </div>
-    </div>
-  </section>
+ 
 
   <!-- ===== LEAD FORM ===== -->
+   <!-- ===== LEAD FORM ===== -->
   <section class="section" id="leadform">
     <div class="container lead-grid">
       <div class="reveal">
@@ -822,14 +794,61 @@
         <div class="field"><label for="contactCity">City</label><input id="contactCity" name="city" type="text"
             placeholder="Your city" required /></div>
         <div class="field"><label for="contactProgram">Interested Program</label>
-          <select id="contactProgram" name="program" required>
-            <option value="">Select a program</option>
-            <option>Frontend Developer Bootcamp</option>
-            <option>React Application Development</option>
-            <option>UI Engineering</option>
-            <option>Portfolio &amp; Career Launch</option>
-            <option>Other</option>
-          </select>
+         
+<select id="contactProgram" name="program" required>
+  <option value="">Select a program</option>
+
+  <option value="Full Stack Web Development">
+    Full Stack Web Development (6 Months)
+  </option>
+
+  <option value="Frontend Development">
+    Frontend Development (6 Months)
+  </option>
+
+  <option value="Backend Development">
+    Backend Development (6 Months)
+  </option>
+
+  <option value="UI/UX Design">
+    UI/UX Design (4 Months)
+  </option>
+
+  <option value="Python Development">
+    Python Development (6 Months)
+  </option>
+
+  <option value="Artificial Intelligence">
+    Artificial Intelligence (6 Months)
+  </option>
+
+  <option value="Machine Learning">
+    Machine Learning (6 Months)
+  </option>
+
+  <option value="Data Science">
+    Data Science (6 Months)
+  </option>
+
+  <option value="Data Analytics">
+    Data Analytics (6 Months)
+  </option>
+
+  <option value="Digital Marketing">
+    Digital Marketing (6 Months)
+  </option>
+
+  <option value="Video Editing & Motion Graphics">
+    Video Editing &amp; Motion Graphics (6 Months)
+  </option>
+
+  <option value="Gen AI & Creative Tools">
+    Gen AI &amp; Creative Tools
+  </option>
+
+  <option value="Other">Other</option>
+</select>
+
         </div>
         <button type="submit" class="btn btn-primary btn-block">Get Free Career Roadmap <i
             class="fa-solid fa-arrow-right"></i></button>
@@ -920,6 +939,7 @@
       <h3>Apply Now</h3>
       <p class="sub">Fill in your details and we'll get back to you within 24 hours.</p>
       <form id="applyForm">
+        @csrf
         <input type="hidden" name="form_type" value="Apply Now Request" />
         <div class="field"><label for="applyName">Full Name</label><input type="text" name="full_name"
             placeholder="Your full name" required id="applyName" /></div>
@@ -953,7 +973,9 @@
   <!-- ============================================================ -->
   <!-- ===== JAVASCRIPT (all internal, no inline) ===== -->
   <!-- ============================================================ -->
-  <script defer src="{{ asset('js/bootcamp.js') }}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>window.BOOTCAMP_IMAGES_PATH = "{{ asset('bootcampimages') }}";</script>
+  <script src="{{ asset('js/bootcamp.js') }}"></script>
 </body>
 
 </html>

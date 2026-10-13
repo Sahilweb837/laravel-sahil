@@ -81,6 +81,23 @@ class BlogController extends Controller
     }
 
     /**
+     * Redirect legacy query-string article links to the canonical blog URL.
+     */
+    public function legacyShow(Request $request)
+    {
+        $slug = trim($request->query('slug', ''));
+        if ($slug === '') {
+            abort(404);
+        }
+
+        $blog = Blog::where('slug', $slug)
+            ->where('status', 'published')
+            ->firstOrFail();
+
+        return redirect()->to($blog->url, 301);
+    }
+
+    /**
      * Frontend Single Blog Article Page
      */
     public function show($slug)
@@ -106,6 +123,45 @@ class BlogController extends Controller
 
         if (!$blog || $blog->status !== 'published') {
             abort(404);
+        }
+
+        $tagNames = array_filter(array_map('trim', explode(',', (string) $blog->tags)));
+        $relatedQuery = Blog::where('status', 'published')
+            ->where('id', '!=', $blog->id);
+
+        if (!empty($blog->category) || !empty($tagNames)) {
+            $relatedQuery->where(function ($query) use ($blog, $tagNames) {
+                if (!empty($blog->category)) {
+                    $query->where('category', $blog->category);
+                }
+
+                foreach ($tagNames as $tagName) {
+                    $query->orWhere('tags', 'like', '%' . $tagName . '%');
+                }
+            });
+        }
+
+        $relatedBlogs = $relatedQuery
+            ->orderBy('date_posted', 'desc')
+            ->orderBy('id', 'desc')
+            ->limit(3)
+            ->get();
+
+        if ($relatedBlogs->count() < 3) {
+            $fallbackQuery = Blog::where('status', 'published')
+                ->where('id', '!=', $blog->id);
+
+            if ($relatedBlogs->isNotEmpty()) {
+                $fallbackQuery->whereNotIn('id', $relatedBlogs->modelKeys());
+            }
+
+            $relatedBlogs = $relatedBlogs->concat(
+                $fallbackQuery
+                    ->orderBy('date_posted', 'desc')
+                    ->orderBy('id', 'desc')
+                    ->limit(3 - $relatedBlogs->count())
+                    ->get()
+            );
         }
 
         // Increment real-time DB view count
@@ -141,14 +197,14 @@ class BlogController extends Controller
         }
 
         if (view()->exists('frontend.blog.show')) {
-            return view('frontend.blog.show', compact('blog', 'recentBlogs', 'categories'));
+            return view('frontend.blog.show', compact('blog', 'recentBlogs', 'relatedBlogs', 'categories'));
         }
 
         if (view()->exists('blogs.show')) {
-            return view('blogs.show', compact('blog', 'recentBlogs', 'categories'));
+            return view('blogs.show', compact('blog', 'recentBlogs', 'relatedBlogs', 'categories'));
         }
 
-        return view('post', compact('blog', 'recentBlogs', 'categories'));
+        return view('post', compact('blog', 'recentBlogs', 'relatedBlogs', 'categories'));
     }
 
     /**

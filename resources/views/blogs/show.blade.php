@@ -818,7 +818,11 @@
                      onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';">
 
                 <div class="article-body">
-                    {!! $blog->main_content !!}
+                    @if(trim((string) $blog->main_content) !== '')
+                        {!! $blog->main_content !!}
+                    @elseif(trim((string) $blog->excerpt) !== '')
+                        <p>{{ $blog->excerpt }}</p>
+                    @endif
                 </div>
 
                 @if($blog->sections && $blog->sections->count() > 0)
@@ -892,6 +896,17 @@
                 </div>
 
             </article>
+
+            @if($relatedBlogs->isNotEmpty())
+                <section class="related-articles" aria-labelledby="related-articles-title">
+                    <h2 id="related-articles-title">Related Articles</h2>
+                    <div class="blog-col">
+                        @foreach($relatedBlogs as $relatedBlog)
+                            @include('partials.blog-card', ['blog' => $relatedBlog])
+                        @endforeach
+                    </div>
+                </section>
+            @endif
         </main>
 
         <!-- RIGHT SIDEBAR (CLEAN, NO ADS) -->
