@@ -12,6 +12,7 @@
     href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="{{ asset('css/blog.css') }}" />
   <link rel="stylesheet" href="{{ asset('css/bootcamp.css') }}" />
 </head>
 
@@ -856,6 +857,8 @@
       </form>
     </div>
   </section>
+
+  @include('partials.latest-blogs')
 
   <!-- ===== FINAL CTA ===== -->
   <section class="section" id="finalcta">

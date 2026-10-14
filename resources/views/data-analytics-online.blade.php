@@ -934,52 +934,36 @@
 
 
     <!-- Blogs -->
+  <!-- Blogs -->
     <div class="blogs container">
         <div class="headings container">
-            <h2>Latest <span>Blogs</span></h2><small>Visit our blog to discover comprehensive information</small>
+            <h2>Latest <span>Blogs</span></h2>
+            <small>Visit our blog to discover comprehensive information,
+                practical advice, and the latest trends with
+                our interesting information, stay informed and
+                inspired.</small>
         </div>
-                <div class="blog-col">
-            <?php if (!empty($blogs)): ?>
-                <?php foreach ($blogs as $blog): ?>
-                <div class="blog-card">
-                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
-                        <?php if (!empty($blog['main_image'])): ?>
-                            <img src="<?php echo htmlspecialchars($blog['main_image']); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>" loading="lazy" decoding="async">
-                        <?php else: ?>
-                            <div style="height:220px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; color:#999;">
-                                <img src="{{ asset('images/default-blog.jpg') }}" alt="Default Blog" style="object-fit:cover; height:100%;" loading="lazy" decoding="async">
-                            </div>
-                        <?php endif; ?>
-                    </a>
-                    
-                    <a href="blog-details.php?slug=<?php echo htmlspecialchars($blog['slug']); ?>">
-                        <h5><?php echo htmlspecialchars($blog['title']); ?></h5>
-                    </a>
-                    <div>
-                        <?php if (!empty($blog['tags'])): ?>
-                            <?php 
-                            $tags = explode(',', $blog['tags']);
-                            foreach ($tags as $tag): 
-                                $trimmedTag = trim($tag);
-                                if ($trimmedTag !== ''):
-                            ?>
-                                <small>#<?php echo htmlspecialchars($trimmedTag); ?></small>
-                            <?php 
-                                endif;
-                            endforeach;
-                            ?>
-                        <?php else: ?>
-                            <small>#Uncategorized</small>
-                        <?php endif; ?>
-                    </div>
+        @if(isset($blogs) && count($blogs) > 0)
+            <div class="blog-col">
+                @foreach ($blogs as $blog)
+                    @include('partials.blog-card', ['blog' => $blog])
+                @endforeach
+            </div>
+            <div class="button">
+                <a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a>
+            </div>
+        @else
+            <div style="text-align:center; padding:50px 20px; background:#fff; border-radius:20px; border:1px solid #e2e8f0; margin-top:20px; box-shadow:0 4px 20px rgba(0,0,0,0.03);">
+                <div style="width:60px; height:60px; background:#fff5f2; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; color:#ff5532; font-size:1.6rem;">
+                    <i class="fa-regular fa-newspaper"></i>
                 </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>No blogs found.</p>
-            <?php endif; ?>
-        </div>
-        <div class="button"><a href="{{ url('/blog') }}" class="color-btn">Read All Blogs</a></div>
+                <h4 style="color:#0f172a; font-weight:700; margin-bottom:8px; font-family:'Outfit', sans-serif; font-size:1.2rem;">New Articles Coming Soon!</h4>
+                <p style="color:#64748b; font-size:0.95rem; max-width:440px; margin:0 auto 20px; line-height:1.6;">Our team of expert mentors and developers are composing fresh IT tutorials and tech guides.</p>
+                <a href="{{ url('/blog') }}" class="color-btn" style="display:inline-flex; align-items:center; gap:8px; text-decoration:none; padding:10px 24px;">Visit Blog Center</a>
+            </div>
+        @endif
     </div>
+    <!-- Blogs end  -->
 @endsection
 
 @section('scripts')

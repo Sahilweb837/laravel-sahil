@@ -21,6 +21,8 @@ class AppServiceProvider extends ServiceProvider
     {
         \Illuminate\Support\Facades\View::composer([
             'index',
+            'career',
+            'bootcamp',
             'web&app-online',
             'industrial-training',
             'ethical-hacking-online',

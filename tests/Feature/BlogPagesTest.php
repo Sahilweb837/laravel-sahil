@@ -98,4 +98,21 @@ class BlogPagesTest extends TestCase
             ->assertOk()
             ->assertSee('href="' . url('/blog') . '"', false);
     }
+
+    public function test_career_and_online_course_pages_show_admin_published_blogs(): void
+    {
+        Blog::create([
+            'title' => 'Admin published site article',
+            'slug' => 'admin-published-site-article',
+            'excerpt' => 'This article should appear on relevant site pages.',
+            'date_posted' => now()->toDateString(),
+            'status' => 'published',
+        ]);
+
+        foreach (['/career', '/industrial-training', '/web-app-online', '/digital-marketing-online', '/data-science-online', '/data-analytics-online', '/ethical-hacking-online'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSee('Admin published site article');
+        }
+    }
 }
