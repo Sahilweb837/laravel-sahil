@@ -13,7 +13,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="{{ asset('css/blog.css') }}" />
-  <link rel="stylesheet" href="{{ asset('css/bootcamp.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/bootcamp.css') }}?v={{ file_exists(public_path('css/bootcamp.css')) ? filemtime(public_path('css/bootcamp.css')) : '20261015' }}" />
 </head>
 
 <body>
@@ -781,80 +781,62 @@
           <li><i class="fa-solid fa-circle-check"></i> A custom track and month-by-month plan</li>
           <li><i class="fa-solid fa-circle-check"></i> No obligation - completely free</li>
         </ul>
-      </div>
-      <form class="lead-card reveal" id="contact">
+      </div>      <form class="lead-card reveal" id="contact" novalidate autocomplete="on">
+        @csrf
         <input type="hidden" name="form_type" value="Career Roadmap Request" />
         <h3>Get Free Career Roadmap</h3>
         <p class="sub2">We'll reach out within 24 hours.</p>
-        <div class="field"><label for="contactName">Full Name</label><input id="contactName" name="full_name"
-            type="text" placeholder="Your full name" required /></div>
-        <div class="field"><label for="contactPhone">Phone Number</label><input id="contactPhone" name="phone"
-            type="tel" placeholder="+91 00000 00000" required /></div>
-        <div class="field"><label for="contactEmail">Email Address</label><input id="contactEmail" name="email"
-            type="email" placeholder="you@example.com" required /></div>
-        <div class="field"><label for="contactCity">City</label><input id="contactCity" name="city" type="text"
-            placeholder="Your city" required /></div>
-        <div class="field"><label for="contactProgram">Interested Program</label>
-         
-<select id="contactProgram" name="program" required>
-  <option value="">Select a program</option>
 
-  <option value="Full Stack Web Development">
-    Full Stack Web Development (6 Months)
-  </option>
-
-  <option value="Frontend Development">
-    Frontend Development (6 Months)
-  </option>
-
-  <option value="Backend Development">
-    Backend Development (6 Months)
-  </option>
-
-  <option value="UI/UX Design">
-    UI/UX Design (4 Months)
-  </option>
-
-  <option value="Python Development">
-    Python Development (6 Months)
-  </option>
-
-  <option value="Artificial Intelligence">
-    Artificial Intelligence (6 Months)
-  </option>
-
-  <option value="Machine Learning">
-    Machine Learning (6 Months)
-  </option>
-
-  <option value="Data Science">
-    Data Science (6 Months)
-  </option>
-
-  <option value="Data Analytics">
-    Data Analytics (6 Months)
-  </option>
-
-  <option value="Digital Marketing">
-    Digital Marketing (6 Months)
-  </option>
-
-  <option value="Video Editing & Motion Graphics">
-    Video Editing &amp; Motion Graphics (6 Months)
-  </option>
-
-  <option value="Gen AI & Creative Tools">
-    Gen AI &amp; Creative Tools
-  </option>
-
-  <option value="Other">Other</option>
-</select>
-
+        <div class="field" id="field_contactName">
+          <label for="contactName">Full Name *</label>
+          <input id="contactName" name="full_name" type="text" placeholder="e.g. Sahil Sandhu" required autocomplete="name" />
+          <span class="field-error" id="err_contactName"></span>
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Get Free Career Roadmap <i
-            class="fa-solid fa-arrow-right"></i></button>
+
+        <div class="field" id="field_contactPhone">
+          <label for="contactPhone">Phone Number *</label>
+          <input id="contactPhone" name="phone" type="tel" placeholder="10-digit Mobile (e.g. 9876543210)" maxlength="10" inputmode="numeric" required autocomplete="tel" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" />
+          <span class="field-error" id="err_contactPhone"></span>
+        </div>
+
+        <div class="field" id="field_contactEmail">
+          <label for="contactEmail">Email Address *</label>
+          <input id="contactEmail" name="email" type="email" placeholder="e.g. you@example.com" required autocomplete="email" />
+          <span class="field-error" id="err_contactEmail"></span>
+        </div>
+
+        <div class="field" id="field_contactCity">
+          <label for="contactCity">City *</label>
+          <input id="contactCity" name="city" type="text" placeholder="e.g. Dharamshala, Kangra, Chandigarh" required autocomplete="address-level2" />
+          <span class="field-error" id="err_contactCity"></span>
+        </div>
+
+        <div class="field" id="field_contactProgram">
+          <label for="contactProgram">Interested Program *</label>
+          <select id="contactProgram" name="program" required>
+            <option value="">Select a program</option>
+            <option value="Full Stack Web Development">Full Stack Web Development (6 Months)</option>
+            <option value="Frontend Development">Frontend Development (6 Months)</option>
+            <option value="Backend Development">Backend Development (6 Months)</option>
+            <option value="UI/UX Design">UI/UX Design (4 Months)</option>
+            <option value="Python Development">Python Development (6 Months)</option>
+            <option value="Artificial Intelligence">Artificial Intelligence (6 Months)</option>
+            <option value="Machine Learning">Machine Learning (6 Months)</option>
+            <option value="Data Science">Data Science (6 Months)</option>
+            <option value="Data Analytics">Data Analytics (6 Months)</option>
+            <option value="Digital Marketing">Digital Marketing (6 Months)</option>
+            <option value="Video Editing & Motion Graphics">Video Editing &amp; Motion Graphics (6 Months)</option>
+            <option value="Gen AI & Creative Tools">Gen AI &amp; Creative Tools</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="field-error" id="err_contactProgram"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="contactSubmitBtn">
+          Get Free Career Roadmap <i class="fa-solid fa-arrow-right"></i>
+        </button>
         <p class="lead-note">By submitting, you agree to be contacted by Netcoder Technology.</p>
-      </form>
+      </form>m>
     </div>
   </section>
 
@@ -941,44 +923,170 @@
       <button class="popup-form-close" id="applyPopupClose">&times;</button>
       <h3>Apply Now</h3>
       <p class="sub">Fill in your details and we'll get back to you within 24 hours.</p>
-      <form id="applyForm">
+      <form id="applyForm" novalidate autocomplete="on">
         @csrf
         <input type="hidden" name="form_type" value="Apply Now Request" />
-        <div class="field"><label for="applyName">Full Name</label><input type="text" name="full_name"
-            placeholder="Your full name" required id="applyName" /></div>
-        <div class="field"><label for="applyPhone">Phone Number</label><input type="tel" name="phone"
-            placeholder="+91 00000 00000" required id="applyPhone" /></div>
-        <div class="field"><label for="applyEmail">Email Address</label><input type="email" name="email"
-            placeholder="you@example.com" required id="applyEmail" /></div>
-        <div class="field"><label for="applyCity">City</label><input type="text" name="city" placeholder="Your city"
-            required id="applyCity" /></div>
-        <div class="field"><label for="applyProgram">Interested Program</label>
+
+        <div class="field" id="field_applyName">
+          <label for="applyName">Full Name *</label>
+          <input type="text" name="full_name" placeholder="e.g. Sahil Sandhu" required id="applyName" autocomplete="name" />
+          <span class="field-error" id="err_applyName"></span>
+        </div>
+
+        <div class="field" id="field_applyPhone">
+          <label for="applyPhone">Phone Number *</label>
+          <input type="tel" name="phone" placeholder="10-digit Mobile (e.g. 9876543210)" maxlength="10" inputmode="numeric" required id="applyPhone" autocomplete="tel" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" />
+          <span class="field-error" id="err_applyPhone"></span>
+        </div>
+
+        <div class="field" id="field_applyEmail">
+          <label for="applyEmail">Email Address *</label>
+          <input type="email" name="email" placeholder="e.g. you@example.com" required id="applyEmail" autocomplete="email" />
+          <span class="field-error" id="err_applyEmail"></span>
+        </div>
+
+        <div class="field" id="field_applyCity">
+          <label for="applyCity">City *</label>
+          <input type="text" name="city" placeholder="e.g. Dharamshala, Kangra, Chandigarh" required id="applyCity" autocomplete="address-level2" />
+          <span class="field-error" id="err_applyCity"></span>
+        </div>
+
+        <div class="field" id="field_applyProgram">
+          <label for="applyProgram">Interested Program *</label>
           <select required name="program" id="applyProgram">
             <option value="">Select a program</option>
-            <option>Full Stack Web Development</option>
-            <option>UI/UX Design</option>
-            <option>Python Development</option>
-            <option>Data Science</option>
-            <option>Artificial Intelligence &amp; ML</option>
-            <option>Digital Marketing</option>
-            <option>Video Editing &amp; Motion Graphics</option>
-            <option>Gen AI &amp; Creative Tools</option>
-            <option>Other</option>
+            <option value="Full Stack Web Development">Full Stack Web Development (6 Months)</option>
+            <option value="Frontend Development">Frontend Development (6 Months)</option>
+            <option value="Backend Development">Backend Development (6 Months)</option>
+            <option value="UI/UX Design">UI/UX Design (4 Months)</option>
+            <option value="Python Development">Python Development (6 Months)</option>
+            <option value="Artificial Intelligence">Artificial Intelligence (6 Months)</option>
+            <option value="Machine Learning">Machine Learning (6 Months)</option>
+            <option value="Data Science">Data Science (6 Months)</option>
+            <option value="Data Analytics">Data Analytics (6 Months)</option>
+            <option value="Digital Marketing">Digital Marketing (6 Months)</option>
+            <option value="Video Editing & Motion Graphics">Video Editing &amp; Motion Graphics (6 Months)</option>
+            <option value="Gen AI & Creative Tools">Gen AI &amp; Creative Tools</option>
+            <option value="Other">Other</option>
           </select>
+          <span class="field-error" id="err_applyProgram"></span>
         </div>
-        <button type="submit" class="btn btn-primary" id="applySubmit">Submit Application <i
-            class="fa-solid fa-arrow-right"></i></button>
+
+        <button type="submit" class="btn btn-primary" id="applySubmit">
+          Submit Application <i class="fa-solid fa-arrow-right"></i>
+        </button>
         <p class="lead-note">We'll reach out to you shortly. Your data is safe with us.</p>
       </form>
     </div>
   </div>
 
+  <!-- ===== INVISIBLE RECAPTCHA CONTAINER FOR FIREBASE ===== -->
+  <div id="recaptcha-container"></div>
+
+  <!-- ===== FIREBASE OTP VERIFICATION POPUP MODAL ===== -->
+  <div class="bootcamp-modal-overlay" id="bootcampOtpModal" style="display:none;" aria-hidden="true" role="dialog" aria-labelledby="bootcampOtpTitle">
+    <div class="bootcamp-modal-card bootcamp-otp-card">
+      <button type="button" class="bootcamp-modal-close" id="bootcampOtpClose" aria-label="Close OTP verification">&times;</button>
+      
+      <div class="bootcamp-otp-header">
+        <div class="bootcamp-badge-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 id="bootcampOtpTitle">Verify Mobile Number</h3>
+        <p class="bootcamp-otp-sub">
+          We have sent a 6-digit verification code to <strong id="bootcampOtpPhoneText">+91 0000000000</strong>
+        </p>
+        <button type="button" class="bootcamp-change-num-btn" id="bootcampChangeNumBtn">
+          <i class="fa-solid fa-pen-to-square"></i> Change Mobile Number
+        </button>
+      </div>
+
+      <div class="bootcamp-otp-boxes-wrap" id="bootcampOtpInputsWrap">
+        <input type="text" class="bootcamp-otp-input" id="botp1" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Digit 1" />
+        <input type="text" class="bootcamp-otp-input" id="botp2" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 2" />
+        <input type="text" class="bootcamp-otp-input" id="botp3" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 3" />
+        <input type="text" class="bootcamp-otp-input" id="botp4" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 4" />
+        <input type="text" class="bootcamp-otp-input" id="botp5" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 5" />
+        <input type="text" class="bootcamp-otp-input" id="botp6" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 6" />
+      </div>
+
+      <div class="bootcamp-otp-status" id="bootcampOtpStatus" aria-live="polite"></div>
+
+      <div class="bootcamp-otp-timer-row">
+        <span id="bootcampTimerText">Resend OTP in <b id="bootcampTimerCount">30</b>s</span>
+        <button type="button" id="bootcampResendOtpBtn" class="bootcamp-resend-btn" disabled>Resend OTP</button>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="bootcampVerifyOtpBtn">
+        <span>Verify &amp; Confirm Submission</span> <i class="fa-solid fa-check"></i>
+      </button>
+
+      <p class="bootcamp-security-note">
+        <i class="fa-solid fa-lock"></i> Secured with Google Firebase OTP Authentication
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== SUBMISSION SUCCESS CONFIRMATION MODAL ===== -->
+  <div class="bootcamp-modal-overlay" id="bootcampSuccessModal" style="display:none;" aria-hidden="true" role="dialog" aria-labelledby="bootcampSuccessTitle">
+    <div class="bootcamp-modal-card bootcamp-success-card">
+      <button type="button" class="bootcamp-modal-close" id="bootcampSuccessClose" aria-label="Close confirmation">&times;</button>
+      
+      <div class="bootcamp-confetti-container" id="bootcampConfetti"></div>
+
+      <div class="bootcamp-success-badge">
+        <div class="bootcamp-success-badge-pulse"></div>
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <span class="bootcamp-success-tag">Request Received</span>
+      <h3 class="bootcamp-success-title" id="bootcampSuccessTitle">Application Submitted!</h3>
+      <p class="bootcamp-success-msg">
+        Thank you, <strong id="successLeadName">Student</strong>! Your details have been successfully received by <strong>Netcoder Technology (netcoder.in)</strong>.
+      </p>
+
+      <div class="bootcamp-summary-card">
+        <div class="summary-item">
+          <div class="summary-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <span class="summary-label">Program Track</span>
+            <h5 id="successLeadProgram">Full Stack Web Development</h5>
+          </div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <span class="summary-label">Registered Mobile</span>
+            <h5 id="successLeadPhone">+91 00000 00000</h5>
+          </div>
+        </div>
+        <div class="summary-item highlight">
+          <div class="summary-icon"><i class="fa-solid fa-headset"></i></div>
+          <div>
+            <span class="summary-label">What's Next</span>
+            <p>Our expert career counselling team will reach out to you shortly from <strong>netcoder.in</strong> via Call or WhatsApp within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="bootcampSuccessOkBtn">
+        Awesome, Thank You! <i class="fa-solid fa-check"></i>
+      </button>
+
+      <div class="bootcamp-success-footer">
+        <span>Need urgent help? Call/WhatsApp: <a href="https://wa.me/917590832055?text=Hi%20Netcoder%2C%20I%20have%20submitted%20my%20bootcamp%20application" target="_blank" rel="noopener">+91 7590832055</a></span>
+      </div>
+    </div>
+  </div>
+
   <!-- ============================================================ -->
-  <!-- ===== JAVASCRIPT (all internal, no inline) ===== -->
+  <!-- ===== JAVASCRIPT & FIREBASE SDKS ===== -->
   <!-- ============================================================ -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script>window.BOOTCAMP_IMAGES_PATH = "{{ asset('bootcampimages') }}";</script>
-  <script src="{{ asset('js/bootcamp.js') }}"></script>
+  <script src="{{ asset('js/bootcamp.js') }}?v={{ file_exists(public_path('js/bootcamp.js')) ? filemtime(public_path('js/bootcamp.js')) : '20261015' }}"></script>
 </body>
 
 </html>

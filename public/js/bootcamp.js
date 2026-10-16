@@ -1,4 +1,4 @@
-﻿(function() {
+(function() {
   'use strict';
 
   // ===== HELPER =====
@@ -563,26 +563,609 @@
     if (applyPopup) applyPopup.addEventListener('click', function(e) { if (e.target === applyPopup) closeApplyPopup(); });
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeApplyPopup(); });
 
-    // ===== LEAD FORM =====
+    // ===== FIREBASE CONFIGURATION =====
+    var firebaseConfig = {
+      apiKey: "AIzaSyBGHd5l5nLwqsK3tqZwZrfFkrsvQyxW6rk",
+      authDomain: "demoform-netcoder-website.firebaseapp.com",
+      projectId: "demoform-netcoder-website",
+      storageBucket: "demoform-netcoder-website.firebasestorage.app",
+      messagingSenderId: "755574278305",
+      appId: "1:755574278305:web:d44565fdf35cc62202c8e0",
+      measurementId: "G-BWFCRTJWQG"
+    };
+
+    function initFirebase() {
+      if (window.firebase && !window.firebase.apps.length) {
+        try {
+          window.firebase.initializeApp(firebaseConfig);
+        } catch (e) {
+          console.error('Firebase init error:', e);
+        }
+      }
+    }
+
+    // ===== MODAL & FORM STATE =====
+    var pendingSubmission = null;
+    var confirmationResult = null;
+    var isAutoVerifying = false;
+    var countdownInterval = null;
+    var webOtpAbortController = null;
+    var otpBoxIds = ['botp1', 'botp2', 'botp3', 'botp4', 'botp5', 'botp6'];
+
+    var bootcampOtpModal      = document.getElementById('bootcampOtpModal');
+    var bootcampSuccessModal  = document.getElementById('bootcampSuccessModal');
+    var bootcampOtpClose      = document.getElementById('bootcampOtpClose');
+    var bootcampSuccessClose  = document.getElementById('bootcampSuccessClose');
+    var bootcampSuccessOkBtn  = document.getElementById('bootcampSuccessOkBtn');
+    var bootcampChangeNumBtn  = document.getElementById('bootcampChangeNumBtn');
+    var bootcampResendOtpBtn  = document.getElementById('bootcampResendOtpBtn');
+    var bootcampVerifyOtpBtn  = document.getElementById('bootcampVerifyOtpBtn');
+    var bootcampOtpStatus     = document.getElementById('bootcampOtpStatus');
+
+    function openOtpModal(phone) {
+      if (!bootcampOtpModal) return;
+      var phoneDisplay = document.getElementById('bootcampOtpPhoneText');
+      if (phoneDisplay) phoneDisplay.textContent = '+91 ' + phone;
+      bootcampOtpModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      resetOtpBoxes();
+    }
+
+    function closeOtpModal() {
+      if (!bootcampOtpModal) return;
+      bootcampOtpModal.style.display = 'none';
+      document.body.style.overflow = '';
+      if (webOtpAbortController) {
+        try { webOtpAbortController.abort(); } catch (e) {}
+        webOtpAbortController = null;
+      }
+      clearInterval(countdownInterval);
+    }
+
+    function openSuccessModal(payload) {
+      closeOtpModal();
+      if (!bootcampSuccessModal) return;
+      var nameEl = document.getElementById('successLeadName');
+      var progEl = document.getElementById('successLeadProgram');
+      var phoneEl = document.getElementById('successLeadPhone');
+      if (nameEl) nameEl.textContent = payload.name || 'Student';
+      if (progEl) progEl.textContent = payload.program || 'Frontend Development';
+      if (phoneEl) phoneEl.textContent = '+91 ' + (payload.phone || '');
+      bootcampSuccessModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      triggerConfetti();
+    }
+
+    function closeSuccessModal() {
+      if (!bootcampSuccessModal) return;
+      bootcampSuccessModal.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    function showOtpStatus(msg, statusType) {
+      if (!bootcampOtpStatus) return;
+      bootcampOtpStatus.innerHTML = msg;
+      bootcampOtpStatus.className = 'bootcamp-otp-status' + (statusType ? ' ' + statusType : '');
+    }
+
+    function resetOtpBoxes() {
+      otpBoxIds.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.value = '';
+          el.classList.remove('filled', 'verified', 'otp-error');
+        }
+      });
+      isAutoVerifying = false;
+      showOtpStatus('', '');
+      if (bootcampVerifyOtpBtn) bootcampVerifyOtpBtn.disabled = false;
+    }
+
+    function focusFirstOtpInput() {
+      setTimeout(function() {
+        var first = document.getElementById('botp1');
+        if (first) first.focus();
+      }, 150);
+    }
+
+    function getEnteredOtp() {
+      return otpBoxIds.map(function(id) {
+        var el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+      }).join('');
+    }
+
+    function startCountdown(seconds) {
+      clearInterval(countdownInterval);
+      var count = seconds;
+      var timerText = document.getElementById('bootcampTimerText');
+      var timerCount = document.getElementById('bootcampTimerCount');
+      if (bootcampResendOtpBtn) bootcampResendOtpBtn.disabled = true;
+      if (timerText) timerText.style.display = 'inline';
+      if (timerCount) timerCount.textContent = count;
+
+      countdownInterval = setInterval(function() {
+        count--;
+        if (timerCount) timerCount.textContent = count;
+        if (count <= 0) {
+          clearInterval(countdownInterval);
+          if (timerText) timerText.style.display = 'none';
+          if (bootcampResendOtpBtn) bootcampResendOtpBtn.disabled = false;
+        }
+      }, 1000);
+    }
+
+    function triggerConfetti() {
+      var container = document.getElementById('bootcampConfetti');
+      if (!container) return;
+      container.innerHTML = '';
+      var colors = ['#ff5532', '#ff8a68', '#18b47b', '#22c55e', '#ffb648', '#3b82f6', '#9333ea'];
+      for (var i = 0; i < 35; i++) {
+        var piece = document.createElement('div');
+        piece.className = 'bootcamp-confetti-piece';
+        piece.style.left = (Math.random() * 100) + '%';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = (Math.random() * 1.2) + 's';
+        piece.style.animationDuration = (1.8 + Math.random() * 2) + 's';
+        var size = (6 + Math.random() * 6) + 'px';
+        piece.style.width = size;
+        piece.style.height = size;
+        container.appendChild(piece);
+      }
+    }
+
+    // ===== FORM VALIDATION =====
+    function validateBootcampForm(prefix) {
+      var nameEl    = document.getElementById(prefix + 'Name');
+      var phoneEl   = document.getElementById(prefix + 'Phone');
+      var emailEl   = document.getElementById(prefix + 'Email');
+      var cityEl    = document.getElementById(prefix + 'City');
+      var programEl = document.getElementById(prefix + 'Program');
+
+      var errName    = document.getElementById('err_' + prefix + 'Name');
+      var errPhone   = document.getElementById('err_' + prefix + 'Phone');
+      var errEmail   = document.getElementById('err_' + prefix + 'Email');
+      var errCity    = document.getElementById('err_' + prefix + 'City');
+      var errProgram = document.getElementById('err_' + prefix + 'Program');
+
+      var isValid = true;
+      var firstInvalidEl = null;
+
+      function setErr(el, errSpan, msg) {
+        isValid = false;
+        if (errSpan) {
+          errSpan.textContent = msg;
+          errSpan.classList.add('show');
+        }
+        if (el && el.parentElement) {
+          el.parentElement.classList.add('has-error');
+          el.parentElement.classList.remove('is-valid');
+        }
+        if (!firstInvalidEl) firstInvalidEl = el;
+      }
+
+      function clearErr(el, errSpan) {
+        if (errSpan) {
+          errSpan.textContent = '';
+          errSpan.classList.remove('show');
+        }
+        if (el && el.parentElement) {
+          el.parentElement.classList.remove('has-error');
+          el.parentElement.classList.add('is-valid');
+        }
+      }
+
+      // Name validation: min 3 chars, alphabets & spaces
+      var nameVal = (nameEl ? nameEl.value : '').trim();
+      if (!nameVal || nameVal.length < 3 || !/^[a-zA-Z\s'.]+$/.test(nameVal)) {
+        setErr(nameEl, errName, 'Please enter a valid full name (minimum 3 characters, alphabets only).');
+      } else {
+        clearErr(nameEl, errName);
+      }
+
+      // Phone validation: 10 digits starting 6, 7, 8, 9
+      var phoneRaw = (phoneEl ? phoneEl.value : '').replace(/\D/g, '');
+      if (!phoneRaw || !/^[6-9]\d{9}$/.test(phoneRaw)) {
+        setErr(phoneEl, errPhone, 'Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.');
+      } else {
+        clearErr(phoneEl, errPhone);
+      }
+
+      // Email validation
+      var emailVal = (emailEl ? emailEl.value : '').trim();
+      if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        setErr(emailEl, errEmail, 'Please enter a valid email address (e.g. name@example.com).');
+      } else {
+        clearErr(emailEl, errEmail);
+      }
+
+      // City validation
+      var cityVal = (cityEl ? cityEl.value : '').trim();
+      if (!cityVal || cityVal.length < 2) {
+        setErr(cityEl, errCity, 'Please enter your current city.');
+      } else {
+        clearErr(cityEl, errCity);
+      }
+
+      // Program validation
+      var progVal = (programEl ? programEl.value : '').trim();
+      if (!progVal) {
+        setErr(programEl, errProgram, 'Please select your interested track/program.');
+      } else {
+        clearErr(programEl, errProgram);
+      }
+
+      if (!isValid && firstInvalidEl) {
+        firstInvalidEl.focus();
+      }
+
+      return isValid ? {
+        name: nameVal,
+        phone: phoneRaw,
+        email: emailVal,
+        city: cityVal,
+        program: progVal
+      } : null;
+    }
+
+    // Live error clearing as user types
+    ['contact', 'apply'].forEach(function(prefix) {
+      ['Name', 'Phone', 'Email', 'City', 'Program'].forEach(function(field) {
+        var el = document.getElementById(prefix + field);
+        var errSpan = document.getElementById('err_' + prefix + field);
+        if (el) {
+          el.addEventListener('input', function() {
+            if (errSpan) { errSpan.textContent = ''; errSpan.classList.remove('show'); }
+            if (el.parentElement) el.parentElement.classList.remove('has-error');
+          });
+          el.addEventListener('change', function() {
+            if (errSpan) { errSpan.textContent = ''; errSpan.classList.remove('show'); }
+            if (el.parentElement) el.parentElement.classList.remove('has-error');
+          });
+        }
+      });
+    });
+
+    // ===== WEB-OTP SMS AUTO-FILL (MOBILE BROWSERS) =====
+    function startWebOtpListener() {
+      if (!('OTPCredential' in window)) return;
+      if (webOtpAbortController) {
+        try { webOtpAbortController.abort(); } catch (e) {}
+      }
+      webOtpAbortController = new AbortController();
+
+      navigator.credentials.get({
+        otp: { transport: ['sms'] },
+        signal: webOtpAbortController.signal
+      }).then(function(otp) {
+        if (otp && otp.code && otp.code.length === 6) {
+          var digits = otp.code.split('');
+          otpBoxIds.forEach(function(id, idx) {
+            var input = document.getElementById(id);
+            if (input) {
+              input.value = digits[idx] || '';
+              input.classList.add('filled');
+            }
+          });
+          showOtpStatus('<i class="fa-solid fa-spinner fa-spin"></i> Auto-filling code from SMS...', 'loading');
+          verifyOtpCode();
+        }
+      }).catch(function() {
+        // Ignored if cancelled
+      });
+    }
+
+    // ===== FIREBASE OTP SEND =====
+    function sendFirebaseOtp(phone) {
+      initFirebase();
+      if (!window.firebase || !window.firebase.auth) {
+        showOtpStatus('Firebase service unavailable. Please check your connection.', 'error');
+        return;
+      }
+
+      showOtpStatus('<i class="fa-solid fa-spinner fa-spin"></i> Sending OTP SMS to +91 ' + phone + '...', 'loading');
+      startCountdown(30);
+
+      if (window.recaptchaVerifier) {
+        try { window.recaptchaVerifier.clear(); } catch(e) {}
+        window.recaptchaVerifier = null;
+      }
+
+      try {
+        window.recaptchaVerifier = new window.firebase.auth.RecaptchaVerifier('recaptcha-container', {
+          size: 'invisible',
+          callback: function() {},
+          'expired-callback': function() {
+            showOtpStatus('Security check expired. Please click Resend OTP.', 'error');
+          }
+        });
+
+        window.recaptchaVerifier.render().then(function() {
+          return window.firebase.auth().signInWithPhoneNumber('+91' + phone, window.recaptchaVerifier);
+        }).then(function(res) {
+          confirmationResult = res;
+          showOtpStatus('✓ OTP sent successfully! Enter the 6-digit code.', 'success');
+          focusFirstOtpInput();
+          startWebOtpListener();
+        }).catch(function(err) {
+          console.error('Firebase signInWithPhoneNumber error:', err);
+          var msg = err.message || 'Failed to send OTP.';
+          if (err.code === 'auth/invalid-phone-number') msg = 'Invalid mobile number format.';
+          if (err.code === 'auth/too-many-requests') msg = 'Too many requests. Please wait a moment and try again.';
+          if (err.code === 'auth/quota-exceeded') msg = 'Daily SMS limit reached. Contact +91 7590832055 directly.';
+          showOtpStatus(msg, 'error');
+          if (window.recaptchaVerifier) {
+            try { window.recaptchaVerifier.clear(); } catch(e) {}
+            window.recaptchaVerifier = null;
+          }
+        });
+      } catch(err) {
+        console.error('Recaptcha init error:', err);
+        showOtpStatus('Unable to initialize SMS verification. Please try again.', 'error');
+      }
+    }
+
+    // ===== OTP BOX INPUT EVENTS =====
+    otpBoxIds.forEach(function(id, index) {
+      var el = document.getElementById(id);
+      if (!el) return;
+
+      el.addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '').slice(-1);
+        if (this.value) {
+          this.classList.add('filled');
+          this.classList.remove('otp-error');
+          if (index < otpBoxIds.length - 1) {
+            var next = document.getElementById(otpBoxIds[index + 1]);
+            if (next) next.focus();
+          }
+        } else {
+          this.classList.remove('filled');
+        }
+
+        var code = getEnteredOtp();
+        if (code.length === 6) {
+          setTimeout(verifyOtpCode, 250);
+        }
+      });
+
+      el.addEventListener('keydown', function(e) {
+        if (e.key === 'Backspace' && !this.value && index > 0) {
+          var prev = document.getElementById(otpBoxIds[index - 1]);
+          if (prev) {
+            prev.value = '';
+            prev.classList.remove('filled', 'verified', 'otp-error');
+            prev.focus();
+          }
+        }
+      });
+
+      el.addEventListener('paste', function(e) {
+        e.preventDefault();
+        var pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+        if (pasted.length > 0) {
+          pasted.split('').forEach(function(ch, idx) {
+            var target = document.getElementById(otpBoxIds[idx]);
+            if (target) {
+              target.value = ch;
+              target.classList.add('filled');
+            }
+          });
+          var nextIdx = Math.min(pasted.length, 5);
+          var targetFocus = document.getElementById(otpBoxIds[nextIdx]);
+          if (targetFocus) targetFocus.focus();
+
+          if (pasted.length === 6) {
+            setTimeout(verifyOtpCode, 250);
+          }
+        }
+      });
+    });
+
+    // ===== VERIFY OTP CODE =====
+    function verifyOtpCode() {
+      if (isAutoVerifying) return;
+      var otp = getEnteredOtp();
+      if (otp.length !== 6) {
+        showOtpStatus('Please enter all 6 digits of the OTP.', 'error');
+        return;
+      }
+
+      if (!confirmationResult) {
+        showOtpStatus('OTP session not found. Please click Resend OTP.', 'error');
+        return;
+      }
+
+      isAutoVerifying = true;
+      showOtpStatus('<i class="fa-solid fa-spinner fa-spin"></i> Verifying OTP code...', 'loading');
+      if (bootcampVerifyOtpBtn) bootcampVerifyOtpBtn.disabled = true;
+
+      confirmationResult.confirm(otp)
+        .then(function() {
+          showOtpStatus('✓ OTP Verified Successfully!', 'success');
+          otpBoxIds.forEach(function(id) {
+            var box = document.getElementById(id);
+            if (box) box.classList.add('verified');
+          });
+
+          // Send submission data after verified OTP
+          sendFinalSubmission(pendingSubmission);
+
+          setTimeout(function() {
+            openSuccessModal(pendingSubmission);
+            isAutoVerifying = false;
+            if (bootcampVerifyOtpBtn) bootcampVerifyOtpBtn.disabled = false;
+          }, 850);
+        })
+        .catch(function(error) {
+          console.error('Firebase OTP confirmation error:', error);
+          isAutoVerifying = false;
+          if (bootcampVerifyOtpBtn) bootcampVerifyOtpBtn.disabled = false;
+
+          showOtpStatus('Invalid OTP code. Please check and try again.', 'error');
+          otpBoxIds.forEach(function(id) {
+            var box = document.getElementById(id);
+            if (box) {
+              box.classList.add('otp-error');
+              box.classList.remove('filled');
+            }
+          });
+
+          setTimeout(function() {
+            otpBoxIds.forEach(function(id) {
+              var box = document.getElementById(id);
+              if (box) {
+                box.value = '';
+                box.classList.remove('otp-error');
+              }
+            });
+            focusFirstOtpInput();
+          }, 1200);
+        });
+    }
+
+    // ===== FINAL SUBMISSION SEND (EMAILJS) =====
+    function sendFinalSubmission(payload) {
+      if (!payload) return;
+
+      var templateParams = {
+        full_name: payload.name,
+        name: payload.name,
+        phone: payload.phone,
+        number: payload.phone,
+        email: payload.email,
+        city: payload.city,
+        address: payload.city,
+        program: payload.program,
+        course: payload.program,
+        form_type: payload.formType,
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+        time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      if (emailJSReady && window.emailjs) {
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+          .then(function() {
+            console.log('Bootcamp submission successfully sent via EmailJS.');
+          })
+          .catch(function(err) {
+            console.error('EmailJS send error:', err);
+          });
+      }
+
+      // Reset form fields and validation classes
+      if (payload.formElement) {
+        payload.formElement.reset();
+        payload.formElement.querySelectorAll('.field').forEach(function(f) {
+          f.classList.remove('is-valid', 'has-error');
+        });
+      }
+    }
+
+    // ===== BUTTON EVENT LISTENERS =====
+    if (bootcampVerifyOtpBtn) {
+      bootcampVerifyOtpBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        verifyOtpCode();
+      });
+    }
+
+    if (bootcampResendOtpBtn) {
+      bootcampResendOtpBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (pendingSubmission && pendingSubmission.phone) {
+          resetOtpBoxes();
+          sendFirebaseOtp(pendingSubmission.phone);
+        }
+      });
+    }
+
+    if (bootcampChangeNumBtn) {
+      bootcampChangeNumBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        closeOtpModal();
+        if (pendingSubmission && pendingSubmission.formElement) {
+          if (pendingSubmission.formElement.id === 'applyForm') {
+            openApplyPopup();
+            var applyPhoneEl = document.getElementById('applyPhone');
+            if (applyPhoneEl) applyPhoneEl.focus();
+          } else {
+            var contactPhoneEl = document.getElementById('contactPhone');
+            if (contactPhoneEl) {
+              contactPhoneEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              contactPhoneEl.focus();
+            }
+          }
+        }
+      });
+    }
+
+    if (bootcampOtpClose) bootcampOtpClose.addEventListener('click', closeOtpModal);
+    if (bootcampOtpModal) {
+      bootcampOtpModal.addEventListener('click', function(e) {
+        if (e.target === bootcampOtpModal) closeOtpModal();
+      });
+    }
+
+    if (bootcampSuccessClose) bootcampSuccessClose.addEventListener('click', closeSuccessModal);
+    if (bootcampSuccessOkBtn) bootcampSuccessOkBtn.addEventListener('click', closeSuccessModal);
+    if (bootcampSuccessModal) {
+      bootcampSuccessModal.addEventListener('click', function(e) {
+        if (e.target === bootcampSuccessModal) closeSuccessModal();
+      });
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeOtpModal();
+        closeSuccessModal();
+      }
+    });
+
+    // ===== LEAD FORM SUBMISSION =====
     var contactForm = document.getElementById('contact');
     if (contactForm) {
       contactForm.addEventListener('submit', function(e) {
         e.preventDefault();
-        var form = this;
-        var button = form.querySelector('button[type="submit"]');
-        sendEmail(form, button, 'Message Sent! Our team will contact you soon.');
+        var validData = validateBootcampForm('contact');
+        if (!validData) return;
+
+        pendingSubmission = {
+          name: validData.name,
+          phone: validData.phone,
+          email: validData.email,
+          city: validData.city,
+          program: validData.program,
+          formType: 'Career Roadmap Request',
+          formElement: contactForm
+        };
+
+        openOtpModal(validData.phone);
+        sendFirebaseOtp(validData.phone);
       });
     }
 
-    // ===== APPLY FORM =====
+    // ===== APPLY FORM SUBMISSION =====
     var applyForm = document.getElementById('applyForm');
     if (applyForm) {
       applyForm.addEventListener('submit', function(e) {
         e.preventDefault();
-        var form = this;
-        var button = document.getElementById('applySubmit');
-        sendEmail(form, button, 'Message Sent! Our team will contact you soon.');
+        var validData = validateBootcampForm('apply');
+        if (!validData) return;
+
+        pendingSubmission = {
+          name: validData.name,
+          phone: validData.phone,
+          email: validData.email,
+          city: validData.city,
+          program: validData.program,
+          formType: 'Apply Now Request',
+          formElement: applyForm
+        };
+
         closeApplyPopup();
+        openOtpModal(validData.phone);
+        sendFirebaseOtp(validData.phone);
       });
     }
   }

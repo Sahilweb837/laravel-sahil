@@ -1,4 +1,4 @@
-﻿/* ============================================
+/* ============================================
    RESET & BASE
    ============================================ */
 * {
@@ -2731,5 +2731,463 @@ footer ul li a:hover {
 @media (max-width: 520px) {
   .foot-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   FORM VALIDATION & ERROR STYLES
+   ============================================ */
+.field {
+  position: relative;
+}
+
+.field-error {
+  display: none;
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 5px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.field-error.show {
+  display: block;
+  animation: fieldErrFadeIn 0.25s ease;
+}
+
+@keyframes fieldErrFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.field.has-error input,
+.field.has-error select {
+  border-color: #ef4444 !important;
+  background-color: #fff8f8 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+.field.has-error label {
+  color: #dc2626 !important;
+}
+
+.field.is-valid input,
+.field.is-valid select {
+  border-color: #22c55e !important;
+}
+
+/* ============================================
+   BOOTCAMP MODALS (OTP & SUCCESS)
+   ============================================ */
+.bootcamp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 11, 16, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2500;
+  padding: 20px;
+  animation: bModalFade 0.3s cubic-bezier(0.16, 0.84, 0.44, 1);
+}
+
+@keyframes bModalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.bootcamp-modal-card {
+  background: #ffffff;
+  max-width: 480px;
+  width: 100%;
+  border-radius: 26px;
+  padding: 38px 32px 32px;
+  position: relative;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  animation: bCardIn 0.38s cubic-bezier(0.16, 0.84, 0.44, 1);
+  max-height: 94vh;
+  overflow-y: auto;
+}
+
+@keyframes bCardIn {
+  0% { opacity: 0; transform: scale(0.92) translateY(24px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.bootcamp-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f1f3f7;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 5;
+}
+
+.bootcamp-modal-close:hover {
+  background: #fee2e2;
+  color: #ef4444;
+  transform: rotate(90deg);
+}
+
+/* ============================================
+   FIREBASE OTP MODAL SPECIFICS
+   ============================================ */
+.bootcamp-badge-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 85, 50, 0.12), rgba(255, 85, 50, 0.22));
+  color: #ff5532;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin: 0 auto 16px;
+  box-shadow: 0 8px 20px rgba(255, 85, 50, 0.15);
+}
+
+.bootcamp-otp-header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f1016;
+  margin-bottom: 6px;
+}
+
+.bootcamp-otp-sub {
+  font-size: 13.5px;
+  color: #64748b;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.bootcamp-otp-sub strong {
+  color: #0f1016;
+  font-weight: 700;
+}
+
+.bootcamp-change-num-btn {
+  background: none;
+  border: none;
+  color: #ff5532;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.bootcamp-change-num-btn:hover {
+  background: rgba(255, 85, 50, 0.08);
+  text-decoration: underline;
+}
+
+.bootcamp-otp-boxes-wrap {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 22px 0 12px;
+}
+
+.bootcamp-otp-input {
+  width: 52px;
+  height: 60px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  color: #0f1016;
+  background: #fbfaf8;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.bootcamp-otp-input:focus {
+  border-color: #ff5532;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 85, 50, 0.15);
+}
+
+.bootcamp-otp-input.filled {
+  border-color: #ff5532;
+  background: #ffffff;
+}
+
+.bootcamp-otp-input.verified {
+  border-color: #22c55e !important;
+  background: #f0fdf4 !important;
+  color: #16a34a !important;
+}
+
+.bootcamp-otp-input.otp-error {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+  color: #ef4444 !important;
+  animation: bOtpShake 0.35s ease;
+}
+
+@keyframes bOtpShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+.bootcamp-otp-status {
+  min-height: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bootcamp-otp-status.loading { color: #ff5532; }
+.bootcamp-otp-status.success { color: #16a34a; }
+.bootcamp-otp-status.error { color: #ef4444; }
+
+.bootcamp-otp-timer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 20px;
+  padding: 0 4px;
+}
+
+.bootcamp-resend-btn {
+  background: none;
+  border: none;
+  color: #ff5532;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  transition: opacity 0.2s;
+}
+
+.bootcamp-resend-btn:disabled {
+  color: #94a3b8;
+  text-decoration: none;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.bootcamp-security-note {
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ============================================
+   SUBMISSION SUCCESS MODAL SPECIFICS
+   ============================================ */
+.bootcamp-success-badge {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  margin: 0 auto 18px;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(34, 197, 94, 0.35);
+  animation: bBadgePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bBadgePop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.bootcamp-success-badge-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(34, 197, 94, 0.4);
+  animation: bPulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes bPulseRing {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 0.3; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+.bootcamp-success-tag {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.bootcamp-success-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f1016;
+  margin-bottom: 8px;
+}
+
+.bootcamp-success-msg {
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.bootcamp-summary-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  text-align: left;
+  margin-bottom: 22px;
+}
+
+.summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.summary-item:not(:last-child) {
+  border-bottom: 1px solid #edf2f7;
+}
+
+.summary-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff5532;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.summary-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.summary-item h5 {
+  font-size: 13.5px;
+  color: #0f172a;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.summary-item.highlight {
+  background: #eff6ff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border-bottom: none;
+}
+
+.summary-item.highlight .summary-icon {
+  background: #3b82f6;
+  color: #fff;
+  border-color: #3b82f6;
+}
+
+.summary-item.highlight p {
+  font-size: 12.5px;
+  color: #1e40af;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+.bootcamp-success-footer {
+  font-size: 12.5px;
+  color: #64748b;
+  margin-top: 14px;
+}
+
+.bootcamp-success-footer a {
+  color: #25d366;
+  font-weight: 700;
+}
+
+.bootcamp-confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+  border-radius: 26px;
+}
+
+.bootcamp-confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: -10px;
+  border-radius: 2px;
+  animation: bConfettiDrop 2.6s ease-in forwards;
+}
+
+@keyframes bConfettiDrop {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(550px) rotate(720deg); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+  .bootcamp-modal-card {
+    padding: 28px 18px 22px;
+  }
+  .bootcamp-otp-input {
+    width: 42px;
+    height: 52px;
+    font-size: 20px;
+  }
+  .bootcamp-otp-boxes-wrap {
+    gap: 6px;
   }
 }
