@@ -1022,7 +1022,7 @@
       </button>
 
       <p class="bootcamp-security-note">
-        <i class="fa-solid fa-lock"></i> Secured with Google Firebase OTP Authentication
+        <i class="fa-solid fa-lock"></i> Secured  Authentication
       </p>
     </div>
   </div>
