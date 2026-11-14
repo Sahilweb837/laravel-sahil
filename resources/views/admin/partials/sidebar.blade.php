@@ -22,6 +22,12 @@
         </div>
     </li>
     <li>
+        <div onclick="switchTab('trainingTab')" class="menu-link" id="btnTrainingTab">
+            <i class="fa-solid fa-award"></i>
+            <span>Scholarship &amp; Training</span>
+        </div>
+    </li>
+    <li>
         <div onclick="switchTab('dbTab')" class="menu-link" id="btnDbTab">
             <i class="fa-solid fa-database"></i>
             <span>DB Control & Tools</span>

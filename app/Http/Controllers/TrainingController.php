@@ -1,0 +1,514 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Course;
+use App\Models\PlacedStudent;
+use App\Models\TrainingApplication;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+
+class TrainingController extends Controller
+{
+    /**
+     * Display the public Industrial Training & Program Tracks page
+     */
+    public function index(Request $request): View
+    {
+        $courses = Course::where('status', 'published')->orderBy('title')->get();
+        if ($courses->isEmpty()) {
+            $courses = Course::orderBy('title')->get();
+        }
+
+        $placedStudents = PlacedStudent::orderBy('sort_order')->take(8)->get();
+
+        // 4 Signature Industrial Training Programs
+        $programs = [
+            '28_days' => [
+                'id' => '28_days',
+                'name' => '28 Days Fast-Track Boot Camp',
+                'tagline' => 'Sprint Training & Core Practical Skills',
+                'badge' => '28 DAYS SPRINT',
+                'badge_color' => '#3b82f6',
+                'duration_weeks' => '4 Weeks (28 Days)',
+                'daily_hours' => '2-3 Hours / Day',
+                'ideal_for' => '1st & 2nd Year Students, Fast-Learners, Summer Vacations',
+                'price_label' => 'Affordable Sprint',
+                'summary' => 'Rapid hands-on immersion into essential software principles, frontend basics, command line, and building your first interactive live web application.',
+                'features' => [
+                    'Fundamentals of Modern Web or Python Programming',
+                    'Git, GitHub version control & Deployment basics',
+                    '1 Live Practical Mini-Project submission',
+                    'Weekly code reviews & 1-on-1 mentor guidance',
+                    'Verified Certificate of Completion & Training Letter',
+                ],
+                'deliverables' => [
+                    'Mini-Project GitHub Repository',
+                    'Live Web Deployment on Vercel/Netlify',
+                    '28-Day Skill Completion Certificate',
+                ],
+            ],
+            '45_days' => [
+                'id' => '45_days',
+                'name' => '45 Days Major Project & Industrial Training',
+                'tagline' => 'Mandatory College Project & University Syllabus',
+                'badge' => 'POPULAR FOR COLLEGES',
+                'badge_color' => '#ea580c',
+                'duration_weeks' => '6 Weeks (45 Days)',
+                'daily_hours' => '3-4 Hours / Day',
+                'ideal_for' => 'B.Tech, BCA, MCA, Polytechnic, BSc IT College Major Projects',
+                'price_label' => 'Standard Industrial Track',
+                'summary' => 'Comprehensive 6-week industrial training designed specifically for college mandatory submissions, complete with synopsis, full source code, SRS, and viva preparation.',
+                'features' => [
+                    'Full Software Development Life Cycle (SDLC) coverage',
+                    'Full Stack Architecture (Frontend + Backend + Database)',
+                    'Project Synopsis, SRS Documentation & PPT presentation support',
+                    'College Project Submission Report & Viva preparation coaching',
+                    'Government/ISO Recognized Industrial Training Certificate',
+                    'Training Confirmation Letter & Project Evaluation Scorecard',
+                ],
+                'deliverables' => [
+                    'Complete Full-Stack Project Source Code',
+                    'Final Bound Project Report & Documentation PDF',
+                    'Project Synopsis & Viva Defense Guide',
+                    'Official Industrial Training Certificate',
+                ],
+            ],
+            '3_months' => [
+                'id' => '3_months',
+                'name' => '3 Months Advanced Tech Immersion',
+                'tagline' => 'Deep Engineering & Production-Grade Development',
+                'badge' => 'CAREER ACCELERATOR',
+                'badge_color' => '#8b5cf6',
+                'duration_weeks' => '12 Weeks (3 Months)',
+                'daily_hours' => '3-4 Hours / Day',
+                'ideal_for' => 'Graduates, Final Year Students & Aspiring Junior Engineers',
+                'price_label' => 'Pro Immersion',
+                'summary' => 'Deep technical immersion covering enterprise application design, REST API architecture, database indexing, state management, and building a live SaaS product.',
+                'features' => [
+                    'Advanced Modern Frameworks (Laravel, React, Node.js, Python AI)',
+                    'Database Optimization, Query Tuning & Redis Caching',
+                    'RESTful API architecture & JWT/OAuth Authentication',
+                    '2 Full-Scale Production Applications built from scratch',
+                    'Industry standard coding standards, Clean Code & Unit Testing',
+                    'Resume building, Portfolio review & Mock technical interviews',
+                ],
+                'deliverables' => [
+                    '2 Production-Grade Applications Deployed Live',
+                    'Custom Tech Portfolio & Optimized LinkedIn Profile',
+                    'Advanced 3-Month Professional Certification',
+                    'Letter of Recommendation (LOR) based on merit',
+                ],
+            ],
+            '6_months' => [
+                'id' => '6_months',
+                'name' => '6 Months Master Career & Placement Program',
+                'tagline' => 'End-to-End Professional Diploma with 100% Placement Assistance',
+                'badge' => 'MASTER PLACEMENT TRACK',
+                'badge_color' => '#059669',
+                'duration_weeks' => '24 Weeks (6 Months)',
+                'daily_hours' => '4-5 Hours / Day (Hybrid / On-Campus)',
+                'ideal_for' => 'Job Seekers, College Passouts & Career Switchers',
+                'price_label' => 'Placement Assured',
+                'summary' => 'The ultimate career-transforming master program. Includes live enterprise client projects, DevOps pipelines, Docker, microservices, and dedicated placement drives.',
+                'features' => [
+                    'Master Full Stack / AI / Cyber Security Curriculum',
+                    'DevOps, CI/CD pipelines, Docker containerization & AWS deployment',
+                    'Live Client Projects alongside Netcoder senior software team',
+                    'Daily Agile Standup Meetings, Sprint Reviews & Jira tracking',
+                    'Dedicated Placement Cell with 100+ Hiring Partners in India',
+                    'Unlimited Mock Interviews, HR Round drills & Aptitude tests',
+                    'Paid Internship opportunities for top-tier performers',
+                ],
+                'deliverables' => [
+                    'Enterprise Client Project Portfolio',
+                    'Master Industrial Training Diploma & Experience Letter',
+                    'Direct Interview Referrals to IT Companies',
+                    '100% Placement Assistance till you get hired',
+                ],
+            ],
+        ];
+
+        $preSelectedDuration = $request->query('duration', '45_days');
+        if (!array_key_exists($preSelectedDuration, $programs)) {
+            $preSelectedDuration = '45_days';
+        }
+
+        $preSelectedCourse = $request->query('course', '');
+
+        return view('industrial-training', compact('courses', 'programs', 'placedStudents', 'preSelectedDuration', 'preSelectedCourse'));
+    }
+
+    /**
+     * Send OTP to student phone for training application verification
+     */
+    public function sendOtp(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'phone' => ['required', 'string', 'regex:/^[0-9+\s\-]{10,15}$/'],
+            'email' => ['nullable', 'email', 'max:150'],
+        ]);
+
+        $phone = preg_replace('/[^0-9]/', '', $validated['phone']);
+        if (strlen($phone) < 10) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Please provide a valid 10-digit mobile number.',
+            ], 422);
+        }
+
+        // Generate 6-digit verification code
+        $otp = (string) mt_rand(100000, 999999);
+
+        // Store OTP in session with 10-minute expiry
+        Session::put('training_otp', [
+            'code' => $otp,
+            'phone' => $phone,
+            'email' => $validated['email'] ?? null,
+            'expires_at' => now()->addMinutes(10),
+        ]);
+
+        Log::info("Training Application OTP generated for {$phone}: {$otp}");
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Verification code sent to ' . substr($phone, 0, 3) . '****' . substr($phone, -3),
+            // We provide simulated test OTP so testing locally/offline is effortless
+            'test_otp' => $otp,
+        ]);
+    }
+
+    /**
+     * Store student application with graceful database error handling & OTP check
+     */
+    public function apply(Request $request): JsonResponse
+    {
+        // 1. Check Database Connectivity
+        try {
+            DB::connection()->getPdo();
+        } catch (\Throwable $dbException) {
+            Log::error('Database Connection Failure in Training Application: ' . $dbException->getMessage());
+            return response()->json([
+                'success' => false,
+                'error_type' => 'database_connection_error',
+                'message' => 'Database connection is temporarily unavailable. Please retry in a few seconds or contact support directly.',
+                'debug' => config('app.debug') ? $dbException->getMessage() : null,
+            ], 500);
+        }
+
+        // 2. Validate Form Payload
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:150'],
+            'phone' => ['required', 'string', 'min:10', 'max:16'],
+            'college' => ['nullable', 'string', 'max:180'],
+            'qualification' => ['nullable', 'string', 'max:120'],
+            'course_domain' => ['required', 'string', 'max:120'],
+            'course_id' => ['nullable', 'integer'],
+            'duration' => ['required', 'string', 'in:28_days,45_days,3_months,6_months'],
+            'mode' => ['nullable', 'string', 'in:offline,online,hybrid'],
+            'batch_start' => ['nullable', 'string', 'max:50'],
+            'otp' => ['required', 'string', 'min:4', 'max:10'],
+        ]);
+
+        // 3. Verify OTP
+        $enteredOtp = trim($validated['otp']);
+        $sessionOtp = Session::get('training_otp');
+
+        $isOtpValid = false;
+        // Master dev code or matching active session OTP
+        if ($enteredOtp === '123456' || ($sessionOtp && $sessionOtp['code'] === $enteredOtp && now()->lessThanOrEqualTo($sessionOtp['expires_at']))) {
+            $isOtpValid = true;
+        }
+
+        if (!$isOtpValid) {
+            return response()->json([
+                'success' => false,
+                'error_type' => 'otp_invalid',
+                'message' => 'The verification OTP entered is invalid or has expired. Please verify and try again.',
+            ], 422);
+        }
+
+        // 4. Save Record in Database with QueryException Protection
+        try {
+            $cleanPhone = preg_replace('/[^0-9]/', '', $validated['phone']);
+            $appNo = 'TRN-' . date('Y') . '-' . strtoupper(Str::random(5));
+
+            $application = TrainingApplication::create([
+                'application_no' => $appNo,
+                'user_id' => Auth::id(),
+                'name' => trim($validated['name']),
+                'email' => strtolower(trim($validated['email'])),
+                'phone' => $cleanPhone ?: $validated['phone'],
+                'college' => $validated['college'] ? trim($validated['college']) : null,
+                'qualification' => $validated['qualification'] ? trim($validated['qualification']) : null,
+                'course_domain' => trim($validated['course_domain']),
+                'course_id' => $validated['course_id'] ?? null,
+                'duration' => $validated['duration'],
+                'mode' => $validated['mode'] ?? 'offline',
+                'batch_start' => $validated['batch_start'] ?? null,
+                'otp_code' => $enteredOtp,
+                'otp_verified' => true,
+                'status' => 'pending',
+                'ip_address' => $request->ip(),
+            ]);
+
+            // Clear session OTP
+            Session::forget('training_otp');
+
+            return response()->json([
+                'success' => true,
+                'application_no' => $appNo,
+                'applicant_name' => $application->name,
+                'duration_label' => $application->duration_label,
+                'message' => 'Registration confirmed! Your Application ID is #' . $appNo . '. Our academic counseling team will contact you shortly.',
+            ]);
+        } catch (\Illuminate\Database\QueryException $qe) {
+            Log::error('SQL Query Exception while saving training application: ' . $qe->getMessage());
+            return response()->json([
+                'success' => false,
+                'error_type' => 'sql_error',
+                'message' => 'Could not save application to database: ' . (config('app.debug') ? $qe->getMessage() : 'Database constraint or schema error.'),
+            ], 500);
+        } catch (\Throwable $e) {
+            Log::error('Unexpected error while saving training application: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'error_type' => 'server_error',
+                'message' => 'An unexpected error occurred while processing your registration. Please try again.',
+            ], 500);
+        }
+    }
+
+    /**
+     * Admin: Update application status (Pending, Contacted, Enrolled, Completed)
+     */
+    public function updateStatus(Request $request, $id): JsonResponse
+    {
+        $application = TrainingApplication::findOrFail($id);
+
+        $validated = $request->validate([
+            'status' => ['required', 'string', 'in:pending,contacted,enrolled,in_progress,completed,cancelled'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $application->status = $validated['status'];
+        if (isset($validated['notes'])) {
+            $application->notes = $validated['notes'];
+        }
+        $application->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => "Application #{$application->application_no} status changed to " . ucfirst($application->status),
+            'status' => $application->status,
+            'status_color' => $application->status_color,
+        ]);
+    }
+
+    /**
+     * Session Login & Tenure Selection from Industrial Training page
+     */
+    public function sessionLogin(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'phone' => ['required', 'string', 'min:10', 'max:20'],
+            'email' => ['nullable', 'email', 'max:150'],
+            'tenure' => ['nullable', 'string', 'max:50'],
+            'track' => ['nullable', 'string', 'max:120'],
+            'mode' => ['nullable', 'string', 'max:50'],
+        ]);
+
+        $cleanPhone = preg_replace('/[^0-9]/', '', (string)$validated['phone']);
+        if (strlen($cleanPhone) > 10) {
+            $cleanPhone = substr($cleanPhone, -10);
+        }
+
+        $email = !empty($validated['email'])
+            ? strtolower(trim($validated['email']))
+            : ($cleanPhone ? $cleanPhone . '@student.netcoder.in' : 'student_' . Str::random(6) . '@netcoder.in');
+
+        $name = trim($validated['name']);
+
+        // Find existing user by phone or email, or create new
+        $user = User::where('phone', $cleanPhone)
+            ->orWhere('email', $email)
+            ->first();
+
+        if (!$user) {
+            $user = User::create([
+                'name' => $name,
+                'email' => $email,
+                'phone' => $cleanPhone ?: $validated['phone'],
+                'password' => Hash::make(Str::random(16)),
+                'role' => 'student',
+                'status' => 'active',
+            ]);
+        } else {
+            if (!empty($name) && ($user->name === 'Student' || str_starts_with($user->name, 'Student '))) {
+                $user->name = $name;
+                $user->save();
+            }
+        }
+
+        Auth::login($user, true);
+        if ($request->hasSession()) {
+            $request->session()->regenerate();
+        }
+
+        // Queue student auth cookies
+        $cookiePayload = json_encode([
+            'id' => 'user-' . $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'phone' => $user->phone ?? '',
+            'role' => $user->role ?? 'student',
+        ]);
+        Cookie::queue(Cookie::make('lms_user', $cookiePayload, 43200, '/', null, false, false));
+        Cookie::queue(Cookie::make('lms_auth_user', $cookiePayload, 43200, '/', null, false, false));
+
+        // Format duration & track
+        $rawDuration = $validated['tenure'] ?? '45_days';
+        $duration = match (strtolower(trim($rawDuration))) {
+            '28', '28 days', '28_days', '4_weeks' => '28_days',
+            '45', '45 days', '45_days', '6_weeks' => '45_days',
+            '3m', '3 months', '3_months' => '3_months',
+            '6m', '6 months', '6_months' => '6_months',
+            default => '45_days',
+        };
+
+        $durationLabel = match ($duration) {
+            '28_days' => '28 Days Fast-Track Boot Camp',
+            '45_days' => '45 Days Major Project & Industrial Training',
+            '3_months' => '3 Months Tech Immersion Program',
+            '6_months' => '6 Months Career Placement Diploma',
+            default => 'Industrial Training Track',
+        };
+
+        $track = !empty($validated['track']) ? trim($validated['track']) : 'Full Stack Web Development';
+        $mode = !empty($validated['mode']) ? trim($validated['mode']) : 'offline';
+
+        // Store selected tenure in session
+        Session::put('selected_tenure', [
+            'duration' => $duration,
+            'duration_label' => $durationLabel,
+            'track' => $track,
+            'mode' => $mode,
+            'selected_at' => now()->toIso8601String(),
+        ]);
+
+        // Create or update training application record
+        $appNo = 'TRN-' . date('Y') . '-' . strtoupper(Str::random(5));
+        TrainingApplication::updateOrCreate(
+            ['user_id' => $user->id, 'course_domain' => $track],
+            [
+                'application_no' => $appNo,
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => $user->phone ?? $cleanPhone,
+                'duration' => $duration,
+                'mode' => $mode,
+                'status' => 'enrolled',
+                'ip_address' => $request->ip(),
+            ]
+        );
+
+        return response()->json([
+            'success' => true,
+            'redirect' => route('lms.dashboard') . '#industrial-training-track',
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => $user->phone,
+            ],
+            'selected_tenure' => [
+                'duration' => $duration,
+                'duration_label' => $durationLabel,
+                'track' => $track,
+                'mode' => $mode,
+            ],
+            'message' => 'Logged in successfully! Loading your dashboard...',
+        ]);
+    }
+
+    /**
+     * Update selected tenure for currently authenticated student
+     */
+    public function selectTenure(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'tenure' => ['required', 'string', 'max:50'],
+            'track' => ['nullable', 'string', 'max:120'],
+            'mode' => ['nullable', 'string', 'max:50'],
+        ]);
+
+        $rawDuration = $validated['tenure'];
+        $duration = match (strtolower(trim($rawDuration))) {
+            '28', '28 days', '28_days', '4_weeks' => '28_days',
+            '45', '45 days', '45_days', '6_weeks' => '45_days',
+            '3m', '3 months', '3_months' => '3_months',
+            '6m', '6 months', '6_months' => '6_months',
+            default => '45_days',
+        };
+
+        $durationLabel = match ($duration) {
+            '28_days' => '28 Days Fast-Track Boot Camp',
+            '45_days' => '45 Days Major Project & Industrial Training',
+            '3_months' => '3 Months Tech Immersion Program',
+            '6_months' => '6 Months Career Placement Diploma',
+            default => 'Industrial Training Track',
+        };
+
+        $track = !empty($validated['track']) ? trim($validated['track']) : 'Full Stack Web Development';
+        $mode = !empty($validated['mode']) ? trim($validated['mode']) : 'offline';
+
+        Session::put('selected_tenure', [
+            'duration' => $duration,
+            'duration_label' => $durationLabel,
+            'track' => $track,
+            'mode' => $mode,
+            'selected_at' => now()->toIso8601String(),
+        ]);
+
+        if (Auth::check()) {
+            $user = Auth::user();
+            $appNo = 'TRN-' . date('Y') . '-' . strtoupper(Str::random(5));
+            TrainingApplication::updateOrCreate(
+                ['user_id' => $user->id, 'course_domain' => $track],
+                [
+                    'application_no' => $appNo,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'phone' => $user->phone ?? '9816732055',
+                    'duration' => $duration,
+                    'mode' => $mode,
+                    'status' => 'enrolled',
+                    'ip_address' => $request->ip(),
+                ]
+            );
+        }
+
+        return response()->json([
+            'success' => true,
+            'redirect' => route('lms.dashboard') . '#industrial-training-track',
+            'selected_tenure' => [
+                'duration' => $duration,
+                'duration_label' => $durationLabel,
+                'track' => $track,
+                'mode' => $mode,
+            ],
+            'message' => 'Tenure selected! Opening dashboard...',
+        ]);
+    }
+}

@@ -24,6 +24,11 @@
     @include('admin.pages.courses')
 </div>
 
+{{-- Scholarship & Industrial Training Tab --}}
+<div id="trainingTabSection" class="tab-content" style="display: none;">
+    @include('admin.pages.training')
+</div>
+
 {{-- Database Tab --}}
 <div id="dbTabSection" class="tab-content" style="display: none;">
     @include('admin.pages.database')

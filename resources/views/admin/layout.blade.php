@@ -554,8 +554,8 @@
 
         function switchTab(tabName) {
             startPageLoading();
-            const allTabs = ['cmsTab','analyticsTab','courseTab','dbTab','backupTab','securityTab','feedbackTab'];
-            const allBtns = ['btnCmsTab','btnAnalyticsTab','btnCourseTab','btnDbTab','btnBackupTab','btnSecurityTab','btnFeedbackTab'];
+            const allTabs = ['cmsTab','analyticsTab','courseTab','trainingTab','dbTab','backupTab','securityTab','feedbackTab'];
+            const allBtns = ['btnCmsTab','btnAnalyticsTab','btnCourseTab','btnTrainingTab','btnDbTab','btnBackupTab','btnSecurityTab','btnFeedbackTab'];
 
             allTabs.forEach(function(t) {
                 const el = document.getElementById(t + 'Section');

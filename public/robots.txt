@@ -1,4 +1,9 @@
 User-agent: *
-Disallow: /admin
-Disallow: /feedback
- 
+Allow: /
+Disallow: /nickadmin005/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /storage/framework/
+
+# Sitemaps
+Sitemap: https://netcoder.in/sitemap.xml

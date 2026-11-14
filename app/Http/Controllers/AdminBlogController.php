@@ -344,13 +344,115 @@ class AdminBlogController extends Controller
             ];
         }
 
+        // Scholarship & Training Applications Data
+        $trainingApplications = collect();
+        $scholarshipAttempts = collect();
+        $totalTrainingApplicants = 0;
+        $totalScholarshipAttempts = 0;
+        $totalEnrolledOrPaid = 0;
+        $totalPaymentsCount = 0;
+        $totalPaymentsAmount = 0;
+
+        try {
+            if (Schema::hasTable('training_applications')) {
+                $trainingApplications = \App\Models\TrainingApplication::orderBy('id', 'desc')->get();
+                $totalTrainingApplicants = $trainingApplications->count();
+                $totalEnrolledOrPaid = $trainingApplications->whereIn('status', ['enrolled', 'completed'])->count();
+            }
+            if (Schema::hasTable('scholarship_test_attempts')) {
+                $scholarshipAttempts = \App\Models\ScholarshipTestAttempt::orderBy('id', 'desc')->get();
+                $totalScholarshipAttempts = $scholarshipAttempts->count();
+            }
+            if (Schema::hasTable('orders')) {
+                $totalPaymentsCount = DB::table('orders')->count();
+                $totalPaymentsAmount = DB::table('orders')->where('status', 'paid')->sum('amount') ?: (DB::table('orders')->sum('amount') ?: 0);
+            }
+
+            // Scholarship & Training Settings and Question Bank Stats
+            $scholarshipSettings = \App\Services\ScholarshipSettingService::getSettings();
+            $scholarshipQuestionStats = \App\Services\ScholarshipSettingService::getQuestionStats();
+        } catch (\Throwable $e) {}
+
         return view('admin.dashboard', compact(
             'blogs', 'edit_blog', 'totalBlogs', 'totalSections', 'totalViews', 'topBlogs',
             'uniqueAuthors', 'totalTags', 'dbStats', 'courses', 'courseCategories', 'categoriesList',
             'hasOpenAiKey', 'backups',
             'feedbacks', 'totalFeedbacks', 'satisfiedCount', 'dissatisfiedCount', 'fbCourseList',
-            'feedbackJsonData', 'feedbackRatings', 'feedbackCourses'
+            'feedbackJsonData', 'feedbackRatings', 'feedbackCourses',
+            'trainingApplications', 'scholarshipAttempts', 'totalTrainingApplicants', 'totalScholarshipAttempts',
+            'totalEnrolledOrPaid', 'totalPaymentsCount', 'totalPaymentsAmount',
+            'scholarshipSettings', 'scholarshipQuestionStats'
         ));
+    }
+
+    /**
+     * Update Scholarship Test & Training Program settings (Tenures, Fees, Discounts, Courses)
+     */
+    public function updateScholarshipSettings(Request $request): JsonResponse
+    {
+        try {
+            $settings = \App\Services\ScholarshipSettingService::getSettings();
+
+            if ($request->has('assessment_fee')) {
+                $settings['assessment_fee'] = (float) $request->input('assessment_fee', 1.00);
+            }
+            if ($request->has('discount_min')) {
+                $settings['discount_min'] = (int) $request->input('discount_min', 10);
+            }
+            if ($request->has('discount_max')) {
+                $settings['discount_max'] = (int) $request->input('discount_max', 30);
+            }
+
+            // Update tenure fees
+            if ($request->has('tenures') && is_array($request->input('tenures'))) {
+                foreach ($request->input('tenures') as $tid => $tData) {
+                    if (isset($settings['tenures'][$tid])) {
+                        if (isset($tData['base_fee'])) {
+                            $settings['tenures'][$tid]['base_fee'] = (float) $tData['base_fee'];
+                        }
+                        if (isset($tData['offline_fee'])) {
+                            $settings['tenures'][$tid]['offline_fee'] = (float) $tData['offline_fee'];
+                            if (!isset($tData['base_fee'])) {
+                                $settings['tenures'][$tid]['base_fee'] = (float) $tData['offline_fee'];
+                            }
+                        }
+                        if (isset($tData['online_fee'])) {
+                            $settings['tenures'][$tid]['online_fee'] = (float) $tData['online_fee'];
+                        }
+                        if (isset($tData['name'])) {
+                            $settings['tenures'][$tid]['name'] = trim($tData['name']);
+                        }
+                        if (isset($tData['badge'])) {
+                            $settings['tenures'][$tid]['badge'] = trim($tData['badge']);
+                        }
+                        if (isset($tData['sub'])) {
+                            $settings['tenures'][$tid]['sub'] = trim($tData['sub']);
+                        }
+                        if (isset($tData['status'])) {
+                            $settings['tenures'][$tid]['status'] = $tData['status'];
+                        }
+                    }
+                }
+            }
+
+            // Update courses if provided
+            if ($request->has('courses') && is_array($request->input('courses'))) {
+                $settings['courses'] = $request->input('courses');
+            }
+
+            \App\Services\ScholarshipSettingService::saveSettings($settings);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Scholarship test tracks & fee configurations updated successfully!',
+                'settings' => $settings,
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update scholarship settings: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 
 

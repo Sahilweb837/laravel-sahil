@@ -1,9 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+
+Route::get('/certificate/{certificateNumber}', [\App\Http\Controllers\Student\LmsController::class, 'publicCertificate'])
+    ->where('certificateNumber', '[A-Za-z0-9-]+')
+    ->name('certificate.public');
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminBlogController;
+use App\Http\Controllers\AdminLmsController;
 use App\Http\Controllers\FeedbackController;
 
 // Clear Cache Route
@@ -11,7 +16,7 @@ Route::get('/clear-cache', function () {
     try {
         \Illuminate\Support\Facades\Artisan::call('optimize:clear');
         return '<div style="font-family:sans-serif; padding:40px; text-align:center;">'
-             . '<h2 style="color:green;">✓ Cache Cleared Successfully!</h2>'
+             . '<h2 style="color:green;">âœ“ Cache Cleared Successfully!</h2>'
              . '<p>All view, config, route, and application caches have been cleared on the server.</p>'
              . '<a href="' . url('/blog') . '" style="display:inline-block; margin-top:20px; padding:10px 20px; background:#4f46e5; color:#fff; text-decoration:none; border-radius:5px;">Go to Blog</a>'
              . '</div>';
@@ -53,21 +58,42 @@ Route::get('/', function () {
              . '<pre style="background:#f4f4f4; padding:15px; overflow:auto;">' . htmlspecialchars($err->getTraceAsString()) . '</pre>'
              . '</div>';
     }
-});
+})->name('home');
 
 // Static Pages
-Route::get('/about', function () { return view('about'); });
-Route::get('/contact', function () { return view('contact'); });
-Route::get('/services', function () { return view('services'); });
-Route::get('/career', function () { return view('career'); });
-Route::get('/gallery', function () { return view('gallery'); });
-Route::get('/privacy-policy', function () { return view('privacy-policy'); });
-Route::get('/industrial-training', function () { return view('industrial-training'); });
+Route::get('/courses', function () { return view('courses'); })->name('courses');
+Route::get('/services', function () { return view('services'); })->name('services');
+Route::get('/gateway', function () { return view('gateway'); })->name('gateway');
+Route::redirect('/course', '/courses', 301);
+Route::redirect('/learning', '/courses', 301);
+Route::redirect('/service', '/services', 301);
+Route::get('/about', function () { return view('about'); })->name('about');
+Route::get('/contact', function () { return view('contact'); })->name('contact');
+Route::get('/career', function () { return view('career'); })->name('career');
+Route::get('/gallery', function () { return view('gallery'); })->name('gallery');
+Route::get('/privacy-policy', function () { return view('privacy-policy'); })->name('privacy-policy');
+Route::get('/industrial-training', [\App\Http\Controllers\TrainingController::class, 'index'])->name('industrial.training');
+Route::get('/training-program', [\App\Http\Controllers\TrainingController::class, 'index'])->name('training.program');
+Route::get('/training', [\App\Http\Controllers\TrainingController::class, 'index'])->name('training.index');
+Route::get('/internship', [\App\Http\Controllers\TrainingController::class, 'index'])->name('internship.index');
+Route::get('/scholarshiptest', [\App\Http\Controllers\Student\LmsController::class, 'showScholarshipStudio'])->name('scholarshiptest');
+Route::get('/scholarship-test', [\App\Http\Controllers\Student\LmsController::class, 'showScholarshipStudio'])->name('scholarship.test');
+Route::get('/scholarship', function () { return redirect()->route('scholarshiptest'); })->name('scholarship.index');
+Route::post('/training-program/send-otp', [\App\Http\Controllers\TrainingController::class, 'sendOtp'])->name('training.send_otp');
+Route::post('/training-program/apply', [\App\Http\Controllers\TrainingController::class, 'apply'])->name('training.apply');
+Route::post('/training/session-login', [\App\Http\Controllers\TrainingController::class, 'sessionLogin'])->name('training.session_login');
+Route::post('/internship/register', [\App\Http\Controllers\TrainingController::class, 'sessionLogin'])->name('internship.register');
+Route::post('/training/select-tenure', [\App\Http\Controllers\TrainingController::class, 'selectTenure'])->name('training.select_tenure');
 Route::get('/bootcamp', function () { return view('bootcamp'); });
+Route::get('/placement', [\App\Http\Controllers\Student\LmsController::class, 'placement'])->name('placement');
+Route::post('/placement/apply', [\App\Http\Controllers\Student\LmsController::class, 'applyPlacement'])->name('placement.apply');
+Route::get('/lms/placement', [\App\Http\Controllers\Student\LmsController::class, 'placement'])->name('lms.placement');
+Route::post('/lms/placement/apply', [\App\Http\Controllers\Student\LmsController::class, 'applyPlacement'])->name('lms.placement.apply');
 
 // On-Campus Courses
-Route::get('/on-campus', function () { return redirect('/'); });
-Route::get('/on-campus-courses', function () { return redirect('/'); });
+Route::get('/on-campus', function () { return view('on-campus-courses'); })->name('on-campus');
+Route::get('/on-campus-courses', function () { return view('on-campus-courses'); })->name('on-campus.courses');
+Route::get('/online-courses', function () { return view('courses'); })->name('online-courses');
 Route::get('/foundation-graphic', function () { return view('foundation-graphic'); });
 Route::get('/web-designing', function () { return view('web-designing'); });
 Route::get('/ui-ux', function () { return view('ui-ux'); });
@@ -109,7 +135,6 @@ Route::get('/blog/search', [BlogController::class, 'search']);
 Route::get('/blog/category/{slug}', [BlogController::class, 'category']);
 Route::get('/blog/tag/{slug}', [BlogController::class, 'tag']);
 Route::match(['get', 'post'], '/blog/preview', [AdminBlogController::class, 'previewBlog']);
-Route::get('/blog-details.php', [BlogController::class, 'legacyShow']);
 Route::get('/blog/{slug}', [BlogController::class, 'show']);
 
 // Dynamic XML Sitemap & Robots for SEO
@@ -123,55 +148,108 @@ Route::get('/graphics-trend-blog', function () { return view('graphics-trend-blo
 Route::get('/typography-blog', function () { return view('typography-blog'); });
 Route::get('/web-dev-blog', function () { return view('web-dev-blog'); });
 
-// Admin Gateway & Auth
-Route::get('/admin', function () { return redirect('/admin/dashboard'); });
-Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('login');
-Route::post('/admin/login', [AdminAuthController::class, 'login']);
-Route::post('/admin/login-firebase', [AdminAuthController::class, 'loginFirebase']);
-Route::get('/admin/logout', [AdminAuthController::class, 'logout']);
+// ============================================================================
+// Secure Admin Gateway & Cloaked Routes (Default: /nickadmin005)
+// ============================================================================
+$adminPrefix = function_exists('admin_prefix') ? admin_prefix() : 'nickadmin005';
 
-// Admin CRUD Dashboard (Protected)
-Route::middleware('admin.auth')->group(function () {
-    Route::get('/admin/dashboard', [AdminBlogController::class, 'index']);
-    Route::post('/admin/blog/store', [AdminBlogController::class, 'store']);
-    Route::match(['post', 'put'], '/admin/blog/update/{id}', [AdminBlogController::class, 'update']);
-    Route::match(['post', 'put'], '/admin/blog/toggle-status/{id}', [AdminBlogController::class, 'toggleStatus']);
-    Route::match(['get', 'post', 'delete'], '/admin/blog/delete/{id}', [AdminBlogController::class, 'destroy']);
-    Route::match(['get', 'post', 'delete'], '/admin/blog/bulk-delete', [AdminBlogController::class, 'bulkDestroy']);
-    Route::get('/admin/blog/section/delete/{id}', [AdminBlogController::class, 'destroySection']);
-    Route::get('/admin/blog/sections/{id}', [AdminBlogController::class, 'getSections']);
-    Route::get('/admin/blog/data/{id}', [AdminBlogController::class, 'getBlogData']);
-    Route::match(['get', 'post'], '/admin/blog/preview', [AdminBlogController::class, 'previewBlog']);
+// Case-insensitive / uppercase redirect (e.g. /NICKADMIN005 -> /nickadmin005)
+if (strtolower($adminPrefix) !== 'admin') {
+    Route::any('/' . strtoupper($adminPrefix) . '{any?}', function ($any = '') use ($adminPrefix) {
+        $clean = ltrim($any, '/');
+        return redirect('/' . $adminPrefix . ($clean ? '/' . $clean : ''), 301);
+    })->where('any', '.*');
+}
 
-    // AI Generation & Settings API Endpoints
-    Route::post('/admin/api/ai/generate-blog', [AdminBlogController::class, 'generateAiBlog']);
-    Route::post('/admin/api/ai/generate-image', [AdminBlogController::class, 'generateAiImage']);
-    Route::post('/admin/api/ai/save-key', [AdminBlogController::class, 'saveOpenAiKey']);
+// SECURE OLD /ADMIN - Cloaked & Locked down: unauthorized bots/scanners get 404 Not Found
+Route::any('/admin{any?}', function () {
+    abort(404, 'Page not found');
+})->where('any', '.*');
 
-    // Blog Backup & Restore Management Routes
-    Route::match(['get', 'post'], '/admin/blog/backup/create', [AdminBlogController::class, 'createBackup']);
-    Route::match(['get', 'post'], '/admin/blog/backup/restore/{filename?}', [AdminBlogController::class, 'restoreBackup']);
-    Route::match(['get', 'post'], '/admin/blog/backup/restore', [AdminBlogController::class, 'restoreBackup']);
-    Route::match(['get', 'post'], '/admin/blog/backup/recover-all', [AdminBlogController::class, 'recoverAllBlogs']);
-    Route::post('/admin/blog/backup/upload-restore', [AdminBlogController::class, 'uploadAndRestoreBackup']);
-    Route::match(['get', 'post'], '/admin/blog/backup/download/{filename?}', [AdminBlogController::class, 'downloadBackup']);
-    Route::match(['get', 'post'], '/admin/blog/backup/download', [AdminBlogController::class, 'downloadBackup']);
-    Route::match(['get', 'post', 'delete'], '/admin/blog/backup/delete/{filename?}', [AdminBlogController::class, 'deleteBackup']);
-    Route::match(['get', 'post', 'delete'], '/admin/blog/backup/delete', [AdminBlogController::class, 'deleteBackup']);
+// Secure Admin Gateway & Auth (under $adminPrefix)
+Route::group(['prefix' => $adminPrefix], function () use ($adminPrefix) {
+    Route::get('/', function () use ($adminPrefix) { return redirect('/' . $adminPrefix . '/dashboard'); });
+    Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
+    Route::post('/login', [AdminAuthController::class, 'login']);
+    Route::post('/login-firebase', [AdminAuthController::class, 'loginFirebase']);
+    Route::get('/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
-    // Admin Online Portal Course Management Routes
-    Route::match(['get', 'post'], '/admin/course/store', [AdminBlogController::class, 'storeCourse']);
-    Route::get('/admin/course/delete/{id}', [AdminBlogController::class, 'destroyCourse']);
+    // Admin CRUD Dashboard (Protected)
+    Route::middleware('admin.auth')->group(function () {
+        Route::get('/dashboard', [AdminBlogController::class, 'index'])->name('admin.dashboard');
+        Route::post('/blog/store', [AdminBlogController::class, 'store'])->name('admin.blog.store');
+        Route::match(['post', 'put'], '/blog/update/{id}', [AdminBlogController::class, 'update'])->name('admin.blog.update');
+        Route::match(['post', 'put'], '/blog/toggle-status/{id}', [AdminBlogController::class, 'toggleStatus'])->name('admin.blog.toggle-status');
+        Route::match(['get', 'post', 'delete'], '/blog/delete/{id}', [AdminBlogController::class, 'destroy'])->name('admin.blog.destroy');
+        Route::match(['get', 'post', 'delete'], '/blog/bulk-delete', [AdminBlogController::class, 'bulkDestroy'])->name('admin.blog.bulk-destroy');
+        Route::get('/blog/section/delete/{id}', [AdminBlogController::class, 'destroySection'])->name('admin.blog.section.destroy');
+        Route::get('/blog/sections/{id}', [AdminBlogController::class, 'getSections'])->name('admin.blog.sections');
+        Route::get('/blog/data/{id}', [AdminBlogController::class, 'getBlogData'])->name('admin.blog.data');
+        Route::match(['get', 'post'], '/blog/preview', [AdminBlogController::class, 'previewBlog'])->name('admin.blog.preview');
 
-    // Admin Security & 2FA Configuration
-    Route::post('/admin/security/update', [AdminAuthController::class, 'updateSecuritySettings']);
+        // AI Generation & Settings API Endpoints
+        Route::post('/api/ai/generate-blog', [AdminBlogController::class, 'generateAiBlog'])->name('admin.ai.blog');
+        Route::post('/api/ai/generate-image', [AdminBlogController::class, 'generateAiImage'])->name('admin.ai.image');
+        Route::post('/api/ai/save-key', [AdminBlogController::class, 'saveOpenAiKey'])->name('admin.ai.save-key');
 
-    // Admin Feedback CRUD & Archive Protection Routes
-    Route::post('/admin/feedback/store', [AdminBlogController::class, 'storeFeedback'])->name('admin.feedback.store');
-    Route::post('/admin/feedback/update/{id}', [AdminBlogController::class, 'updateFeedback'])->name('admin.feedback.update');
-    Route::match(['get', 'delete', 'post'], '/admin/feedback/delete/{id}', [AdminBlogController::class, 'destroyFeedback'])->name('admin.feedback.destroy');
-    Route::post('/admin/feedback/restore', [AdminBlogController::class, 'restoreFeedback'])->name('admin.feedback.restore');
-    Route::post('/admin/feedback/backup-sync', [AdminBlogController::class, 'backupFeedback'])->name('admin.feedback.backup');
+        // Blog Backup & Restore Management Routes
+        Route::match(['get', 'post'], '/blog/backup/create', [AdminBlogController::class, 'createBackup'])->name('admin.backup.create');
+        Route::match(['get', 'post'], '/blog/backup/restore/{filename?}', [AdminBlogController::class, 'restoreBackup'])->name('admin.backup.restore.file');
+        Route::match(['get', 'post'], '/blog/backup/restore', [AdminBlogController::class, 'restoreBackup'])->name('admin.backup.restore');
+        Route::match(['get', 'post'], '/blog/backup/recover-all', [AdminBlogController::class, 'recoverAllBlogs'])->name('admin.backup.recover-all');
+        Route::post('/blog/backup/upload-restore', [AdminBlogController::class, 'uploadAndRestoreBackup'])->name('admin.backup.upload');
+        Route::match(['get', 'post'], '/blog/backup/download/{filename?}', [AdminBlogController::class, 'downloadBackup'])->name('admin.backup.download.file');
+        Route::match(['get', 'post'], '/blog/backup/download', [AdminBlogController::class, 'downloadBackup'])->name('admin.backup.download');
+        Route::match(['get', 'post', 'delete'], '/blog/backup/delete/{filename?}', [AdminBlogController::class, 'deleteBackup'])->name('admin.backup.delete.file');
+        Route::match(['get', 'post', 'delete'], '/blog/backup/delete', [AdminBlogController::class, 'deleteBackup'])->name('admin.backup.delete');
+
+        // Admin Online Portal Course Management Routes
+        Route::match(['get', 'post'], '/course/store', [AdminLmsController::class, 'storeCourse'])->name('admin.course.store');
+        Route::get('/course/data/{id}', [AdminLmsController::class, 'getCourseData'])->name('admin.course.data');
+        Route::match(['post', 'put'], '/course/update/{id}', [AdminLmsController::class, 'updateCourse'])->name('admin.course.update');
+        Route::match(['get', 'post'], '/course/toggle-status/{id}', [AdminLmsController::class, 'toggleCourseStatus'])->name('admin.course.toggle-status');
+        Route::match(['get', 'post', 'delete'], '/course/delete/{id}', [AdminLmsController::class, 'destroyCourse'])->name('admin.course.destroy');
+
+        // Admin Course Category Management Routes
+        Route::post('/category/store', [AdminLmsController::class, 'storeCategory'])->name('admin.category.store');
+        Route::get('/category/data/{id}', [AdminLmsController::class, 'getCategoryData'])->name('admin.category.data');
+        Route::match(['post', 'put'], '/category/update/{id}', [AdminLmsController::class, 'updateCategory'])->name('admin.category.update');
+        Route::match(['get', 'post', 'delete'], '/category/delete/{id}', [AdminLmsController::class, 'destroyCategory'])->name('admin.category.destroy');
+
+        // Admin Active Student Course Enrollment Management Routes
+        Route::post('/student/enroll', [AdminLmsController::class, 'enrollStudent'])->name('admin.student.enroll');
+        Route::get('/student/enrollment/data/{id}', [AdminLmsController::class, 'getEnrollmentData'])->name('admin.student.enrollment.data');
+        Route::match(['post', 'put'], '/student/enrollment/update/{id}', [AdminLmsController::class, 'updateEnrollment'])->name('admin.student.enrollment.update');
+        Route::match(['get', 'post'], '/student/enrollment/verify-payment/{id}', [AdminLmsController::class, 'verifyManualPayment'])->name('admin.student.enrollment.verify-payment');
+        Route::match(['get', 'post', 'delete'], '/student/enrollment/delete/{id}', [AdminLmsController::class, 'destroyEnrollment'])->name('admin.student.enrollment.destroy');
+
+        // Admin Security & 2FA Configuration
+        Route::post('/security/update', [AdminAuthController::class, 'updateSecuritySettings'])->name('admin.security.update');
+
+        // Admin Feedback CRUD & Archive Protection Routes
+        Route::post('/feedback/store', [AdminBlogController::class, 'storeFeedback'])->name('admin.feedback.store');
+        Route::post('/feedback/update/{id}', [AdminBlogController::class, 'updateFeedback'])->name('admin.feedback.update');
+        Route::match(['get', 'delete', 'post'], '/feedback/delete/{id}', [AdminBlogController::class, 'destroyFeedback'])->name('admin.feedback.destroy');
+        Route::post('/feedback/restore', [AdminBlogController::class, 'restoreFeedback'])->name('admin.feedback.restore');
+        Route::get('/feedback', [FeedbackController::class, 'adminIndex'])->name('admin.feedback');
+
+        // Admin Placement & Placed Students Management Routes
+        Route::post('/placement/student/store', [AdminLmsController::class, 'storePlacedStudent'])->name('admin.placement.student.store');
+        Route::get('/placement/student/data/{id}', [AdminLmsController::class, 'getPlacedStudentData'])->name('admin.placement.student.data');
+        Route::match(['post', 'put'], '/placement/student/update/{id}', [AdminLmsController::class, 'updatePlacedStudent'])->name('admin.placement.student.update');
+        Route::match(['get', 'post', 'delete'], '/placement/student/delete/{id}', [AdminLmsController::class, 'destroyPlacedStudent'])->name('admin.placement.student.destroy');
+
+        // Admin Placement Candidate Applications Routes
+        Route::post('/placement/application/status/{id}', [AdminLmsController::class, 'updatePlacementApplicationStatus'])->name('admin.placement.application.status');
+        Route::post('/placement/application/enroll/{id}', [AdminLmsController::class, 'enrollPlacementApplication'])->name('admin.placement.application.enroll');
+        Route::match(['get', 'post', 'delete'], '/placement/application/delete/{id}', [AdminLmsController::class, 'destroyPlacementApplication'])->name('admin.placement.application.destroy');
+
+        // Admin Training Candidate Applications Routes (28-day, 45-day, 3-month, 6-month)
+        Route::post('/training/application/status/{id}', [\App\Http\Controllers\TrainingController::class, 'updateStatus'])->name('admin.training.application.status');
+
+        // Admin Scholarship Test & Fee Settings Route
+        Route::post('/scholarship/settings/update', [AdminBlogController::class, 'updateScholarshipSettings'])->name('admin.scholarship.settings.update');
+    });
 });
 
 // Helper route to setup database tables directly via browser URL
@@ -201,6 +279,39 @@ Route::get('/setup-db', function () {
     } catch (\Throwable $e) {
         $createdTables[] = 'categories error: ' . $e->getMessage();
     }
+
+    // Ensure enrollments fee columns exist
+    try {
+        if (\Illuminate\Support\Facades\Schema::hasTable('enrollments')) {
+            \Illuminate\Support\Facades\Schema::table('enrollments', function (\Illuminate\Database\Schema\Blueprint $table) {
+                if (!\Illuminate\Support\Facades\Schema::hasColumn('enrollments', 'fee_total')) {
+                    $table->decimal('fee_total', 10, 2)->nullable();
+                }
+                if (!\Illuminate\Support\Facades\Schema::hasColumn('enrollments', 'fee_paid')) {
+                    $table->decimal('fee_paid', 10, 2)->default(0.00);
+                }
+                if (!\Illuminate\Support\Facades\Schema::hasColumn('enrollments', 'fee_due')) {
+                    $table->decimal('fee_due', 10, 2)->default(0.00);
+                }
+                if (!\Illuminate\Support\Facades\Schema::hasColumn('enrollments', 'fee_status')) {
+                    $table->string('fee_status', 50)->default('paid');
+                }
+                if (!\Illuminate\Support\Facades\Schema::hasColumn('enrollments', 'payment_method')) {
+                    $table->string('payment_method', 100)->nullable()->default('Cash');
+                }
+                if (!\Illuminate\Support\Facades\Schema::hasColumn('enrollments', 'payment_notes')) {
+                    $table->text('payment_notes')->nullable();
+                }
+                if (!\Illuminate\Support\Facades\Schema::hasColumn('enrollments', 'due_date')) {
+                    $table->date('due_date')->nullable();
+                }
+            });
+            $createdTables[] = 'enrollments fee columns (verified)';
+        }
+    } catch (\Throwable $e) {
+        $createdTables[] = 'enrollments fee columns note: ' . $e->getMessage();
+    }
+
 
     // Create tags table if missing
     try {
@@ -351,21 +462,154 @@ Route::get('/setup-db', function () {
 // ============================================================================
 // LMS Authentication & Student Dashboard Routes
 // ============================================================================
-Route::get('/auth/login', [\App\Http\Controllers\Auth\OtpAuthController::class, 'showLogin'])->name('login');
+Route::get('/login', [\App\Http\Controllers\Auth\LmsAuthController::class, 'showLogin'])->name('login');
+Route::get('/lms/login', [\App\Http\Controllers\Auth\LmsAuthController::class, 'showLogin'])->name('lms.login');
+Route::post('/login', [\App\Http\Controllers\Auth\LmsAuthController::class, 'login'])->name('lms.login.submit');
+Route::post('/lms/login', [\App\Http\Controllers\Auth\LmsAuthController::class, 'login']);
+Route::get('/register', [\App\Http\Controllers\Auth\LmsAuthController::class, 'showRegister'])->name('register');
+Route::get('/lms/register', [\App\Http\Controllers\Auth\LmsAuthController::class, 'showRegister'])->name('lms.register');
+Route::post('/register', [\App\Http\Controllers\Auth\LmsAuthController::class, 'register'])->name('lms.register.submit');
+Route::post('/lms/register', [\App\Http\Controllers\Auth\LmsAuthController::class, 'register']);
+Route::post('/auth/mobile-verify', [\App\Http\Controllers\Auth\LmsAuthController::class, 'mobileVerify'])->name('auth.mobile-verify');
+Route::post('/auth/social-login', [\App\Http\Controllers\Auth\LmsAuthController::class, 'socialLogin'])->name('auth.social-login');
+Route::get('/auth/status', function () {
+    $user = auth()->user();
+    if ($user) {
+        return response()->json([
+            'authenticated' => true,
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => $user->phone ?? '',
+                'role' => $user->role ?? 'student',
+            ],
+            'csrf_token' => csrf_token(),
+        ]);
+    }
+    return response()->json([
+        'authenticated' => false,
+        'csrf_token' => csrf_token(),
+    ]);
+})->name('auth.status');
+Route::match(['get', 'post'], '/logout', [\App\Http\Controllers\Auth\LmsAuthController::class, 'logout'])->name('logout');
+Route::match(['get', 'post'], '/lms/logout', [\App\Http\Controllers\Auth\LmsAuthController::class, 'logout'])->name('lms.logout');
+Route::get('/student/login', fn () => redirect()->route('login'))->name('student.login');
+Route::get('/auth/login', fn () => redirect()->route('login'))->name('auth.otp.login');
 Route::post('/auth/verify-otp', [\App\Http\Controllers\Auth\OtpAuthController::class, 'verifyOtp']);
 Route::get('/auth/dummy-login', [\App\Http\Controllers\Auth\OtpAuthController::class, 'dummyLogin']);
-Route::get('/auth/logout', [\App\Http\Controllers\Auth\OtpAuthController::class, 'logout']);
+Route::get('/auth/logout', [\App\Http\Controllers\Auth\LmsAuthController::class, 'logout']);
 
-Route::get('/student/dashboard', [\App\Http\Controllers\Student\StudentDashboardController::class, 'index']);
-Route::get('/student/enroll/{courseId}', [\App\Http\Controllers\Student\StudentDashboardController::class, 'enroll']);
-Route::post('/student/profile/update', [\App\Http\Controllers\Student\StudentDashboardController::class, 'updateProfile']);
+Route::match(['get', 'post'], '/lms/start-course/{slug}', [\App\Http\Controllers\Student\LmsController::class, 'startCourse'])->name('lms.start-course');
+Route::post('/api/advisor/inquiry', [\App\Http\Controllers\Student\LmsController::class, 'advisorInquiry'])->name('api.advisor.inquiry');
+Route::post('/api/lms/enroll-inquiry', [\App\Http\Controllers\Student\LmsController::class, 'enrollInquiry'])->name('api.lms.enroll-inquiry');
 
-// LMS Player, Module Syllabus, Quiz & Certificate Routes
-Route::get('/student/course/{courseId}/learn', [\App\Http\Controllers\Student\StudentDashboardController::class, 'learnCourse']);
-Route::get('/student/lesson/complete/{courseId}/{lessonId}', [\App\Http\Controllers\Student\StudentDashboardController::class, 'completeLesson']);
-Route::get('/student/quiz/{quizId}', [\App\Http\Controllers\Student\StudentDashboardController::class, 'takeQuiz']);
-Route::match(['get', 'post'], '/student/quiz/{quizId}/submit', [\App\Http\Controllers\Student\StudentDashboardController::class, 'submitQuiz']);
-Route::get('/student/certificate/{courseId}', [\App\Http\Controllers\Student\StudentDashboardController::class, 'viewCertificate']);
+// Header Notification Bar & Slide-over Sidebar API Routes
+Route::get('/api/notifications', [\App\Http\Controllers\NotificationController::class, 'index'])->name('api.notifications.index');
+Route::post('/api/notifications/mark-read', [\App\Http\Controllers\NotificationController::class, 'markRead'])->name('api.notifications.mark-read');
+Route::post('/api/notifications/clear', [\App\Http\Controllers\NotificationController::class, 'clear'])->name('api.notifications.clear');
+Route::post('/api/notifications/reset', [\App\Http\Controllers\NotificationController::class, 'reset'])->name('api.notifications.reset');
+Route::post('/api/notifications/simulate', [\App\Http\Controllers\NotificationController::class, 'simulate'])->name('api.notifications.simulate');
+
+Route::middleware('auth')->group(function () {
+    $lmsController = \App\Http\Controllers\Student\LmsController::class;
+
+    Route::get('/lms', [$lmsController, 'index'])->name('lms.home');
+    Route::get('/lms/dashboard', [$lmsController, 'section'])->defaults('section', 'dashboard')->name('lms.dashboard');
+    Route::get('/lms/courses', [$lmsController, 'section'])->defaults('section', 'courses')->name('lms.courses');
+    Route::get('/lms/profile', [$lmsController, 'section'])->defaults('section', 'profile')->name('lms.profile');
+    Route::get('/lms/cohorts', [$lmsController, 'section'])->defaults('section', 'cohorts')->name('lms.cohorts');
+    Route::get('/lms/practice', [$lmsController, 'section'])->defaults('section', 'practice')->name('lms.practice');
+    Route::get('/lms/community', [$lmsController, 'section'])->defaults('section', 'community')->name('lms.community');
+    Route::get('/lms/courses/{slug}', [$lmsController, 'course'])->name('lms.course');
+    Route::get('/lms/online-courses', [$lmsController, 'onlineCourses'])->name('lms.online-courses');
+    Route::get('/lms/online-courses/{slug}', [$lmsController, 'onlineCourse'])->name('lms.online-course');
+    Route::get('/lms/classroom/{slug}/{lessonId?}', fn (string $slug, ?int $lessonId = null) => redirect()->route('lms.course', ['slug' => $slug]))->whereNumber('lessonId')->name('lms.classroom');
+    Route::get('/lms/classroom/{slug}/lesson/{lessonId}', fn (string $slug, int $lessonId) => redirect()->route('lms.course', ['slug' => $slug]))->whereNumber('lessonId')->name('lms.classroom.lesson');
+    Route::get('/lms/catalog', fn () => redirect()->route('lms.section', ['section' => 'courses']))->name('lms.catalog');
+    Route::get('/lms/explore', fn () => redirect()->route('lms.section', ['section' => 'courses', 'tab' => 'explore']))->name('lms.explore');
+    Route::get('/lms/select-course', fn () => redirect()->route('lms.section', ['section' => 'courses']))->name('lms.select-course');
+    Route::get('/lms/live-masterclasses', fn () => redirect()->route('lms.section', ['section' => 'masterclasses']))->name('lms.live-masterclasses');
+    Route::get('/lms/checkout/success/{orderNumber?}', [$lmsController, 'checkoutStatus'])->name('lms.checkout.status');
+    Route::get('/lms/checkout/{slug}', [$lmsController, 'checkout'])->name('lms.checkout');
+    Route::get('/lms/scholarship-test/{slug}', [$lmsController, 'scholarshipTest'])->name('lms.scholarship-test');
+    Route::get('/lms/masterclasses/{id}', [$lmsController, 'masterclassDetail'])->whereNumber('id')->name('lms.masterclass');
+    Route::get('/lms/live-masterclasses/{id}', [$lmsController, 'masterclassDetail'])->whereNumber('id')->name('lms.live-masterclass');
+    Route::get('/lms/{section}', [$lmsController, 'section'])
+        ->whereIn('section', ['dashboard', 'courses', 'cohorts', 'masterclasses', 'resources', 'practice', 'community', 'profile', 'pathway', 'online-track', 'challenges'])
+        ->name('lms.section');
+
+    Route::post('/lms/enrollments', [$lmsController, 'enroll'])->name('lms.enroll');
+    Route::post('/lms/online-enrollments', [$lmsController, 'enrollOnlineCourse'])->name('lms.online-enroll');
+    Route::post('/lms/checkout', [$lmsController, 'createOrder'])->name('lms.checkout.create');
+    Route::post('/lms/profile', [$lmsController, 'profile'])->name('lms.profile.update');
+    Route::post('/lms/progress/lesson', [$lmsController, 'markLesson'])->name('lms.progress.lesson');
+    Route::post('/lms/attendance', [$lmsController, 'markAttendance'])->name('lms.attendance');
+    Route::post('/lms/cohorts/{cohort}/join', [$lmsController, 'joinCohort'])->whereNumber('cohort')->name('lms.cohorts.join');
+    Route::get('/lms/live-classes/{id}/join', [$lmsController, 'joinLiveClass'])->whereNumber('id')->name('lms.live-classes.join');
+    Route::post('/lms/masterclasses/{masterclass}/register', [$lmsController, 'registerForMasterclass'])->whereNumber('masterclass')->name('lms.masterclasses.register');
+    Route::post('/lms/community/posts', [$lmsController, 'createPost'])->name('lms.community.posts');
+    Route::post('/lms/community/posts/{post}/reply', [$lmsController, 'replyToPost'])->whereNumber('post')->name('lms.community.reply');
+    Route::post('/lms/community/posts/{post}/like', [$lmsController, 'toggleLike'])->whereNumber('post')->name('lms.community.like');
+    Route::post('/lms/community/groups', [$lmsController, 'createStudyGroup'])->name('lms.community.groups');
+    Route::post('/lms/community/groups/{group}/join', [$lmsController, 'joinStudyGroup'])->whereNumber('group')->name('lms.community.groups.join');
+    Route::post('/lms/practice', [$lmsController, 'savePractice'])->name('lms.practice.save');
+    Route::post('/lms/resources/{resource}/download', [$lmsController, 'downloadResource'])->whereNumber('resource')->name('lms.resource.download');
+    Route::post('/lms/tasks/{taskKey}/submit', [$lmsController, 'submitTask'])->name('lms.tasks.submit');
+
+    Route::get('/api/courses', [$lmsController, 'apiCourses'])->name('api.lms.courses');
+    Route::get('/api/online-courses', [$lmsController, 'apiOnlineCourses'])->name('api.online-courses.index');
+    Route::get('/api/online-courses/{slug}', [$lmsController, 'apiOnlineCourse'])->name('api.online-courses.show');
+    Route::get('/api/online-enrollments', [$lmsController, 'apiOnlineEnrollments'])->name('api.online-enrollments.index');
+    Route::post('/api/online-enrollments', [$lmsController, 'enrollOnlineCourse'])->name('api.online-enrollments.store');
+    Route::match(['get', 'post'], '/api/enrollments', [$lmsController, 'apiEnrollments'])->name('api.lms.enrollments');
+    Route::match(['get', 'post', 'put', 'delete'], '/api/lms/classes', [$lmsController, 'apiClasses'])->name('api.lms.classes');
+    Route::get('/api/lms/cohorts', [$lmsController, 'apiCohorts'])->name('api.lms.cohorts');
+    Route::get('/api/lms/masterclasses', [$lmsController, 'apiMasterclasses'])->name('api.lms.masterclasses');
+    Route::get('/api/lms/masterclasses/{id}', [$lmsController, 'apiMasterclass'])->whereNumber('id')->name('api.lms.masterclass');
+    Route::post('/api/lms/masterclasses/{id}/register', [$lmsController, 'apiRegisterMasterclass'])->whereNumber('id')->name('api.lms.masterclass.register');
+    Route::get('/api/lms/resources', [$lmsController, 'apiResources'])->name('api.lms.resources');
+    Route::post('/api/lms/resources/download/{id}', [$lmsController, 'apiResourceDownload'])->whereNumber('id')->name('api.lms.resources.download');
+    Route::match(['get', 'post', 'delete'], '/api/lms/notes', [$lmsController, 'apiNotes'])->name('api.lms.notes');
+    Route::match(['get', 'post', 'delete'], '/api/lms/tasks', [$lmsController, 'apiTasks'])->name('api.lms.tasks');
+    Route::post('/api/checkout/process', [$lmsController, 'apiCheckout'])->name('api.checkout.process');
+    Route::post('/api/checkout/verify', [$lmsController, 'apiVerifyPayment'])->name('api.checkout.verify');
+    Route::get('/api/checkout/order/{orderNumber}', [$lmsController, 'apiOrder'])->name('api.checkout.order');
+    Route::post('/api/progress', [$lmsController, 'apiProgress'])->name('api.lms.progress');
+    Route::post('/api/placement/apply', [$lmsController, 'apiPlacement'])->name('api.placement.apply');
+
+    Route::get('/student/dashboard', fn () => redirect()->route('lms.dashboard'))->name('student.dashboard');
+    Route::get('/student/enroll/{courseId}', [$lmsController, 'legacyEnroll'])->whereNumber('courseId');
+    Route::post('/student/profile/update', [$lmsController, 'profile']);
+    Route::get('/student/course/{courseId}/learn', fn (int $courseId) => redirect()->route('lms.course', ['slug' => \App\Models\Course::findOrFail($courseId)->slug]))->whereNumber('courseId');
+    Route::get('/student/lesson/complete/{courseId}/{lessonId}', fn (int $courseId) => redirect()->route('lms.course', ['slug' => \App\Models\Course::findOrFail($courseId)->slug])->with('status', 'Course progress updated.'))->whereNumber('courseId')->whereNumber('lessonId');
+    Route::get('/student/quiz/{quizId}', [$lmsController, 'quiz'])->whereNumber('quizId')->name('student.quiz');
+    Route::post('/student/quiz/{quizId}/submit', [$lmsController, 'submitQuiz'])->whereNumber('quizId')->name('student.quiz.submit');
+    Route::get('/student/certificate/{courseId}', [$lmsController, 'certificate'])->whereNumber('courseId')->name('student.certificate');
+});
+
+Route::get('/api/scholarship/questions', [\App\Http\Controllers\Student\LmsController::class, 'apiGetQuestions'])->name('api.scholarship.questions');
+Route::get('/api/scholarship/settings', [\App\Http\Controllers\Student\LmsController::class, 'apiGetSettings'])->name('api.scholarship.settings');
+Route::get('/api/scholarship/check-user', [\App\Http\Controllers\Student\LmsController::class, 'apiCheckUserAttempt'])->name('api.scholarship.check-user');
+Route::post('/api/scholarship/register-lead', [\App\Http\Controllers\Student\LmsController::class, 'registerLead'])->name('api.scholarship.register-lead');
+Route::post('/api/checkout/validate-coupon', [\App\Http\Controllers\Student\LmsController::class, 'apiValidateCoupon'])->name('api.checkout.validate-coupon');
+Route::post('/api/scholarship/submit-test', [\App\Http\Controllers\Student\LmsController::class, 'apiSubmitScholarshipTest'])->name('api.scholarship.submit-test');
+Route::post('/api/scholarship/submit-assessment', [\App\Http\Controllers\Student\LmsController::class, 'submitAssessment'])->name('api.scholarship.submit-assessment');
+Route::post('/api/scholarship/submit', [\App\Http\Controllers\Student\LmsController::class, 'apiSubmitScholarshipTest'])->name('api.scholarship.submit');
+
+// ============================================================================
+// Secure Mentor Portal (Excluded from Sitemap & Blocked in robots.txt)
+// ============================================================================
+Route::get('/mentor', [\App\Http\Controllers\MentorController::class, 'index'])->name('mentor.portal');
+Route::get('/.mentor-page', fn () => redirect()->route('mentor.portal'));
+Route::post('/mentor/login', [\App\Http\Controllers\MentorController::class, 'login'])->name('mentor.login');
+Route::get('/mentor/logout', [\App\Http\Controllers\MentorController::class, 'logout'])->name('mentor.logout');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/mentor/dashboard', [\App\Http\Controllers\MentorController::class, 'dashboard'])->name('mentor.dashboard');
+    Route::post('/mentor/live-class/store', [\App\Http\Controllers\MentorController::class, 'storeLiveClass'])->name('mentor.live-class.store');
+    Route::post('/mentor/live-class/status/{id}', [\App\Http\Controllers\MentorController::class, 'toggleClassStatus'])->whereNumber('id')->name('mentor.live-class.status');
+});
 
 // ============================================================================
 // Seminar / Workshop Feedback Form Routes
@@ -374,10 +618,6 @@ Route::get('/student/certificate/{courseId}', [\App\Http\Controllers\Student\Stu
 Route::get('/feedback', [FeedbackController::class, 'showForm'])->name('feedback.form');
 // Public: Submit feedback (POST)
 Route::post('/feedback', [FeedbackController::class, 'store'])->name('feedback.store');
-// Admin: View all feedback submissions
-Route::get('/admin/feedback', [FeedbackController::class, 'adminIndex'])->name('admin.feedback');
-// Admin: Delete a feedback record
-Route::delete('/admin/feedback/delete/{id}', [FeedbackController::class, 'adminDelete'])->name('admin.feedback.delete');
 
 // Dynamic Root Blog URL Fallback (Prevents 404s for direct /post-id links)
 Route::get('/{slug}', function($slug) {
@@ -399,3 +639,4 @@ Route::get('/{slug}', function($slug) {
 Route::fallback(function () {
     return response()->view('errors.404', [], 404);
 });
+
