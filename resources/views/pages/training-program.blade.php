@@ -32,7 +32,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Industrial Internship & Training Program 2026 | Netcoder Technology Dharamshala</title>
-  <link rel="shortcut icon" href="{{ asset('Pre-Registration/net-coder-logo-icon.png') }}" type="image/x-icon">
+  <link rel="shortcut icon" href="{{ asset('images/net-coder-logo icon.png') }}" type="image/x-icon">
   <meta name="description" content="Join Netcoder Technology's Industrial Internship & Training Program in Dharamshala. 28-180 days hands-on training in Web Development, Python AI, Ethical Hacking & more.">
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -391,9 +391,10 @@
     /* ---------- STEPPER ---------- */
     .step-dot {
       width: 8px; height: 8px; border-radius: 50%;
-      background: var(--line); transition: background .2s;
+      background: var(--line); transition: all .2s;
     }
     .step-dot.active { background: var(--brand); width: 24px; border-radius: 999px; }
+    .step-dot.completed { background: #10B981; width: 8px; border-radius: 50%; }
 
     /* ---------- PAYMENT CARDS ---------- */
     .pay-option {
@@ -457,7 +458,7 @@
 <body>
 
 {{-- Skeleton Preloader (zero-lag smooth transition) --}}
-@include('partials.skeleton-preloader')
+@includeIf('partials.skeleton-preloader')
 
 {{-- ================= UNIFIED SITE HEADER (MATCHES APP.BLADE.PHP) ================= --}}
 <header class="main-header">
@@ -498,7 +499,7 @@
 </header>
 
 {{-- Animated Split-Screen Menu Drawer --}}
-@include('partials.split-menu-drawer')
+@includeIf('partials.split-menu-drawer')
 
 {{-- ================= HERO SECTION ================= --}}
 <section class="pt-16 pb-20 bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-white relative overflow-hidden tech-grid border-b border-gray-800">
@@ -1041,137 +1042,185 @@
         <div class="card p-8 shadow-sm">
 
           <div class="flex items-center gap-2 mb-6">
-            <span class="step-dot active"></span>
-            <span class="step-dot"></span>
-            <span class="step-dot"></span>
-            <span class="text-xs text-gray-500 ml-2 font-semibold" id="stepLabel">Step 1 of 3 &bull; Candidate Details</span>
+            <span class="step-dot active" id="dotStep1"></span>
+            <span class="step-dot" id="dotStep2"></span>
+            <span class="text-xs text-gray-500 ml-2 font-semibold" id="stepLabel">Step 1 of 2 &bull; Candidate &amp; Course Details</span>
           </div>
 
           <form id="registrationForm" class="space-y-5" method="POST" action="{{ route('internship.register') }}">
             @csrf
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Full Name <span class="text-red-500">*</span></label>
-                <input type="text" name="name" required class="input" placeholder="e.g. Rahul Sharma" value="{{ $authUser['name'] ?? '' }}">
+            <!-- STEP 1: Basic Details First -->
+            <div id="formStep1" class="space-y-5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Full Name <span class="text-red-500">*</span></label>
+                  <input type="text" id="candName" name="name" required class="input" placeholder="e.g. Rahul Sharma" value="{{ $authUser['name'] ?? '' }}">
+                  <p class="text-xs text-red-500 mt-1 hidden" id="errName">Please enter candidate full name.</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">WhatsApp / Phone Number <span class="text-red-500">*</span></label>
+                  <input type="tel" id="candPhone" name="phone" required class="input" placeholder="+91 98167 32055" value="{{ $authUser['phone'] ?? '' }}">
+                  <p class="text-xs text-red-500 mt-1 hidden" id="errPhone">Please enter a valid 10-digit WhatsApp number.</p>
+                </div>
               </div>
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1.5">WhatsApp Number <span class="text-red-500">*</span></label>
-                <input type="tel" name="phone" required class="input" placeholder="+91 98167 32055" value="{{ $authUser['phone'] ?? '' }}">
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Email Address <span class="text-red-500">*</span></label>
+                  <input type="email" id="candEmail" name="email" required class="input" placeholder="you@example.com" value="{{ $authUser['email'] ?? '' }}">
+                  <p class="text-xs text-red-500 mt-1 hidden" id="errEmail">Please enter a valid email address.</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Training Mode <span class="text-red-500">*</span></label>
+                  <select name="mode" id="formModeSelect" required class="input">
+                    <option value="offline" selected>Offline (Dharamshala Campus)</option>
+                    <option value="online">Live Interactive Online</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Tech Specialization Track <span class="text-red-500">*</span></label>
+                  <select name="track" id="preferredTrackSelect" required class="input">
+                    <option value="Full-Stack Web Development" selected>Full-Stack Web Development</option>
+                    <option value="Python with AI & Data Science">Python with AI &amp; Data Science</option>
+                    <option value="Ethical Hacking & Cyber Security">Ethical Hacking &amp; Cyber Security</option>
+                    <option value="PHP & Laravel Development">PHP &amp; Laravel Development</option>
+                    <option value="UI/UX Design & Figma">UI/UX Design &amp; Figma</option>
+                    <option value="Digital Marketing & Growth">Digital Marketing &amp; Growth</option>
+                    <option value="MERN Stack Engineering">MERN Stack Engineering</option>
+                    <option value="AutoCAD & Technical Design">AutoCAD &amp; Technical Design</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Duration <span class="text-red-500">*</span></label>
+                  <select name="tenure" id="durationSelect" required class="input">
+                    <option value="28_days" data-price-offline="2500" data-price-online="1500">28 Days Sprint &bull; Offline ₹2,500 / Online ₹1,500</option>
+                    <option value="45_days" data-price-offline="4500" data-price-online="3500" selected>45 Days Major Track &bull; Offline ₹4,500 / Online ₹3,500</option>
+                    <option value="3_months" data-price-offline="12500" data-price-online="9500">3 Months Immersion &bull; Offline ₹12,500 / Online ₹9,500</option>
+                    <option value="6_months" data-price-offline="20500" data-price-online="15500">6 Months Placement &bull; Offline ₹20,500 / Online ₹15,500</option>
+                  </select>
+                </div>
+              </div>
+
+              {{-- Proceed CTA --}}
+              <div class="pt-2">
+                <button type="button" id="btnContinueToPayment" onclick="validateStep1AndProceed()" class="btn-brand w-full flex items-center justify-center gap-2 text-base py-4 font-bold shadow-md hover:shadow-lg transition">
+                  <span>Continue to Payment Options</span>
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-gray-500 pt-1">
+                <span class="flex items-center gap-1.5"><i class="fas fa-lock text-green-600"></i> 100% Secure Checkout</span>
+                <span class="flex items-center gap-1.5"><i class="fas fa-bolt text-[#FB8454]"></i> Instant Seat Lock</span>
+                <span class="flex items-center gap-1.5"><i class="fas fa-shield-halved text-blue-600"></i> Direct LMS Access</span>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Email Address <span class="text-red-500">*</span></label>
-                <input type="email" name="email" required class="input" placeholder="you@example.com" value="{{ $authUser['email'] ?? '' }}">
-              </div>
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Training Mode <span class="text-red-500">*</span></label>
-                <select name="mode" id="formModeSelect" required class="input">
-                  <option value="offline" selected>Offline (Dharamshala Campus)</option>
-                  <option value="online">Live Interactive Online</option>
-                </select>
-              </div>
-            </div>
+            <!-- STEP 2: Payment Options (Revealed after basic details are grabbed) -->
+            <div id="formStep2" class="space-y-5" style="display:none;">
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Tech Specialization Track <span class="text-red-500">*</span></label>
-                <select name="track" id="preferredTrackSelect" required class="input">
-                  <option value="Full-Stack Web Development" selected>Full-Stack Web Development</option>
-                  <option value="Python with AI & Data Science">Python with AI &amp; Data Science</option>
-                  <option value="Ethical Hacking & Cyber Security">Ethical Hacking &amp; Cyber Security</option>
-                  <option value="PHP & Laravel Development">PHP &amp; Laravel Development</option>
-                  <option value="UI/UX Design & Figma">UI/UX Design &amp; Figma</option>
-                  <option value="Digital Marketing & Growth">Digital Marketing &amp; Growth</option>
-                  <option value="MERN Stack Engineering">MERN Stack Engineering</option>
-                  <option value="AutoCAD & Technical Design">AutoCAD &amp; Technical Design</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Duration <span class="text-red-500">*</span></label>
-                <select name="tenure" id="durationSelect" required class="input">
-                  <option value="28_days" data-price-offline="2500" data-price-online="1500">28 Days Sprint &bull; Offline ₹2,500 / Online ₹1,500</option>
-                  <option value="45_days" data-price-offline="4500" data-price-online="3500" selected>45 Days Major Track &bull; Offline ₹4,500 / Online ₹3,500</option>
-                  <option value="3_months" data-price-offline="12500" data-price-online="10500">3 Months Immersion &bull; Offline ₹12,500 / Online ₹10,500</option>
-                  <option value="6_months" data-price-offline="25000" data-price-online="12000">6 Months Placement &bull; Offline ₹25,000 / Online ₹12,000</option>
-                  <option value="3_months" data-price-offline="12500" data-price-online="9500">3 Months Immersion &bull; Offline ₹12,500 / Online ₹9,500</option>
-                  <option value="6_months" data-price-offline="20500" data-price-online="15500">6 Months Placement &bull; Offline ₹20,500 / Online ₹15,500</option>
-                </select>
-              </div>
-            </div>
-
-            {{-- PAYMENT BLOCK (Updated live based on mode & duration) --}}
-            <div id="paymentSection" class="border-t border-gray-200 pt-5 mt-2">
-              <h4 class="text-sm font-bold text-gray-900 mb-3 flex items-center gap-2">
-                <i class="fas fa-credit-card text-[#FB8454]"></i>
-                Choose Registration Option
-              </h4>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
-                <label class="relative cursor-pointer">
-                  <input type="radio" name="payment_type" value="registration" class="peer sr-only" checked>
-                  <div class="pay-option peer-checked:border-[#FB8454] peer-checked:bg-[#FFF1EB]">
-                    <div class="flex items-center justify-between mb-1">
-                      <span class="font-bold text-gray-900 text-sm">Lock Batch Seat</span>
-                      <span class="text-xl font-black text-[#FB8454]">₹500</span>
-                    </div>
-                    <p class="text-xs text-gray-500">Pay deposit now, balance on batch start</p>
-                    <div class="text-xs text-green-600 font-semibold mt-2">
-                      <i class="fas fa-check-circle mr-1"></i>Guaranteed batch slot
-                    </div>
+              {{-- Candidate Details Recap Bar --}}
+              <div class="bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 border border-orange-200/90 rounded-2xl p-4 flex items-center justify-between text-xs">
+                <div class="space-y-1">
+                  <div class="font-bold text-gray-900 flex items-center gap-2 flex-wrap">
+                    <span id="recapCandidateName" class="text-sm font-extrabold text-gray-900">Rahul Sharma</span>
+                    <span class="text-gray-300">&bull;</span>
+                    <span class="text-gray-600 font-semibold" id="recapCandidatePhone">+91 98167 32055</span>
                   </div>
-                </label>
-
-                <label class="relative cursor-pointer">
-                  <input type="radio" name="payment_type" value="full" class="peer sr-only">
-                  <div class="pay-option peer-checked:border-[#FB8454] peer-checked:bg-[#FFF1EB]">
-                    <div class="flex items-center justify-between mb-1">
-                      <span class="font-bold text-gray-900 text-sm">Full Fee Payment</span>
-                      <span class="text-xl font-black text-green-600" id="fullPaymentAmount">₹4,050</span>
-                    </div>
-                    <p class="text-xs text-gray-500">Includes 10% pre-registration discount</p>
-                    <div class="text-xs text-green-600 font-semibold mt-2">
-                      <i class="fas fa-tag mr-1"></i>Extra 10% Saved
-                    </div>
+                  <div class="text-gray-600 flex items-center gap-1.5 flex-wrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-white border border-orange-200 text-[#FB8454] font-bold" id="recapCandidateTrack">Full-Stack Web Development</span>
+                    <span class="text-gray-300">&bull;</span>
+                    <span class="font-medium text-gray-700" id="recapCandidateMode">Offline Campus</span>
+                    <span class="text-gray-300">&bull;</span>
+                    <span class="font-medium text-gray-700" id="recapCandidateDuration">45 Days</span>
                   </div>
-                </label>
+                </div>
+                <button type="button" onclick="goToStep1()" class="text-xs font-bold text-[#FB8454] hover:text-[#e06b3a] bg-white px-3 py-1.5 rounded-xl border border-orange-200 shadow-xs hover:shadow transition flex items-center gap-1.5 flex-shrink-0">
+                  <i class="fas fa-pen-to-square"></i>
+                  <span>Edit</span>
+                </button>
               </div>
 
-              {{-- Summary box --}}
-              <div class="bg-gray-50 rounded-xl p-4 mb-4 border border-gray-100">
-                <div class="flex justify-between text-sm mb-2">
-                  <span class="text-gray-500">Base Program Fee</span>
-                  <span class="font-semibold text-gray-900" id="courseFee">₹4,500</span>
+              {{-- Payment Plans --}}
+              <div class="border-t border-gray-200 pt-3">
+                <h4 class="text-sm font-bold text-gray-900 mb-3 flex items-center gap-2">
+                  <i class="fas fa-credit-card text-[#FB8454]"></i>
+                  Choose Your Admission Payment Option
+                </h4>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                  <label class="relative cursor-pointer block">
+                    <input type="radio" name="payment_type" value="registration" class="peer sr-only" checked>
+                    <div class="pay-option peer-checked:border-[#FB8454] peer-checked:bg-[#FFF1EB] transition">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-bold text-gray-900 text-sm">Lock Batch Seat</span>
+                        <span class="text-xl font-black text-[#FB8454]">₹500</span>
+                      </div>
+                      <p class="text-xs text-gray-500 leading-relaxed">Pay ₹500 advance deposit now to lock your seat, remaining balance payable on batch start.</p>
+                      <div class="text-xs text-green-700 font-bold mt-2.5 flex items-center gap-1">
+                        <i class="fas fa-check-circle text-green-600"></i> Guaranteed Batch Slot
+                      </div>
+                    </div>
+                  </label>
+
+                  <label class="relative cursor-pointer block">
+                    <input type="radio" name="payment_type" value="full" class="peer sr-only">
+                    <div class="pay-option peer-checked:border-[#FB8454] peer-checked:bg-[#FFF1EB] transition">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-bold text-gray-900 text-sm">Full Tuition Payment</span>
+                        <span class="text-xl font-black text-green-600" id="fullPaymentAmount">₹4,050</span>
+                      </div>
+                      <p class="text-xs text-gray-500 leading-relaxed">Includes instant 10% pre-registration discount. Unlocks complete LMS access &amp; projects.</p>
+                      <div class="text-xs text-green-700 font-bold mt-2.5 flex items-center gap-1">
+                        <i class="fas fa-tag text-green-600"></i> Extra 10% Saved
+                      </div>
+                    </div>
+                  </label>
                 </div>
-                <div class="flex justify-between text-sm mb-2 text-green-600">
-                  <span>Pre-Registration Discount (10%)</span>
-                  <span class="font-semibold" id="discountAmount">&minus; ₹450</span>
-                </div>
-                <div class="border-t border-gray-200 pt-2 flex justify-between items-center">
-                  <span class="text-sm font-bold text-gray-900">Payable Now</span>
-                  <span class="text-xl font-black text-[#FF5532]" id="totalPayable">₹500</span>
+
+                {{-- Summary box --}}
+                <div class="bg-gray-50 rounded-2xl p-4.5 mb-4 border border-gray-100 space-y-2">
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-500">Base Program Fee</span>
+                    <span class="font-semibold text-gray-900" id="courseFee">₹4,500</span>
+                  </div>
+                  <div class="flex justify-between text-sm text-green-600" id="discountRow">
+                    <span>Pre-Registration Discount (10%)</span>
+                    <span class="font-semibold" id="discountAmount">&minus; ₹450</span>
+                  </div>
+                  <div class="border-t border-gray-200 pt-2 flex justify-between items-center">
+                    <span class="text-sm font-bold text-gray-900">Total Payable Now</span>
+                    <span class="text-2xl font-black text-[#FF5532]" id="totalPayable">₹500</span>
+                  </div>
                 </div>
               </div>
+
+              <label class="flex items-start gap-3 text-xs text-gray-600 cursor-pointer pt-1">
+                <input type="checkbox" required checked class="mt-0.5 w-4 h-4 rounded border-gray-300 text-[#FB8454] focus:ring-[#FB8454]">
+                <span>I confirm my application details and agree to receive LMS credentials, official receipt slip and orientation schedule.</span>
+              </label>
+
+              <button type="submit" id="submitButton" class="btn-brand w-full flex items-center justify-center gap-2 text-base py-4 font-bold shadow-md hover:shadow-lg transition">
+                <i class="fas fa-shield-halved"></i>
+                <span id="submitBtnText">Pay ₹500 Deposit via Razorpay</span>
+              </button>
+
+              <button type="button" onclick="goToStep1()" class="w-full text-center text-xs text-gray-500 hover:text-gray-800 transition py-1.5 flex items-center justify-center gap-1.5 font-semibold">
+                <i class="fas fa-arrow-left"></i>
+                <span>Change Candidate Name, Phone or Specialization Track</span>
+              </button>
+
+              <div class="alert-success" id="successMessage" style="display:none;"></div>
+
+              <p class="text-xs text-gray-400 text-center flex items-center justify-center gap-1.5 pt-1">
+                <i class="fas fa-shield-halved text-[#FB8454]"></i>
+                <span>Official Netcoder Receipt Slip generated instantly upon payment.</span>
+              </p>
             </div>
-
-            <label class="flex items-start gap-3 text-xs text-gray-600 cursor-pointer pt-1">
-              <input type="checkbox" required checked class="mt-0.5 w-4 h-4 rounded border-gray-300 text-[#FB8454] focus:ring-[#FB8454]">
-              <span>I confirm my application and agree to receive LMS credentials and schedule updates.</span>
-            </label>
-
-            <button type="submit" id="submitButton" class="btn-brand w-full flex items-center justify-center gap-2 text-base py-4">
-              <i class="fas fa-arrow-right"></i>
-              <span>Apply &amp; Continue to LMS Dashboard</span>
-            </button>
-
-            <div class="alert-success" id="successMessage"></div>
-
-            <p class="text-xs text-gray-400 text-center flex items-center justify-center gap-1.5 pt-2">
-              <i class="fas fa-shield-halved text-[#FB8454]"></i>
-              <span>Your session is automatically logged in and saved upon submission.</span>
-            </p>
           </form>
         </div>
       </div>
@@ -1237,7 +1286,7 @@
     <div class="grid md:grid-cols-4 gap-8">
       <div class="md:col-span-2">
         <a href="{{ url('/') }}" class="inline-block mb-4">
-          <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="h-10 w-auto" onerror="this.src='{{ asset('Pre-Registration/logo.png') }}';">
+          <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="h-10 w-auto">
         </a>
         <p class="text-sm text-gray-400 leading-relaxed max-w-sm mb-4">
           Netcoder Technology Dharamshala is a premier IT training and software engineering hub delivering hands-on industrial internship programs for engineering &amp; computer science students.
@@ -1298,6 +1347,20 @@
       });
     }
 
+    // Preselect based on URL parameters if present
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('mode')) {
+      switchMode(urlParams.get('mode'));
+    }
+    if (urlParams.get('track')) {
+      const trackSel = document.getElementById('preferredTrackSelect');
+      if (trackSel) trackSel.value = urlParams.get('track');
+    }
+    if (urlParams.get('program') || urlParams.get('tenure')) {
+      const durSel = document.getElementById('durationSelect');
+      if (durSel) durSel.value = urlParams.get('program') || urlParams.get('tenure');
+    }
+
     updatePaymentSummary();
   });
 
@@ -1316,6 +1379,20 @@
     const formModeSelect = document.getElementById('formModeSelect');
     if (formModeSelect) {
       formModeSelect.value = mode;
+    }
+
+    // Preselect based on URL parameters if present
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('mode')) {
+      switchMode(urlParams.get('mode'));
+    }
+    if (urlParams.get('track')) {
+      const trackSel = document.getElementById('preferredTrackSelect');
+      if (trackSel) trackSel.value = urlParams.get('track');
+    }
+    if (urlParams.get('program') || urlParams.get('tenure')) {
+      const durSel = document.getElementById('durationSelect');
+      if (durSel) durSel.value = urlParams.get('program') || urlParams.get('tenure');
     }
 
     updatePaymentSummary();
@@ -1350,6 +1427,20 @@
     if (formMode) {
       formMode.value = currentMode;
     }
+    // Preselect based on URL parameters if present
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('mode')) {
+      switchMode(urlParams.get('mode'));
+    }
+    if (urlParams.get('track')) {
+      const trackSel = document.getElementById('preferredTrackSelect');
+      if (trackSel) trackSel.value = urlParams.get('track');
+    }
+    if (urlParams.get('program') || urlParams.get('tenure')) {
+      const durSel = document.getElementById('durationSelect');
+      if (durSel) durSel.value = urlParams.get('program') || urlParams.get('tenure');
+    }
+
     updatePaymentSummary();
     scrollToRegistration();
   }
@@ -1365,6 +1456,139 @@
       return;
     }
     scrollToRegistration();
+  }
+
+  // ---------- 2-Step Form Progression & Validation ----------
+  function validateStep1AndProceed() {
+    const nameInput = document.getElementById('candName');
+    const phoneInput = document.getElementById('candPhone');
+    const emailInput = document.getElementById('candEmail');
+
+    const errName = document.getElementById('errName');
+    const errPhone = document.getElementById('errPhone');
+    const errEmail = document.getElementById('errEmail');
+
+    if (errName) errName.classList.add('hidden');
+    if (errPhone) errPhone.classList.add('hidden');
+    if (errEmail) errEmail.classList.add('hidden');
+    if (nameInput) nameInput.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
+    if (phoneInput) phoneInput.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
+    if (emailInput) emailInput.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
+
+    const nameVal = nameInput ? nameInput.value.trim() : '';
+    const phoneVal = phoneInput ? phoneInput.value.trim() : '';
+    const emailVal = emailInput ? emailInput.value.trim() : '';
+
+    if (!nameVal || nameVal.length < 2) {
+      if (errName) errName.classList.remove('hidden');
+      if (nameInput) {
+        nameInput.classList.add('border-red-500', 'ring-1', 'ring-red-500');
+        nameInput.focus();
+      }
+      return;
+    }
+
+    const cleanPhone = phoneVal.replace(/[^0-9]/g, '');
+    if (!phoneVal || cleanPhone.length < 10) {
+      if (errPhone) errPhone.classList.remove('hidden');
+      if (phoneInput) {
+        phoneInput.classList.add('border-red-500', 'ring-1', 'ring-red-500');
+        phoneInput.focus();
+      }
+      return;
+    }
+
+    if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
+      if (errEmail) errEmail.classList.remove('hidden');
+      if (emailInput) {
+        emailInput.classList.add('border-red-500', 'ring-1', 'ring-red-500');
+        emailInput.focus();
+      }
+      return;
+    }
+
+    // Populate Recap Box in Step 2
+    const trackVal = document.getElementById('preferredTrackSelect')?.value || 'Full-Stack Web Development';
+    const modeVal = document.getElementById('formModeSelect')?.value || 'offline';
+    const durSelect = document.getElementById('durationSelect');
+    const durText = durSelect ? (durSelect.options[durSelect.selectedIndex]?.text.split('•')[0].trim() || '45 Days') : '45 Days';
+
+    const recapName = document.getElementById('recapCandidateName');
+    const recapPhone = document.getElementById('recapCandidatePhone');
+    const recapTrack = document.getElementById('recapCandidateTrack');
+    const recapMode = document.getElementById('recapCandidateMode');
+    const recapDuration = document.getElementById('recapCandidateDuration');
+
+    if (recapName) recapName.textContent = nameVal;
+    if (recapPhone) recapPhone.textContent = phoneVal;
+    if (recapTrack) recapTrack.textContent = trackVal;
+    if (recapMode) recapMode.textContent = modeVal === 'offline' ? 'Offline Campus' : 'Online Live';
+    if (recapDuration) recapDuration.textContent = durText;
+
+    // Switch step views
+    const step1El = document.getElementById('formStep1');
+    const step2El = document.getElementById('formStep2');
+    const dot1 = document.getElementById('dotStep1');
+    const dot2 = document.getElementById('dotStep2');
+    const stepLabel = document.getElementById('stepLabel');
+
+    if (step1El) step1El.style.display = 'none';
+    if (step2El) step2El.style.display = 'block';
+
+    if (dot1) {
+      dot1.classList.remove('active');
+      dot1.classList.add('completed');
+    }
+    if (dot2) {
+      dot2.classList.add('active');
+    }
+    if (stepLabel) {
+      stepLabel.innerHTML = 'Step 2 of 2 &bull; Choose Payment Plan &amp; Lock Seat';
+    }
+
+    // Preselect based on URL parameters if present
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('mode')) {
+      switchMode(urlParams.get('mode'));
+    }
+    if (urlParams.get('track')) {
+      const trackSel = document.getElementById('preferredTrackSelect');
+      if (trackSel) trackSel.value = urlParams.get('track');
+    }
+    if (urlParams.get('program') || urlParams.get('tenure')) {
+      const durSel = document.getElementById('durationSelect');
+      if (durSel) durSel.value = urlParams.get('program') || urlParams.get('tenure');
+    }
+
+    updatePaymentSummary();
+
+    const regSec = document.getElementById('registration');
+    if (regSec) regSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function goToStep1() {
+    const step1El = document.getElementById('formStep1');
+    const step2El = document.getElementById('formStep2');
+    const dot1 = document.getElementById('dotStep1');
+    const dot2 = document.getElementById('dotStep2');
+    const stepLabel = document.getElementById('stepLabel');
+
+    if (step2El) step2El.style.display = 'none';
+    if (step1El) step1El.style.display = 'block';
+
+    if (dot1) {
+      dot1.classList.add('active');
+      dot1.classList.remove('completed');
+    }
+    if (dot2) {
+      dot2.classList.remove('active');
+    }
+    if (stepLabel) {
+      stepLabel.innerHTML = 'Step 1 of 2 &bull; Candidate &amp; Course Details';
+    }
+
+    const regSec = document.getElementById('registration');
+    if (regSec) regSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // ---------- Payment Summary Live Calculation ----------
@@ -1399,24 +1623,27 @@
 
     const courseFeeEl = document.getElementById('courseFee');
     const discountEl = document.getElementById('discountAmount');
+    const discountRow = document.getElementById('discountRow');
     const fullPaymentAmountEl = document.getElementById('fullPaymentAmount');
     const totalPayableEl = document.getElementById('totalPayable');
     const submitBtn = document.getElementById('submitButton');
+    const submitBtnText = document.getElementById('submitBtnText');
 
     if (courseFeeEl) courseFeeEl.textContent = '₹' + baseFee.toLocaleString('en-IN');
-    if (discountEl) discountEl.textContent = '&minus; ₹' + discount.toLocaleString('en-IN');
+    if (discountEl) discountEl.innerHTML = '&minus; ₹' + discount.toLocaleString('en-IN');
     if (fullPaymentAmountEl) fullPaymentAmountEl.textContent = '₹' + discountedFee.toLocaleString('en-IN');
 
     const amountNow = type === 'registration' ? 500 : discountedFee;
     if (totalPayableEl) totalPayableEl.textContent = '₹' + amountNow.toLocaleString('en-IN');
 
-    if (submitBtn) {
-      const span = submitBtn.querySelector('span');
-      if (span) {
-        span.textContent = type === 'registration'
-          ? 'Pay ₹500 Deposit & Go to LMS Dashboard'
-          : `Pay ₹${discountedFee.toLocaleString('en-IN')} (10% OFF) & Go to LMS Dashboard`;
-      }
+    if (discountRow) {
+      discountRow.style.opacity = type === 'registration' ? '0.45' : '1';
+    }
+
+    if (submitBtnText) {
+      submitBtnText.textContent = type === 'registration'
+        ? 'Pay ₹500 Deposit via Razorpay'
+        : `Pay ₹${discountedFee.toLocaleString('en-IN')} (10% OFF) via Razorpay`;
     }
   }
 
@@ -1429,14 +1656,15 @@
       const submitButton = document.getElementById('submitButton');
       const originalHTML = submitButton.innerHTML;
       submitButton.disabled = true;
-      submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Logging In & Redirecting to LMS...</span>';
+      submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Saving Application & Connecting Gateway...</span>';
 
       try {
         const formData = new FormData(this);
         const payload = Object.fromEntries(formData.entries());
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 
-        const res = await fetch('{{ route("internship.register") }}', {
+        // 1. Register student lead & session login
+        const regRes = await fetch('{{ route("internship.register") }}', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -1446,32 +1674,158 @@
           body: JSON.stringify(payload),
         });
 
-        const data = await res.json();
-
-        if (data.success) {
-          const successMessage = document.getElementById('successMessage');
-          if (successMessage) {
-            successMessage.innerHTML = `
-              <div class="flex items-start gap-3">
-                <i class="fas fa-circle-check text-2xl text-green-600 mt-0.5"></i>
-                <div>
-                  <div class="font-bold">Welcome! Taking you to your LMS Student Dashboard...</div>
-                  <div class="text-xs mt-0.5">Your application is saved. You can choose Direct Pay or the Scholarship Test on your dashboard.</div>
-                </div>
-              </div>`;
-            successMessage.classList.add('show');
-          }
-
-          // Direct redirect into LMS dashboard with selected track loaded!
-          setTimeout(() => {
-            window.location.href = data.redirect || "{{ route('lms.dashboard') }}#industrial-training-track";
-          }, 400);
-
-        } else {
-          showError(data.message || 'Registration could not be completed. Please try again.');
+        const regData = await regRes.json();
+        if (!regData.success) {
+          showError(regData.message || 'Registration could not be completed. Please check your details.');
           submitButton.disabled = false;
           submitButton.innerHTML = originalHTML;
+          return;
         }
+
+        // 2. Calculate fee for chosen duration & payment type
+        const payType = payload.payment_type || 'registration';
+        const tenure = payload.tenure || '45_days';
+        const mode = payload.mode || 'offline';
+        const trackName = payload.track || 'Full-Stack Web Development';
+        const trackSlugMap = {
+          'Full-Stack Web Development': 'full-stack-web-development',
+          'Python with AI & Data Science': 'data-science-machine-learning',
+          'Ethical Hacking & Cyber Security': 'cyber-security-ethical-hacking',
+          'PHP & Laravel Development': 'full-stack-web-development',
+          'UI/UX Design & Figma': 'ui-ux-design-masterclass',
+          'Digital Marketing & Growth': 'digital-marketing-growth',
+          'MERN Stack Engineering': 'full-stack-web-development',
+          'AutoCAD & Technical Design': 'autocad-2d-3d'
+        };
+        const trackSlug = trackSlugMap[trackName] || 'full-stack-web-development';
+
+        const durSelect = document.getElementById('durationSelect');
+        const opt = durSelect ? durSelect.options[durSelect.selectedIndex] : null;
+        let baseFee = 4500;
+        if (opt) {
+          baseFee = mode === 'offline'
+            ? parseInt(opt.getAttribute('data-price-offline') || '4500', 10)
+            : parseInt(opt.getAttribute('data-price-online') || '3500', 10);
+        }
+        const discount = Math.round(baseFee * 0.10);
+        const discountedFee = baseFee - discount;
+        const finalAmount = payType === 'registration' ? 500 : discountedFee;
+
+        // 3. Initiate payment order via API
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Opening Razorpay Secure Gateway...</span>';
+
+        const checkoutRes = await fetch('{{ route("api.checkout.process") }}', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken,
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            course_slug: trackSlug,
+            tech_track: trackName,
+            name: payload.name,
+            full_name: payload.name,
+            email: payload.email,
+            phone: payload.phone,
+            payment_method: 'upi',
+            country: 'India',
+            tenure: tenure,
+            mode: mode,
+            payment_plan: payType,
+            amount: finalAmount
+          })
+        });
+
+        const checkoutData = await checkoutRes.json();
+
+        // 4. Trigger Razorpay Modal
+        if (typeof Razorpay !== 'undefined' && checkoutData.success && checkoutData.order) {
+          const order = checkoutData.order;
+          const options = {
+            key: order.gatewayKey || 'rzp_live_RemqBc7DHJSmfa',
+            amount: order.amount,
+            currency: 'INR',
+            name: 'Netcoder Technology',
+            description: `${trackName} - ${payType === 'registration' ? 'Seat Reservation Deposit' : 'Full Program Fee (10% OFF)'}`,
+            image: "{{ asset('images/logo.png') }}",
+            prefill: {
+              name: payload.name,
+              email: payload.email,
+              contact: payload.phone
+            },
+            theme: { color: '#FB8454' },
+            handler: async function(paymentResponse) {
+              submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Confirming Enrollment & Unlocking Dashboard...</span>';
+              try {
+                const verifyRes = await fetch('{{ route("api.checkout.verify") }}', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
+                  },
+                  body: JSON.stringify({
+                    razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                    razorpay_order_id: paymentResponse.razorpay_order_id || '',
+                    razorpay_signature: paymentResponse.razorpay_signature || '',
+                    order_number: order.orderId
+                  })
+                });
+                const verified = await verifyRes.json();
+                if (verified.success && verified.receipt && typeof openPaymentSlipModal === 'function') {
+                  openPaymentSlipModal(verified.receipt, verified.redirect || "{{ route('lms.dashboard') }}");
+                } else {
+                  window.location.href = verified.redirect || "{{ route('lms.dashboard') }}";
+                }
+              } catch (err) {
+                window.location.href = "{{ route('lms.dashboard') }}";
+              }
+            },
+            modal: {
+              ondismiss: function() {
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalHTML;
+              }
+            }
+          };
+
+          if (order.gatewayOrderId && order.gatewayOrderId.startsWith('order_') && !order.gatewayOrderId.startsWith('order_test_')) {
+            options.order_id = order.gatewayOrderId;
+          }
+
+          try {
+            const rzp = new Razorpay(options);
+            rzp.on('payment.failed', function(resp) {
+              alert('Payment was not completed: ' + (resp.error?.description || 'Cancelled'));
+              submitButton.disabled = false;
+              submitButton.innerHTML = originalHTML;
+            });
+            rzp.open();
+            return;
+          } catch (rzpErr) {
+            console.warn('Razorpay open notice:', rzpErr);
+          }
+        }
+
+        // Fallback: If Razorpay checkout is closed or completed offline
+        const successMessage = document.getElementById('successMessage');
+        if (successMessage) {
+          successMessage.innerHTML = `
+            <div class="flex items-start gap-3">
+              <i class="fas fa-circle-check text-2xl text-green-600 mt-0.5"></i>
+              <div>
+                <div class="font-bold">Registration Confirmed! Opening your LMS Student Dashboard...</div>
+                <div class="text-xs mt-0.5">Your seat reservation is recorded. Unlocking your student courses...</div>
+              </div>
+            </div>`;
+          successMessage.classList.add('show');
+        }
+
+        setTimeout(() => {
+          window.location.href = regData.redirect || "{{ route('lms.dashboard') }}";
+        }, 500);
+
       } catch (err) {
         console.error(err);
         showError('Network error. Please call +91 98167 32055 or try again.');
@@ -1494,5 +1848,6 @@
   }
 </script>
 
+  @includeIf('partials.payment-receipt-slip-modal')
 </body>
 </html>

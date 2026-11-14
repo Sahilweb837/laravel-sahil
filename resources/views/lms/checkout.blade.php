@@ -881,7 +881,7 @@
                 currency: 'INR',
                 name: 'Netcoder Technology',
                 description: (order && order.courseTitle) || '{{ addslashes($course->title) }}',
-                image: '{{ asset("Pre-Registration/logo.png") }}',
+                image: '{{ asset("images/logo.png") }}',
                 prefill: {
                     name: registrationData.name,
                     email: registrationData.email,

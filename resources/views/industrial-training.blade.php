@@ -45,16 +45,22 @@
 
   window.updateEnrollmentPricing = function() {
     var p = window.trackPricing[window.currentEnrollTenure] || window.trackPricing["45_days"];
-    var fullFee = window.currentEnrollMode === 'online' ? p.online : p.offline;
+    var fullBaseFee = window.currentEnrollMode === 'online' ? p.online : p.offline;
+    var discount = Math.round(fullBaseFee * 0.10);
+    var fullFee = fullBaseFee - discount;
     var regFee = p.reg;
 
     var fullDisp = document.getElementById('efFullPriceDisplay');
     var fullBtn = document.getElementById('fullBtnAmtText');
     var regDisp = document.getElementById('efRegPriceDisplay');
     var regBtn = document.getElementById('regBtnAmtText');
+    var discDisp = document.getElementById('efDiscountDisplay');
+    var baseDisp = document.getElementById('efBasePriceDisplay');
 
+    if (baseDisp) baseDisp.textContent = '₹' + fullBaseFee.toLocaleString('en-IN');
+    if (discDisp) discDisp.textContent = '- ₹' + discount.toLocaleString('en-IN');
     if (fullDisp) fullDisp.textContent = '₹' + fullFee.toLocaleString('en-IN');
-    if (fullBtn) fullBtn.textContent = '₹' + fullFee.toLocaleString('en-IN');
+    if (fullBtn) fullBtn.textContent = '₹' + fullFee.toLocaleString('en-IN') + ' (10% OFF)';
     if (regDisp) regDisp.textContent = '₹' + regFee.toLocaleString('en-IN');
     if (regBtn) regBtn.textContent = '₹' + regFee.toLocaleString('en-IN');
 
@@ -64,6 +70,100 @@
       var msg = encodeURIComponent('Hello Netcoder, I am inquiring about ' + trackName + ' (' + p.label + ', ' + window.currentEnrollMode.toUpperCase() + '). Please guide me regarding admission & seat confirmation.');
       wa.href = 'https://wa.me/917590832055?text=' + msg;
     }
+  };
+
+  window.validateEfStep1AndProceed = function() {
+    var name = document.getElementById('efApplicantName') ? document.getElementById('efApplicantName').value.trim() : '';
+    var phone = document.getElementById('efApplicantPhone') ? document.getElementById('efApplicantPhone').value.trim() : '';
+    var email = document.getElementById('efApplicantEmail') ? document.getElementById('efApplicantEmail').value.trim() : '';
+
+    if (!name || name.length < 2) {
+      if (typeof Swal !== 'undefined') {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Full Name Required',
+          text: 'Please enter candidate full name to proceed.',
+          confirmButtonColor: '#ff5532'
+        });
+      } else {
+        alert('Please enter your full name.');
+      }
+      document.getElementById('efApplicantName')?.focus();
+      return;
+    }
+
+    var cleanPhone = phone.replace(/[^0-9]/g, '');
+    if (!phone || cleanPhone.length < 10) {
+      if (typeof Swal !== 'undefined') {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Valid WhatsApp Number Required',
+          text: 'Please enter a valid 10-digit mobile number.',
+          confirmButtonColor: '#ff5532'
+        });
+      } else {
+        alert('Please enter a valid 10-digit phone number.');
+      }
+      document.getElementById('efApplicantPhone')?.focus();
+      return;
+    }
+
+    if (!email || !email.includes('@') || !email.includes('.')) {
+      if (typeof Swal !== 'undefined') {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Valid Email Required',
+          text: 'Please enter a valid email address for batch confirmation and course materials.',
+          confirmButtonColor: '#ff5532'
+        });
+      } else {
+        alert('Please enter a valid email address.');
+      }
+      document.getElementById('efApplicantEmail')?.focus();
+      return;
+    }
+
+    // Populate Recap Box
+    var track = document.getElementById('formTrackTitle')?.value || 'Industrial Training';
+    var p = window.trackPricing[window.currentEnrollTenure] || window.trackPricing["45_days"];
+    var recapName = document.getElementById('efRecapName');
+    var recapPhone = document.getElementById('efRecapPhone');
+    var recapTrack = document.getElementById('efRecapTrack');
+    var recapMode = document.getElementById('efRecapMode');
+
+    if (recapName) recapName.textContent = name;
+    if (recapPhone) recapPhone.textContent = phone;
+    if (recapTrack) recapTrack.textContent = track + ' (' + p.label + ')';
+    if (recapMode) recapMode.textContent = (window.currentEnrollMode === 'online' ? 'Live Online' : 'Classroom Campus');
+
+    // Show step 2
+    var step1 = document.getElementById('efStep1');
+    var step2 = document.getElementById('efStep2');
+    if (step1) step1.style.display = 'none';
+    if (step2) step2.style.display = 'block';
+
+    var pill = document.getElementById('efStepPill');
+    if (pill) pill.innerHTML = '<i class="fa-solid fa-credit-card"></i> Step 2 of 2: Payment Options';
+    var title = document.getElementById('efCardTitle');
+    if (title) title.textContent = 'Choose Payment Plan';
+    var sub = document.getElementById('efCardSub');
+    if (sub) sub.textContent = 'Lock seat with deposit or pay full tuition with 10% instant discount.';
+
+    window.updateEnrollmentPricing();
+  };
+
+  window.goBackToEfStep1 = function() {
+    var step1 = document.getElementById('efStep1');
+    var step2 = document.getElementById('efStep2');
+    if (step2) step2.style.display = 'none';
+    if (step1) step1.style.display = 'block';
+
+    var pill = document.getElementById('efStepPill');
+    if (pill) pill.innerHTML = '<i class="fa-solid fa-graduation-cap"></i> Step 1 of 2: Candidate Details';
+    var title = document.getElementById('efCardTitle');
+    if (title) title.textContent = 'Reserve Your Batch Seat';
+    var sub = document.getElementById('efCardSub');
+    if (sub) sub.textContent = 'Enter your basic contact details to unlock payment & admission confirmation.';
   };
 </script>
 <style>
@@ -3393,9 +3493,9 @@
         <div class="modal-col-right">
           <div class="enroll-form-card">
             <div class="ef-header">
-              <span class="ef-pill"><i class="fa-solid fa-graduation-cap"></i> Immediate Seat Booking</span>
-              <h4>Reserve Your Batch Seat</h4>
-              <p>Lock your classroom seat &amp; receive instant admission orientation letter.</p>
+              <span class="ef-pill" id="efStepPill"><i class="fa-solid fa-graduation-cap"></i> Step 1 of 2: Candidate Details</span>
+              <h4 id="efCardTitle">Reserve Your Batch Seat</h4>
+              <p id="efCardSub">Enter your basic contact details to unlock payment options &amp; batch confirmation.</p>
             </div>
 
             <!-- Form Inputs -->
@@ -3404,94 +3504,130 @@
               <input type="hidden" id="formTrackDuration" name="duration" value="45_days">
               <input type="hidden" id="formTrackMode" name="mode" value="online">
 
-              <div class="ef-group">
-                <label for="efApplicantName">Full Name *</label>
-                <div class="ef-input-wrap">
-                  <i class="fa-solid fa-user"></i>
-                  <input type="text" id="efApplicantName" name="name" placeholder="Enter student full name" required>
-                </div>
-              </div>
-
-              <div class="ef-group">
-                <label for="efApplicantPhone">Mobile / WhatsApp Number *</label>
-                <div class="ef-input-wrap">
-                  <i class="fa-solid fa-phone"></i>
-                  <input type="tel" id="efApplicantPhone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
-                </div>
-              </div>
-
-              <div class="ef-group">
-                <label for="efApplicantEmail">Email Address *</label>
-                <div class="ef-input-wrap">
-                  <i class="fa-solid fa-envelope"></i>
-                  <input type="email" id="efApplicantEmail" name="email" placeholder="student@example.com" required>
-                </div>
-              </div>
-
-              <div class="ef-group">
-                <label for="efApplicantCollege">College / University / City</label>
-                <div class="ef-input-wrap">
-                  <i class="fa-solid fa-building-columns"></i>
-                  <input type="text" id="efApplicantCollege" name="college" placeholder="e.g. HPU / CU / Kangra">
-                </div>
-              </div>
-
-              <!-- Learning Mode & Duration Choosers -->
-              <div class="ef-row-split">
+              <!-- STEP 1: Candidate & Specialization Details -->
+              <div id="efStep1">
                 <div class="ef-group">
-                  <label>Training Mode</label>
-                  <div class="ef-mode-toggle">
-                    <button type="button" class="ef-mode-btn is-active" id="efModeOnline" onclick="setEnrollMode('online')">
-                      <i class="fa-solid fa-laptop"></i> Online
-                    </button>
-                    <button type="button" class="ef-mode-btn" id="efModeOffline" onclick="setEnrollMode('offline')">
-                      <i class="fa-solid fa-users"></i> Offline
-                    </button>
+                  <label for="efApplicantName">Full Name *</label>
+                  <div class="ef-input-wrap">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="efApplicantName" name="name" placeholder="Enter student full name" required>
                   </div>
                 </div>
 
                 <div class="ef-group">
-                  <label>Tenure</label>
-                  <select id="efTenureSelect" onchange="setEnrollTenure(this.value)" class="ef-select">
-                    <option value="28_days">28 Days Bootcamp</option>
-                    <option value="45_days" selected>45 Days Training</option>
-                    <option value="3_months">3 Months Core</option>
-                    <option value="6_months">6 Months Diploma</option>
-                  </select>
+                  <label for="efApplicantPhone">Mobile / WhatsApp Number *</label>
+                  <div class="ef-input-wrap">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="efApplicantPhone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                  </div>
+                </div>
+
+                <div class="ef-group">
+                  <label for="efApplicantEmail">Email Address *</label>
+                  <div class="ef-input-wrap">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="efApplicantEmail" name="email" placeholder="student@example.com" required>
+                  </div>
+                </div>
+
+                <div class="ef-group">
+                  <label for="efApplicantCollege">College / University / City</label>
+                  <div class="ef-input-wrap">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <input type="text" id="efApplicantCollege" name="college" placeholder="e.g. HPU / CU / Kangra">
+                  </div>
+                </div>
+
+                <!-- Learning Mode & Duration Choosers -->
+                <div class="ef-row-split">
+                  <div class="ef-group">
+                    <label>Training Mode</label>
+                    <div class="ef-mode-toggle">
+                      <button type="button" class="ef-mode-btn is-active" id="efModeOnline" onclick="setEnrollMode('online')">
+                        <i class="fa-solid fa-laptop"></i> Online
+                      </button>
+                      <button type="button" class="ef-mode-btn" id="efModeOffline" onclick="setEnrollMode('offline')">
+                        <i class="fa-solid fa-users"></i> Offline
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="ef-group">
+                    <label>Tenure</label>
+                    <select id="efTenureSelect" onchange="setEnrollTenure(this.value)" class="ef-select">
+                      <option value="28_days">28 Days Bootcamp</option>
+                      <option value="45_days" selected>45 Days Training</option>
+                      <option value="3_months">3 Months Core</option>
+                      <option value="6_months">6 Months Diploma</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="margin-top: 14px;">
+                  <button type="button" onclick="validateEfStep1AndProceed()" class="ef-btn ef-btn-full" style="width:100%; justify-content:center; padding:12px; font-weight:800; cursor:pointer;">
+                    <span>Continue to Payment Options</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </button>
                 </div>
               </div>
 
-              <!-- Live Pricing Breakdown -->
-              <div class="ef-pricing-box">
-                <div class="ef-price-row">
-                  <span>Registration Advance Fee:</span>
-                  <strong class="ef-reg-price" id="efRegPriceDisplay">₹500</strong>
+              <!-- STEP 2: Show Payment Options -->
+              <div id="efStep2" style="display:none;">
+                {{-- Recap Candidate Details Box --}}
+                <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:10px 14px; margin-bottom:12px; font-size:12px;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                    <div>
+                      <div style="font-weight:800; color:#0f172a;" id="efRecapName">Student Name</div>
+                      <div style="color:#64748b; font-size:11px;" id="efRecapPhone">+91 00000 00000</div>
+                      <div style="color:#ff5532; font-weight:700; margin-top:2px;" id="efRecapTrack">Full Stack</div>
+                      <div style="color:#475569; font-size:11px;" id="efRecapMode">Classroom Campus</div>
+                    </div>
+                    <button type="button" onclick="goBackToEfStep1()" style="background:#ffffff; border:1px solid #fed7aa; border-radius:6px; padding:4px 9px; font-size:11px; font-weight:700; color:#ff5532; cursor:pointer;">
+                      <i class="fa-solid fa-pen-to-square"></i> Edit
+                    </button>
+                  </div>
                 </div>
-                <div class="ef-price-row">
-                  <span>Full Course Tuition Fee:</span>
-                  <strong class="ef-full-price" id="efFullPriceDisplay">₹3,500</strong>
+
+                <!-- Live Pricing Breakdown -->
+                <div class="ef-pricing-box" style="margin-bottom:12px;">
+                  <div class="ef-price-row">
+                    <span>Base Program Fee:</span>
+                    <span id="efBasePriceDisplay" style="font-weight:600; color:#64748b;">₹4,500</span>
+                  </div>
+                  <div class="ef-price-row" style="color:#059669;">
+                    <span>10% Pre-Registration Discount:</span>
+                    <span id="efDiscountDisplay" style="font-weight:700;">- ₹450</span>
+                  </div>
+                  <div class="ef-price-row" style="border-top:1px dashed #e2e8f0; padding-top:6px; margin-top:4px;">
+                    <span style="font-weight:700; color:#0f172a;">Full Tuition (with 10% OFF):</span>
+                    <strong class="ef-full-price" id="efFullPriceDisplay">₹4,050</strong>
+                  </div>
                 </div>
-              </div>
 
-              <!-- Two Payment Options & Submit -->
-              <div class="ef-actions">
-                <!-- Option 1: Pay Registration Advance Fee -->
-                <button type="button" onclick="submitEnrollmentPayment('registration')" class="ef-btn ef-btn-reg" id="btnPayRegFee">
-                  <i class="fa-solid fa-shield-halved"></i>
-                  <span>Pay Registration Fee (<span id="regBtnAmtText">₹500</span>)</span>
-                </button>
+                <!-- Two Payment Options & Submit -->
+                <div class="ef-actions">
+                  <!-- Option 1: Pay Registration Advance Fee -->
+                  <button type="button" onclick="submitEnrollmentPayment('registration')" class="ef-btn ef-btn-reg" id="btnPayRegFee">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Lock Seat Advance (<span id="regBtnAmtText">₹500</span>)</span>
+                  </button>
 
-                <!-- Option 2: Pay Full Course Fee -->
-                <button type="button" onclick="submitEnrollmentPayment('full')" class="ef-btn ef-btn-full" id="btnPayFullFee">
-                  <i class="fa-solid fa-bolt"></i>
-                  <span>Pay Full Course Fees (<span id="fullBtnAmtText">₹3,500</span>)</span>
-                </button>
+                  <!-- Option 2: Pay Full Course Fee with 10% OFF -->
+                  <button type="button" onclick="submitEnrollmentPayment('full')" class="ef-btn ef-btn-full" id="btnPayFullFee">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Pay Full Fees (<span id="fullBtnAmtText">₹4,050</span>)</span>
+                  </button>
 
-                <!-- Option 3: WhatsApp Direct Enquiry -->
-                <a href="https://wa.me/917590832055?text=Hello%20Netcoder%2C%20I%20want%20to%20enquire%20about%20Industrial%20Training." id="efWhatsappLink" target="_blank" class="ef-btn ef-btn-wa">
-                  <i class="fa-brands fa-whatsapp"></i>
-                  <span>Chat on WhatsApp with Academic Desk</span>
-                </a>
+                  <!-- Option 3: WhatsApp Direct Enquiry -->
+                  <a href="https://wa.me/917590832055?text=Hello%20Netcoder%2C%20I%20want%20to%20enquire%20about%20Industrial%20Training." id="efWhatsappLink" target="_blank" class="ef-btn ef-btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Chat on WhatsApp with Academic Desk</span>
+                  </a>
+
+                  <button type="button" onclick="goBackToEfStep1()" style="width:100%; background:transparent; border:none; color:#64748b; font-size:11.5px; font-weight:700; padding:6px; cursor:pointer; text-align:center;">
+                    <i class="fa-solid fa-arrow-left"></i> Change candidate name or training mode
+                  </button>
+                </div>
               </div>
             </form>
           </div>
@@ -4101,47 +4237,6 @@
   };
 
   let currentEnrollMode = 'online';
-  let currentEnrollTenure = '45_days';
-
-  window.setEnrollMode = function(mode) {
-    currentEnrollMode = mode;
-    const formMode = document.getElementById('formTrackMode');
-    if (formMode) formMode.value = mode;
-    document.getElementById('efModeOnline')?.classList.toggle('is-active', mode === 'online');
-    document.getElementById('efModeOffline')?.classList.toggle('is-active', mode === 'offline');
-    updateEnrollmentPricing();
-  };
-
-  window.setEnrollTenure = function(tenure) {
-    currentEnrollTenure = tenure;
-    const formDur = document.getElementById('formTrackDuration');
-    if (formDur) formDur.value = tenure;
-    updateEnrollmentPricing();
-  };
-
-  function updateEnrollmentPricing() {
-    const p = trackPricing[currentEnrollTenure] || trackPricing["45_days"];
-    const fullFee = currentEnrollMode === 'online' ? p.online : p.offline;
-    const regFee = p.reg;
-
-    const fullDisp = document.getElementById('efFullPriceDisplay');
-    const fullBtn = document.getElementById('fullBtnAmtText');
-    const regDisp = document.getElementById('efRegPriceDisplay');
-    const regBtn = document.getElementById('regBtnAmtText');
-
-    if (fullDisp) fullDisp.textContent = '₹' + fullFee.toLocaleString('en-IN');
-    if (fullBtn) fullBtn.textContent = '₹' + fullFee.toLocaleString('en-IN');
-    if (regDisp) regDisp.textContent = '₹' + regFee.toLocaleString('en-IN');
-    if (regBtn) regBtn.textContent = '₹' + regFee.toLocaleString('en-IN');
-
-    const trackName = document.getElementById('formTrackTitle')?.value || 'Industrial Training';
-    const wa = document.getElementById('efWhatsappLink');
-    if (wa) {
-      const msg = encodeURIComponent(`Hello Netcoder, I am inquiring about ${trackName} (${p.label}, ${currentEnrollMode.toUpperCase()}). Please guide me regarding admission & seat confirmation.`);
-      wa.href = `https://wa.me/917590832055?text=${msg}`;
-    }
-  }
-
   window.submitEnrollmentPayment = async function(planType) {
     const name = (document.getElementById('efApplicantName')?.value || '').trim();
     const phone = (document.getElementById('efApplicantPhone')?.value || '').replace(/[^0-9]/g, '');
@@ -4149,8 +4244,12 @@
     const college = (document.getElementById('efApplicantCollege')?.value || '').trim();
     const track = document.getElementById('formTrackTitle')?.value || 'Industrial Training';
     const p = window.trackPricing[window.currentEnrollTenure] || window.trackPricing["45_days"];
-    const amount = planType === 'registration' ? p.reg : (window.currentEnrollMode === 'online' ? p.online : p.offline);
-    const planLabel = planType === 'registration' ? 'Registration Advance Fee' : 'Full Course Tuition Fee';
+    
+    const fullBase = window.currentEnrollMode === 'online' ? p.online : p.offline;
+    const discount = Math.round(fullBase * 0.10);
+    const discountedFullFee = fullBase - discount;
+    const amount = planType === 'registration' ? p.reg : discountedFullFee;
+    const planLabel = planType === 'registration' ? 'Registration Advance Fee' : 'Full Course Tuition Fee (10% OFF)';
 
     if (!name) {
       if (typeof Swal !== 'undefined') {
@@ -4195,13 +4294,34 @@
       return;
     }
 
-    // Save lead in backend database
+    const trackSlugMap = {
+      'Full-Stack Web Development': 'full-stack-web-development',
+      'Python with AI & Data Science': 'data-science-machine-learning',
+      'Ethical Hacking & Cyber Security': 'cyber-security-ethical-hacking',
+      'PHP & Laravel Development': 'full-stack-web-development',
+      'UI/UX Design & Figma': 'ui-ux-design-masterclass',
+      'Digital Marketing & Growth': 'digital-marketing-growth',
+      'MERN Stack Engineering': 'full-stack-web-development',
+      'AutoCAD & Technical Design': 'autocad-2d-3d',
+      'Web Design & UI Development': 'full-stack-web-development'
+    };
+    let matchedSlug = 'full-stack-web-development';
+    for (const [k, v] of Object.entries(trackSlugMap)) {
+      if (track.toLowerCase().includes(k.toLowerCase()) || k.toLowerCase().includes(track.toLowerCase())) {
+        matchedSlug = v;
+        break;
+      }
+    }
+
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+    // 1. Save lead in backend database
     try {
       fetch('{{ url("/training-program/apply") }}', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          'X-CSRF-TOKEN': csrfToken
         },
         body: JSON.stringify({
           name: name,
@@ -4219,63 +4339,95 @@
 
     const waUrl = `https://wa.me/917590832055?text=Hello%20Netcoder%2C%20I%20have%20submitted%20my%20seat%20booking%20for%20${encodeURIComponent(track)}%20(${p.label}%2C%20${window.currentEnrollMode.toUpperCase()}).%0AName%3A%20${encodeURIComponent(name)}%0APhone%3A%20${phone}%0AEmail%3A%20${encodeURIComponent(email)}%0APlan%3A%20${encodeURIComponent(planLabel)}%20(%E2%82%B9${amount}).%20Please%20confirm%20my%20admission.`;
 
-    // Check if Razorpay is loaded and amount > 0
-    if (typeof Razorpay !== 'undefined' && amount > 0) {
-      const options = {
-        key: "{{ config('services.razorpay.key', 'rzp_test_YourKey') }}",
-        amount: amount * 100,
-        currency: "INR",
-        name: "Netcoder Technology",
-        description: `${track} - ${planLabel} (${p.label})`,
-        image: "{{ asset('images/net-coder-logo icon.png') }}",
-        handler: function(response) {
-          if (typeof Swal !== 'undefined') {
-            Swal.fire({
-              title: `<span style="font-family: Outfit, sans-serif; font-size: 22px; font-weight: 800; color: #0f172a;">Payment Successful!</span>`,
-              html: `
-                <div style="font-size: 13.5px; color: #475569; line-height: 1.6; margin-top: 6px;">
-                  <p>Transaction ID: <strong style="color: #059669;">${response.razorpay_payment_id}</strong></p>
-                  <p>Your seat for <strong>${track}</strong> (${p.label}) has been locked.</p>
-                </div>
-              `,
-              imageUrl: "{{ asset('images/scholarship-student-girl-brand.jpg') }}",
-              imageWidth: 260,
-              imageHeight: 180,
-              imageAlt: "Netcoder Admission Confirmed",
-              confirmButtonText: 'Great, Connect on WhatsApp',
-              confirmButtonColor: '#25D366'
-            }).then(() => {
-              window.open(waUrl, '_blank');
+    // 2. Initiate order via /api/checkout/process
+    try {
+      const checkoutRes = await fetch('{{ route("api.checkout.process") }}', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-TOKEN': csrfToken,
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          course_slug: matchedSlug,
+          tech_track: track,
+          name: name,
+          full_name: name,
+          email: email,
+          phone: phone,
+          payment_method: 'upi',
+          country: 'India',
+          tenure: window.currentEnrollTenure,
+          mode: window.currentEnrollMode,
+          payment_plan: planType,
+          amount: amount
+        })
+      });
+      const checkoutData = await checkoutRes.json();
+
+      if (typeof Razorpay !== 'undefined' && checkoutData.success && checkoutData.order) {
+        const order = checkoutData.order;
+        const options = {
+          key: order.gatewayKey || "{{ config('services.razorpay.key', 'rzp_live_RemqBc7DHJSmfa') }}",
+          amount: order.amount,
+          currency: "INR",
+          name: "Netcoder Technology",
+          description: `${track} - ${planLabel} (${p.label})`,
+          image: "{{ asset('images/logo.png') }}",
+          prefill: {
+            name: name,
+            email: email,
+            contact: phone
+          },
+          theme: { color: "#ff5532" },
+          handler: async function(paymentResponse) {
+            try {
+              const verifyRes = await fetch('{{ route("api.checkout.verify") }}', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/json',
+                  'X-CSRF-TOKEN': csrfToken
+                },
+                body: JSON.stringify({
+                  razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                  razorpay_order_id: paymentResponse.razorpay_order_id || '',
+                  razorpay_signature: paymentResponse.razorpay_signature || '',
+                  order_number: order.orderId
+                })
+              });
+              const verified = await verifyRes.json();
               const modal = document.getElementById('trackModal');
               if (modal) modal.classList.remove('open');
               document.body.style.overflow = '';
-            });
-          } else {
-            alert(`Payment Successful! Transaction ID: ${response.razorpay_payment_id}.\nYour seat for ${track} is confirmed.`);
-            const modal = document.getElementById('trackModal');
-            if (modal) modal.classList.remove('open');
-            document.body.style.overflow = '';
-          }
-        },
-        prefill: {
-          name: name,
-          email: email,
-          contact: phone
-        },
-        theme: { color: "#ff5532" }
-      };
 
-      try {
+              if (verified.success && verified.receipt && typeof openPaymentSlipModal === 'function') {
+                openPaymentSlipModal(verified.receipt, verified.redirect || "{{ route('lms.dashboard') }}");
+              } else {
+                window.location.href = "{{ route('lms.dashboard') }}";
+              }
+            } catch (err) {
+              window.location.href = "{{ route('lms.dashboard') }}";
+            }
+          }
+        };
+
+        if (order.gatewayOrderId && order.gatewayOrderId.startsWith('order_') && !order.gatewayOrderId.startsWith('order_test_')) {
+          options.order_id = order.gatewayOrderId;
+        }
+
         const rzp = new Razorpay(options);
         rzp.on('payment.failed', function(resp) {
           showEnquiryPhotoAlert(name, track, p, amount, planLabel, waUrl);
         });
         rzp.open();
         return;
-      } catch (err) {}
+      }
+    } catch (apiErr) {
+      console.warn('Checkout error:', apiErr);
     }
 
-    // Direct Photo Alert & WhatsApp Connection
+    // Direct Fallback Alert & WhatsApp Connection
     showEnquiryPhotoAlert(name, track, p, amount, planLabel, waUrl);
   };
 
@@ -4493,4 +4645,5 @@
   })();
 </script>
 
+  @include('partials.payment-receipt-slip-modal')
 @endsection

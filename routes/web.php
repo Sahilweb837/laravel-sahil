@@ -530,8 +530,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/lms/explore', fn () => redirect()->route('lms.section', ['section' => 'courses', 'tab' => 'explore']))->name('lms.explore');
     Route::get('/lms/select-course', fn () => redirect()->route('lms.section', ['section' => 'courses']))->name('lms.select-course');
     Route::get('/lms/live-masterclasses', fn () => redirect()->route('lms.section', ['section' => 'masterclasses']))->name('lms.live-masterclasses');
-    Route::get('/lms/checkout/success/{orderNumber?}', [$lmsController, 'checkoutStatus'])->name('lms.checkout.status');
-    Route::get('/lms/checkout/{slug}', [$lmsController, 'checkout'])->name('lms.checkout');
     Route::get('/lms/scholarship-test/{slug}', [$lmsController, 'scholarshipTest'])->name('lms.scholarship-test');
     Route::get('/lms/masterclasses/{id}', [$lmsController, 'masterclassDetail'])->whereNumber('id')->name('lms.masterclass');
     Route::get('/lms/live-masterclasses/{id}', [$lmsController, 'masterclassDetail'])->whereNumber('id')->name('lms.live-masterclass');
@@ -572,9 +570,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/api/lms/resources/download/{id}', [$lmsController, 'apiResourceDownload'])->whereNumber('id')->name('api.lms.resources.download');
     Route::match(['get', 'post', 'delete'], '/api/lms/notes', [$lmsController, 'apiNotes'])->name('api.lms.notes');
     Route::match(['get', 'post', 'delete'], '/api/lms/tasks', [$lmsController, 'apiTasks'])->name('api.lms.tasks');
-    Route::post('/api/checkout/process', [$lmsController, 'apiCheckout'])->name('api.checkout.process');
-    Route::post('/api/checkout/verify', [$lmsController, 'apiVerifyPayment'])->name('api.checkout.verify');
-    Route::get('/api/checkout/order/{orderNumber}', [$lmsController, 'apiOrder'])->name('api.checkout.order');
     Route::post('/api/progress', [$lmsController, 'apiProgress'])->name('api.lms.progress');
     Route::post('/api/placement/apply', [$lmsController, 'apiPlacement'])->name('api.placement.apply');
 
@@ -592,6 +587,11 @@ Route::get('/api/scholarship/questions', [\App\Http\Controllers\Student\LmsContr
 Route::get('/api/scholarship/settings', [\App\Http\Controllers\Student\LmsController::class, 'apiGetSettings'])->name('api.scholarship.settings');
 Route::get('/api/scholarship/check-user', [\App\Http\Controllers\Student\LmsController::class, 'apiCheckUserAttempt'])->name('api.scholarship.check-user');
 Route::post('/api/scholarship/register-lead', [\App\Http\Controllers\Student\LmsController::class, 'registerLead'])->name('api.scholarship.register-lead');
+Route::get('/lms/checkout/{slug}', [\App\Http\Controllers\Student\LmsController::class, 'checkout'])->name('lms.checkout');
+Route::get('/lms/checkout/success/{orderNumber?}', [\App\Http\Controllers\Student\LmsController::class, 'checkoutStatus'])->name('lms.checkout.status');
+Route::post('/api/checkout/process', [\App\Http\Controllers\Student\LmsController::class, 'apiCheckout'])->name('api.checkout.process');
+Route::post('/api/checkout/verify', [\App\Http\Controllers\Student\LmsController::class, 'apiVerifyPayment'])->name('api.checkout.verify');
+Route::get('/api/checkout/order/{orderNumber}', [\App\Http\Controllers\Student\LmsController::class, 'apiOrder'])->name('api.checkout.order');
 Route::post('/api/checkout/validate-coupon', [\App\Http\Controllers\Student\LmsController::class, 'apiValidateCoupon'])->name('api.checkout.validate-coupon');
 Route::post('/api/scholarship/submit-test', [\App\Http\Controllers\Student\LmsController::class, 'apiSubmitScholarshipTest'])->name('api.scholarship.submit-test');
 Route::post('/api/scholarship/submit-assessment', [\App\Http\Controllers\Student\LmsController::class, 'submitAssessment'])->name('api.scholarship.submit-assessment');
