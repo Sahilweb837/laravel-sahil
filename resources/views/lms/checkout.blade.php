@@ -475,6 +475,10 @@
     $thumb = $course->thumbnail
         ? (str_starts_with($course->thumbnail, 'http') ? $course->thumbnail : asset($course->thumbnail))
         : asset('images/full-stact-development.png');
+    $isTestPrice = config('services.lms.test_price_mode', env('LMS_TEST_PRICE_MODE', true));
+    $originalPrice = $isTestPrice ? 1.00 : (float) ($course->price ?: $course->active_price);
+    $activePrice = $isTestPrice ? 1.00 : (float) $course->active_price;
+    $hasDiscount = !$isTestPrice && $course->sale_price && $course->sale_price < $originalPrice;
     $reqTenure = request('tenure') ?? session('selected_tenure.duration');
     $reqMode = request('mode') ?? session('selected_tenure.mode') ?? 'online';
     $isTestPrice = config('services.lms.test_price_mode', env('LMS_TEST_PRICE_MODE', false));
@@ -993,6 +997,7 @@
                     },
                     body: JSON.stringify({
                         coupon_code: code,
+                        course_slug: '{{ $course->slug }}'
                         course_slug: '{{ $course->slug }}',
                         tenure: '{{ $reqTenure ?? "45_days" }}',
                         mode: '{{ $reqMode ?? "online" }}'

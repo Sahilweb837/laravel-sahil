@@ -3189,7 +3189,7 @@ class LmsController extends Controller
                 'email' => $user->email,
                 'phone' => $user->phone,
             ] : null,
-            'message' => 'Congratulations! You scored ' . $score . '/' . $totalQuestions . ' (' . $percentage . '%). Aptitude: ' . $aptitudeScore . '/20, Technical: ' . $technicalScore . '/20. Your ' . $discountPercent . '% ' . $tierLabel . ' has been unlocked!',
+            'message' => 'Congratulations! Your scholarship assessment has been evaluated successfully. Your ' . $discountPercent . '% ' . $tierLabel . ' has been unlocked!',
         ]);
     }
 
@@ -3266,7 +3266,7 @@ class LmsController extends Controller
             'course_id' => $courseId,
             'passed' => true,
             'redirect_url' => $redirectUrl,
-            'message' => "Congratulations! You completed the 25-question test with score {$score}/{$total} ({$percentage}%). Your 30% Scholarship Coupon ({$couponCode}) is activated!",
+            'message' => "Congratulations! You completed the assessment successfully. Your {$discountPercent}% Scholarship Coupon ({$couponCode}) is activated!",
         ]);
     }
 

@@ -86,6 +86,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <style>
     :root {
@@ -664,6 +665,7 @@
               <div class="space-y-2 sm:space-y-2.5 text-xs text-gray-700 font-semibold mb-4">
                 <div class="flex items-center gap-2">
                   <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>
+                  <span><strong>₹1 Verification Fee</strong> (Testing Mode Active)</span>
                   <span><strong>100% Free Assessment Entry</strong> (No Exam Fee)</span>
                 </div>
                 <div class="flex items-center gap-2">
@@ -839,6 +841,10 @@
             ];
 
             $activeTenures = !empty($scholarshipSettings['tenures']) ? $scholarshipSettings['tenures'] : [
+              '28_days' => ['id' => '28_days', 'name' => '28 Days — Fast-Track Bootcamp', 'display_name' => '28 Days', 'badge' => 'Fast-Track Immersion Bootcamp', 'sub' => 'Fast-Track Immersion Bootcamp', 'btn_text' => 'Start 28-Day Assessment Now', 'base_fee' => 6500.00],
+              '45_days' => ['id' => '45_days', 'name' => '45 Days — Industrial Training (Popular)', 'display_name' => '45 Days', 'badge' => 'Industrial Training & Major Project', 'sub' => 'Industrial Training & Major Project', 'btn_text' => 'Start 45-Day Assessment Now', 'base_fee' => 9500.00],
+              '3_months' => ['id' => '3_months', 'name' => '3 Months — Core Specialization', 'display_name' => '3 Months', 'badge' => 'Core Specialization & 2 Capstones', 'sub' => 'Core Specialization & 2 Capstones', 'btn_text' => 'Start 3-Month Assessment Now', 'base_fee' => 16500.00],
+              '6_months' => ['id' => '6_months', 'name' => '6 Months — Professional Diploma', 'display_name' => '6 Months', 'badge' => 'Professional Diploma & Full Internship', 'sub' => 'Professional Diploma & Full Internship', 'btn_text' => 'Start 6-Month Assessment Now', 'base_fee' => 28500.00],
               '28_days' => ['id' => '28_days', 'name' => '28 Days — Fast-Track Bootcamp', 'display_name' => '28 Days', 'badge' => 'Fast-Track Immersion Bootcamp', 'sub' => 'Fast-Track Immersion Bootcamp', 'btn_text' => 'Start 28-Day Assessment Now', 'base_fee' => 2500.00, 'offline_fee' => 2500.00, 'online_fee' => 1500.00],
               '45_days' => ['id' => '45_days', 'name' => '45 Days — Industrial Training (Popular)', 'display_name' => '45 Days', 'badge' => 'Industrial Training & Major Project', 'sub' => 'Industrial Training & Major Project', 'btn_text' => 'Start 45-Day Assessment Now', 'base_fee' => 4500.00, 'offline_fee' => 4500.00, 'online_fee' => 3500.00],
               '3_months' => ['id' => '3_months', 'name' => '3 Months — Core Specialization', 'display_name' => '3 Months', 'badge' => 'Core Specialization & 2 Capstones', 'sub' => 'Core Specialization & 2 Capstones', 'btn_text' => 'Start 3-Month Assessment Now', 'base_fee' => 12500.00, 'offline_fee' => 12500.00, 'online_fee' => 9500.00],
@@ -919,6 +925,7 @@
                   <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-gray-700 text-xs shrink-0 pointer-events-none"></i>
                 </div>
               </div>
+              <div class="mt-2.5 flex items-center gap-2">
               <div class="mt-2.5 flex items-center gap-2 flex-wrap">
                 <span class="inline-flex items-center gap-1.5 font-medium text-gray-800 bg-[#fff1ec] border border-orange-200/60 px-3 py-1 rounded-full text-xs" id="tenureInfoSub">
                   <i class="fa-solid fa-circle-info text-[#ff5532] text-xs"></i>
@@ -938,6 +945,7 @@
               </div>
               <div class="grid grid-cols-2 gap-3">
                 {{-- Online Button (Active by default matching Mockup) --}}
+                <button type="button" id="modeBtnOnline" onclick="selectScholarModeDirect('online')" class="mode-card-item active rounded-2xl py-3.5 px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs">
                 <button type="button" id="modeBtnOnline" onclick="selectScholarModeDirect('online')" class="mode-card-item active rounded-2xl py-3.5 px-3 sm:px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 shadow-xs">
                   <i class="fa-solid fa-laptop text-base sm:text-lg"></i>
                   <span>Online</span>
@@ -946,6 +954,7 @@
                 </button>
 
                 {{-- Offline Button --}}
+                <button type="button" id="modeBtnOffline" onclick="selectScholarModeDirect('offline')" class="mode-card-item rounded-2xl py-3.5 px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-2xs">
                 <button type="button" id="modeBtnOffline" onclick="selectScholarModeDirect('offline')" class="mode-card-item rounded-2xl py-3.5 px-3 sm:px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 shadow-2xs">
                   <i class="fa-solid fa-users text-base sm:text-lg"></i>
                   <span>Offline</span>
@@ -1004,8 +1013,11 @@
               </div>
             </div>
 
+            {{-- Right: Total Payable: ₹1 (Test) --}}
             {{-- Right: Standard Program Fee --}}
             <div class="bg-[#ffeadf] rounded-2xl px-6 py-2.5 sm:py-3 text-center border border-[#ffd2c0] shrink-0 w-full md:w-auto shadow-2xs">
+              <div class="text-xs font-semibold text-gray-600">Total Payable:</div>
+              <div class="text-xl sm:text-2xl font-black text-[#ff5532]" id="scholarBaseFeeDisplay">₹{{ $currentAssessmentFee }} (Test)</div>
               <div class="text-xs font-semibold text-gray-600">Standard Program Fee:</div>
               <div class="text-xl sm:text-2xl font-black text-[#ff5532]" id="scholarBaseFeeDisplay">₹3,500</div>
             </div>
@@ -1431,13 +1443,19 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
+              {{-- OPTION 1: PAY REGISTRATION / SEAT BOOKING FEE (Active by Default) --}}
+              <div id="paymentCardReg" onclick="selectScholarPaymentOption('registration')" class="payment-plan-card active rounded-2xl p-4 sm:p-5 border-2 border-[#ff5532] bg-[#fff9f6] transition cursor-pointer relative shadow-xs">
               {{-- OPTION 1: PAY FULL COURSE FEES (Active by Default) --}}
               <div id="paymentCardFull" onclick="selectScholarPaymentOption('full')" class="payment-plan-card active rounded-2xl p-4 sm:p-5 border-2 border-[#ff5532] bg-[#fff9f6] transition cursor-pointer relative shadow-xs">
                 <div class="flex items-start justify-between gap-3 mb-2.5">
                   <div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff5532] font-black text-[10.5px] uppercase tracking-wider mb-1.5">
+                      <i class="fa-solid fa-ticket"></i> Seat Reservation
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10.5px] uppercase tracking-wider mb-1.5">
                       <i class="fa-solid fa-bolt"></i> (Recommended) Direct Scholarship Fee
                     </span>
+                    <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Pay Registration Fee</h4>
+                    <p class="text-xs text-gray-500 font-medium mt-0.5">Token advance to confirm seat &amp; lock scholarship discount.</p>
                     <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Pay Discounted Course Fee</h4>
                     <p class="text-xs text-gray-500 font-medium mt-0.5">Complete program tuition with full scholarship fee waiver applied.</p>
                   </div>
@@ -1448,6 +1466,8 @@
                 </div>
 
                 <div class="pt-2 border-t border-orange-200/60 flex items-baseline justify-between mt-2">
+                  <div class="text-xs font-bold text-gray-600">Payable Now:</div>
+                  <div class="text-2xl sm:text-3xl font-black text-[#ff5532]" id="planRegFeeAmount">₹500</div>
                   <div class="text-xs font-bold text-gray-600">
                     Full Discounted Fee: 
                     <span id="planFullOriginalStrikethrough" class="line-through text-gray-400 font-semibold ml-1">₹3,500</span>
@@ -1455,19 +1475,28 @@
                   <div class="text-2xl sm:text-3xl font-black text-[#ff5532]" id="planFullFeeAmount">₹2,450</div>
                 </div>
 
+                <div class="mt-2 text-[11px] text-gray-500 font-semibold flex items-center gap-1.5">
+                  <i class="fa-solid fa-clock-rotate-left text-orange-500"></i>
+                  <span>Remaining balance payable upon batch orientation</span>
                 <div class="mt-2 text-[11px] text-emerald-700 font-semibold flex items-center gap-1.5">
                   <i class="fa-solid fa-circle-check text-emerald-600"></i>
                   <span id="planFullSavingsNote">Scholarship discount applied &bull; Immediate full classroom access</span>
                 </div>
               </div>
 
+              {{-- OPTION 2: PAY FULL COURSE FEES (1-Time Discounted Admission) --}}
+              <div id="paymentCardFull" onclick="selectScholarPaymentOption('full')" class="payment-plan-card rounded-2xl p-4 sm:p-5 border-2 border-gray-200 bg-white hover:border-orange-200 transition cursor-pointer relative shadow-2xs">
               {{-- OPTION 2: PAY REGISTRATION / SEAT BOOKING FEE --}}
               <div id="paymentCardReg" onclick="selectScholarPaymentOption('registration')" class="payment-plan-card rounded-2xl p-4 sm:p-5 border-2 border-gray-200 bg-white hover:border-orange-200 transition cursor-pointer relative shadow-2xs">
                 <div class="flex items-start justify-between gap-3 mb-2.5">
                   <div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10.5px] uppercase tracking-wider mb-1.5">
+                      <i class="fa-solid fa-bolt"></i> Best Value &bull; 1-Time
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff5532] font-black text-[10.5px] uppercase tracking-wider mb-1.5">
                       <i class="fa-solid fa-ticket"></i> Seat Reservation
                     </span>
+                    <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Pay Full Course Fee</h4>
+                    <p class="text-xs text-gray-500 font-medium mt-0.5">Complete program tuition with full scholarship fee waiver applied.</p>
                     <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Pay Registration Advance</h4>
                     <p class="text-xs text-gray-500 font-medium mt-0.5">Token advance to confirm seat &amp; lock scholarship discount.</p>
                   </div>
@@ -1478,10 +1507,18 @@
                 </div>
 
                 <div class="pt-2 border-t border-gray-100 flex items-baseline justify-between mt-2">
+                  <div class="text-xs font-bold text-gray-600">
+                    Full Discounted Fee: 
+                    <span id="planFullOriginalStrikethrough" class="line-through text-gray-400 font-semibold ml-1">₹9,500</span>
+                  </div>
+                  <div class="text-2xl sm:text-3xl font-black text-gray-900" id="planFullFeeAmount">₹6,650</div>
                   <div class="text-xs font-bold text-gray-600">Payable Now:</div>
                   <div class="text-2xl sm:text-3xl font-black text-gray-900" id="planRegFeeAmount">₹500</div>
                 </div>
 
+                <div class="mt-2 text-[11px] text-emerald-700 font-semibold flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                  <span id="planFullSavingsNote">Save 30% upfront &bull; Immediate full classroom access</span>
                 <div class="mt-2 text-[11px] text-gray-500 font-semibold flex items-center gap-1.5">
                   <i class="fa-solid fa-clock-rotate-left text-orange-500"></i>
                   <span>Remaining balance payable upon batch orientation</span>
@@ -1498,6 +1535,7 @@
                 <div class="flex items-center gap-2 text-xs text-gray-600 font-semibold">
                   <i class="fa-regular fa-calendar-days text-[#ff5532]"></i>
                   <span>Standard Program Fee:</span>
+                  <strong class="text-gray-900" id="resStandardFeeDisplay">₹9,500</strong>
                   <strong class="text-gray-900" id="resStandardFeeDisplay">₹3,500</strong>
                 </div>
                 <div class="flex items-center gap-2 text-xs text-emerald-700 font-bold">
@@ -1508,6 +1546,7 @@
                 <div class="flex items-center gap-2 text-xs text-gray-700 font-semibold">
                   <i class="fa-solid fa-tag text-[#ff5532]"></i>
                   <span>Selected Payment Mode:</span>
+                  <strong class="text-gray-950 font-extrabold" id="resSelectedModeLabel">Seat Registration Fee</strong>
                   <strong class="text-gray-950 font-extrabold" id="resSelectedModeLabel">Full Discounted Course Fee</strong>
                 </div>
               </div>
@@ -1515,6 +1554,7 @@
               {{-- Final Payable Highlight --}}
               <div class="bg-white/80 rounded-2xl px-6 py-3 border border-orange-200/80 text-center md:text-right shrink-0 w-full md:w-auto shadow-2xs">
                 <div class="text-xs font-bold text-gray-600 uppercase tracking-wide">Final Payable Amount:</div>
+                <div class="text-3xl sm:text-4xl font-black text-[#ff5532] mt-0.5" id="resFinalAmountDisplay">₹500</div>
                 <div class="text-3xl sm:text-4xl font-black text-[#ff5532] mt-0.5" id="resFinalAmountDisplay">₹2,450</div>
               </div>
             </div>
@@ -1524,6 +1564,7 @@
           <div class="space-y-3 mb-6">
             <button type="button" id="resPayNowRazorpayBtn" onclick="handleScholarshipDirectRazorpay(event)" class="w-full py-4 rounded-full bg-gradient-to-r from-[#ff5532] to-[#ea580c] hover:from-[#e64522] hover:to-[#c2410c] text-white font-black text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-lg shadow-orange-500/30 transition hover:scale-[1.01] active:scale-95 cursor-pointer">
               <i class="fa-solid fa-lock text-sm"></i>
+              <span id="resPayNowBtnText">Pay Registration Fee (₹500) &amp; Secure Your Seat &rarr;</span>
               <span id="resPayNowBtnText">Pay Discounted Fee (₹2,450) &amp; Secure Your Seat &rarr;</span>
             </button>
 
@@ -2057,6 +2098,16 @@
     };
 
     function updateScholarFees() {
+      const isTestPrice = true;
+      if (isTestPrice) {
+        const baseEl = document.getElementById('scholarBaseFeeDisplay');
+        const discEl = document.getElementById('scholarDiscountedPreview');
+        if (baseEl) baseEl.textContent = '₹1 (Test)';
+        if (discEl) discEl.textContent = '₹1';
+        window.latestDiscountedFee = 1;
+        return;
+      }
+      let baseFee = 4500;
       const selectEl = document.getElementById('scholarTenureSelect');
       const opt = selectEl ? selectEl.options[selectEl.selectedIndex] : null;
       const matrix = SCHOLAR_FEE_MATRIX[selectedDurationKey] || SCHOLAR_FEE_MATRIX['45_days'];
@@ -2066,6 +2117,14 @@
       const isOnline = selectedCampusMode === 'online';
       const baseFee = isOnline ? onlineFee : offlineFee;
 
+      if (selectedDurationKey === '28_days') {
+        baseFee = isOnline ? 1500 : 2500;
+      } else if (selectedDurationKey === '45_days') {
+        baseFee = isOnline ? 3500 : 4500;
+      } else if (selectedDurationKey === '3_months') {
+        baseFee = isOnline ? 10500 : 12500;
+      } else if (selectedDurationKey === '6_months') {
+        baseFee = isOnline ? 12000 : 25000;
       // Update mode buttons fee badges dynamically
       const modeOnlinePill = document.getElementById('modeFeeOnline');
       const modeOfflinePill = document.getElementById('modeFeeOffline');
@@ -2078,12 +2137,18 @@
         tenureFeeBadge.innerHTML = `<span class="text-[#ff5532]">Offline ₹${offlineFee.toLocaleString('en-IN')}</span> &bull; <span class="text-emerald-700">Online ₹${onlineFee.toLocaleString('en-IN')}</span>`;
       }
 
+      const discountAmount = Math.round(baseFee * 0.30);
+      const discountedFee = baseFee - discountAmount;
+
       // Update summary card display in Stage 2
       const baseEl = document.getElementById('scholarBaseFeeDisplay');
+      const discEl = document.getElementById('scholarDiscountedPreview');
       if (baseEl) {
         baseEl.textContent = '₹' + baseFee.toLocaleString('en-IN');
       }
 
+      if (baseEl) baseEl.textContent = '₹' + baseFee.toLocaleString('en-IN');
+      if (discEl) discEl.textContent = '₹' + discountedFee.toLocaleString('en-IN');
       window.currentCalculatedBaseFee = baseFee;
     }
 
@@ -2940,6 +3005,9 @@
           technical_score: 17,
           total_questions: 40,
           percentage: 85.0,
+          base_fee: 4500,
+          discount_amount: 1350,
+          discounted_fee: 3150,
           base_fee: (selectedCampusMode === 'online' ? 3500 : 4500),
           discount_amount: (selectedCampusMode === 'online' ? 1050 : 1350),
           discounted_fee: (selectedCampusMode === 'online' ? 2450 : 3150),
@@ -2950,9 +3018,11 @@
     }
 
     // Dual Payment Option Management (Pay Registration Fee vs Pay Full Course Fee)
+    let selectedScholarPaymentPlan = 'registration';
     let selectedScholarPaymentPlan = 'full';
 
     function selectScholarPaymentOption(plan) {
+      selectedScholarPaymentPlan = plan || 'registration';
       selectedScholarPaymentPlan = plan || 'full';
       const regCard = document.getElementById('paymentCardReg');
       const fullCard = document.getElementById('paymentCardFull');
@@ -2966,8 +3036,16 @@
       const btnTextEl = document.getElementById('resPayNowBtnText');
 
       const pricing = window.scholarshipPricingData || {
+        isTestPrice: true,
         isTestPrice: false,
         regFee: 500,
+        regPayable: 1,
+        baseFee: 9500,
+        discountPercent: 15,
+        discountAmount: 1425,
+        fullDiscountedFee: 8075,
+        fullPayable: 1,
+        couponCode: 'SCH15-YQ3YKJ'
         regPayable: 500,
         baseFee: 3500,
         discountPercent: 30,
@@ -2999,6 +3077,8 @@
         }
 
         // Summary Container Updates
+        if (modeLabel) modeLabel.textContent = 'Seat Registration Fee (Token Reservation)';
+        if (stdFeeDisp) stdFeeDisp.textContent = pricing.isTestPrice ? '₹1 (Test Mode)' : ('₹' + pricing.regFee.toLocaleString('en-IN'));
         if (modeLabel) modeLabel.textContent = 'Seat Registration Advance (Token Reservation)';
         if (stdFeeDisp) stdFeeDisp.textContent = '₹' + pricing.regFee.toLocaleString('en-IN');
         if (savedDisp) {
@@ -3009,6 +3089,7 @@
         const payable = pricing.regPayable;
         window.latestDiscountedFee = payable;
         if (finalDisp) finalDisp.textContent = '₹' + payable.toLocaleString('en-IN');
+        if (btnTextEl) btnTextEl.innerHTML = 'Pay Registration Fee (₹' + payable.toLocaleString('en-IN') + ') &amp; Secure Your Seat &rarr;';
         if (btnTextEl) btnTextEl.innerHTML = 'Pay Registration Advance (₹' + payable.toLocaleString('en-IN') + ') &amp; Secure Your Seat &rarr;';
 
       } else {
@@ -3034,15 +3115,18 @@
 
         // Summary Container Updates
         if (modeLabel) modeLabel.textContent = 'Full Program Fee (Scholarship Discounted)';
+        if (stdFeeDisp) stdFeeDisp.textContent = pricing.isTestPrice ? '₹1 (Test Mode)' : ('₹' + pricing.baseFee.toLocaleString('en-IN'));
         if (stdFeeDisp) stdFeeDisp.textContent = '₹' + pricing.baseFee.toLocaleString('en-IN');
         if (savedDisp) {
           savedDisp.className = 'bg-emerald-100/80 text-emerald-800 px-2 py-0.5 rounded text-[11px] font-bold inline-flex items-center gap-1';
+          savedDisp.innerHTML = '<i class="fa-solid fa-award text-[10px]"></i> ' + (pricing.isTestPrice ? 'Test Mode (₹1)' : ('\u2212 ₹' + pricing.discountAmount.toLocaleString('en-IN') + ' (' + pricing.discountPercent + '% Scholarship)'));
           savedDisp.innerHTML = '<i class="fa-solid fa-award text-[10px]"></i> ' + ('\u2212 ₹' + pricing.discountAmount.toLocaleString('en-IN') + ' (' + pricing.discountPercent + '% Scholarship)');
         }
 
         const payable = pricing.fullPayable;
         window.latestDiscountedFee = payable;
         if (finalDisp) finalDisp.textContent = '₹' + payable.toLocaleString('en-IN');
+        if (btnTextEl) btnTextEl.innerHTML = 'Pay Full Program Fee (₹' + payable.toLocaleString('en-IN') + ') &amp; Confirm Admission &rarr;';
         if (btnTextEl) btnTextEl.innerHTML = 'Pay Discounted Tuition Fee (₹' + payable.toLocaleString('en-IN') + ') &amp; Confirm Admission &rarr;';
       }
 
@@ -3138,41 +3222,57 @@
         }
       }
 
+      // Calculate dual option fees (Registration vs Full Course)
+      const isTestPrice = {{ config('services.lms.test_price_mode', env('LMS_TEST_PRICE_MODE', true)) ? 'true' : 'false' }};
+      let baseFee = 9500;
       // Calculate dynamic scholarship fees based on user-selected tenure & mode
       const isTestPrice = false;
       let baseFee = 3500;
       if (data.base_fee && Number(data.base_fee) > 1) {
         baseFee = Number(data.base_fee);
       } else {
+        if (selectedDurationKey === '28_days') baseFee = 6500;
+        else if (selectedDurationKey === '45_days') baseFee = 9500;
+        else if (selectedDurationKey === '3_months') baseFee = 16500;
+        else if (selectedDurationKey === '6_months') baseFee = 28500;
         const tenureConfig = SCHOLAR_FEE_MATRIX[selectedDurationKey] || SCHOLAR_FEE_MATRIX['45_days'];
         baseFee = (selectedCampusMode === 'online') ? tenureConfig.online : tenureConfig.offline;
       }
 
+      const discountPct = Number(data.discount_percent || 15);
+      const discountAmount = Math.round((baseFee * discountPct) / 100);
+      const fullDiscountedFee = baseFee - discountAmount;
       const discountPct = Number(data.discount_percent || 30);
       const discountAmount = data.discount_amount !== undefined ? Number(data.discount_amount) : Math.round((baseFee * discountPct) / 100);
       const fullDiscountedFee = data.discounted_fee !== undefined ? Number(data.discounted_fee) : Math.max(0, baseFee - discountAmount);
       const regFee = 500;
 
       window.scholarshipPricingData = {
+        isTestPrice: isTestPrice,
         isTestPrice: false,
         regFee: regFee,
+        regPayable: isTestPrice ? 1 : regFee,
         regPayable: regFee,
         baseFee: baseFee,
         discountPercent: discountPct,
         discountAmount: discountAmount,
         fullDiscountedFee: fullDiscountedFee,
+        fullPayable: isTestPrice ? 1 : fullDiscountedFee,
+        couponCode: data.coupon_code || 'SCH15-YQ3YKJ'
         fullPayable: fullDiscountedFee,
         couponCode: data.coupon_code || 'SCH30-OFFICIAL'
       };
 
       // Populate card prices
       const regAmtEl = document.getElementById('planRegFeeAmount');
+      if (regAmtEl) regAmtEl.textContent = isTestPrice ? '₹1 (Test Mode)' : ('₹' + regFee.toLocaleString('en-IN'));
       if (regAmtEl) regAmtEl.textContent = '₹' + regFee.toLocaleString('en-IN');
 
       const fullStrikethrough = document.getElementById('planFullOriginalStrikethrough');
       if (fullStrikethrough) fullStrikethrough.textContent = '₹' + baseFee.toLocaleString('en-IN');
 
       const fullAmtEl = document.getElementById('planFullFeeAmount');
+      if (fullAmtEl) fullAmtEl.textContent = isTestPrice ? '₹1 (Test Mode)' : ('₹' + fullDiscountedFee.toLocaleString('en-IN'));
       if (fullAmtEl) fullAmtEl.textContent = '₹' + fullDiscountedFee.toLocaleString('en-IN');
 
       const savingsNote = document.getElementById('planFullSavingsNote');
@@ -3180,6 +3280,8 @@
         savingsNote.textContent = 'Save ' + discountPct + '% upfront • Immediate full classroom access';
       }
 
+      // Activate selected payment option (defaults to registration)
+      selectScholarPaymentOption(selectedScholarPaymentPlan || 'registration');
       // Activate selected payment option (defaults to full program fee)
       selectScholarPaymentOption(selectedScholarPaymentPlan || 'full');
 
@@ -3295,6 +3397,7 @@
           tenure: selectedDurationKey,
           mode: selectedCampusMode,
           payment_plan: selectedScholarPaymentPlan,
+          amount: window.latestDiscountedFee || 1
           amount: window.latestDiscountedFee || (selectedScholarPaymentPlan === 'registration' ? 500 : (window.scholarshipPricingData?.fullPayable || 2450))
         };
 

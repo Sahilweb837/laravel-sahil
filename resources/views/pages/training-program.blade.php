@@ -919,6 +919,7 @@
 
         <div class="mb-6 pb-6 border-b border-gray-100">
           <div class="flex items-baseline gap-1">
+            <span class="text-3xl font-black text-gray-900 plan-price" data-offline="12500" data-online="10500">₹12,500</span>
             <span class="text-3xl font-black text-gray-900 plan-price" data-offline="12500" data-online="9500">₹12,500</span>
           </div>
           <div class="text-xs text-green-600 font-semibold mt-1.5">
@@ -960,6 +961,7 @@
 
         <div class="mb-6 pb-6 border-b border-gray-100">
           <div class="flex items-baseline gap-1">
+            <span class="text-3xl font-black text-gray-900 plan-price" data-offline="25000" data-online="12000">₹25,000</span>
             <span class="text-3xl font-black text-gray-900 plan-price" data-offline="20500" data-online="15500">₹20,500</span>
           </div>
           <div class="text-xs text-green-600 font-semibold mt-1.5">
@@ -1092,6 +1094,8 @@
                 <select name="tenure" id="durationSelect" required class="input">
                   <option value="28_days" data-price-offline="2500" data-price-online="1500">28 Days Sprint &bull; Offline ₹2,500 / Online ₹1,500</option>
                   <option value="45_days" data-price-offline="4500" data-price-online="3500" selected>45 Days Major Track &bull; Offline ₹4,500 / Online ₹3,500</option>
+                  <option value="3_months" data-price-offline="12500" data-price-online="10500">3 Months Immersion &bull; Offline ₹12,500 / Online ₹10,500</option>
+                  <option value="6_months" data-price-offline="25000" data-price-online="12000">6 Months Placement &bull; Offline ₹25,000 / Online ₹12,000</option>
                   <option value="3_months" data-price-offline="12500" data-price-online="9500">3 Months Immersion &bull; Offline ₹12,500 / Online ₹9,500</option>
                   <option value="6_months" data-price-offline="20500" data-price-online="15500">6 Months Placement &bull; Offline ₹20,500 / Online ₹15,500</option>
                 </select>
