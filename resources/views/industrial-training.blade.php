@@ -4645,5 +4645,5 @@
   })();
 </script>
 
-  @include('partials.payment-receipt-slip-modal')
+  @includeIf('partials.payment-receipt-slip-modal')
 @endsection

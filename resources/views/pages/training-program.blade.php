@@ -1367,8 +1367,8 @@
   // ---------- Mode Switcher (Offline vs Online) ----------
   function switchMode(mode) {
     currentMode = mode;
-    document.getElementById('btnModeOffline').classList.toggle('active', mode === 'offline');
-    document.getElementById('btnModeOnline').classList.toggle('active', mode === 'online');
+    document.getElementById('btnModeOffline')?.classList.toggle('active', mode === 'offline');
+    document.getElementById('btnModeOnline')?.classList.toggle('active', mode === 'online');
 
     // Update pricing cards on the page
     document.querySelectorAll('.plan-price').forEach(el => {
@@ -1379,20 +1379,6 @@
     const formModeSelect = document.getElementById('formModeSelect');
     if (formModeSelect) {
       formModeSelect.value = mode;
-    }
-
-    // Preselect based on URL parameters if present
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('mode')) {
-      switchMode(urlParams.get('mode'));
-    }
-    if (urlParams.get('track')) {
-      const trackSel = document.getElementById('preferredTrackSelect');
-      if (trackSel) trackSel.value = urlParams.get('track');
-    }
-    if (urlParams.get('program') || urlParams.get('tenure')) {
-      const durSel = document.getElementById('durationSelect');
-      if (durSel) durSel.value = urlParams.get('program') || urlParams.get('tenure');
     }
 
     updatePaymentSummary();
@@ -1426,19 +1412,6 @@
     const formMode = document.getElementById('formModeSelect');
     if (formMode) {
       formMode.value = currentMode;
-    }
-    // Preselect based on URL parameters if present
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('mode')) {
-      switchMode(urlParams.get('mode'));
-    }
-    if (urlParams.get('track')) {
-      const trackSel = document.getElementById('preferredTrackSelect');
-      if (trackSel) trackSel.value = urlParams.get('track');
-    }
-    if (urlParams.get('program') || urlParams.get('tenure')) {
-      const durSel = document.getElementById('durationSelect');
-      if (durSel) durSel.value = urlParams.get('program') || urlParams.get('tenure');
     }
 
     updatePaymentSummary();
@@ -1544,20 +1517,6 @@
     }
     if (stepLabel) {
       stepLabel.innerHTML = 'Step 2 of 2 &bull; Choose Payment Plan &amp; Lock Seat';
-    }
-
-    // Preselect based on URL parameters if present
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('mode')) {
-      switchMode(urlParams.get('mode'));
-    }
-    if (urlParams.get('track')) {
-      const trackSel = document.getElementById('preferredTrackSelect');
-      if (trackSel) trackSel.value = urlParams.get('track');
-    }
-    if (urlParams.get('program') || urlParams.get('tenure')) {
-      const durSel = document.getElementById('durationSelect');
-      if (durSel) durSel.value = urlParams.get('program') || urlParams.get('tenure');
     }
 
     updatePaymentSummary();
