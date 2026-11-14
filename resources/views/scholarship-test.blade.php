@@ -77,7 +77,7 @@
   }
   </script>
 
-  <link rel="shortcut icon" href="{{ asset('images/net-coder-logo icon.png') }}" onerror="this.href='{{ asset('Pre-Registration/net-coder-logo-icon.png') }}';" type="image/x-icon">
+  <link rel="shortcut icon" href="{{ asset('images/net-coder-logo icon.png') }}" type="image/x-icon">
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
   {{-- Tailwind CSS & Google Fonts --}}
@@ -531,6 +531,30 @@
     .payment-plan-card:not(.active) .plan-radio-circle i {
       display: none !important;
     }
+    /* Polished Native Select & Dropdown Styling */
+    select {
+      font-family: inherit;
+    }
+    select option {
+      background-color: #ffffff;
+      color: #111827;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    /* Mobile responsive enhancements */
+    @media (max-width: 640px) {
+      .stepper-label {
+        font-size: 11px !important;
+      }
+      .scholar-stage {
+        animation: mobileFadeIn 0.25s ease-out;
+      }
+      @keyframes mobileFadeIn {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
   </style>
 </head>
 <body class="bg-gradient-to-br from-[#FFFDFB] via-[#FFF5EF] to-[#FFFDFB] relative overflow-x-hidden min-h-screen flex flex-col">
@@ -665,7 +689,6 @@
               <div class="space-y-2 sm:space-y-2.5 text-xs text-gray-700 font-semibold mb-4">
                 <div class="flex items-center gap-2">
                   <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>
-                  <span><strong>₹1 Verification Fee</strong> (Testing Mode Active)</span>
                   <span><strong>100% Free Assessment Entry</strong> (No Exam Fee)</span>
                 </div>
                 <div class="flex items-center gap-2">
@@ -747,9 +770,9 @@
                   {{-- Field 4: Select City --}}
                   <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1.5">Current City *</label>
-                    <div class="relative">
-                      <i class="fa-solid fa-location-dot absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                      <select id="stuCity" class="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-xs sm:text-sm font-semibold text-gray-700 transition appearance-none bg-white outline-none cursor-pointer">
+                    <div class="relative cursor-pointer" onclick="const s = document.getElementById('stuCity'); if (s) { s.showPicker ? s.showPicker() : s.focus(); }">
+                      <i class="fa-solid fa-location-dot absolute left-4 top-1/2 -translate-y-1/2 text-[#ff5532] text-sm pointer-events-none"></i>
+                      <select id="stuCity" class="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-sm font-semibold text-gray-800 transition appearance-none bg-white outline-none cursor-pointer">
                         <option value="" disabled selected>Select City</option>
                         <option value="Dharamshala">Dharamshala</option>
                         <option value="Kangra">Kangra</option>
@@ -769,9 +792,9 @@
                   {{-- Field 5: Education Level --}}
                   <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1.5">Highest Qualification *</label>
-                    <div class="relative">
-                      <i class="fa-solid fa-graduation-cap absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                      <select id="stuEducation" class="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-xs sm:text-sm font-semibold text-gray-700 transition appearance-none bg-white outline-none cursor-pointer">
+                    <div class="relative cursor-pointer" onclick="const s = document.getElementById('stuEducation'); if (s) { s.showPicker ? s.showPicker() : s.focus(); }">
+                      <i class="fa-solid fa-graduation-cap absolute left-4 top-1/2 -translate-y-1/2 text-[#ff5532] text-sm pointer-events-none"></i>
+                      <select id="stuEducation" class="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-sm font-semibold text-gray-800 transition appearance-none bg-white outline-none cursor-pointer">
                         <option value="" disabled selected>Education Level</option>
                         <option value="B.Tech / BE (CSE / IT / ECE)">B.Tech / BE (CSE / IT / ECE)</option>
                         <option value="BCA">BCA (Bachelor of Computer Applications)</option>
@@ -841,14 +864,10 @@
             ];
 
             $activeTenures = !empty($scholarshipSettings['tenures']) ? $scholarshipSettings['tenures'] : [
-              '28_days' => ['id' => '28_days', 'name' => '28 Days — Fast-Track Bootcamp', 'display_name' => '28 Days', 'badge' => 'Fast-Track Immersion Bootcamp', 'sub' => 'Fast-Track Immersion Bootcamp', 'btn_text' => 'Start 28-Day Assessment Now', 'base_fee' => 6500.00],
-              '45_days' => ['id' => '45_days', 'name' => '45 Days — Industrial Training (Popular)', 'display_name' => '45 Days', 'badge' => 'Industrial Training & Major Project', 'sub' => 'Industrial Training & Major Project', 'btn_text' => 'Start 45-Day Assessment Now', 'base_fee' => 9500.00],
-              '3_months' => ['id' => '3_months', 'name' => '3 Months — Core Specialization', 'display_name' => '3 Months', 'badge' => 'Core Specialization & 2 Capstones', 'sub' => 'Core Specialization & 2 Capstones', 'btn_text' => 'Start 3-Month Assessment Now', 'base_fee' => 16500.00],
-              '6_months' => ['id' => '6_months', 'name' => '6 Months — Professional Diploma', 'display_name' => '6 Months', 'badge' => 'Professional Diploma & Full Internship', 'sub' => 'Professional Diploma & Full Internship', 'btn_text' => 'Start 6-Month Assessment Now', 'base_fee' => 28500.00],
-              '28_days' => ['id' => '28_days', 'name' => '28 Days — Fast-Track Bootcamp', 'display_name' => '28 Days', 'badge' => 'Fast-Track Immersion Bootcamp', 'sub' => 'Fast-Track Immersion Bootcamp', 'btn_text' => 'Start 28-Day Assessment Now', 'base_fee' => 2500.00, 'offline_fee' => 2500.00, 'online_fee' => 1500.00],
-              '45_days' => ['id' => '45_days', 'name' => '45 Days — Industrial Training (Popular)', 'display_name' => '45 Days', 'badge' => 'Industrial Training & Major Project', 'sub' => 'Industrial Training & Major Project', 'btn_text' => 'Start 45-Day Assessment Now', 'base_fee' => 4500.00, 'offline_fee' => 4500.00, 'online_fee' => 3500.00],
-              '3_months' => ['id' => '3_months', 'name' => '3 Months — Core Specialization', 'display_name' => '3 Months', 'badge' => 'Core Specialization & 2 Capstones', 'sub' => 'Core Specialization & 2 Capstones', 'btn_text' => 'Start 3-Month Assessment Now', 'base_fee' => 12500.00, 'offline_fee' => 12500.00, 'online_fee' => 9500.00],
-              '6_months' => ['id' => '6_months', 'name' => '6 Months — Professional Diploma', 'display_name' => '6 Months', 'badge' => 'Professional Diploma & Full Internship', 'sub' => 'Professional Diploma & Full Internship', 'btn_text' => 'Start 6-Month Assessment Now', 'base_fee' => 20500.00, 'offline_fee' => 20500.00, 'online_fee' => 15500.00],
+              '28_days' => ['id' => '28_days', 'name' => '28 Days — Fast-Track Bootcamp', 'display_name' => '28 Days', 'badge' => 'Fast-Track Immersion Bootcamp', 'sub' => '1 Live Practical Mini-Project', 'btn_text' => 'Start 28-Day Assessment Now', 'base_fee' => 2500.00, 'offline_fee' => 2500.00, 'online_fee' => 1500.00],
+              '45_days' => ['id' => '45_days', 'name' => '45 Days — Industrial Training (Popular)', 'display_name' => '45 Days', 'badge' => 'Industrial Training & Major Project', 'sub' => 'College Major Project & ISO Certificate', 'btn_text' => 'Start 45-Day Assessment Now', 'base_fee' => 4500.00, 'offline_fee' => 4500.00, 'online_fee' => 3500.00],
+              '3_months' => ['id' => '3_months', 'name' => '3 Months — Core Specialization', 'display_name' => '3 Months', 'badge' => 'Core Specialization & 2 Capstones', 'sub' => '2 Live Industry Capstones & Mentorship', 'btn_text' => 'Start 3-Month Assessment Now', 'base_fee' => 12500.00, 'offline_fee' => 12500.00, 'online_fee' => 9500.00],
+              '6_months' => ['id' => '6_months', 'name' => '6 Months — Professional Diploma', 'display_name' => '6 Months', 'badge' => 'Professional Diploma & Full Internship', 'sub' => '100% Placement Support & Stipend Track', 'btn_text' => 'Start 6-Month Assessment Now', 'base_fee' => 20500.00, 'offline_fee' => 20500.00, 'online_fee' => 15500.00],
             ];
 
             $currentAssessmentFee = (int)($scholarshipSettings['assessment_fee'] ?? 1);
@@ -863,24 +882,23 @@
                 <span class="w-6 h-6 rounded-full bg-[#ff5532] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">1</span>
                 <span class="font-extrabold text-sm sm:text-[15px] text-gray-900">Select Course Track</span>
               </div>
-              <div class="relative group">
-                <div class="rounded-2xl border-2 border-orange-200/90 hover:border-[#ff5532] bg-white p-3.5 sm:p-4 flex items-center justify-between shadow-2xs transition cursor-pointer">
-                  <div class="flex items-center gap-3 min-w-0 pr-2 flex-1">
-                    <i class="fa-solid fa-graduation-cap text-[#ff5532] text-2xl sm:text-3xl shrink-0" id="selectedTrackIcon"></i>
-                    <div class="min-w-0 flex-1">
-                      <select id="scholarTrackSelect" onchange="onTrackDropdownChange(this)" class="w-full bg-transparent font-extrabold text-xs sm:text-sm text-gray-900 border-none outline-none focus:ring-0 cursor-pointer appearance-none truncate pr-4">
-                        @foreach ($activeCourses as $idx => $trk)
-                          <option value="{{ $trk['slug'] ?? 'full-stack-web-development' }}" 
-                                  data-name="{{ $trk['short_name'] ?? ($trk['name'] ?? 'Track') }}" 
-                                  data-icon="{{ $trk['icon'] ?? 'fa-graduation-cap' }}" 
-                                  data-sub="{{ $trk['sub'] ?? 'Core Program' }}" 
-                                  data-badge="{{ $trk['badge'] ?? 'Popular' }}" 
-                                  {{ $idx === 0 ? 'selected' : '' }}>
-                            {{ $trk['name'] ?? 'Course Track' }}
-                          </option>
-                        @endforeach
-                      </select>
-                    </div>
+              <div class="relative rounded-2xl border-2 border-orange-200/90 hover:border-[#ff5532] focus-within:border-[#ff5532] bg-white shadow-2xs transition group" onclick="const s = document.getElementById('scholarTrackSelect'); if (s) { s.showPicker ? s.showPicker() : s.focus(); }">
+                <div class="flex items-center gap-3 p-3.5 sm:p-4">
+                  <i class="fa-solid fa-graduation-cap text-[#ff5532] text-2xl sm:text-3xl shrink-0 pointer-events-none" id="selectedTrackIcon"></i>
+                  <div class="min-w-0 flex-1">
+                    <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider pointer-events-none">Course Specialization</span>
+                    <select id="scholarTrackSelect" onchange="onTrackDropdownChange(this)" class="w-full bg-transparent font-extrabold text-xs sm:text-sm text-gray-900 border-none outline-none focus:ring-0 cursor-pointer appearance-none truncate pr-4 leading-tight">
+                      @foreach ($activeCourses as $idx => $trk)
+                        <option value="{{ $trk['slug'] ?? 'full-stack-web-development' }}" 
+                                data-name="{{ $trk['short_name'] ?? ($trk['name'] ?? 'Track') }}" 
+                                data-icon="{{ $trk['icon'] ?? 'fa-graduation-cap' }}" 
+                                data-sub="{{ $trk['sub'] ?? 'Core Program' }}" 
+                                data-badge="{{ $trk['badge'] ?? 'Popular' }}" 
+                                {{ $idx === 0 ? 'selected' : '' }}>
+                          {{ $trk['name'] ?? 'Course Track' }}
+                        </option>
+                      @endforeach
+                    </select>
                   </div>
                   <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-gray-700 text-xs shrink-0 pointer-events-none"></i>
                 </div>
@@ -896,36 +914,34 @@
               </div>
             </div>
 
-            {{-- COLUMN 2: 2 Training Tenure (Order: 28 Days, 45 Days, 3 Months, 6 Months) --}}
+            {{-- COLUMN 2: 2 Training Tenure --}}
             <div>
               <div class="flex items-center gap-2 mb-2.5">
                 <span class="w-6 h-6 rounded-full bg-[#ff5532] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">2</span>
                 <span class="font-extrabold text-sm sm:text-[15px] text-gray-900">Training Tenure</span>
               </div>
-              <div class="relative group">
-                <div class="rounded-2xl border-2 border-gray-200 hover:border-[#ff5532] bg-white p-3.5 sm:p-4 flex items-center justify-between shadow-2xs transition cursor-pointer">
-                  <div class="flex items-center gap-3 min-w-0 pr-2 flex-1">
-                    <i class="fa-regular fa-calendar-days text-[#ff5532] text-2xl sm:text-3xl shrink-0"></i>
-                    <div class="min-w-0 flex-1">
-                      <select id="scholarTenureSelect" onchange="onTenureDropdownChange(this)" class="w-full bg-transparent font-extrabold text-xs sm:text-sm text-gray-900 border-none outline-none focus:ring-0 cursor-pointer appearance-none truncate pr-4">
-                        @foreach ($activeTenures as $tKey => $tItem)
-                          <option value="{{ $tKey }}" 
-                                  data-name="{{ $tItem['display_name'] ?? $tKey }}" 
-                                  data-btn="{{ $tItem['btn_text'] ?? 'Start Assessment' }}" 
-                                  data-sub="{{ $tItem['badge'] ?? ($tItem['sub'] ?? '') }}" 
-                                  data-offline="{{ $tItem['offline_fee'] ?? 4500 }}"
-                                  data-online="{{ $tItem['online_fee'] ?? 3500 }}"
-                                  {{ $tKey === '45_days' ? 'selected' : '' }}>
-                            {{ $tItem['name'] ?? $tKey }}
-                          </option>
-                        @endforeach
-                      </select>
-                    </div>
+              <div class="relative rounded-2xl border-2 border-gray-200 hover:border-[#ff5532] focus-within:border-[#ff5532] bg-white shadow-2xs transition group" onclick="const s = document.getElementById('scholarTenureSelect'); if (s) { s.showPicker ? s.showPicker() : s.focus(); }">
+                <div class="flex items-center gap-3 p-3.5 sm:p-4">
+                  <i class="fa-regular fa-calendar-days text-[#ff5532] text-2xl sm:text-3xl shrink-0 pointer-events-none"></i>
+                  <div class="min-w-0 flex-1">
+                    <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider pointer-events-none">Program Duration</span>
+                    <select id="scholarTenureSelect" onchange="onTenureDropdownChange(this)" class="w-full bg-transparent font-extrabold text-xs sm:text-sm text-gray-900 border-none outline-none focus:ring-0 cursor-pointer appearance-none truncate pr-4 leading-tight">
+                      @foreach ($activeTenures as $tKey => $tItem)
+                        <option value="{{ $tKey }}" 
+                                data-name="{{ $tItem['display_name'] ?? $tKey }}" 
+                                data-btn="{{ $tItem['btn_text'] ?? 'Start Assessment' }}" 
+                                data-sub="{{ $tItem['badge'] ?? ($tItem['sub'] ?? '') }}" 
+                                data-offline="{{ $tItem['offline_fee'] ?? 4500 }}"
+                                data-online="{{ $tItem['online_fee'] ?? 3500 }}"
+                                {{ $tKey === '45_days' ? 'selected' : '' }}>
+                          {{ $tItem['name'] ?? $tKey }}
+                        </option>
+                      @endforeach
+                    </select>
                   </div>
                   <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-gray-700 text-xs shrink-0 pointer-events-none"></i>
                 </div>
               </div>
-              <div class="mt-2.5 flex items-center gap-2">
               <div class="mt-2.5 flex items-center gap-2 flex-wrap">
                 <span class="inline-flex items-center gap-1.5 font-medium text-gray-800 bg-[#fff1ec] border border-orange-200/60 px-3 py-1 rounded-full text-xs" id="tenureInfoSub">
                   <i class="fa-solid fa-circle-info text-[#ff5532] text-xs"></i>
@@ -937,16 +953,15 @@
               </div>
             </div>
 
-            {{-- COLUMN 3: 3 Learning Mode (Online Active with Checkmark | Offline) --}}
+            {{-- COLUMN 3: 3 Learning Mode --}}
             <div>
               <div class="flex items-center gap-2 mb-2.5">
                 <span class="w-6 h-6 rounded-full bg-[#ff5532] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">3</span>
                 <span class="font-extrabold text-sm sm:text-[15px] text-gray-900">Learning Mode</span>
               </div>
               <div class="grid grid-cols-2 gap-3">
-                {{-- Online Button (Active by default matching Mockup) --}}
-                <button type="button" id="modeBtnOnline" onclick="selectScholarModeDirect('online')" class="mode-card-item active rounded-2xl py-3.5 px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs">
-                <button type="button" id="modeBtnOnline" onclick="selectScholarModeDirect('online')" class="mode-card-item active rounded-2xl py-3.5 px-3 sm:px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 shadow-xs">
+                {{-- Online Button --}}
+                <button type="button" id="modeBtnOnline" onclick="selectScholarModeDirect('online')" class="mode-card-item active rounded-2xl py-3.5 px-3 sm:px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 shadow-xs transition">
                   <i class="fa-solid fa-laptop text-base sm:text-lg"></i>
                   <span>Online</span>
                   <span class="text-[11px] font-bold text-[#ff5532] bg-orange-100/90 px-1.5 py-0.5 rounded" id="modeFeeOnline">₹3,500</span>
@@ -954,8 +969,7 @@
                 </button>
 
                 {{-- Offline Button --}}
-                <button type="button" id="modeBtnOffline" onclick="selectScholarModeDirect('offline')" class="mode-card-item rounded-2xl py-3.5 px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-2xs">
-                <button type="button" id="modeBtnOffline" onclick="selectScholarModeDirect('offline')" class="mode-card-item rounded-2xl py-3.5 px-3 sm:px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 shadow-2xs">
+                <button type="button" id="modeBtnOffline" onclick="selectScholarModeDirect('offline')" class="mode-card-item rounded-2xl py-3.5 px-3 sm:px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 shadow-2xs transition">
                   <i class="fa-solid fa-users text-base sm:text-lg"></i>
                   <span>Offline</span>
                   <span class="text-[11px] font-bold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded" id="modeFeeOffline">₹4,500</span>
@@ -971,17 +985,17 @@
           </div>
 
           {{-- Summary Container (Exact Match to Mockup Peach Container) --}}
-          <div class="p-4 sm:p-5 rounded-2xl bg-[#fff4ed] border border-[#ffdfd4] flex flex-col md:flex-row items-center justify-between gap-4 shadow-xs mb-7">
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#fff4ed] border border-[#ffdfd4] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs mb-7">
             {{-- Left: Lightning Badge + Selected Track + Tenure + Mode --}}
-            <div class="flex items-center gap-4 sm:gap-6 flex-wrap w-full md:w-auto">
-              <div class="w-12 h-12 rounded-full bg-[#ff5532] text-white flex items-center justify-center text-xl shrink-0 shadow-sm shadow-orange-500/25">
+            <div class="flex items-start sm:items-center gap-3.5 sm:gap-6 flex-wrap w-full md:w-auto">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#ff5532] text-white flex items-center justify-center text-lg sm:text-xl shrink-0 shadow-sm shadow-orange-500/25 mt-0.5 sm:mt-0">
                 <i class="fa-solid fa-bolt"></i>
               </div>
 
               {{-- Track --}}
-              <div class="min-w-0">
+              <div class="min-w-0 flex-1 sm:flex-none">
                 <div class="text-[11px] font-bold text-gray-900 uppercase tracking-wide">Selected Track:</div>
-                <div class="font-extrabold text-xs sm:text-sm text-gray-900 mt-0.5 truncate" id="summarySelectedTrack">
+                <div class="font-extrabold text-xs sm:text-sm text-gray-900 mt-0.5 break-words max-w-xs sm:max-w-md" id="summarySelectedTrack">
                   Full-Stack Web Development — MERN &amp; Laravel Core
                 </div>
               </div>
@@ -1013,23 +1027,21 @@
               </div>
             </div>
 
-            {{-- Right: Total Payable: ₹1 (Test) --}}
-            {{-- Right: Standard Program Fee --}}
-            <div class="bg-[#ffeadf] rounded-2xl px-6 py-2.5 sm:py-3 text-center border border-[#ffd2c0] shrink-0 w-full md:w-auto shadow-2xs">
-              <div class="text-xs font-semibold text-gray-600">Total Payable:</div>
-              <div class="text-xl sm:text-2xl font-black text-[#ff5532]" id="scholarBaseFeeDisplay">₹{{ $currentAssessmentFee }} (Test)</div>
-              <div class="text-xs font-semibold text-gray-600">Standard Program Fee:</div>
-              <div class="text-xl sm:text-2xl font-black text-[#ff5532]" id="scholarBaseFeeDisplay">₹3,500</div>
+            {{-- Right: Total Payable (Exact match to reference mockup Image 1) --}}
+            <div class="bg-[#ffeadf] rounded-2xl px-5 sm:px-6 py-2.5 sm:py-3 text-center border border-[#ffd2c0] shrink-0 w-full md:w-auto shadow-2xs">
+              <div class="text-xs font-bold text-gray-700">Total Payable:</div>
+              <div class="text-xl sm:text-2xl font-black text-[#ff5532]" id="scholarBaseFeeDisplay">₹1 (Test)</div>
+              <div class="text-[11px] font-bold text-emerald-700 mt-0.5">Save up to 30% on Course Fees</div>
             </div>
           </div>
 
           {{-- Bottom Action Row (Exact Match to Reference Mockup) --}}
           <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
-            <button type="button" onclick="goToScholarStep(1)" class="px-7 py-3 rounded-full border-2 border-[#ff5532] text-[#ff5532] bg-white hover:bg-orange-50 font-bold text-xs sm:text-sm transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer">
+            <button type="button" onclick="goToScholarStep(1)" class="w-full sm:w-auto px-7 py-3.5 rounded-full border-2 border-[#ff5532] text-[#ff5532] bg-white hover:bg-orange-50 font-bold text-xs sm:text-sm transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer">
               <i class="fa-solid fa-arrow-left text-xs"></i>
               <span>Back to Candidate Details</span>
             </button>
-            <button type="button" id="startTestBtn" onclick="initiateScholarshipTest()" class="px-8 sm:px-10 py-3.5 rounded-full bg-[#ff5532] hover:bg-[#e64522] text-white font-black text-sm sm:text-base shadow-lg shadow-orange-500/30 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer">
+            <button type="button" id="startTestBtn" onclick="initiateScholarshipTest()" class="w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 rounded-full bg-[#ff5532] hover:bg-[#e64522] text-white font-black text-sm sm:text-base shadow-lg shadow-orange-500/30 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer">
               <span id="startBtnText">Start 45-Day Assessment Now</span>
               <i class="fa-solid fa-chevron-right text-xs"></i>
             </button>
@@ -1337,47 +1349,45 @@
             </div>
           </div>
 
-          {{-- 2. THREE VERIFIED ASSESSMENT & MERIT STATUS CARDS (NO MARKS DISPLAYED) --}}
+          {{-- 2. THREE KPI SCORE CARDS (Exact match to reference mockup) --}}
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-6">
-            {{-- Assessment Status --}}
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-100 shadow-2xs flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0 border border-emerald-200/60">
-                <i class="fa-solid fa-circle-check"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-500">Assessment Status</div>
-                <div class="mt-0.5">
-                  <span class="text-base sm:text-lg font-black text-emerald-700">Verified &amp; Submitted</span>
-                </div>
-                <div class="text-[11px] font-semibold text-gray-400">1-Time Evaluation Complete</div>
-              </div>
-            </div>
-
-            {{-- Merit Recognition / Scholarship Tier --}}
+            {{-- Total Score --}}
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-orange-100 shadow-2xs flex items-center gap-3.5">
               <div class="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5532] flex items-center justify-center text-xl shrink-0 border border-orange-200/60">
-                <i class="fa-solid fa-award"></i>
+                <i class="fa-solid fa-chart-simple"></i>
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-500">Merit Performance</div>
-                <div class="mt-0.5">
-                  <span id="resAwardTierTitle" class="text-base sm:text-lg font-black text-gray-950">Distinction Gold Award</span>
+                <div class="text-xs font-bold text-gray-500">Total Score</div>
+                <div class="flex items-baseline gap-1.5 mt-0.5">
+                  <span id="resScoreRatio" class="text-xl sm:text-2xl font-black text-gray-950">11 / 28</span>
+                  <span id="resPercentageSub" class="text-xs font-semibold text-gray-400">(39.29 %)</span>
                 </div>
-                <div class="text-[11px] font-bold text-[#ff5532]" id="resAwardDiscountSub">Up to 30% Scholarship Awarded</div>
               </div>
             </div>
 
-            {{-- Security & Single Redemption --}}
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-blue-100 shadow-2xs flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0 border border-blue-200/60">
-                <i class="fa-solid fa-shield-halved"></i>
+            {{-- Window 1 (Aptitude) --}}
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-orange-100 shadow-2xs flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5532] flex items-center justify-center text-xl shrink-0 border border-orange-200/60">
+                <i class="fa-solid fa-trophy"></i>
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-500">Redemption Policy</div>
+                <div class="text-xs font-bold text-gray-500">Window 1 (Aptitude)</div>
                 <div class="mt-0.5">
-                  <span class="text-base sm:text-lg font-black text-gray-950">Strictly 1-Time Use</span>
+                  <span id="resAptitudeScore" class="text-xl sm:text-2xl font-black text-gray-950">8 / 20</span>
                 </div>
-                <div class="text-[11px] font-bold text-emerald-600">Single Candidate Locked</div>
+              </div>
+            </div>
+
+            {{-- Window 2 (Technical) --}}
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-orange-100 shadow-2xs flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5532] flex items-center justify-center text-xl shrink-0 border border-orange-200/60">
+                <i class="fa-solid fa-wrench"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-gray-500">Window 2 (Technical)</div>
+                <div class="mt-0.5">
+                  <span id="resTechnicalScore" class="text-xl sm:text-2xl font-black text-gray-950">3 / 20</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1421,12 +1431,12 @@
                 </div>
               </div>
 
-              <div class="flex items-center gap-2 flex-wrap">
-                <button type="button" onclick="copyScholarCoupon()" id="copyResCouponBtn" class="px-4 py-2.5 rounded-xl border border-orange-300 bg-white text-[#ff5532] hover:bg-[#ff5532] hover:text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer shadow-2xs shrink-0">
+              <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto mt-2 sm:mt-0">
+                <button type="button" onclick="copyScholarCoupon()" id="copyResCouponBtn" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-orange-300 bg-white text-[#ff5532] hover:bg-[#ff5532] hover:text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs">
                   <i class="fa-regular fa-copy" id="copyResIcon"></i>
                   <span id="copyResText">Copy Code</span>
                 </button>
-                <button type="button" onclick="downloadScholarshipCertificatePDF()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#ff5532] hover:from-orange-600 hover:to-[#e64522] text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer shadow-2xs shrink-0">
+                <button type="button" onclick="downloadScholarshipCertificatePDF()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#ff5532] hover:from-orange-600 hover:to-[#e64522] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs">
                   <i class="fa-solid fa-download"></i>
                   <span>Download Award Letter (PDF)</span>
                 </button>
@@ -1553,7 +1563,7 @@
 
           {{-- 6. ACTION BUTTONS: PAY NOW (WITH DYNAMIC AMOUNT) & ITEMISED INVOICE --}}
           <div class="space-y-3 mb-6">
-            <button type="button" id="resPayNowRazorpayBtn" onclick="handleScholarshipDirectRazorpay(event)" class="w-full py-4 rounded-full bg-gradient-to-r from-[#ff5532] to-[#ea580c] hover:from-[#e64522] hover:to-[#c2410c] text-white font-black text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-lg shadow-orange-500/30 transition hover:scale-[1.01] active:scale-95 cursor-pointer">
+            <button type="button" id="resPayNowRazorpayBtn" onclick="handleScholarshipDirectRazorpay(event)" class="w-full py-3.5 sm:py-4 px-4 rounded-full bg-gradient-to-r from-[#ff5532] to-[#ea580c] hover:from-[#e64522] hover:to-[#c2410c] text-white font-black text-sm sm:text-base md:text-lg flex items-center justify-center gap-2 sm:gap-2.5 shadow-lg shadow-orange-500/30 transition hover:scale-[1.01] active:scale-95 cursor-pointer text-center">
               <i class="fa-solid fa-lock text-sm"></i>
               <span id="resPayNowBtnText">Pay Registration Advance (₹500) &amp; Secure Your Seat &rarr;</span>
             </button>
@@ -1615,7 +1625,7 @@
         {{-- Header --}}
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fed7aa; padding-bottom: 18px; margin-bottom: 22px;">
           <div>
-            <img src="{{ asset('Pre-Registration/logo.png') }}" alt="Netcoder Technology" style="height: 44px; width: auto;" onerror="this.src='{{ asset('images/logo.png') }}';">
+            <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" style="height: 44px; width: auto;">
             <div style="font-size: 11px; font-weight: 800; color: #ff5532; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px;">
               Premier Center for Industrial Training &amp; Software Engineering
             </div>
@@ -1765,7 +1775,7 @@
   <footer class="bg-gray-950 text-white py-10 border-t border-gray-800 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:flex sm:justify-between sm:items-center">
       <div class="flex items-center justify-center sm:justify-start gap-3 mb-4 sm:mb-0">
-        <img src="{{ asset('images/logo.png') }}" alt="Netcoder" class="h-8 w-auto brightness-200" onerror="this.src='{{ asset('Pre-Registration/logo.png') }}';">
+        <img src="{{ asset('images/logo.png') }}" alt="Netcoder" class="h-8 w-auto brightness-200">
         <span class="text-xs text-gray-400">&bull; Industrial Training &amp; Scholarship Studio</span>
       </div>
       <div class="text-xs text-gray-500">
@@ -2240,33 +2250,15 @@
     };
 
     function updateScholarFees() {
-      const isTestPrice = true;
-      if (isTestPrice) {
-        const baseEl = document.getElementById('scholarBaseFeeDisplay');
-        const discEl = document.getElementById('scholarDiscountedPreview');
-        if (baseEl) baseEl.textContent = '₹1 (Test)';
-        if (discEl) discEl.textContent = '₹1';
-        window.latestDiscountedFee = 1;
-        return;
-      }
-      let baseFee = 4500;
       const selectEl = document.getElementById('scholarTenureSelect');
       const opt = selectEl ? selectEl.options[selectEl.selectedIndex] : null;
-      const matrix = SCHOLAR_FEE_MATRIX[selectedDurationKey] || SCHOLAR_FEE_MATRIX['45_days'];
+      const matrix = SCHOLAR_FEE_MATRIX[selectedDurationKey] || SCHOLAR_FEE_MATRIX['45_days'] || { offline: 4500, online: 3500, label: '45 Days' };
 
       const offlineFee = opt && opt.getAttribute('data-offline') ? parseInt(opt.getAttribute('data-offline'), 10) : matrix.offline;
       const onlineFee = opt && opt.getAttribute('data-online') ? parseInt(opt.getAttribute('data-online'), 10) : matrix.online;
       const isOnline = selectedCampusMode === 'online';
-      const baseFee = isOnline ? onlineFee : offlineFee;
+      let baseFee = isOnline ? onlineFee : offlineFee;
 
-      if (selectedDurationKey === '28_days') {
-        baseFee = isOnline ? 1500 : 2500;
-      } else if (selectedDurationKey === '45_days') {
-        baseFee = isOnline ? 3500 : 4500;
-      } else if (selectedDurationKey === '3_months') {
-        baseFee = isOnline ? 10500 : 12500;
-      } else if (selectedDurationKey === '6_months') {
-        baseFee = isOnline ? 12000 : 25000;
       // Update mode buttons fee badges dynamically
       const modeOnlinePill = document.getElementById('modeFeeOnline');
       const modeOfflinePill = document.getElementById('modeFeeOffline');
@@ -2282,14 +2274,11 @@
       const discountAmount = Math.round(baseFee * 0.30);
       const discountedFee = baseFee - discountAmount;
 
-      // Update summary card display in Stage 2
+      // Update summary card display in Stage 2 (Matches Image 1: Total Payable: ₹1 (Test))
       const baseEl = document.getElementById('scholarBaseFeeDisplay');
       const discEl = document.getElementById('scholarDiscountedPreview');
-      if (baseEl) {
-        baseEl.textContent = '₹' + baseFee.toLocaleString('en-IN');
-      }
-
-      if (baseEl) baseEl.textContent = '₹' + baseFee.toLocaleString('en-IN');
+      const testFeeSetting = {{ (int)($scholarshipSettings['assessment_fee'] ?? 1) }};
+      if (baseEl) baseEl.textContent = testFeeSetting <= 1 ? '₹1 (Test)' : '₹' + testFeeSetting.toLocaleString('en-IN');
       if (discEl) discEl.textContent = '₹' + discountedFee.toLocaleString('en-IN');
       window.currentCalculatedBaseFee = baseFee;
     }
@@ -3141,19 +3130,16 @@
         console.error(e);
         renderCelebrationStage({
           discount_percent: 30,
-          coupon_code: 'SCHOLAR30',
+          coupon_code: 'SCH30-OFFICIAL',
           score: 34,
           aptitude_score: 17,
           technical_score: 17,
           total_questions: 40,
           percentage: 85.0,
-          base_fee: 4500,
-          discount_amount: 1350,
-          discounted_fee: 3150,
           base_fee: (selectedCampusMode === 'online' ? 3500 : 4500),
           discount_amount: (selectedCampusMode === 'online' ? 1050 : 1350),
           discounted_fee: (selectedCampusMode === 'online' ? 2450 : 3150),
-          checkout_url: '/lms/checkout/' + selectedTrackSlug + '?coupon=SCHOLAR30&tenure=' + selectedDurationKey + '&mode=' + selectedCampusMode,
+          checkout_url: '/lms/checkout/' + selectedTrackSlug + '?coupon=SCH30-OFFICIAL&tenure=' + selectedDurationKey + '&mode=' + selectedCampusMode,
           dashboard_url: '{{ route("lms.dashboard") }}',
         });
       }
@@ -3161,11 +3147,9 @@
 
     // Dual Payment Option Management (Pay Registration Fee vs Pay Full Course Fee)
     let selectedScholarPaymentPlan = 'registration';
-    let selectedScholarPaymentPlan = 'full';
 
     function selectScholarPaymentOption(plan) {
       selectedScholarPaymentPlan = plan || 'registration';
-      selectedScholarPaymentPlan = plan || 'full';
       const regCard = document.getElementById('paymentCardReg');
       const fullCard = document.getElementById('paymentCardFull');
       const regRadio = regCard ? regCard.querySelector('.plan-radio-circle') : null;
@@ -3178,16 +3162,8 @@
       const btnTextEl = document.getElementById('resPayNowBtnText');
 
       const pricing = window.scholarshipPricingData || {
-        isTestPrice: true,
         isTestPrice: false,
         regFee: 500,
-        regPayable: 1,
-        baseFee: 9500,
-        discountPercent: 15,
-        discountAmount: 1425,
-        fullDiscountedFee: 8075,
-        fullPayable: 1,
-        couponCode: 'SCH15-YQ3YKJ'
         regPayable: 500,
         baseFee: 3500,
         discountPercent: 30,
@@ -3219,8 +3195,6 @@
         }
 
         // Summary Container Updates
-        if (modeLabel) modeLabel.textContent = 'Seat Registration Fee (Token Reservation)';
-        if (stdFeeDisp) stdFeeDisp.textContent = pricing.isTestPrice ? '₹1 (Test Mode)' : ('₹' + pricing.regFee.toLocaleString('en-IN'));
         if (modeLabel) modeLabel.textContent = 'Seat Registration Advance (Token Reservation)';
         if (stdFeeDisp) stdFeeDisp.textContent = '₹' + pricing.regFee.toLocaleString('en-IN');
         if (savedDisp) {
@@ -3231,7 +3205,6 @@
         const payable = pricing.regPayable;
         window.latestDiscountedFee = payable;
         if (finalDisp) finalDisp.textContent = '₹' + payable.toLocaleString('en-IN');
-        if (btnTextEl) btnTextEl.innerHTML = 'Pay Registration Fee (₹' + payable.toLocaleString('en-IN') + ') &amp; Secure Your Seat &rarr;';
         if (btnTextEl) btnTextEl.innerHTML = 'Pay Registration Advance (₹' + payable.toLocaleString('en-IN') + ') &amp; Secure Your Seat &rarr;';
 
       } else {
@@ -3257,25 +3230,22 @@
 
         // Summary Container Updates
         if (modeLabel) modeLabel.textContent = 'Full Program Fee (Scholarship Discounted)';
-        if (stdFeeDisp) stdFeeDisp.textContent = pricing.isTestPrice ? '₹1 (Test Mode)' : ('₹' + pricing.baseFee.toLocaleString('en-IN'));
         if (stdFeeDisp) stdFeeDisp.textContent = '₹' + pricing.baseFee.toLocaleString('en-IN');
         if (savedDisp) {
           savedDisp.className = 'bg-emerald-100/80 text-emerald-800 px-2 py-0.5 rounded text-[11px] font-bold inline-flex items-center gap-1';
-          savedDisp.innerHTML = '<i class="fa-solid fa-award text-[10px]"></i> ' + (pricing.isTestPrice ? 'Test Mode (₹1)' : ('\u2212 ₹' + pricing.discountAmount.toLocaleString('en-IN') + ' (' + pricing.discountPercent + '% Scholarship)'));
           savedDisp.innerHTML = '<i class="fa-solid fa-award text-[10px]"></i> ' + ('\u2212 ₹' + pricing.discountAmount.toLocaleString('en-IN') + ' (' + pricing.discountPercent + '% Scholarship)');
         }
 
         const payable = pricing.fullPayable;
         window.latestDiscountedFee = payable;
         if (finalDisp) finalDisp.textContent = '₹' + payable.toLocaleString('en-IN');
-        if (btnTextEl) btnTextEl.innerHTML = 'Pay Full Program Fee (₹' + payable.toLocaleString('en-IN') + ') &amp; Confirm Admission &rarr;';
         if (btnTextEl) btnTextEl.innerHTML = 'Pay Discounted Tuition Fee (₹' + payable.toLocaleString('en-IN') + ') &amp; Confirm Admission &rarr;';
       }
 
       // Update detailed invoice url params
       const detailedLink = document.getElementById('resDetailedCheckoutLink');
       if (detailedLink) {
-        let targetUrl = '/lms/checkout/' + selectedTrackSlug + '?coupon=' + encodeURIComponent(pricing.couponCode || 'SCH15-YQ3YKJ');
+        let targetUrl = '/lms/checkout/' + selectedTrackSlug + '?coupon=' + encodeURIComponent(pricing.couponCode || 'SCH30-OFFICIAL');
         targetUrl += '&plan=' + encodeURIComponent(selectedScholarPaymentPlan);
         targetUrl += '&tenure=' + encodeURIComponent(selectedDurationKey);
         targetUrl += '&mode=' + encodeURIComponent(selectedCampusMode);
@@ -3294,7 +3264,7 @@
       data = data || {};
       const name = document.getElementById('stuFullName')?.value.trim() || data.student_name || 'abhinav';
       const phone = document.getElementById('stuPhone')?.value.trim() || data.student_phone || '7845120369';
-      const email = document.getElementById('stuEmail')?.value.trim() || data.student_email || 'sahitetest@gmail.com';
+      const email = document.getElementById('stuEmail')?.value.trim() || data.student_email || 'student@netcoder.in';
       const firstName = (name.split(' ')[0] || 'Candidate').trim();
 
       const nameDisp = document.getElementById('resStudentNameDisplay');
@@ -3311,11 +3281,11 @@
       const reachEmail = document.getElementById('resReachEmail');
       if (reachEmail) reachEmail.textContent = email;
 
-      const totalQ = data.total_questions || 28;
-      const finalScore = data.score !== undefined ? data.score : 11;
-      const aptScore = data.aptitude_score !== undefined ? data.aptitude_score : 8;
-      const techScore = data.technical_score !== undefined ? data.technical_score : 3;
-      const pct = data.percentage !== undefined ? data.percentage : (Math.round((finalScore / totalQ) * 10000) / 100);
+      const totalQ = data.total_questions || 40;
+      const finalScore = data.score !== undefined ? data.score : 34;
+      const aptScore = data.aptitude_score !== undefined ? data.aptitude_score : 17;
+      const techScore = data.technical_score !== undefined ? data.technical_score : 17;
+      const pct = data.percentage !== undefined ? data.percentage : 85.0;
 
       const scoreRatio = document.getElementById('resScoreRatio');
       if (scoreRatio) scoreRatio.textContent = finalScore + ' / ' + totalQ;
@@ -3330,14 +3300,14 @@
       if (techDisp) techDisp.textContent = techScore + ' / ' + (data.section_2_total || 20);
 
       const tierBadge = document.getElementById('resBadgeTier');
-      if (tierBadge) tierBadge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i><span>' + (data.discount_percent || 15) + '% Scholarship Awarded!</span>';
+      if (tierBadge) tierBadge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i><span>' + (data.discount_percent || 30) + '% Scholarship Awarded!</span>';
 
       const couponDisp = document.getElementById('resCouponDisplay');
-      if (couponDisp) couponDisp.textContent = data.coupon_code || 'SCH15-YQ3YKJ';
+      if (couponDisp) couponDisp.textContent = data.coupon_code || 'SCH30-OFFICIAL';
 
       const uniqueDisp = document.getElementById('resCouponUniqueIdDisplay');
       if (uniqueDisp) {
-        uniqueDisp.textContent = data.coupon_unique_id || 'RET-SCH-5Q9U-JF2R';
+        uniqueDisp.textContent = data.coupon_unique_id || 'NET-SCH-5Q9U-JF2R';
       }
 
       const statusBadge = document.getElementById('resCouponStatusBadge');
@@ -3364,26 +3334,16 @@
         }
       }
 
-      // Calculate dual option fees (Registration vs Full Course)
-      const isTestPrice = {{ config('services.lms.test_price_mode', env('LMS_TEST_PRICE_MODE', true)) ? 'true' : 'false' }};
-      let baseFee = 9500;
       // Calculate dynamic scholarship fees based on user-selected tenure & mode
       const isTestPrice = false;
       let baseFee = 3500;
       if (data.base_fee && Number(data.base_fee) > 1) {
         baseFee = Number(data.base_fee);
       } else {
-        if (selectedDurationKey === '28_days') baseFee = 6500;
-        else if (selectedDurationKey === '45_days') baseFee = 9500;
-        else if (selectedDurationKey === '3_months') baseFee = 16500;
-        else if (selectedDurationKey === '6_months') baseFee = 28500;
         const tenureConfig = SCHOLAR_FEE_MATRIX[selectedDurationKey] || SCHOLAR_FEE_MATRIX['45_days'];
         baseFee = (selectedCampusMode === 'online') ? tenureConfig.online : tenureConfig.offline;
       }
 
-      const discountPct = Number(data.discount_percent || 15);
-      const discountAmount = Math.round((baseFee * discountPct) / 100);
-      const fullDiscountedFee = baseFee - discountAmount;
       const discountPct = Number(data.discount_percent || 30);
       const discountAmount = data.discount_amount !== undefined ? Number(data.discount_amount) : Math.round((baseFee * discountPct) / 100);
       const fullDiscountedFee = data.discounted_fee !== undefined ? Number(data.discounted_fee) : Math.max(0, baseFee - discountAmount);
@@ -3391,30 +3351,24 @@
 
       window.scholarshipPricingData = {
         isTestPrice: isTestPrice,
-        isTestPrice: false,
         regFee: regFee,
-        regPayable: isTestPrice ? 1 : regFee,
         regPayable: regFee,
         baseFee: baseFee,
         discountPercent: discountPct,
         discountAmount: discountAmount,
         fullDiscountedFee: fullDiscountedFee,
-        fullPayable: isTestPrice ? 1 : fullDiscountedFee,
-        couponCode: data.coupon_code || 'SCH15-YQ3YKJ'
         fullPayable: fullDiscountedFee,
         couponCode: data.coupon_code || 'SCH30-OFFICIAL'
       };
 
       // Populate card prices
       const regAmtEl = document.getElementById('planRegFeeAmount');
-      if (regAmtEl) regAmtEl.textContent = isTestPrice ? '₹1 (Test Mode)' : ('₹' + regFee.toLocaleString('en-IN'));
       if (regAmtEl) regAmtEl.textContent = '₹' + regFee.toLocaleString('en-IN');
 
       const fullStrikethrough = document.getElementById('planFullOriginalStrikethrough');
       if (fullStrikethrough) fullStrikethrough.textContent = '₹' + baseFee.toLocaleString('en-IN');
 
       const fullAmtEl = document.getElementById('planFullFeeAmount');
-      if (fullAmtEl) fullAmtEl.textContent = isTestPrice ? '₹1 (Test Mode)' : ('₹' + fullDiscountedFee.toLocaleString('en-IN'));
       if (fullAmtEl) fullAmtEl.textContent = '₹' + fullDiscountedFee.toLocaleString('en-IN');
 
       const savingsNote = document.getElementById('planFullSavingsNote');
@@ -3424,8 +3378,6 @@
 
       // Activate selected payment option (defaults to registration)
       selectScholarPaymentOption(selectedScholarPaymentPlan || 'registration');
-      // Activate selected payment option (defaults to full program fee)
-      selectScholarPaymentOption(selectedScholarPaymentPlan || 'full');
 
       const dashBtn = document.getElementById('resLmsDashboardBtn');
       if (dashBtn && data.dashboard_url) {
@@ -3539,7 +3491,6 @@
           tenure: selectedDurationKey,
           mode: selectedCampusMode,
           payment_plan: selectedScholarPaymentPlan,
-          amount: window.latestDiscountedFee || 1
           amount: window.latestDiscountedFee || (selectedScholarPaymentPlan === 'registration' ? 500 : (window.scholarshipPricingData?.fullPayable || 2450))
         };
 
@@ -3607,7 +3558,7 @@
           currency: order.currency || 'INR',
           name: 'Netcoder Technology',
           description: ((selectedScholarPaymentPlan === 'registration' ? 'Seat Reservation Fee - ' : 'Full Scholarship Admission - ') + (order.courseTitle || selectedTrackName)),
-          image: '{{ asset("Pre-Registration/logo.png") }}',
+          image: '{{ asset("images/logo.png") }}',
           prefill: {
             name: nameVal,
             email: emailVal,

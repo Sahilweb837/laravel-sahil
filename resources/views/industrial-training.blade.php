@@ -7,7 +7,430 @@
 @endsection
 
 @section('head')
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
+
+    /* ================================================================
+       HERO SECTION — COMPLETE STYLING MATCHING ITRANING.HTML & STYLE.CSS
+       ================================================================ */
+    :root {
+      --hero-ink: #17171b;
+      --hero-muted: #71717a;
+      --hero-line: #e4e4e7;
+      --hero-paper: #fafafa;
+      --hero-shadow: 0 20px 45px rgba(23, 23, 27, .07);
+      --first-color: #ff5532;
+    }
+
+    #hero {
+      position: relative;
+      overflow: hidden;
+      padding: 130px 0 92px;
+      background: radial-gradient(800px 500px at 90% 0%, rgba(255, 85, 50, .13), transparent 65%),
+                  radial-gradient(650px 450px at -8% 50%, rgba(255, 188, 46, .12), transparent 65%),
+                  var(--hero-paper);
+    }
+
+    #hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 85, 50, .08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 85, 50, .08) 1px, transparent 1px);
+      background-size: 38px 38px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(420px, 1fr);
+      gap: clamp(35px, 5vw, 75px);
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .eyebrow,
+    .slide-kicker {
+      color: var(--first-color);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 85, 50, .22);
+      border-radius: 100px;
+      background: rgba(255, 255, 255, .75);
+    }
+
+    .hero-copy h1 {
+      max-width: 650px;
+      margin-top: 22px;
+      color: var(--hero-ink);
+      font-size: clamp(30px, 3.4vw, 48px);
+      line-height: 1.06;
+      letter-spacing: -.04em;
+      font-weight: 800;
+    }
+
+    .hero-copy h1 em {
+      color: var(--first-color);
+      font-style: normal;
+    }
+
+    .hero-copy .sub {
+      max-width: 570px;
+      margin-top: 20px;
+      color: var(--hero-muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-ctas .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .hero-ctas .btn-primary {
+      background: var(--first-color);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(255, 85, 50, 0.35);
+    }
+
+    .hero-ctas .btn-primary:hover {
+      background: #e64522;
+      transform: translateY(-2px);
+    }
+
+    .hero-ctas .btn-ghost {
+      border: 1px solid var(--hero-line);
+      background: #fff;
+      color: var(--hero-ink);
+    }
+
+    .hero-ctas .btn-ghost:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      transform: translateY(-2px);
+    }
+
+    .avatar-proof {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .avatar-stack {
+      display: flex;
+    }
+
+    .avatar-stack img {
+      width: 38px;
+      height: 38px;
+      margin-left: -11px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .avatar-stack img:first-child {
+      margin-left: 0;
+    }
+
+    .ap-text b {
+      display: block;
+      color: var(--hero-ink);
+      font-size: 13px;
+    }
+
+    .ap-text span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--hero-muted);
+      font-size: 11px;
+    }
+
+    .ap-text span i {
+      color: #e9a91a;
+      font-size: 10px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hero-line);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--hero-muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .trust-item span {
+      font-weight: 800;
+      color: var(--hero-ink);
+    }
+
+    .trust-item i {
+      color: var(--first-color);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 480px;
+    }
+
+    .browser-mock {
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      border: 1px solid var(--hero-line);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: var(--hero-shadow);
+    }
+
+    .browser-topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 17px;
+      border-bottom: 1px solid var(--hero-line);
+      background: #f7f5f3;
+    }
+
+    .browser-topbar .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .browser-topbar .dot:nth-child(1) { background: #ff5f57; }
+    .browser-topbar .dot:nth-child(2) { background: #febc2e; }
+    .browser-topbar .dot:nth-child(3) { background: #28c840; }
+
+    .browser-url {
+      flex: 1;
+      margin-left: 5px;
+      padding: 7px 12px;
+      border: 1px solid var(--hero-line);
+      border-radius: 100px;
+      background: #fff;
+      color: var(--hero-muted);
+      font-size: 11px;
+    }
+
+    .browser-url i {
+      margin-right: 5px;
+      color: #18b47b;
+      font-size: 9px;
+    }
+
+    .hero-slider {
+      position: relative;
+      min-height: 400px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff9f6, #fff);
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-rows: 190px 1fr;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(32px);
+      transition: opacity .55s ease, transform .65s ease, visibility 0s linear .65s;
+    }
+
+    .hero-slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      transition: opacity .55s ease, transform .65s ease, visibility 0s linear 0s;
+    }
+
+    .hero-slide-image {
+      display: grid;
+      overflow: hidden;
+      padding: 0;
+      background: linear-gradient(135deg, #f1e8e2, #fffaf7);
+      place-items: center;
+    }
+
+    .hero-slide-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-slide-content {
+      padding: 22px 26px 36px;
+    }
+
+    .hero-slide-content h2 {
+      margin: 7px 0 8px;
+      color: var(--hero-ink);
+      font-size: clamp(22px, 2.4vw, 28px);
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    .hero-slide-content p {
+      max-width: 500px;
+      color: var(--hero-muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .slide-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 14px;
+      color: var(--hero-ink);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .slide-meta i {
+      margin-right: 4px;
+      color: var(--first-color);
+    }
+
+    .hero-slider-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      z-index: 3;
+      display: flex;
+      gap: 8px;
+      transform: translateX(-50%);
+    }
+
+    .hero-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(23, 23, 27, .2);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .hero-dot.is-active {
+      background: var(--first-color);
+      transform: scale(1.25);
+    }
+
+    .float-chip {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .92);
+      box-shadow: 0 14px 35px rgba(55, 35, 25, .12);
+      backdrop-filter: blur(12px);
+      animation: indexFloat 6s ease-in-out infinite;
+    }
+
+    .float-chip .ico {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      flex: none;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--first-color);
+      color: #fff;
+    }
+
+    .float-chip .txt b {
+      display: block;
+      color: var(--hero-ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .float-chip .txt span {
+      color: var(--hero-muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .chip-offer {
+      top: 3%;
+      right: -8%;
+    }
+
+    .chip-mentor {
+      bottom: -4%;
+      left: -8%;
+      animation-delay: 1.2s;
+    }
+
+    .chip-progress {
+      right: 5%;
+      bottom: -4%;
+      animation-delay: .6s;
+    }
+
+    @keyframes indexFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @media (max-width: 991px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .hero-visual {
+        max-width: 540px;
+        margin: 0 auto;
+      }
+      .chip-offer { right: 0; }
+      .chip-mentor { left: 0; }
+    }
 
     html,
     body,
@@ -456,18 +879,253 @@
     }
 
     #trackModal .modal-box {
-      width: min(520px, 100%);
-      max-height: 90vh;
+      width: min(880px, 96vw);
+      max-height: 92vh;
       overflow-y: auto;
-      padding: 27px;
-      border-radius: 18px;
+      padding: 24px 28px;
+      border-radius: 20px;
       background: #ffffff;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
       transform: translateY(8px);
       transition: transform .2s ease;
     }
 
     #trackModal.open .modal-box {
       transform: translateY(0);
+    }
+
+    .modal-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .modal-split-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      #trackModal .modal-box {
+        padding: 20px 18px;
+      }
+    }
+
+    .enroll-form-card {
+      background: #fafaf8;
+      border: 1.5px solid #fed7aa;
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 15px rgba(255, 85, 50, 0.05);
+    }
+
+    .ef-header h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 6px 0 2px;
+    }
+
+    .ef-header p {
+      font-size: 11.5px;
+      color: #64748b;
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+
+    .ef-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff7ed;
+      color: #ea580c;
+      border: 1px solid #ffedd5;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .ef-group {
+      margin-bottom: 11px;
+    }
+
+    .ef-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ef-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .ef-input-wrap i {
+      position: absolute;
+      left: 12px;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    .ef-input-wrap input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #ffffff;
+      font-size: 12.5px;
+      font-family: inherit;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .ef-input-wrap input:focus {
+      border-color: #ff5532;
+    }
+
+    .ef-row-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ef-mode-toggle {
+      display: flex;
+      gap: 3px;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 9px;
+    }
+
+    .ef-mode-btn {
+      flex: 1;
+      padding: 6px 4px;
+      border: none;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: #64748b;
+      transition: all 0.2s;
+    }
+
+    .ef-mode-btn.is-active {
+      background: #ff5532;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(255, 85, 50, 0.3);
+    }
+
+    .ef-select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .ef-pricing-box {
+      background: #ffffff;
+      border: 1.5px dashed #fdba74;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+
+    .ef-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .ef-price-row:last-child {
+      margin-bottom: 0;
+      padding-top: 4px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .ef-reg-price {
+      color: #059669;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    .ef-full-price {
+      color: #ff5532;
+      font-weight: 900;
+      font-size: 14.5px;
+    }
+
+    .ef-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .ef-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .ef-btn-reg {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+    }
+
+    .ef-btn-reg:hover {
+      background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+      transform: translateY(-1px);
+    }
+
+    .ef-btn-full {
+      background: linear-gradient(135deg, #ff5532 0%, #ea580c 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(255, 85, 50, 0.3);
+    }
+
+    .ef-btn-full:hover {
+      background: linear-gradient(135deg, #e64522 0%, #c2410c 100%);
+      transform: translateY(-1px);
+    }
+
+    .ef-btn-wa {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .ef-btn-wa:hover {
+      background: #d1fae5;
     }
 
     #trackModal .modal-head {
@@ -1937,7 +2595,6 @@
     ====================================== -->
       <div class="hero-copy">
 
-        <!-- Training category
         <!-- Scholarship Test Banner Pill -->
         <div style="margin-bottom: 16px;">
           <a href="{{ url('/scholarshiptest') }}" style="display: inline-flex; align-items: center; gap: 8px; background: #fff3ec; border: 1.5px solid #ff5532; color: #ff5532; padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; transition: all 0.2s ease;">
@@ -1946,7 +2603,6 @@
             <i class="fa-solid fa-arrow-right text-[11px]"></i>
           </a>
         </div>
- and target audience -->
         <span class="eyebrow">
           <i class="fa-solid fa-bolt icon-small" aria-hidden="true"></i>
           Industrial Training 2026–27 / B.Tech · BCA · Polytechnic
@@ -2638,17 +3294,157 @@
   </main>
 
   <div class="modal" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
+    <div class="modal-box modal-box-wide">
       <div class="modal-head">
-        <div><div class="modal-label" id="modalId"></div><h2 id="modalTitle"></h2><div class="modal-category" id="modalCategory"></div></div>
+        <div>
+          <div class="modal-label" id="modalId">TRACK 01</div>
+          <h2 id="modalTitle">Web Design &amp; UI Development</h2>
+          <div class="modal-category" id="modalCategory">45 Days &bull; Design &amp; Frontend</div>
+        </div>
         <button class="close" id="closeModal" aria-label="Close details">&times;</button>
       </div>
-      <div class="modal-block"><h3>Program overview</h3><div class="course-overview" id="modalOverview"></div></div>
-      <div class="modal-block"><h3>Course roadmap</h3><ul class="modal-roadmap" id="modalRoadmap"></ul></div>
-      <div class="modal-block"><h3>Technologies &amp; tools</h3><div class="chips" id="modalTech"></div></div>
-      <div class="modal-block"><h3>Eligible academic streams</h3><div class="eligibility" id="modalEligibility"></div></div>
-      <div class="modal-block"><h3>Real-world project</h3><div class="project" id="modalProject"></div></div>
-      <div class="modal-actions"><button id="closeModalBtn">Back to tracks</button><a id="enrollLink" href="{{ url('/contact') }}">Enquire now ↗</a></div>
+
+      <!-- 2-Column Responsive Layout -->
+      <div class="modal-split-grid">
+
+        <!-- Column 1: Course Roadmap & Syllabus Preview -->
+        <div class="modal-col-left">
+          <div class="modal-block" style="margin-top: 0;">
+            <h3>Program overview</h3>
+            <div class="course-overview" id="modalOverview"></div>
+          </div>
+          <div class="modal-block">
+            <h3>Course roadmap</h3>
+            <ul class="modal-roadmap" id="modalRoadmap"></ul>
+          </div>
+          <div class="modal-block">
+            <h3>Technologies &amp; tools</h3>
+            <div class="chips" id="modalTech"></div>
+          </div>
+          <div class="modal-block">
+            <h3>Eligible academic streams</h3>
+            <div class="eligibility" id="modalEligibility"></div>
+          </div>
+          <div class="modal-block">
+            <h3>Real-world project</h3>
+            <div class="project" id="modalProject"></div>
+          </div>
+        </div>
+
+        <!-- Column 2: Direct Admission Form & Two Payment Options -->
+        <div class="modal-col-right">
+          <div class="enroll-form-card">
+            <div class="ef-header">
+              <span class="ef-pill"><i class="fa-solid fa-graduation-cap"></i> Immediate Seat Booking</span>
+              <h4>Reserve Your Batch Seat</h4>
+              <p>Lock your classroom seat &amp; receive instant admission orientation letter.</p>
+            </div>
+
+            <!-- Form Inputs -->
+            <form id="trackEnrollmentForm" onsubmit="event.preventDefault();">
+              <input type="hidden" id="formTrackTitle" name="track_title" value="">
+              <input type="hidden" id="formTrackDuration" name="duration" value="45_days">
+              <input type="hidden" id="formTrackMode" name="mode" value="online">
+
+              <div class="ef-group">
+                <label for="efApplicantName">Full Name *</label>
+                <div class="ef-input-wrap">
+                  <i class="fa-solid fa-user"></i>
+                  <input type="text" id="efApplicantName" name="name" placeholder="Enter student full name" required>
+                </div>
+              </div>
+
+              <div class="ef-group">
+                <label for="efApplicantPhone">Mobile / WhatsApp Number *</label>
+                <div class="ef-input-wrap">
+                  <i class="fa-solid fa-phone"></i>
+                  <input type="tel" id="efApplicantPhone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                </div>
+              </div>
+
+              <div class="ef-group">
+                <label for="efApplicantEmail">Email Address *</label>
+                <div class="ef-input-wrap">
+                  <i class="fa-solid fa-envelope"></i>
+                  <input type="email" id="efApplicantEmail" name="email" placeholder="student@example.com" required>
+                </div>
+              </div>
+
+              <div class="ef-group">
+                <label for="efApplicantCollege">College / University / City</label>
+                <div class="ef-input-wrap">
+                  <i class="fa-solid fa-building-columns"></i>
+                  <input type="text" id="efApplicantCollege" name="college" placeholder="e.g. HPU / CU / Kangra">
+                </div>
+              </div>
+
+              <!-- Learning Mode & Duration Choosers -->
+              <div class="ef-row-split">
+                <div class="ef-group">
+                  <label>Training Mode</label>
+                  <div class="ef-mode-toggle">
+                    <button type="button" class="ef-mode-btn is-active" id="efModeOnline" onclick="setEnrollMode('online')">
+                      <i class="fa-solid fa-laptop"></i> Online
+                    </button>
+                    <button type="button" class="ef-mode-btn" id="efModeOffline" onclick="setEnrollMode('offline')">
+                      <i class="fa-solid fa-users"></i> Offline
+                    </button>
+                  </div>
+                </div>
+
+                <div class="ef-group">
+                  <label>Tenure</label>
+                  <select id="efTenureSelect" onchange="setEnrollTenure(this.value)" class="ef-select">
+                    <option value="28_days">28 Days Bootcamp</option>
+                    <option value="45_days" selected>45 Days Training</option>
+                    <option value="3_months">3 Months Core</option>
+                    <option value="6_months">6 Months Diploma</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Live Pricing Breakdown -->
+              <div class="ef-pricing-box">
+                <div class="ef-price-row">
+                  <span>Registration Advance Fee:</span>
+                  <strong class="ef-reg-price" id="efRegPriceDisplay">₹500</strong>
+                </div>
+                <div class="ef-price-row">
+                  <span>Full Course Tuition Fee:</span>
+                  <strong class="ef-full-price" id="efFullPriceDisplay">₹3,500</strong>
+                </div>
+              </div>
+
+              <!-- Two Payment Options & Submit -->
+              <div class="ef-actions">
+                <!-- Option 1: Pay Registration Advance Fee -->
+                <button type="button" onclick="submitEnrollmentPayment('registration')" class="ef-btn ef-btn-reg" id="btnPayRegFee">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <span>Pay Registration Fee (<span id="regBtnAmtText">₹500</span>)</span>
+                </button>
+
+                <!-- Option 2: Pay Full Course Fee -->
+                <button type="button" onclick="submitEnrollmentPayment('full')" class="ef-btn ef-btn-full" id="btnPayFullFee">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span>Pay Full Course Fees (<span id="fullBtnAmtText">₹3,500</span>)</span>
+                </button>
+
+                <!-- Option 3: WhatsApp Direct Enquiry -->
+                <a href="https://wa.me/917590832055?text=Hello%20Netcoder%2C%20I%20want%20to%20enquire%20about%20Industrial%20Training." id="efWhatsappLink" target="_blank" class="ef-btn ef-btn-wa">
+                  <i class="fa-brands fa-whatsapp"></i>
+                  <span>Chat on WhatsApp with Academic Desk</span>
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-actions" style="margin-top: 18px;">
+        <button id="closeModalBtn" type="button">Back to tracks</button>
+        <a id="enrollLink" href="{{ url('/contact') }}">General Enquiry ↗</a>
+      </div>
     </div>
   </div>
 
@@ -3186,6 +3982,19 @@
       tech.replaceChildren(...track.tech.map(t => makeChip(t)));
       eligibility.replaceChildren(...track.eligibility.map(t => makeChip(t, true)));
       document.getElementById("enrollLink").href = `/contact?track=${encodeURIComponent(track.title)}&duration=${encodeURIComponent(durationLabel)}`;
+      
+      // Sync Form with Selected Track
+      const formTrackTitle = document.getElementById("formTrackTitle");
+      if (formTrackTitle) formTrackTitle.value = track.title;
+      
+      const tenureMap = { "28": "28_days", "45": "45_days", "90": "3_months", "180": "6_months" };
+      const currentTenureKey = tenureMap[duration] || "45_days";
+      const efTenureSelect = document.getElementById("efTenureSelect");
+      if (efTenureSelect) efTenureSelect.value = currentTenureKey;
+      if (typeof window.setEnrollTenure === "function") {
+        window.setEnrollTenure(currentTenureKey);
+      }
+
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
       document.getElementById("closeModal").focus();
@@ -3209,6 +4018,192 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     render();
+  })();
+</script>
+
+<script>
+  // Course Tracks Direct Admission & Dual Payment System
+  const trackPricing = {
+    "28_days": { label: "28 Days Bootcamp", online: 1500, offline: 2500, reg: 500 },
+    "45_days": { label: "45 Days Industrial Training", online: 3500, offline: 4500, reg: 500 },
+    "3_months": { label: "3 Months Specialization", online: 9500, offline: 12500, reg: 1000 },
+    "6_months": { label: "6 Months Professional Diploma", online: 15500, offline: 20500, reg: 1000 }
+  };
+
+  let currentEnrollMode = 'online';
+  let currentEnrollTenure = '45_days';
+
+  window.setEnrollMode = function(mode) {
+    currentEnrollMode = mode;
+    const formMode = document.getElementById('formTrackMode');
+    if (formMode) formMode.value = mode;
+    document.getElementById('efModeOnline')?.classList.toggle('is-active', mode === 'online');
+    document.getElementById('efModeOffline')?.classList.toggle('is-active', mode === 'offline');
+    updateEnrollmentPricing();
+  };
+
+  window.setEnrollTenure = function(tenure) {
+    currentEnrollTenure = tenure;
+    const formDur = document.getElementById('formTrackDuration');
+    if (formDur) formDur.value = tenure;
+    updateEnrollmentPricing();
+  };
+
+  function updateEnrollmentPricing() {
+    const p = trackPricing[currentEnrollTenure] || trackPricing["45_days"];
+    const fullFee = currentEnrollMode === 'online' ? p.online : p.offline;
+    const regFee = p.reg;
+
+    const fullDisp = document.getElementById('efFullPriceDisplay');
+    const fullBtn = document.getElementById('fullBtnAmtText');
+    const regDisp = document.getElementById('efRegPriceDisplay');
+    const regBtn = document.getElementById('regBtnAmtText');
+
+    if (fullDisp) fullDisp.textContent = '₹' + fullFee.toLocaleString('en-IN');
+    if (fullBtn) fullBtn.textContent = '₹' + fullFee.toLocaleString('en-IN');
+    if (regDisp) regDisp.textContent = '₹' + regFee.toLocaleString('en-IN');
+    if (regBtn) regBtn.textContent = '₹' + regFee.toLocaleString('en-IN');
+
+    const trackName = document.getElementById('formTrackTitle')?.value || 'Industrial Training';
+    const wa = document.getElementById('efWhatsappLink');
+    if (wa) {
+      const msg = encodeURIComponent(`Hello Netcoder, I am inquiring about ${trackName} (${p.label}, ${currentEnrollMode.toUpperCase()}). Please guide me regarding admission & seat confirmation.`);
+      wa.href = `https://wa.me/917590832055?text=${msg}`;
+    }
+  }
+
+  window.submitEnrollmentPayment = async function(planType) {
+    const name = (document.getElementById('efApplicantName')?.value || '').trim();
+    const phone = (document.getElementById('efApplicantPhone')?.value || '').replace(/[^0-9]/g, '');
+    const email = (document.getElementById('efApplicantEmail')?.value || '').trim();
+    const college = (document.getElementById('efApplicantCollege')?.value || '').trim();
+    const track = document.getElementById('formTrackTitle')?.value || 'Industrial Training';
+    const p = trackPricing[currentEnrollTenure] || trackPricing["45_days"];
+    const amount = planType === 'registration' ? p.reg : (currentEnrollMode === 'online' ? p.online : p.offline);
+    const planLabel = planType === 'registration' ? 'Registration Advance' : 'Full Course Fee';
+
+    if (!name) {
+      alert('Please enter your full name.');
+      document.getElementById('efApplicantName')?.focus();
+      return;
+    }
+    if (!phone || phone.length < 10) {
+      alert('Please enter a valid 10-digit mobile number.');
+      document.getElementById('efApplicantPhone')?.focus();
+      return;
+    }
+    if (!email || !email.includes('@')) {
+      alert('Please enter a valid email address.');
+      document.getElementById('efApplicantEmail')?.focus();
+      return;
+    }
+
+    // Save lead in backend database
+    try {
+      fetch('{{ url("/training-program/apply") }}', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+        },
+        body: JSON.stringify({
+          name: name,
+          phone: phone,
+          email: email,
+          college: college,
+          course_domain: track,
+          duration: currentEnrollTenure,
+          training_mode: currentEnrollMode
+        })
+      });
+    } catch (e) {}
+
+    // Check if Razorpay is loaded
+    if (typeof Razorpay !== 'undefined') {
+      const options = {
+        key: "{{ config('services.razorpay.key', 'rzp_test_YourKey') }}",
+        amount: amount * 100,
+        currency: "INR",
+        name: "Netcoder Technology",
+        description: `${track} - ${planLabel} (${p.label})`,
+        image: "{{ asset('images/net-coder-logo icon.png') }}",
+        handler: function(response) {
+          alert(`Payment Successful! Transaction ID: ${response.razorpay_payment_id}.\nYour seat for ${track} is confirmed. Our admissions team is reaching out at ${phone}.`);
+          const modal = document.getElementById('trackModal');
+          if (modal) modal.classList.remove('open');
+          document.body.style.overflow = '';
+        },
+        prefill: {
+          name: name,
+          email: email,
+          contact: phone
+        },
+        theme: { color: "#ff5532" }
+      };
+
+      try {
+        const rzp = new Razorpay(options);
+        rzp.on('payment.failed', function(resp) {
+          alert('Payment was not completed: ' + (resp.error?.description || 'Cancelled'));
+        });
+        rzp.open();
+        return;
+      } catch (err) {}
+    }
+
+    // Fallback: WhatsApp confirmation and direct inquiry notification
+    const waUrl = `https://wa.me/917590832055?text=Hello%20Netcoder%2C%20I%20have%20submitted%20my%20seat%20booking%20for%20${encodeURIComponent(track)}%20(${p.label}%2C%20${currentEnrollMode.toUpperCase()}).%0AName%3A%20${encodeURIComponent(name)}%0APhone%3A%20${phone}%0AEmail%3A%20${encodeURIComponent(email)}%0APlan%3A%20${encodeURIComponent(planLabel)}%20(%E2%82%B9${amount}).%20Please%20confirm%20my%20admission.`;
+    window.open(waUrl, '_blank');
+    alert(`Thank you ${name}! Your registration for ${track} (${p.label}) has been recorded. Redirecting to WhatsApp for instant verification.`);
+    const modal = document.getElementById('trackModal');
+    if (modal) modal.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  // Hero Visual Interactive Browser Slider
+  (function () {
+    const heroVisual = document.querySelector(".hero-visual");
+    if (!heroVisual) return;
+
+    const slides = heroVisual.querySelectorAll(".hero-slide");
+    const dots = heroVisual.querySelectorAll(".hero-dot");
+    const urlDisplay = document.getElementById("heroPortfolioUrl");
+    if (!slides.length) return;
+
+    let current = 0;
+    let timer = null;
+
+    function showSlide(idx) {
+      current = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === current));
+      dots.forEach((d, i) => {
+        d.classList.toggle("is-active", i === current);
+        d.setAttribute("aria-pressed", String(i === current));
+      });
+      if (urlDisplay && slides[current]) {
+        urlDisplay.innerHTML = '<i class="fa-solid fa-lock" aria-hidden="true"></i> ' + (slides[current].dataset.url || 'netcoder.in/training');
+      }
+    }
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener("click", () => {
+        showSlide(idx);
+        restartTimer();
+      });
+    });
+
+    function startTimer() {
+      timer = setInterval(() => showSlide(current + 1), 5000);
+    }
+    function restartTimer() {
+      clearInterval(timer);
+      startTimer();
+    }
+
+    heroVisual.addEventListener("mouseenter", () => clearInterval(timer));
+    heroVisual.addEventListener("mouseleave", () => startTimer());
+
+    startTimer();
   })();
 </script>
 
