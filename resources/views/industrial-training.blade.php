@@ -7,7 +7,65 @@
 @endsection
 
 @section('head')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  // Global Admission & Dual Payment Helper System (Available before DOM renders)
+  window.trackPricing = {
+    "28_days": { label: "28 Days Bootcamp", online: 1500, offline: 2500, reg: 500 },
+    "45_days": { label: "45 Days Industrial Training", online: 3500, offline: 4500, reg: 500 },
+    "3_months": { label: "3 Months Specialization", online: 9500, offline: 12500, reg: 1000 },
+    "6_months": { label: "6 Months Professional Diploma", online: 15500, offline: 20500, reg: 1000 }
+  };
+
+  window.currentEnrollMode = 'online';
+  window.currentEnrollTenure = '45_days';
+
+  window.setEnrollMode = function(mode) {
+    window.currentEnrollMode = mode;
+    var formMode = document.getElementById('formTrackMode');
+    if (formMode) formMode.value = mode;
+    var onBtn = document.getElementById('efModeOnline');
+    var offBtn = document.getElementById('efModeOffline');
+    if (onBtn) onBtn.classList.toggle('is-active', mode === 'online');
+    if (offBtn) offBtn.classList.toggle('is-active', mode === 'offline');
+    if (typeof window.updateEnrollmentPricing === 'function') {
+      window.updateEnrollmentPricing();
+    }
+  };
+
+  window.setEnrollTenure = function(tenure) {
+    window.currentEnrollTenure = tenure;
+    var formDur = document.getElementById('formTrackDuration');
+    if (formDur) formDur.value = tenure;
+    if (typeof window.updateEnrollmentPricing === 'function') {
+      window.updateEnrollmentPricing();
+    }
+  };
+
+  window.updateEnrollmentPricing = function() {
+    var p = window.trackPricing[window.currentEnrollTenure] || window.trackPricing["45_days"];
+    var fullFee = window.currentEnrollMode === 'online' ? p.online : p.offline;
+    var regFee = p.reg;
+
+    var fullDisp = document.getElementById('efFullPriceDisplay');
+    var fullBtn = document.getElementById('fullBtnAmtText');
+    var regDisp = document.getElementById('efRegPriceDisplay');
+    var regBtn = document.getElementById('regBtnAmtText');
+
+    if (fullDisp) fullDisp.textContent = '₹' + fullFee.toLocaleString('en-IN');
+    if (fullBtn) fullBtn.textContent = '₹' + fullFee.toLocaleString('en-IN');
+    if (regDisp) regDisp.textContent = '₹' + regFee.toLocaleString('en-IN');
+    if (regBtn) regBtn.textContent = '₹' + regFee.toLocaleString('en-IN');
+
+    var trackName = document.getElementById('formTrackTitle') ? document.getElementById('formTrackTitle').value : 'Industrial Training';
+    var wa = document.getElementById('efWhatsappLink');
+    if (wa) {
+      var msg = encodeURIComponent('Hello Netcoder, I am inquiring about ' + trackName + ' (' + p.label + ', ' + window.currentEnrollMode.toUpperCase() + '). Please guide me regarding admission & seat confirmation.');
+      wa.href = 'https://wa.me/917590832055?text=' + msg;
+    }
+  };
+</script>
 <style>
 
     /* ================================================================
@@ -3927,7 +3985,7 @@
         const details = document.createElement("button");
         details.className = "details-btn";
         details.type = "button";
-        details.innerHTML = 'Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+        details.innerHTML = 'Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
         details.addEventListener("click", e => { e.stopPropagation(); openModal(track); });
         bottom.append(eligibility, details);
         card.append(top, title, summary, durationBadge, tech, bottom);
@@ -3981,7 +4039,6 @@
       const eligibility = document.getElementById("modalEligibility");
       tech.replaceChildren(...track.tech.map(t => makeChip(t)));
       eligibility.replaceChildren(...track.eligibility.map(t => makeChip(t, true)));
-      document.getElementById("enrollLink").href = `/contact?track=${encodeURIComponent(track.title)}&duration=${encodeURIComponent(durationLabel)}`;
       
       // Sync Form with Selected Track
       const formTrackTitle = document.getElementById("formTrackTitle");
@@ -3993,6 +4050,19 @@
       if (efTenureSelect) efTenureSelect.value = currentTenureKey;
       if (typeof window.setEnrollTenure === "function") {
         window.setEnrollTenure(currentTenureKey);
+      }
+
+      const enrollLink = document.getElementById("enrollLink");
+      if (enrollLink) {
+        enrollLink.textContent = "Fill Admission Form ↓";
+        enrollLink.onclick = function(e) {
+          e.preventDefault();
+          const inp = document.getElementById('efApplicantName');
+          if (inp) {
+            inp.focus();
+            inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        };
       }
 
       modal.classList.add("open");
@@ -4078,22 +4148,49 @@
     const email = (document.getElementById('efApplicantEmail')?.value || '').trim();
     const college = (document.getElementById('efApplicantCollege')?.value || '').trim();
     const track = document.getElementById('formTrackTitle')?.value || 'Industrial Training';
-    const p = trackPricing[currentEnrollTenure] || trackPricing["45_days"];
-    const amount = planType === 'registration' ? p.reg : (currentEnrollMode === 'online' ? p.online : p.offline);
-    const planLabel = planType === 'registration' ? 'Registration Advance' : 'Full Course Fee';
+    const p = window.trackPricing[window.currentEnrollTenure] || window.trackPricing["45_days"];
+    const amount = planType === 'registration' ? p.reg : (window.currentEnrollMode === 'online' ? p.online : p.offline);
+    const planLabel = planType === 'registration' ? 'Registration Advance Fee' : 'Full Course Tuition Fee';
 
     if (!name) {
-      alert('Please enter your full name.');
+      if (typeof Swal !== 'undefined') {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Full Name Required',
+          text: 'Please enter your candidate name to proceed with enrollment.',
+          confirmButtonColor: '#ff5532'
+        });
+      } else {
+        alert('Please enter your full name.');
+      }
       document.getElementById('efApplicantName')?.focus();
       return;
     }
     if (!phone || phone.length < 10) {
-      alert('Please enter a valid 10-digit mobile number.');
+      if (typeof Swal !== 'undefined') {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Valid Phone Required',
+          text: 'Please enter a valid 10-digit WhatsApp/mobile number so our admissions desk can reach you.',
+          confirmButtonColor: '#ff5532'
+        });
+      } else {
+        alert('Please enter a valid 10-digit mobile number.');
+      }
       document.getElementById('efApplicantPhone')?.focus();
       return;
     }
     if (!email || !email.includes('@')) {
-      alert('Please enter a valid email address.');
+      if (typeof Swal !== 'undefined') {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Valid Email Required',
+          text: 'Please enter a valid email address for batch confirmation and course materials.',
+          confirmButtonColor: '#ff5532'
+        });
+      } else {
+        alert('Please enter a valid email address.');
+      }
       document.getElementById('efApplicantEmail')?.focus();
       return;
     }
@@ -4112,14 +4209,18 @@
           email: email,
           college: college,
           course_domain: track,
-          duration: currentEnrollTenure,
-          training_mode: currentEnrollMode
+          duration: window.currentEnrollTenure,
+          training_mode: window.currentEnrollMode,
+          plan_type: planType,
+          amount: amount
         })
       });
     } catch (e) {}
 
-    // Check if Razorpay is loaded
-    if (typeof Razorpay !== 'undefined') {
+    const waUrl = `https://wa.me/917590832055?text=Hello%20Netcoder%2C%20I%20have%20submitted%20my%20seat%20booking%20for%20${encodeURIComponent(track)}%20(${p.label}%2C%20${window.currentEnrollMode.toUpperCase()}).%0AName%3A%20${encodeURIComponent(name)}%0APhone%3A%20${phone}%0AEmail%3A%20${encodeURIComponent(email)}%0APlan%3A%20${encodeURIComponent(planLabel)}%20(%E2%82%B9${amount}).%20Please%20confirm%20my%20admission.`;
+
+    // Check if Razorpay is loaded and amount > 0
+    if (typeof Razorpay !== 'undefined' && amount > 0) {
       const options = {
         key: "{{ config('services.razorpay.key', 'rzp_test_YourKey') }}",
         amount: amount * 100,
@@ -4128,10 +4229,33 @@
         description: `${track} - ${planLabel} (${p.label})`,
         image: "{{ asset('images/net-coder-logo icon.png') }}",
         handler: function(response) {
-          alert(`Payment Successful! Transaction ID: ${response.razorpay_payment_id}.\nYour seat for ${track} is confirmed. Our admissions team is reaching out at ${phone}.`);
-          const modal = document.getElementById('trackModal');
-          if (modal) modal.classList.remove('open');
-          document.body.style.overflow = '';
+          if (typeof Swal !== 'undefined') {
+            Swal.fire({
+              title: `<span style="font-family: Outfit, sans-serif; font-size: 22px; font-weight: 800; color: #0f172a;">Payment Successful!</span>`,
+              html: `
+                <div style="font-size: 13.5px; color: #475569; line-height: 1.6; margin-top: 6px;">
+                  <p>Transaction ID: <strong style="color: #059669;">${response.razorpay_payment_id}</strong></p>
+                  <p>Your seat for <strong>${track}</strong> (${p.label}) has been locked.</p>
+                </div>
+              `,
+              imageUrl: "{{ asset('images/scholarship-student-girl-brand.jpg') }}",
+              imageWidth: 260,
+              imageHeight: 180,
+              imageAlt: "Netcoder Admission Confirmed",
+              confirmButtonText: 'Great, Connect on WhatsApp',
+              confirmButtonColor: '#25D366'
+            }).then(() => {
+              window.open(waUrl, '_blank');
+              const modal = document.getElementById('trackModal');
+              if (modal) modal.classList.remove('open');
+              document.body.style.overflow = '';
+            });
+          } else {
+            alert(`Payment Successful! Transaction ID: ${response.razorpay_payment_id}.\nYour seat for ${track} is confirmed.`);
+            const modal = document.getElementById('trackModal');
+            if (modal) modal.classList.remove('open');
+            document.body.style.overflow = '';
+          }
         },
         prefill: {
           name: name,
@@ -4144,21 +4268,64 @@
       try {
         const rzp = new Razorpay(options);
         rzp.on('payment.failed', function(resp) {
-          alert('Payment was not completed: ' + (resp.error?.description || 'Cancelled'));
+          showEnquiryPhotoAlert(name, track, p, amount, planLabel, waUrl);
         });
         rzp.open();
         return;
       } catch (err) {}
     }
 
-    // Fallback: WhatsApp confirmation and direct inquiry notification
-    const waUrl = `https://wa.me/917590832055?text=Hello%20Netcoder%2C%20I%20have%20submitted%20my%20seat%20booking%20for%20${encodeURIComponent(track)}%20(${p.label}%2C%20${currentEnrollMode.toUpperCase()}).%0AName%3A%20${encodeURIComponent(name)}%0APhone%3A%20${phone}%0AEmail%3A%20${encodeURIComponent(email)}%0APlan%3A%20${encodeURIComponent(planLabel)}%20(%E2%82%B9${amount}).%20Please%20confirm%20my%20admission.`;
-    window.open(waUrl, '_blank');
-    alert(`Thank you ${name}! Your registration for ${track} (${p.label}) has been recorded. Redirecting to WhatsApp for instant verification.`);
-    const modal = document.getElementById('trackModal');
-    if (modal) modal.classList.remove('open');
-    document.body.style.overflow = '';
+    // Direct Photo Alert & WhatsApp Connection
+    showEnquiryPhotoAlert(name, track, p, amount, planLabel, waUrl);
   };
+
+  function showEnquiryPhotoAlert(name, track, p, amount, planLabel, waUrl) {
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({
+        title: `<span style="font-family: Outfit, sans-serif; font-size: 22px; font-weight: 800; color: #0f172a;">Seat Reservation Submitted!</span>`,
+        html: `
+          <div style="font-size: 13.5px; color: #475569; line-height: 1.6; margin-top: 6px;">
+            <p style="margin-bottom: 8px;">
+              Thank you <strong style="color: #ff5532;">${name}</strong>! Your seat registration for <strong>${track}</strong> (<em>${p.label} &bull; ${window.currentEnrollMode.toUpperCase()}</em>) is successfully recorded.
+            </p>
+            <div style="background: #fff7ed; border: 1.5px solid #ffedd5; border-radius: 12px; padding: 12px 16px; margin: 14px 0; text-align: left;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <span style="font-size: 11px; font-weight: 800; color: #c2410c; text-transform: uppercase; letter-spacing: 0.05em;">Selected Option</span>
+                <span style="font-size: 15px; font-weight: 900; color: #ea580c;">₹${amount.toLocaleString('en-IN')}</span>
+              </div>
+              <div style="font-size: 12.5px; color: #334155; font-weight: 600;">${planLabel}</div>
+              <div style="font-size: 11.5px; color: #64748b; margin-top: 4px;">Our Senior Academic Counsellor is reviewing your batch allocation &amp; lab orientation.</div>
+            </div>
+            <p style="font-size: 12px; color: #059669; font-weight: 700; margin: 0;">
+              <i class="fa-solid fa-circle-check"></i> Instant WhatsApp verification link is ready.
+            </p>
+          </div>
+        `,
+        imageUrl: "{{ asset('images/scholarship-student-girl-brand.jpg') }}",
+        imageWidth: 260,
+        imageHeight: 180,
+        imageAlt: "Netcoder Technology Academic Desk",
+        showCancelButton: true,
+        confirmButtonText: '<i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp Now',
+        cancelButtonText: 'Done',
+        confirmButtonColor: '#25D366',
+        cancelButtonColor: '#94a3b8'
+      }).then((result) => {
+        const modal = document.getElementById('trackModal');
+        if (modal) modal.classList.remove('open');
+        document.body.style.overflow = '';
+        if (result.isConfirmed) {
+          window.open(waUrl, '_blank');
+        }
+      });
+    } else {
+      alert(`Thank you ${name}! Your registration for ${track} (${p.label}) has been recorded. Redirecting to WhatsApp for instant verification.`);
+      window.open(waUrl, '_blank');
+      const modal = document.getElementById('trackModal');
+      if (modal) modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
 
   // Hero Visual Interactive Browser Slider
   (function () {

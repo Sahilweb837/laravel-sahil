@@ -1900,10 +1900,12 @@ window.addEventListener('resize',()=>{
       popupBox.querySelectorAll('iframe, .popup-msg').forEach(el => el.remove());
     }
 
-    popupClose.addEventListener('click', closePopup);
-    popupOverlay.addEventListener('click', (e) => {
-      if (e.target === popupOverlay) closePopup();
-    });
+    if (popupClose) popupClose.addEventListener('click', closePopup);
+    if (popupOverlay) {
+      popupOverlay.addEventListener('click', (e) => {
+        if (e.target === popupOverlay) closePopup();
+      });
+    }
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closePopup();
     });
