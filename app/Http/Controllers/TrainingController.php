@@ -145,7 +145,7 @@ class TrainingController extends Controller
 
         $preSelectedCourse = $request->query('course', '');
 
-        return view('pages.training-program', compact('courses', 'programs', 'placedStudents', 'preSelectedDuration', 'preSelectedCourse'));
+        return view('industrial-training', compact('courses', 'programs', 'placedStudents', 'preSelectedDuration', 'preSelectedCourse'));
     }
 
     /**

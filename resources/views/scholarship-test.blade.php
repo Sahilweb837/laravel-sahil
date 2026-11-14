@@ -1337,45 +1337,47 @@
             </div>
           </div>
 
-          {{-- 2. THREE KPI SCORE CARDS (Exact match to reference mockup) --}}
+          {{-- 2. THREE VERIFIED ASSESSMENT & MERIT STATUS CARDS (NO MARKS DISPLAYED) --}}
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-6">
-            {{-- Total Score --}}
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-orange-100 shadow-2xs flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5532] flex items-center justify-center text-xl shrink-0 border border-orange-200/60">
-                <i class="fa-solid fa-chart-simple"></i>
+            {{-- Assessment Status --}}
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-100 shadow-2xs flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0 border border-emerald-200/60">
+                <i class="fa-solid fa-circle-check"></i>
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-500">Total Score</div>
-                <div class="flex items-baseline gap-1.5 mt-0.5">
-                  <span id="resScoreRatio" class="text-xl sm:text-2xl font-black text-gray-950">11 / 28</span>
-                  <span id="resPercentageSub" class="text-xs font-semibold text-gray-400">(39.29 %)</span>
+                <div class="text-xs font-bold text-gray-500">Assessment Status</div>
+                <div class="mt-0.5">
+                  <span class="text-base sm:text-lg font-black text-emerald-700">Verified &amp; Submitted</span>
                 </div>
+                <div class="text-[11px] font-semibold text-gray-400">1-Time Evaluation Complete</div>
               </div>
             </div>
 
-            {{-- Window 1 (Aptitude) --}}
+            {{-- Merit Recognition / Scholarship Tier --}}
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-orange-100 shadow-2xs flex items-center gap-3.5">
               <div class="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5532] flex items-center justify-center text-xl shrink-0 border border-orange-200/60">
-                <i class="fa-solid fa-trophy"></i>
+                <i class="fa-solid fa-award"></i>
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-500">Window 1 (Aptitude)</div>
+                <div class="text-xs font-bold text-gray-500">Merit Performance</div>
                 <div class="mt-0.5">
-                  <span id="resAptitudeScore" class="text-xl sm:text-2xl font-black text-gray-950">8 / 20</span>
+                  <span id="resAwardTierTitle" class="text-base sm:text-lg font-black text-gray-950">Distinction Gold Award</span>
                 </div>
+                <div class="text-[11px] font-bold text-[#ff5532]" id="resAwardDiscountSub">Up to 30% Scholarship Awarded</div>
               </div>
             </div>
 
-            {{-- Window 2 (Technical) --}}
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-orange-100 shadow-2xs flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5532] flex items-center justify-center text-xl shrink-0 border border-orange-200/60">
-                <i class="fa-solid fa-wrench"></i>
+            {{-- Security & Single Redemption --}}
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-blue-100 shadow-2xs flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0 border border-blue-200/60">
+                <i class="fa-solid fa-shield-halved"></i>
               </div>
               <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-500">Window 2 (Technical)</div>
+                <div class="text-xs font-bold text-gray-500">Redemption Policy</div>
                 <div class="mt-0.5">
-                  <span id="resTechnicalScore" class="text-xl sm:text-2xl font-black text-gray-950">3 / 20</span>
+                  <span class="text-base sm:text-lg font-black text-gray-950">Strictly 1-Time Use</span>
                 </div>
+                <div class="text-[11px] font-bold text-emerald-600">Single Candidate Locked</div>
               </div>
             </div>
           </div>
@@ -1392,7 +1394,7 @@
               {{-- Middle Pill: Discount Awarded --}}
               <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold shadow-2xs" id="resBadgeTier">
                 <i class="fa-solid fa-circle-check text-emerald-600"></i>
-                <span>15% Scholarship Awarded!</span>
+                <span>30% Scholarship Awarded!</span>
               </div>
 
               {{-- Right Pill: 1-Time Use Only --}}
@@ -1406,12 +1408,12 @@
             <div class="flex items-center justify-between gap-4 bg-[#fffaf6] p-4 sm:p-5 rounded-2xl border border-orange-200/80 flex-wrap sm:flex-nowrap">
               <div class="min-w-0">
                 <span id="resCouponDisplay" class="font-mono text-2xl sm:text-3xl md:text-4xl font-black text-[#ff5532] tracking-wider block">
-                  SCH15-YQ3YKJ
+                  SCH30-OFFICIAL
                 </span>
                 <div class="text-xs text-gray-500 font-medium mt-1.5 flex items-center gap-3 flex-wrap">
                   <span class="font-bold text-gray-700">Security ID:</span>
                   <span id="resCouponUniqueIdDisplay" class="font-mono text-gray-800 font-bold bg-white px-2.5 py-0.5 rounded border border-gray-200 text-[11px]">
-                    RET-SCH-5Q9U-JF2R
+                    NET-SCH-5Q9U-JF2R
                   </span>
                   <span class="text-emerald-600 font-bold flex items-center gap-1 text-[11px]">
                     <i class="fa-solid fa-circle-check text-emerald-600"></i> Single-Redemption Locked
@@ -1419,10 +1421,27 @@
                 </div>
               </div>
 
-              <button type="button" onclick="copyScholarCoupon()" id="copyResCouponBtn" class="px-5 py-2.5 rounded-xl border border-orange-300 bg-white text-[#ff5532] hover:bg-[#ff5532] hover:text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer shadow-2xs shrink-0">
-                <i class="fa-regular fa-copy" id="copyResIcon"></i>
-                <span id="copyResText">Copy Code</span>
-              </button>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="copyScholarCoupon()" id="copyResCouponBtn" class="px-4 py-2.5 rounded-xl border border-orange-300 bg-white text-[#ff5532] hover:bg-[#ff5532] hover:text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer shadow-2xs shrink-0">
+                  <i class="fa-regular fa-copy" id="copyResIcon"></i>
+                  <span id="copyResText">Copy Code</span>
+                </button>
+                <button type="button" onclick="downloadScholarshipCertificatePDF()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-[#ff5532] hover:from-orange-600 hover:to-[#e64522] text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer shadow-2xs shrink-0">
+                  <i class="fa-solid fa-download"></i>
+                  <span>Download Award Letter (PDF)</span>
+                </button>
+              </div>
+            </div>
+
+            {{-- Auto PDF notification pill --}}
+            <div class="mt-3.5 pt-3 border-t border-orange-100 flex items-center justify-between text-xs text-gray-500 font-medium flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-file-pdf text-red-500 text-sm"></i>
+                <span>Your official verified scholarship award letter PDF will download automatically.</span>
+              </div>
+              <a href="javascript:void(0)" onclick="downloadScholarshipCertificatePDF()" class="text-[#ff5532] hover:underline font-bold text-xs inline-flex items-center gap-1">
+                Click here if download didn't start &rarr;
+              </a>
             </div>
           </div>
 
@@ -1434,7 +1453,7 @@
                   <i class="fa-solid fa-credit-card text-[#ff5532]"></i>
                   <span>Select Payment Option</span>
                 </h3>
-                <p class="text-xs text-gray-500 font-medium">Choose between reserving your seat with registration fee or paying the full discounted tuition.</p>
+                <p class="text-xs text-gray-500 font-medium">Choose between reserving your seat with a token deposit or paying the full discounted tuition.</p>
               </div>
               <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
                 <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Scholarship Guarantee
@@ -1445,19 +1464,13 @@
 
               {{-- OPTION 1: PAY REGISTRATION / SEAT BOOKING FEE (Active by Default) --}}
               <div id="paymentCardReg" onclick="selectScholarPaymentOption('registration')" class="payment-plan-card active rounded-2xl p-4 sm:p-5 border-2 border-[#ff5532] bg-[#fff9f6] transition cursor-pointer relative shadow-xs">
-              {{-- OPTION 1: PAY FULL COURSE FEES (Active by Default) --}}
-              <div id="paymentCardFull" onclick="selectScholarPaymentOption('full')" class="payment-plan-card active rounded-2xl p-4 sm:p-5 border-2 border-[#ff5532] bg-[#fff9f6] transition cursor-pointer relative shadow-xs">
                 <div class="flex items-start justify-between gap-3 mb-2.5">
                   <div>
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff5532] font-black text-[10.5px] uppercase tracking-wider mb-1.5">
                       <i class="fa-solid fa-ticket"></i> Seat Reservation
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10.5px] uppercase tracking-wider mb-1.5">
-                      <i class="fa-solid fa-bolt"></i> (Recommended) Direct Scholarship Fee
                     </span>
-                    <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Pay Registration Fee</h4>
-                    <p class="text-xs text-gray-500 font-medium mt-0.5">Token advance to confirm seat &amp; lock scholarship discount.</p>
-                    <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Pay Discounted Course Fee</h4>
-                    <p class="text-xs text-gray-500 font-medium mt-0.5">Complete program tuition with full scholarship fee waiver applied.</p>
+                    <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Pay Registration Advance</h4>
+                    <p class="text-xs text-gray-500 font-medium mt-0.5">Token deposit to confirm seat &amp; lock scholarship discount.</p>
                   </div>
                   {{-- Custom Radio Ring --}}
                   <div class="plan-radio-circle w-6 h-6 rounded-full border-2 border-[#ff5532] bg-[#ff5532] text-white flex items-center justify-center text-xs shrink-0 shadow-2xs">
@@ -1468,37 +1481,23 @@
                 <div class="pt-2 border-t border-orange-200/60 flex items-baseline justify-between mt-2">
                   <div class="text-xs font-bold text-gray-600">Payable Now:</div>
                   <div class="text-2xl sm:text-3xl font-black text-[#ff5532]" id="planRegFeeAmount">₹500</div>
-                  <div class="text-xs font-bold text-gray-600">
-                    Full Discounted Fee: 
-                    <span id="planFullOriginalStrikethrough" class="line-through text-gray-400 font-semibold ml-1">₹3,500</span>
-                  </div>
-                  <div class="text-2xl sm:text-3xl font-black text-[#ff5532]" id="planFullFeeAmount">₹2,450</div>
                 </div>
 
                 <div class="mt-2 text-[11px] text-gray-500 font-semibold flex items-center gap-1.5">
                   <i class="fa-solid fa-clock-rotate-left text-orange-500"></i>
                   <span>Remaining balance payable upon batch orientation</span>
-                <div class="mt-2 text-[11px] text-emerald-700 font-semibold flex items-center gap-1.5">
-                  <i class="fa-solid fa-circle-check text-emerald-600"></i>
-                  <span id="planFullSavingsNote">Scholarship discount applied &bull; Immediate full classroom access</span>
                 </div>
               </div>
 
               {{-- OPTION 2: PAY FULL COURSE FEES (1-Time Discounted Admission) --}}
               <div id="paymentCardFull" onclick="selectScholarPaymentOption('full')" class="payment-plan-card rounded-2xl p-4 sm:p-5 border-2 border-gray-200 bg-white hover:border-orange-200 transition cursor-pointer relative shadow-2xs">
-              {{-- OPTION 2: PAY REGISTRATION / SEAT BOOKING FEE --}}
-              <div id="paymentCardReg" onclick="selectScholarPaymentOption('registration')" class="payment-plan-card rounded-2xl p-4 sm:p-5 border-2 border-gray-200 bg-white hover:border-orange-200 transition cursor-pointer relative shadow-2xs">
                 <div class="flex items-start justify-between gap-3 mb-2.5">
                   <div>
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10.5px] uppercase tracking-wider mb-1.5">
-                      <i class="fa-solid fa-bolt"></i> Best Value &bull; 1-Time
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff5532] font-black text-[10.5px] uppercase tracking-wider mb-1.5">
-                      <i class="fa-solid fa-ticket"></i> Seat Reservation
+                      <i class="fa-solid fa-bolt"></i> Best Value &bull; Full Fee
                     </span>
-                    <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Pay Full Course Fee</h4>
-                    <p class="text-xs text-gray-500 font-medium mt-0.5">Complete program tuition with full scholarship fee waiver applied.</p>
-                    <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Pay Registration Advance</h4>
-                    <p class="text-xs text-gray-500 font-medium mt-0.5">Token advance to confirm seat &amp; lock scholarship discount.</p>
+                    <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Pay Discounted Tuition Fee</h4>
+                    <p class="text-xs text-gray-500 font-medium mt-0.5">Complete program tuition with full scholarship discount applied.</p>
                   </div>
                   {{-- Custom Radio Ring --}}
                   <div class="plan-radio-circle w-6 h-6 rounded-full border-2 border-gray-300 bg-white text-white flex items-center justify-center text-xs shrink-0">
@@ -1509,45 +1508,38 @@
                 <div class="pt-2 border-t border-gray-100 flex items-baseline justify-between mt-2">
                   <div class="text-xs font-bold text-gray-600">
                     Full Discounted Fee: 
-                    <span id="planFullOriginalStrikethrough" class="line-through text-gray-400 font-semibold ml-1">₹9,500</span>
+                    <span id="planFullOriginalStrikethrough" class="line-through text-gray-400 font-semibold ml-1">₹4,500</span>
                   </div>
-                  <div class="text-2xl sm:text-3xl font-black text-gray-900" id="planFullFeeAmount">₹6,650</div>
-                  <div class="text-xs font-bold text-gray-600">Payable Now:</div>
-                  <div class="text-2xl sm:text-3xl font-black text-gray-900" id="planRegFeeAmount">₹500</div>
+                  <div class="text-2xl sm:text-3xl font-black text-gray-900" id="planFullFeeAmount">₹3,150</div>
                 </div>
 
                 <div class="mt-2 text-[11px] text-emerald-700 font-semibold flex items-center gap-1.5">
                   <i class="fa-solid fa-circle-check text-emerald-600"></i>
-                  <span id="planFullSavingsNote">Save 30% upfront &bull; Immediate full classroom access</span>
-                <div class="mt-2 text-[11px] text-gray-500 font-semibold flex items-center gap-1.5">
-                  <i class="fa-solid fa-clock-rotate-left text-orange-500"></i>
-                  <span>Remaining balance payable upon batch orientation</span>
+                  <span id="planFullSavingsNote">Scholarship discount applied &bull; Immediate full access</span>
                 </div>
               </div>
 
             </div>
           </div>
 
-          {{-- 5. FINAL PRICING BREAKDOWN CONTAINER (Exact Match to Screenshot) --}}
+          {{-- 5. FINAL PRICING BREAKDOWN CONTAINER --}}
           <div class="p-4 sm:p-5 rounded-2xl bg-[#fff5f0] border border-[#ffdfd4] mb-5 shadow-xs">
             <div class="flex flex-col md:flex-row items-center justify-between gap-4">
               <div class="space-y-1.5 w-full md:w-auto text-left">
                 <div class="flex items-center gap-2 text-xs text-gray-600 font-semibold">
                   <i class="fa-regular fa-calendar-days text-[#ff5532]"></i>
                   <span>Standard Program Fee:</span>
-                  <strong class="text-gray-900" id="resStandardFeeDisplay">₹9,500</strong>
-                  <strong class="text-gray-900" id="resStandardFeeDisplay">₹3,500</strong>
+                  <strong class="text-gray-900" id="resStandardFeeDisplay">₹4,500</strong>
                 </div>
                 <div class="flex items-center gap-2 text-xs text-emerald-700 font-bold">
                   <i class="fa-solid fa-award text-emerald-600"></i>
-                  <span>Scholarship / Test Rate:</span>
+                  <span>Scholarship Grant:</span>
                   <span id="resDiscountSavedDisplay" class="bg-emerald-100/70 text-emerald-800 px-2 py-0.5 rounded text-[11px]">30% Scholarship Applied</span>
                 </div>
                 <div class="flex items-center gap-2 text-xs text-gray-700 font-semibold">
                   <i class="fa-solid fa-tag text-[#ff5532]"></i>
                   <span>Selected Payment Mode:</span>
-                  <strong class="text-gray-950 font-extrabold" id="resSelectedModeLabel">Seat Registration Fee</strong>
-                  <strong class="text-gray-950 font-extrabold" id="resSelectedModeLabel">Full Discounted Course Fee</strong>
+                  <strong class="text-gray-950 font-extrabold" id="resSelectedModeLabel">Seat Registration Advance</strong>
                 </div>
               </div>
 
@@ -1555,7 +1547,6 @@
               <div class="bg-white/80 rounded-2xl px-6 py-3 border border-orange-200/80 text-center md:text-right shrink-0 w-full md:w-auto shadow-2xs">
                 <div class="text-xs font-bold text-gray-600 uppercase tracking-wide">Final Payable Amount:</div>
                 <div class="text-3xl sm:text-4xl font-black text-[#ff5532] mt-0.5" id="resFinalAmountDisplay">₹500</div>
-                <div class="text-3xl sm:text-4xl font-black text-[#ff5532] mt-0.5" id="resFinalAmountDisplay">₹2,450</div>
               </div>
             </div>
           </div>
@@ -1564,8 +1555,7 @@
           <div class="space-y-3 mb-6">
             <button type="button" id="resPayNowRazorpayBtn" onclick="handleScholarshipDirectRazorpay(event)" class="w-full py-4 rounded-full bg-gradient-to-r from-[#ff5532] to-[#ea580c] hover:from-[#e64522] hover:to-[#c2410c] text-white font-black text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-lg shadow-orange-500/30 transition hover:scale-[1.01] active:scale-95 cursor-pointer">
               <i class="fa-solid fa-lock text-sm"></i>
-              <span id="resPayNowBtnText">Pay Registration Fee (₹500) &amp; Secure Your Seat &rarr;</span>
-              <span id="resPayNowBtnText">Pay Discounted Fee (₹2,450) &amp; Secure Your Seat &rarr;</span>
+              <span id="resPayNowBtnText">Pay Registration Advance (₹500) &amp; Secure Your Seat &rarr;</span>
             </button>
 
             <div class="text-center">
@@ -1615,6 +1605,158 @@
         </div>
       </div>
 
+    </div>
+
+    {{-- HIDDEN PRINTABLE SCHOLARSHIP AWARD CERTIFICATE & COUPON DOCUMENT --}}
+    <div id="scholarshipAwardCertificateDoc" style="display: none; width: 794px; min-height: 1080px; margin: 0 auto; padding: 36px 40px; background: #ffffff; color: #0f172a; font-family: 'Inter', Arial, sans-serif; box-sizing: border-box;">
+      {{-- Decorative Outer Border --}}
+      <div style="border: 2px solid #ea580c; border-radius: 16px; padding: 32px 36px; background: #ffffff; position: relative;">
+        
+        {{-- Header --}}
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fed7aa; padding-bottom: 18px; margin-bottom: 22px;">
+          <div>
+            <img src="{{ asset('Pre-Registration/logo.png') }}" alt="Netcoder Technology" style="height: 44px; width: auto;" onerror="this.src='{{ asset('images/logo.png') }}';">
+            <div style="font-size: 11px; font-weight: 800; color: #ff5532; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px;">
+              Premier Center for Industrial Training &amp; Software Engineering
+            </div>
+            <div style="font-size: 10px; color: #64748b; margin-top: 3px;">
+              ISO 9001:2015 Certified Center &bull; Near ITI, Dari, Dharamshala, HP 176057 &bull; info@netcoder.in
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div style="display: inline-block; background: #ecfdf5; border: 1px solid #10b981; color: #047857; font-size: 10px; font-weight: 800; padding: 4px 12px; border-radius: 9999px; text-transform: uppercase;">
+              Verified Scholarship Grant
+            </div>
+            <div style="font-size: 11px; color: #475569; margin-top: 6px;">
+              Grant Ref: <strong id="pdfGrantRefNo" style="color: #0f172a; font-family: monospace;">NET-SCH-2026-0001</strong>
+            </div>
+            <div style="font-size: 11px; color: #475569; margin-top: 2px;">
+              Issue Date: <strong id="pdfGrantDate" style="color: #0f172a;">{{ date('d M Y') }}</strong>
+            </div>
+          </div>
+        </div>
+
+        {{-- Certificate Title --}}
+        <div style="text-align: center; margin-bottom: 24px;">
+          <span style="display: inline-block; background: #fff7ed; border: 1px solid #fed7aa; color: #c2410c; font-size: 11px; font-weight: 800; padding: 3px 14px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px;">
+            All-India Merit Scholarship Assessment 2026
+          </span>
+          <h1 style="font-size: 24px; font-weight: 900; color: #0f172a; margin: 8px 0 4px; letter-spacing: -0.5px; text-transform: uppercase;">
+            OFFICIAL SCHOLARSHIP AWARD LETTER
+          </h1>
+          <div style="font-size: 12.5px; font-weight: 600; color: #64748b;">
+            Tuition Fee Grant &bull; Guaranteed Batch Allocation &bull; ISO 9001:2015 Certificate
+          </div>
+        </div>
+
+        {{-- Candidate Bio Card --}}
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px;">
+            <div>
+              <span style="color: #64748b; font-weight: 600;">Candidate Name:</span>
+              <div id="pdfStudentName" style="color: #0f172a; font-weight: 800; font-size: 15px; margin-top: 2px;">Candidate Student</div>
+            </div>
+            <div>
+              <span style="color: #64748b; font-weight: 600;">Registered WhatsApp / Mobile:</span>
+              <div id="pdfStudentPhone" style="color: #0f172a; font-weight: 700; font-size: 13px; margin-top: 2px;">+91 98167 32055</div>
+            </div>
+            <div>
+              <span style="color: #64748b; font-weight: 600;">Specialization Domain:</span>
+              <div id="pdfTechTrack" style="color: #0f172a; font-weight: 700; font-size: 13px; margin-top: 2px;">Full-Stack Web Development</div>
+            </div>
+            <div>
+              <span style="color: #64748b; font-weight: 600;">Program Duration &amp; Format:</span>
+              <div id="pdfDurationMode" style="color: #0f172a; font-weight: 700; font-size: 13px; margin-top: 2px;">45 Days Major Track (Offline Dharamshala)</div>
+            </div>
+          </div>
+        </div>
+
+        {{-- Award & Coupon Highlight Box --}}
+        <div style="background: linear-gradient(135deg, #fffaf5 0%, #fff1eb 100%); border: 2px dashed #ff5532; border-radius: 14px; padding: 20px; margin-bottom: 20px; text-align: center;">
+          <div style="font-size: 12px; font-weight: 800; color: #ea580c; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px;" id="pdfAwardTierLabel">
+            Distinction Gold Merit Award
+          </div>
+          <div style="font-size: 30px; font-weight: 900; color: #ff5532; margin-bottom: 6px;">
+            <span id="pdfDiscountPercent">30%</span> SCHOLARSHIP TUITION GRANT
+          </div>
+          <p style="font-size: 12px; color: #475569; max-width: 580px; margin: 0 auto 14px; line-height: 1.5;">
+            This official certificate confirms that you have successfully completed the computer-based assessment. You are hereby awarded the following cryptographic single-use scholarship coupon:
+          </p>
+
+          {{-- Coupon Box --}}
+          <div style="display: inline-block; background: #ffffff; border: 2px solid #ff5532; border-radius: 12px; padding: 10px 30px; box-shadow: 0 4px 14px rgba(255, 85, 50, 0.12);">
+            <div style="font-size: 10px; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Verified One-Time Coupon Code</div>
+            <div id="pdfCouponCode" style="font-family: monospace; font-size: 26px; font-weight: 900; color: #ff5532; letter-spacing: 3px; margin: 4px 0;">
+              SCH30-OFFICIAL
+            </div>
+            <div style="font-size: 10.5px; color: #059669; font-weight: 700;">
+              &#10003; Security Verification ID: <span id="pdfCouponSecurityId" style="font-family: monospace; color: #0f172a;">NET-SCH-5Q9U-JF2R</span> &bull; Single-Redemption Locked
+            </div>
+          </div>
+        </div>
+
+        {{-- Fee Breakdown Table --}}
+        <div style="margin-bottom: 20px;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <thead>
+              <tr style="background: #f1f5f9; border-bottom: 1px solid #cbd5e1; text-align: left;">
+                <th style="padding: 9px 14px; font-weight: 800; color: #334155;">Fee Component</th>
+                <th style="padding: 9px 14px; font-weight: 800; color: #334155; text-align: right;">Official Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 9px 14px; color: #475569;">Standard Program Fee (<span id="pdfTableTenure">45 Days</span>)</td>
+                <td id="pdfTableBaseFee" style="padding: 9px 14px; color: #0f172a; font-weight: 700; text-align: right;">₹4,500</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #e2e8f0; color: #059669;">
+                <td style="padding: 9px 14px; font-weight: 700;">Scholarship Tuition Waiver (<span id="pdfTableDiscountPct">30%</span> Discount)</td>
+                <td id="pdfTableDiscountAmount" style="padding: 9px 14px; font-weight: 800; text-align: right;">&minus; ₹1,350</td>
+              </tr>
+              <tr style="background: #fef2f2; font-size: 13px; font-weight: 800; color: #991b1b;">
+                <td style="padding: 10px 14px;">Net Discounted Tuition Payable</td>
+                <td id="pdfTableFinalFee" style="padding: 10px 14px; color: #ea580c; font-size: 16px; font-weight: 900; text-align: right;">₹3,150</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {{-- Terms & Conditions --}}
+        <div style="border-top: 1px solid #e2e8f0; padding-top: 14px; margin-bottom: 22px; font-size: 10.5px; color: #64748b; line-height: 1.6;">
+          <strong style="color: #0f172a; display: block; margin-bottom: 4px; font-size: 11px;">Important Grant Terms &amp; Redemption Guidelines:</strong>
+          <ol style="margin: 0; padding-left: 16px;">
+            <li>This scholarship grant and coupon code are valid for <strong>30 days</strong> from the date of issue.</li>
+            <li>Applicable strictly for 1-time single redemption during batch registration on <strong>netcoder.in/lms/checkout</strong> or at Netcoder Dharamshala Admissions Office.</li>
+            <li>Includes standard benefits: ISO 9001:2015 Completion Certificate, University Internship Letter, Live Capstone Projects, and Mentor Doubt Support.</li>
+            <li>Seat confirmation is subject to batch capacity (maximum 20 seats per batch).</li>
+          </ol>
+        </div>
+
+        {{-- Signature & Stamp Footer --}}
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid #e2e8f0; padding-top: 16px;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="border: 2px dashed #059669; border-radius: 50%; width: 66px; height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #047857; font-weight: 900; font-size: 9px; text-transform: uppercase; line-height: 1.1; text-align: center;">
+              <span>NETCODER</span>
+              <span style="font-size: 12px; margin: 2px 0;">★</span>
+              <span>SEAL 2026</span>
+            </div>
+            <div style="font-size: 10px; color: #64748b;">
+              Digitally Verified Official Document<br>
+              Security Hash: <span id="pdfSecurityHash" style="font-family: monospace;">NC-VER-OK</span>
+            </div>
+          </div>
+
+          <div style="text-align: right;">
+            <div style="font-family: 'Brush Script MT', cursive, Georgia, serif; font-size: 26px; color: #ff5532; margin-bottom: 2px;">
+              Sahil Sandhu
+            </div>
+            <div style="font-size: 12px; font-weight: 900; color: #0f172a;">Er. Sahil Sandhu</div>
+            <div style="font-size: 10.5px; color: #64748b;">Academic Director &amp; Head of Admissions</div>
+            <div style="font-size: 10px; color: #94a3b8;">Netcoder Technology Dharamshala</div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
   </main>
