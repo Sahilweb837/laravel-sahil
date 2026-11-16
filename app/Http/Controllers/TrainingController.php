@@ -138,9 +138,9 @@ class TrainingController extends Controller
             ],
         ];
 
-        $preSelectedDuration = $request->query('duration', '45_days');
-        if (!array_key_exists($preSelectedDuration, $programs)) {
-            $preSelectedDuration = '45_days';
+        $preSelectedDuration = $request->query('duration', '');
+        if ($preSelectedDuration && !array_key_exists($preSelectedDuration, $programs)) {
+            $preSelectedDuration = '';
         }
 
         $preSelectedCourse = $request->query('course', '');

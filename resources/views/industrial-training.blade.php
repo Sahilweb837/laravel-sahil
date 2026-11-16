@@ -4145,9 +4145,9 @@
                 Training Duration <span style="font-size: 11.5px; font-weight: 500; color: #64748b;">(Select to view fees &amp; book seat)</span> <span style="color: #ea580c;">*</span>
               </label>
               <select id="regDurationSelect" name="duration" class="reg-form-input" style="cursor: pointer;" onchange="updateRegPaymentSummary()" oninput="updateRegPaymentSummary()">
-                <option value="">-- Select Training Duration --</option>
+                <option value="" selected>-- Select Training Duration (Optional) --</option>
                 <option value="28-days" data-price="2500">28 Days - ₹2,500</option>
-                <option value="45-days" data-price="4500" selected>45 Days - ₹4,500</option>
+                <option value="45-days" data-price="4500">45 Days - ₹4,500</option>
                 <option value="3-months" data-price="12500">3 Months - ₹12,500</option>
                 <option value="6-months" data-price="20500">6 Months - ₹20,500</option>
               </select>
