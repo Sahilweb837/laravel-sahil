@@ -21,6 +21,184 @@
     "6_months": { label: "6 Months Professional Diploma", online: 15500, offline: 20500, reg: 1000 }
   };
 
+  /* ================================================================
+     PAGE PRE-REGISTRATION & DUAL PAYMENT SYSTEM (EARLY GLOBAL REGISTRATION)
+     ================================================================ */
+  window.currentRegMode = 'offline';
+  window.currentRegPaymentType = 'registration';
+  window.currentRegPaymentMethod = 'upi';
+
+  window.REG_FEE_MATRIX = {
+    'offline': {
+      '28-days': { label: '28 Days Bootcamp', fee: 2500, reg: 500 },
+      '45-days': { label: '45 Days Industrial Training', fee: 4500, reg: 500 },
+      '3-months': { label: '3 Months Specialization', fee: 12500, reg: 500 },
+      '6-months': { label: '6 Months Professional Diploma', fee: 20500, reg: 500 }
+    },
+    'online': {
+      '28-days': { label: '28 Days Bootcamp', fee: 1500, reg: 500 },
+      '45-days': { label: '45 Days Industrial Training', fee: 3500, reg: 500 },
+      '3-months': { label: '3 Months Specialization', fee: 9500, reg: 500 },
+      '6-months': { label: '6 Months Professional Diploma', fee: 15500, reg: 500 }
+    }
+  };
+
+  window.normalizeDurationKey = function(k) {
+    if (!k) return '';
+    var s = String(k).toLowerCase().replace(/_/g, '-').trim();
+    if (s.includes('28')) return '28-days';
+    if (s.includes('45')) return '45-days';
+    if (s.includes('3') || s.includes('90')) return '3-months';
+    if (s.includes('6') || s.includes('180')) return '6-months';
+    return s;
+  };
+
+  window.setRegMode = function(mode) {
+    window.currentRegMode = (mode === 'online') ? 'online' : 'offline';
+    var hiddenInp = document.getElementById('regModeInput');
+    if (hiddenInp) hiddenInp.value = window.currentRegMode;
+
+    var cardOff = document.getElementById('regModeCardOffline');
+    var cardOn = document.getElementById('regModeCardOnline');
+    if (cardOff) cardOff.classList.toggle('is-active', window.currentRegMode === 'offline');
+    if (cardOn) cardOn.classList.toggle('is-active', window.currentRegMode === 'online');
+
+    var durSelect = document.getElementById('regDurationSelect');
+    if (durSelect) {
+      var curNorm = window.normalizeDurationKey(durSelect.value || '');
+      var m = window.REG_FEE_MATRIX[window.currentRegMode];
+      durSelect.innerHTML = `
+        <option value="" ${!curNorm ? 'selected' : ''}>-- Select Training Duration (Optional) --</option>
+        <option value="28-days" data-price="${m['28-days'].fee}" ${curNorm === '28-days' ? 'selected' : ''}>28 Days - ₹${m['28-days'].fee.toLocaleString('en-IN')}</option>
+        <option value="45-days" data-price="${m['45-days'].fee}" ${curNorm === '45-days' ? 'selected' : ''}>45 Days - ₹${m['45-days'].fee.toLocaleString('en-IN')}</option>
+        <option value="3-months" data-price="${m['3-months'].fee}" ${curNorm === '3-months' ? 'selected' : ''}>3 Months - ₹${m['3-months'].fee.toLocaleString('en-IN')}</option>
+        <option value="6-months" data-price="${m['6-months'].fee}" ${curNorm === '6-months' ? 'selected' : ''}>6 Months - ₹${m['6-months'].fee.toLocaleString('en-IN')}</option>
+      `;
+      if (curNorm) {
+        durSelect.value = curNorm;
+      }
+    }
+
+    if (typeof window.updateRegPaymentSummary === 'function') {
+      window.updateRegPaymentSummary();
+    }
+  };
+  function setRegMode(mode) { window.setRegMode(mode); }
+
+  window.setRegPaymentType = function(type) {
+    window.currentRegPaymentType = (type === 'full') ? 'full' : 'registration';
+    var cardReg = document.getElementById('regCardOptionReg');
+    var cardFull = document.getElementById('regCardOptionFull');
+    var radioReg = document.getElementById('payTypeReg');
+    var radioFull = document.getElementById('payTypeFull');
+
+    if (window.currentRegPaymentType === 'full') {
+      if (cardReg) cardReg.classList.remove('is-active-reg');
+      if (cardFull) cardFull.classList.add('is-active-full');
+      if (radioFull) radioFull.checked = true;
+      if (radioReg) radioReg.checked = false;
+    } else {
+      if (cardReg) cardReg.classList.add('is-active-reg');
+      if (cardFull) cardFull.classList.remove('is-active-full');
+      if (radioReg) radioReg.checked = true;
+      if (radioFull) radioFull.checked = false;
+    }
+
+    if (typeof window.updateRegPaymentSummary === 'function') {
+      window.updateRegPaymentSummary();
+    }
+  };
+  function setRegPaymentType(type) { window.setRegPaymentType(type); }
+
+  window.setRegPaymentMethod = function(method) {
+    window.currentRegPaymentMethod = method;
+    var methods = ['upi', 'card', 'netbanking', 'wallet'];
+    var map = {
+      'upi': 'regMethodUPI',
+      'card': 'regMethodCard',
+      'netbanking': 'regMethodNetBanking',
+      'wallet': 'regMethodWallet'
+    };
+    methods.forEach(function(m) {
+      var el = document.getElementById(map[m]);
+      if (el) {
+        if (m === method) {
+          el.classList.add('is-active');
+          var radio = el.querySelector('input[type="radio"]');
+          if (radio) radio.checked = true;
+        } else {
+          el.classList.remove('is-active');
+        }
+      }
+    });
+  };
+  function setRegPaymentMethod(method) { window.setRegPaymentMethod(method); }
+
+  window.updateRegPaymentSummary = function() {
+    var durSelect = document.getElementById('regDurationSelect');
+    var paymentSection = document.getElementById('regPaymentSection');
+    var durationPrompt = document.getElementById('regDurationPrompt');
+    var submitBtnText = document.getElementById('regSubmitBtnText');
+    var rawVal = durSelect ? (durSelect.value || '').trim() : '';
+    var durKey = window.normalizeDurationKey(rawVal);
+
+    // If NO duration selected yet: keep fees and payment section hidden, show helper prompt
+    if (!durKey) {
+      if (paymentSection) paymentSection.style.display = 'none';
+      if (durationPrompt) durationPrompt.style.display = 'flex';
+      if (submitBtnText) submitBtnText.textContent = 'Submit Pre-Registration';
+      return;
+    }
+
+    // When duration IS selected: dynamically reveal payment section and hide helper prompt
+    if (paymentSection) {
+      paymentSection.style.display = 'block';
+    }
+    if (durationPrompt) {
+      durationPrompt.style.display = 'none';
+    }
+
+    var matrix = window.REG_FEE_MATRIX[window.currentRegMode] || window.REG_FEE_MATRIX['offline'];
+    var cfg = matrix[durKey] || matrix['45-days'];
+
+    var basePrice = cfg.fee;
+    var discount = Math.round(basePrice * 0.10);
+    var discountedFull = basePrice - discount;
+    var regFee = cfg.reg || 500;
+
+    var fullFeeDisplay = document.getElementById('regFullFeeDisplay');
+    if (fullFeeDisplay) fullFeeDisplay.textContent = '₹' + discountedFull.toLocaleString('en-IN');
+
+    var regFeeCardPrice = document.getElementById('regCardPriceReg');
+    if (regFeeCardPrice) regFeeCardPrice.textContent = '₹' + regFee.toLocaleString('en-IN');
+
+    var discountTag = document.getElementById('regDiscountTag');
+    if (discountTag) discountTag.textContent = 'Get 10% instant discount (Save ₹' + discount.toLocaleString('en-IN') + ')';
+
+    var modeSummaryEl = document.getElementById('regSummaryMode');
+    if (modeSummaryEl) modeSummaryEl.textContent = (window.currentRegMode === 'online') ? 'Live Online' : 'Offline Dharamshala';
+
+    var courseFeeEl = document.getElementById('regSummaryCourseFee');
+    if (courseFeeEl) courseFeeEl.textContent = '₹' + basePrice.toLocaleString('en-IN');
+
+    var discountEl = document.getElementById('regSummaryDiscount');
+    if (discountEl) discountEl.textContent = '- ₹' + discount.toLocaleString('en-IN');
+
+    var payAmountEl = document.getElementById('regSummaryPayAmount');
+    var totalPayableEl = document.getElementById('regSummaryTotalPayable');
+
+    if (window.currentRegPaymentType === 'full') {
+      if (payAmountEl) payAmountEl.textContent = '₹' + discountedFull.toLocaleString('en-IN');
+      if (totalPayableEl) totalPayableEl.textContent = '₹' + discountedFull.toLocaleString('en-IN');
+      if (submitBtnText) submitBtnText.textContent = 'Pay Full Course Fee ₹' + discountedFull.toLocaleString('en-IN') + ' (10% Discount Applied)';
+    } else {
+      if (payAmountEl) payAmountEl.textContent = '₹' + regFee.toLocaleString('en-IN');
+      if (totalPayableEl) totalPayableEl.textContent = '₹' + regFee.toLocaleString('en-IN');
+      if (submitBtnText) submitBtnText.textContent = 'Pay Registration Fee ₹' + regFee.toLocaleString('en-IN');
+    }
+  };
+  function updateRegPaymentSummary() { window.updateRegPaymentSummary(); }
+
   window.currentEnrollMode = 'online';
   window.currentEnrollTenure = '45_days';
 
@@ -317,12 +495,14 @@
       transform: translateY(-1px);
     }
     .reg-type-card.is-active-reg {
-      border-color: #ea580c;
-      background: #fff7ed;
+      border-color: #ea580c !important;
+      background: #fff7ed !important;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.14);
     }
     .reg-type-card.is-active-full {
-      border-color: #10b981;
-      background: #f0fdf4;
+      border-color: #10b981 !important;
+      background: #f0fdf4 !important;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14);
     }
     .reg-type-title {
       font-size: 14px;
@@ -3962,12 +4142,12 @@
             </div>
             <div>
               <label for="regDurationSelect" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
-                Training Duration <span style="font-size: 11.5px; font-weight: 500; color: #64748b;">(Select to view fees &amp; book seat)</span>
+                Training Duration <span style="font-size: 11.5px; font-weight: 500; color: #64748b;">(Select to view fees &amp; book seat)</span> <span style="color: #ea580c;">*</span>
               </label>
-              <select id="regDurationSelect" name="duration" class="reg-form-input" style="cursor: pointer;">
-                <option value="" selected>-- Select Training Duration (Optional) --</option>
+              <select id="regDurationSelect" name="duration" class="reg-form-input" style="cursor: pointer;" onchange="updateRegPaymentSummary()" oninput="updateRegPaymentSummary()">
+                <option value="">-- Select Training Duration --</option>
                 <option value="28-days" data-price="2500">28 Days - ₹2,500</option>
-                <option value="45-days" data-price="4500">45 Days - ₹4,500</option>
+                <option value="45-days" data-price="4500" selected>45 Days - ₹4,500</option>
                 <option value="3-months" data-price="12500">3 Months - ₹12,500</option>
                 <option value="6-months" data-price="20500">6 Months - ₹20,500</option>
               </select>
@@ -4645,158 +4825,11 @@
   /* ================================================================
      PAGE PRE-REGISTRATION & RAZORPAY PAYMENT GATEWAY INTEGRATION
      ================================================================ */
-  window.currentRegMode = 'offline';
-  window.currentRegPaymentType = 'registration';
-  window.currentRegPaymentMethod = 'upi';
-
-  window.REG_FEE_MATRIX = {
-    'offline': {
-      '28-days': { label: '28 Days Bootcamp', fee: 2500, reg: 500 },
-      '45-days': { label: '45 Days Industrial Training', fee: 4500, reg: 500 },
-      '3-months': { label: '3 Months Specialization', fee: 12500, reg: 1000 },
-      '6-months': { label: '6 Months Professional Diploma', fee: 20500, reg: 1000 }
-    },
-    'online': {
-      '28-days': { label: '28 Days Bootcamp', fee: 1500, reg: 500 },
-      '45-days': { label: '45 Days Industrial Training', fee: 3500, reg: 500 },
-      '3-months': { label: '3 Months Specialization', fee: 9500, reg: 1000 },
-      '6-months': { label: '6 Months Professional Diploma', fee: 15500, reg: 1000 }
-    }
-  };
-
-  function setRegMode(mode) {
-    window.currentRegMode = (mode === 'online') ? 'online' : 'offline';
-    const hiddenInp = document.getElementById('regModeInput');
-    if (hiddenInp) hiddenInp.value = window.currentRegMode;
-
-    const cardOff = document.getElementById('regModeCardOffline');
-    const cardOn = document.getElementById('regModeCardOnline');
-    if (cardOff) cardOff.classList.toggle('is-active', window.currentRegMode === 'offline');
-    if (cardOn) cardOn.classList.toggle('is-active', window.currentRegMode === 'online');
-
-    const durSelect = document.getElementById('regDurationSelect');
-    if (durSelect) {
-      const cur = durSelect.value || '';
-      const m = window.REG_FEE_MATRIX[window.currentRegMode];
-      durSelect.innerHTML = `
-        <option value="" ${!cur ? 'selected' : ''}>-- Select Training Duration (Optional) --</option>
-        <option value="28-days" data-price="${m['28-days'].fee}" ${cur === '28-days' ? 'selected' : ''}>28 Days - ₹${m['28-days'].fee.toLocaleString('en-IN')}</option>
-        <option value="45-days" data-price="${m['45-days'].fee}" ${cur === '45-days' ? 'selected' : ''}>45 Days - ₹${m['45-days'].fee.toLocaleString('en-IN')}</option>
-        <option value="3-months" data-price="${m['3-months'].fee}" ${cur === '3-months' ? 'selected' : ''}>3 Months - ₹${m['3-months'].fee.toLocaleString('en-IN')}</option>
-        <option value="6-months" data-price="${m['6-months'].fee}" ${cur === '6-months' ? 'selected' : ''}>6 Months - ₹${m['6-months'].fee.toLocaleString('en-IN')}</option>
-      `;
-      durSelect.value = cur;
-    }
-
-    updateRegPaymentSummary();
-  }
-  window.setRegMode = setRegMode;
-
-  function setRegPaymentType(type) {
-    window.currentRegPaymentType = type;
-    const cardReg = document.getElementById('regCardOptionReg');
-    const cardFull = document.getElementById('regCardOptionFull');
-    const radioReg = document.getElementById('payTypeReg');
-    const radioFull = document.getElementById('payTypeFull');
-
-    if (type === 'full') {
-      if (cardReg) cardReg.classList.remove('is-active-reg');
-      if (cardFull) cardFull.classList.add('is-active-full');
-      if (radioFull) radioFull.checked = true;
-    } else {
-      if (cardReg) cardReg.classList.add('is-active-reg');
-      if (cardFull) cardFull.classList.remove('is-active-full');
-      if (radioReg) radioReg.checked = true;
-    }
-    updateRegPaymentSummary();
-  }
-  window.setRegPaymentType = setRegPaymentType;
-
-  function setRegPaymentMethod(method) {
-    window.currentRegPaymentMethod = method;
-    const methods = ['upi', 'card', 'netbanking', 'wallet'];
-    const map = {
-      'upi': 'regMethodUPI',
-      'card': 'regMethodCard',
-      'netbanking': 'regMethodNetBanking',
-      'wallet': 'regMethodWallet'
-    };
-    methods.forEach(m => {
-      const el = document.getElementById(map[m]);
-      if (el) {
-        if (m === method) {
-          el.classList.add('is-active');
-          const radio = el.querySelector('input[type="radio"]');
-          if (radio) radio.checked = true;
-        } else {
-          el.classList.remove('is-active');
-        }
-      }
-    });
-  }
-  window.setRegPaymentMethod = setRegPaymentMethod;
-
-  function updateRegPaymentSummary() {
-    const durSelect = document.getElementById('regDurationSelect');
-    const paymentSection = document.getElementById('regPaymentSection');
-    const durationPrompt = document.getElementById('regDurationPrompt');
-    const submitBtn = document.getElementById('regSubmitBtn');
-    const submitBtnText = document.getElementById('regSubmitBtnText');
-    const durKey = durSelect ? (durSelect.value || '').trim() : '';
-
-    // If NO duration selected yet: keep fees and payment section hidden
-    if (!durKey) {
-      if (paymentSection) paymentSection.style.display = 'none';
-      if (durationPrompt) durationPrompt.style.display = 'flex';
-      if (submitBtnText) submitBtnText.textContent = 'Submit Pre-Registration';
-      return;
-    }
-
-    // When duration IS selected: dynamically reveal payment section
-    if (paymentSection) {
-      paymentSection.style.display = 'block';
-    }
-    if (durationPrompt) {
-      durationPrompt.style.display = 'none';
-    }
-
-    const matrix = window.REG_FEE_MATRIX[window.currentRegMode] || window.REG_FEE_MATRIX['offline'];
-    const cfg = matrix[durKey] || matrix['45-days'];
-
-    const basePrice = cfg.fee;
-    const discount = Math.round(basePrice * 0.10);
-    const discountedFull = basePrice - discount;
-    const regFee = cfg.reg || 500;
-
-    const fullFeeDisplay = document.getElementById('regFullFeeDisplay');
-    if (fullFeeDisplay) fullFeeDisplay.textContent = '₹' + discountedFull.toLocaleString('en-IN');
-
-    const regFeeCardPrice = document.getElementById('regCardPriceReg');
-    if (regFeeCardPrice) regFeeCardPrice.textContent = '₹' + regFee.toLocaleString('en-IN');
-
-    const modeSummaryEl = document.getElementById('regSummaryMode');
-    if (modeSummaryEl) modeSummaryEl.textContent = (window.currentRegMode === 'online') ? 'Live Online' : 'Offline Dharamshala';
-
-    const courseFeeEl = document.getElementById('regSummaryCourseFee');
-    if (courseFeeEl) courseFeeEl.textContent = '₹' + basePrice.toLocaleString('en-IN');
-
-    const discountEl = document.getElementById('regSummaryDiscount');
-    if (discountEl) discountEl.textContent = '- ₹' + discount.toLocaleString('en-IN');
-
-    const payAmountEl = document.getElementById('regSummaryPayAmount');
-    const totalPayableEl = document.getElementById('regSummaryTotalPayable');
-
-    if (window.currentRegPaymentType === 'full') {
-      if (payAmountEl) payAmountEl.textContent = '₹' + discountedFull.toLocaleString('en-IN');
-      if (totalPayableEl) totalPayableEl.textContent = '₹' + discountedFull.toLocaleString('en-IN');
-      if (submitBtnText) submitBtnText.textContent = 'Pay Full Course Fee ₹' + discountedFull.toLocaleString('en-IN') + ' (10% Discount Applied)';
-    } else {
-      if (payAmountEl) payAmountEl.textContent = '₹' + regFee.toLocaleString('en-IN');
-      if (totalPayableEl) totalPayableEl.textContent = '₹' + regFee.toLocaleString('en-IN');
-      if (submitBtnText) submitBtnText.textContent = 'Pay Registration Fee ₹' + regFee.toLocaleString('en-IN');
-    }
-  }
-  window.updateRegPaymentSummary = updateRegPaymentSummary;
+  // Use early global implementations from <head>
+  var setRegMode = window.setRegMode;
+  var setRegPaymentType = window.setRegPaymentType;
+  var setRegPaymentMethod = window.setRegPaymentMethod;
+  var updateRegPaymentSummary = window.updateRegPaymentSummary;
 
   function scrollToRegistration() {
     const target = document.getElementById('registration');
@@ -4998,8 +5031,9 @@
           }
           return;
         }
+        const normDur = (typeof window.normalizeDurationKey === 'function') ? window.normalizeDurationKey(duration) : duration;
         const matrix = window.REG_FEE_MATRIX[mode] || window.REG_FEE_MATRIX['offline'];
-        const cfg = matrix[duration] || matrix['45-days'];
+        const cfg = matrix[normDur] || matrix['45-days'];
         const baseFee = cfg.fee;
         const discount = Math.round(baseFee * 0.10);
         const discountedFee = baseFee - discount;
