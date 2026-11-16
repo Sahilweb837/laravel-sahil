@@ -279,6 +279,20 @@
       border-radius: 16px;
       padding: 22px;
       margin-top: 6px;
+      animation: regFadeIn 0.35s ease-out forwards;
+    }
+    @keyframes regFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .reg-duration-prompt {
+      transition: all 0.25s ease;
     }
     .reg-payment-title {
       font-size: 16px;
@@ -3951,16 +3965,26 @@
                 Training Duration <span style="color: #ea580c;">*</span>
               </label>
               <select id="regDurationSelect" name="duration" required class="reg-form-input" style="cursor: pointer;">
+                <option value="" selected>-- Select Training Duration --</option>
                 <option value="28-days" data-price="2500">28 Days - ₹2,500</option>
-                <option value="45-days" data-price="4500" selected>45 Days - ₹4,500</option>
+                <option value="45-days" data-price="4500">45 Days - ₹4,500</option>
                 <option value="3-months" data-price="12500">3 Months - ₹12,500</option>
                 <option value="6-months" data-price="20500">6 Months - ₹20,500</option>
               </select>
             </div>
           </div>
 
-          <!-- Payment Options Box -->
-          <div id="regPaymentSection" class="reg-payment-section">
+          <!-- Helper Prompt when Duration is not selected -->
+          <div id="regDurationPrompt" class="reg-duration-prompt" style="padding: 14px 18px; background: #fffaf5; border: 1.5px dashed #fed7aa; border-radius: 14px; display: flex; align-items: center; gap: 12px; color: #9a3412; font-size: 13.5px; margin-top: 4px;">
+            <span style="font-size: 20px; line-height: 1;">⚡</span>
+            <div>
+              <div style="font-weight: 600; color: #7c2d12;">Select your Training Duration above</div>
+              <div style="font-size: 12.5px; color: #9a3412; opacity: 0.9;">Choose 28 days, 45 days, 3 months, or 6 months to reveal batch fees, 10% instant discount, and seat booking options.</div>
+            </div>
+          </div>
+
+          <!-- Payment Options Box (dynamically displayed when duration is selected) -->
+          <div id="regPaymentSection" class="reg-payment-section" style="display: none;">
             <h4 class="reg-payment-title">
               <span>Payment Options</span>
             </h4>
@@ -4070,7 +4094,7 @@
 
           <!-- Submit Button -->
           <button type="submit" id="regSubmitBtn" class="reg-submit-btn">
-            <span id="regSubmitBtnText">Pay Registration Fee ₹500</span>
+            <span id="regSubmitBtnText">Select Duration to Proceed</span>
           </button>
 
           <!-- Success / Status Alert Box -->
@@ -4652,14 +4676,16 @@
 
     const durSelect = document.getElementById('regDurationSelect');
     if (durSelect) {
-      const cur = durSelect.value || '45-days';
+      const cur = durSelect.value || '';
       const m = window.REG_FEE_MATRIX[window.currentRegMode];
       durSelect.innerHTML = `
+        <option value="" ${!cur ? 'selected' : ''}>-- Select Training Duration --</option>
         <option value="28-days" data-price="${m['28-days'].fee}" ${cur === '28-days' ? 'selected' : ''}>28 Days - ₹${m['28-days'].fee.toLocaleString('en-IN')}</option>
         <option value="45-days" data-price="${m['45-days'].fee}" ${cur === '45-days' ? 'selected' : ''}>45 Days - ₹${m['45-days'].fee.toLocaleString('en-IN')}</option>
         <option value="3-months" data-price="${m['3-months'].fee}" ${cur === '3-months' ? 'selected' : ''}>3 Months - ₹${m['3-months'].fee.toLocaleString('en-IN')}</option>
         <option value="6-months" data-price="${m['6-months'].fee}" ${cur === '6-months' ? 'selected' : ''}>6 Months - ₹${m['6-months'].fee.toLocaleString('en-IN')}</option>
       `;
+      durSelect.value = cur;
     }
 
     window.updateRegPaymentSummary();
@@ -4709,7 +4735,28 @@
 
   window.updateRegPaymentSummary = function() {
     const durSelect = document.getElementById('regDurationSelect');
-    const durKey = durSelect ? durSelect.value : '45-days';
+    const paymentSection = document.getElementById('regPaymentSection');
+    const durationPrompt = document.getElementById('regDurationPrompt');
+    const submitBtn = document.getElementById('regSubmitBtn');
+    const submitBtnText = document.getElementById('regSubmitBtnText');
+    const durKey = durSelect ? (durSelect.value || '').trim() : '';
+
+    // If NO duration selected yet: keep fees and payment section hidden
+    if (!durKey) {
+      if (paymentSection) paymentSection.style.display = 'none';
+      if (durationPrompt) durationPrompt.style.display = 'flex';
+      if (submitBtnText) submitBtnText.textContent = 'Select Duration to Proceed';
+      return;
+    }
+
+    // When duration IS selected: dynamically reveal payment section
+    if (paymentSection) {
+      paymentSection.style.display = 'block';
+    }
+    if (durationPrompt) {
+      durationPrompt.style.display = 'none';
+    }
+
     const matrix = window.REG_FEE_MATRIX[window.currentRegMode] || window.REG_FEE_MATRIX['offline'];
     const cfg = matrix[durKey] || matrix['45-days'];
 
@@ -4833,10 +4880,20 @@
         const college = (document.getElementById('regCollege')?.value || '').trim();
         const course = (document.getElementById('regAcademicCourse')?.value || '').trim();
         const preferredCourse = (document.getElementById('regPreferredCourse')?.value || '').trim();
-        const duration = (document.getElementById('regDurationSelect')?.value || '45-days').trim();
+        const duration = (document.getElementById('regDurationSelect')?.value || '').trim();
         const message = (document.getElementById('regMessage')?.value || '').trim();
         const paymentType = window.currentRegPaymentType || 'registration';
         const paymentMethod = window.currentRegPaymentMethod || 'upi';
+
+        if (!duration) {
+          alert('Please select your Training Duration above to proceed.');
+          const durEl = document.getElementById('regDurationSelect');
+          if (durEl) {
+            durEl.focus();
+            durEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
 
         if (!name) {
           alert('Please enter your full name.');

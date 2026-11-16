@@ -72,8 +72,21 @@ class AdminBlogController extends Controller
 
     public function index(Request $request)
     {
+        // Ensure blogs and feedback auto-recover if database is ever empty
+        \App\Services\BlogArchiveService::autoRecoverIfEmpty();
+        \App\Services\FeedbackArchiveService::autoRecoverIfEmpty();
+
         // Run automated daily backup check
         BlogBackupService::ensureDailyBackup();
+
+        // Safe defaults for compact() view variables
+        $feedbackJsonData = [];
+        $feedbackRatings  = [];
+        $feedbackCourses  = [];
+        $scholarshipSettings = class_exists(\App\Services\ScholarshipSettingService::class)
+            ? \App\Services\ScholarshipSettingService::getDefaultSettings()
+            : [];
+        $scholarshipQuestionStats = ['total' => 0, 'tracks' => []];
 
         $edit_blog = null;
         try {
@@ -337,6 +350,9 @@ class AdminBlogController extends Controller
             $satisfiedCount    = 0;
             $dissatisfiedCount = 0;
             $fbCourseList      = collect();
+            $feedbackJsonData  = [];
+            $feedbackRatings   = [];
+            $feedbackCourses   = [];
             $dbStats = [
                 'users' => 0, 'courses' => 0, 'enrollments' => 0,
                 'quizzes' => 0, 'orders' => 0, 'payments' => 0, 'certificates' => 0,
@@ -345,13 +361,21 @@ class AdminBlogController extends Controller
         }
 
         // Scholarship & Training Applications Data
-        $trainingApplications = collect();
-        $scholarshipAttempts = collect();
+        $trainingApplications    = collect();
+        $scholarshipAttempts     = collect();
         $totalTrainingApplicants = 0;
-        $totalScholarshipAttempts = 0;
-        $totalEnrolledOrPaid = 0;
-        $totalPaymentsCount = 0;
-        $totalPaymentsAmount = 0;
+        $totalScholarshipAttempts= 0;
+        $totalEnrolledOrPaid     = 0;
+        $totalPaymentsCount      = 0;
+        $totalPaymentsAmount     = 0;
+        if (!isset($scholarshipSettings) || empty($scholarshipSettings)) {
+            $scholarshipSettings = class_exists(\App\Services\ScholarshipSettingService::class)
+                ? \App\Services\ScholarshipSettingService::getDefaultSettings()
+                : [];
+        }
+        if (!isset($scholarshipQuestionStats) || empty($scholarshipQuestionStats)) {
+            $scholarshipQuestionStats = ['total' => 0, 'tracks' => []];
+        }
 
         try {
             if (Schema::hasTable('training_applications')) {
@@ -359,18 +383,45 @@ class AdminBlogController extends Controller
                 $totalTrainingApplicants = $trainingApplications->count();
                 $totalEnrolledOrPaid = $trainingApplications->whereIn('status', ['enrolled', 'completed'])->count();
             }
+        } catch (\Throwable $e) {}
+
+        try {
             if (Schema::hasTable('scholarship_test_attempts')) {
                 $scholarshipAttempts = \App\Models\ScholarshipTestAttempt::orderBy('id', 'desc')->get();
                 $totalScholarshipAttempts = $scholarshipAttempts->count();
             }
+        } catch (\Throwable $e) {}
+
+        try {
             if (Schema::hasTable('orders')) {
                 $totalPaymentsCount = DB::table('orders')->count();
-                $totalPaymentsAmount = DB::table('orders')->where('status', 'paid')->sum('amount') ?: (DB::table('orders')->sum('amount') ?: 0);
-            }
+                $amountCol = Schema::hasColumn('orders', 'net_amount') ? 'net_amount'
+                    : (Schema::hasColumn('orders', 'total_amount') ? 'total_amount'
+                    : (Schema::hasColumn('orders', 'amount') ? 'amount' : null));
+                $statusCol = Schema::hasColumn('orders', 'payment_status') ? 'payment_status'
+                    : (Schema::hasColumn('orders', 'status') ? 'status' : null);
 
-            // Scholarship & Training Settings and Question Bank Stats
-            $scholarshipSettings = \App\Services\ScholarshipSettingService::getSettings();
-            $scholarshipQuestionStats = \App\Services\ScholarshipSettingService::getQuestionStats();
+                if ($amountCol) {
+                    $q = DB::table('orders');
+                    if ($statusCol) {
+                        $q->whereIn($statusCol, ['paid', 'completed', 'success']);
+                    }
+                    $totalPaymentsAmount = (float) ($q->sum($amountCol) ?: (DB::table('orders')->sum($amountCol) ?: 0));
+                }
+            } elseif (Schema::hasTable('payments')) {
+                $totalPaymentsCount = DB::table('payments')->count();
+                $amountCol = Schema::hasColumn('payments', 'amount') ? 'amount' : (Schema::hasColumn('payments', 'total_amount') ? 'total_amount' : null);
+                if ($amountCol) {
+                    $totalPaymentsAmount = (float) (DB::table('payments')->sum($amountCol) ?: 0);
+                }
+            }
+        } catch (\Throwable $e) {}
+
+        try {
+            if (class_exists(\App\Services\ScholarshipSettingService::class)) {
+                $scholarshipSettings = \App\Services\ScholarshipSettingService::getSettings();
+                $scholarshipQuestionStats = \App\Services\ScholarshipSettingService::getQuestionStats();
+            }
         } catch (\Throwable $e) {}
 
         return view('admin.dashboard', compact(
@@ -591,9 +642,10 @@ class AdminBlogController extends Controller
                 return $newBlog;
             });
 
-            // Automated backup creation on blog publish (safely isolated)
+            // Automated backup creation and Git-archive sync on blog publish
             try {
                 BlogBackupService::createBackup('auto_publish', "Blog Published: " . $blog->title);
+                \App\Services\BlogArchiveService::syncArchive();
             } catch (\Throwable $e) {}
 
             $message = $status === 'published'
@@ -744,6 +796,7 @@ class AdminBlogController extends Controller
             // Automated backup creation on blog update (safely isolated)
             try {
                 BlogBackupService::createBackup('auto_update', "Blog Updated: " . $blog->title);
+                \App\Services\BlogArchiveService::syncArchive();
             } catch (\Throwable $e) {}
 
             if ($request->ajax() || $request->wantsJson()) {
@@ -785,6 +838,7 @@ class AdminBlogController extends Controller
             // Automated backup on blog deletion (safely isolated)
             try {
                 BlogBackupService::createBackup('auto_delete', "Blog Deleted: " . $blogTitle);
+                \App\Services\BlogArchiveService::syncArchive();
             } catch (\Throwable $e) {}
 
             if ($request->ajax() || $request->wantsJson()) {
@@ -841,6 +895,7 @@ class AdminBlogController extends Controller
 
             try {
                 BlogBackupService::createBackup('bulk_delete', "Bulk deleted " . $count . " blogs");
+                \App\Services\BlogArchiveService::syncArchive();
             } catch (\Throwable $e) {}
 
             if ($request->ajax() || $request->wantsJson()) {
@@ -878,6 +933,10 @@ class AdminBlogController extends Controller
             }
             $blog->update($statusData);
 
+            try {
+                \App\Services\BlogArchiveService::syncArchive();
+            } catch (\Throwable $e) {}
+
             return response()->json([
                 'success' => true,
                 'status'  => $newStatus,
@@ -899,6 +958,9 @@ class AdminBlogController extends Controller
         try {
             $section = BlogSection::findOrFail($id);
             $section->delete();
+            try {
+                \App\Services\BlogArchiveService::syncArchive();
+            } catch (\Throwable $e) {}
             return response()->json(['success' => true]);
         } catch (\Throwable $e) {
             return response()->json(['success' => false, 'error' => $e->getMessage()]);

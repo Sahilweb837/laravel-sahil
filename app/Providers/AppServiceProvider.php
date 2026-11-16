@@ -36,6 +36,12 @@ class AppServiceProvider extends ServiceProvider
             }
         } catch (\Throwable $e) {}
 
+        // Auto-recover blogs and feedback if database is empty on fresh deploy
+        try {
+            \App\Services\BlogArchiveService::autoRecoverIfEmpty();
+            \App\Services\FeedbackArchiveService::autoRecoverIfEmpty();
+        } catch (\Throwable $e) {}
+
         \Illuminate\Support\Facades\View::composer([
             'index',
             'career',
