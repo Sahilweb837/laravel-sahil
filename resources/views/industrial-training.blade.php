@@ -3962,10 +3962,10 @@
             </div>
             <div>
               <label for="regDurationSelect" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
-                Training Duration <span style="color: #ea580c;">*</span>
+                Training Duration <span style="font-size: 11.5px; font-weight: 500; color: #64748b;">(Select to view fees &amp; book seat)</span>
               </label>
-              <select id="regDurationSelect" name="duration" required class="reg-form-input" style="cursor: pointer;">
-                <option value="" selected>-- Select Training Duration --</option>
+              <select id="regDurationSelect" name="duration" class="reg-form-input" style="cursor: pointer;">
+                <option value="" selected>-- Select Training Duration (Optional) --</option>
                 <option value="28-days" data-price="2500">28 Days - ₹2,500</option>
                 <option value="45-days" data-price="4500">45 Days - ₹4,500</option>
                 <option value="3-months" data-price="12500">3 Months - ₹12,500</option>
@@ -3978,8 +3978,8 @@
           <div id="regDurationPrompt" class="reg-duration-prompt" style="padding: 14px 18px; background: #fffaf5; border: 1.5px dashed #fed7aa; border-radius: 14px; display: flex; align-items: center; gap: 12px; color: #9a3412; font-size: 13.5px; margin-top: 4px;">
             <span style="font-size: 20px; line-height: 1;">⚡</span>
             <div>
-              <div style="font-weight: 600; color: #7c2d12;">Select your Training Duration above</div>
-              <div style="font-size: 12.5px; color: #9a3412; opacity: 0.9;">Choose 28 days, 45 days, 3 months, or 6 months to reveal batch fees, 10% instant discount, and seat booking options.</div>
+              <div style="font-weight: 600; color: #7c2d12;">Pre-Register Free or Choose Duration for Live Fees</div>
+              <div style="font-size: 12.5px; color: #9a3412; opacity: 0.9;">You can submit right now for free counselling, or choose a <strong>Training Duration</strong> above to unlock live batch fees, 10% instant discount, and seat booking options.</div>
             </div>
           </div>
 
@@ -4094,7 +4094,7 @@
 
           <!-- Submit Button -->
           <button type="submit" id="regSubmitBtn" class="reg-submit-btn">
-            <span id="regSubmitBtnText">Select Duration to Proceed</span>
+            <span id="regSubmitBtnText">Submit Pre-Registration</span>
           </button>
 
           <!-- Success / Status Alert Box -->
@@ -4679,7 +4679,7 @@
       const cur = durSelect.value || '';
       const m = window.REG_FEE_MATRIX[window.currentRegMode];
       durSelect.innerHTML = `
-        <option value="" ${!cur ? 'selected' : ''}>-- Select Training Duration --</option>
+        <option value="" ${!cur ? 'selected' : ''}>-- Select Training Duration (Optional) --</option>
         <option value="28-days" data-price="${m['28-days'].fee}" ${cur === '28-days' ? 'selected' : ''}>28 Days - ₹${m['28-days'].fee.toLocaleString('en-IN')}</option>
         <option value="45-days" data-price="${m['45-days'].fee}" ${cur === '45-days' ? 'selected' : ''}>45 Days - ₹${m['45-days'].fee.toLocaleString('en-IN')}</option>
         <option value="3-months" data-price="${m['3-months'].fee}" ${cur === '3-months' ? 'selected' : ''}>3 Months - ₹${m['3-months'].fee.toLocaleString('en-IN')}</option>
@@ -4745,7 +4745,7 @@
     if (!durKey) {
       if (paymentSection) paymentSection.style.display = 'none';
       if (durationPrompt) durationPrompt.style.display = 'flex';
-      if (submitBtnText) submitBtnText.textContent = 'Select Duration to Proceed';
+      if (submitBtnText) submitBtnText.textContent = 'Submit Pre-Registration';
       return;
     }
 
@@ -4885,16 +4885,6 @@
         const paymentType = window.currentRegPaymentType || 'registration';
         const paymentMethod = window.currentRegPaymentMethod || 'upi';
 
-        if (!duration) {
-          alert('Please select your Training Duration above to proceed.');
-          const durEl = document.getElementById('regDurationSelect');
-          if (durEl) {
-            durEl.focus();
-            durEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-          return;
-        }
-
         if (!name) {
           alert('Please enter your full name.');
           document.getElementById('regFullName')?.focus();
@@ -4912,6 +4902,82 @@
         }
 
         const mode = window.currentRegMode || 'offline';
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ||
+                          document.querySelector('input[name="_token"]')?.value || '';
+
+        // If duration is NOT selected, handle as simple pre-registration enquiry without payment
+        if (!duration) {
+          if (btn) {
+            btn.disabled = true;
+            btn.style.opacity = '0.75';
+          }
+          if (btnText) {
+            btnText.innerHTML = 'Submitting Pre-Registration...';
+          }
+
+          try {
+            await fetch('{{ url("/training-program/apply") }}', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify({
+                name: name,
+                phone: phone,
+                email: email,
+                college: college,
+                course: course,
+                qualification: course,
+                preferred_course: preferredCourse,
+                course_domain: preferredCourse,
+                duration: 'Not Decided (Flexible)',
+                training_mode: mode,
+                mode: mode,
+                payment_type: 'pre_registration',
+                amount: 0,
+                notes: message || 'Simple Pre-Registration without upfront payment'
+              })
+            });
+          } catch (err) {
+            console.warn('Pre-registration notice:', err);
+          }
+
+          const waUrl = `https://wa.me/919816732055?text=Hello%20Netcoder%2C%20I%20have%20submitted%20my%20Pre-Registration%20for%20${encodeURIComponent(preferredCourse || 'Industrial Training')}.%0AName%3A%20${encodeURIComponent(name)}%0APhone%3A%20${phone}%0AEmail%3A%20${encodeURIComponent(email)}%0ACollege%3A%20${encodeURIComponent(college)}.%20Please%20guide%20me%20on%20upcoming%20batch%20details.`;
+
+          const successAlert = document.getElementById('regSuccessAlert');
+          const successContent = document.getElementById('regSuccessContent');
+          if (successAlert && successContent) {
+            successContent.innerHTML = `
+              <div style="font-weight: 800; font-size: 16px; color: #166534; margin-bottom: 6px;">
+                Pre-Registration Successfully Recorded!
+              </div>
+              <p style="margin: 0 0 10px 0; color: #15803d; font-size: 14px;">
+                Thank you <strong>${name}</strong>! Your application for <strong>${preferredCourse || 'Industrial Training'}</strong> has been saved in our system.
+              </p>
+              <div style="background: #ffffff; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;">
+                <div style="font-size: 12.5px; color: #374151;">
+                  Our Senior Academic Counsellor will reach out via WhatsApp & phone to help you pick the best duration (28 days / 45 days / 3 or 6 months), share the syllabus, and finalize batch timings.
+                </div>
+              </div>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: #22c55e; color: #ffffff; padding: 9px 18px; border-radius: 8px; font-weight: 700; font-size: 13.5px; text-decoration: none; box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);">
+                <i class="fa-brands fa-whatsapp" style="font-size: 16px;"></i> Chat with Counsellor on WhatsApp
+              </a>
+            `;
+            successAlert.style.display = 'block';
+            successAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+
+          if (btn) {
+            btn.disabled = false;
+            btn.style.opacity = '1';
+          }
+          if (btnText) {
+            btnText.innerHTML = 'Pre-Registration Submitted &bull; Connect on WhatsApp';
+          }
+          return;
+        }
         const matrix = window.REG_FEE_MATRIX[mode] || window.REG_FEE_MATRIX['offline'];
         const cfg = matrix[duration] || matrix['45-days'];
         const baseFee = cfg.fee;

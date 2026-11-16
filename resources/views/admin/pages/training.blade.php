@@ -611,9 +611,16 @@
         </div>
 
         @php
-            $ordersList = \Illuminate\Support\Facades\Schema::hasTable('orders')
-                ? \Illuminate\Support\Facades\DB::table('orders')->orderBy('id', 'desc')->take(50)->get()
-                : collect();
+            $ordersList = isset($ordersList) ? $ordersList : collect();
+            if ($ordersList->isEmpty()) {
+                try {
+                    if (\Illuminate\Support\Facades\Schema::hasTable('orders')) {
+                        $ordersList = \Illuminate\Support\Facades\DB::table('orders')->orderBy('id', 'desc')->take(50)->get();
+                    }
+                } catch (\Throwable $e) {
+                    $ordersList = collect();
+                }
+            }
         @endphp
 
         <div class="dash-table-container">

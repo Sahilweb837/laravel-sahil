@@ -326,7 +326,7 @@ class AdminBlogController extends Controller
                     return $fb;
                 });
             } else {
-                $feedbacks         = null;
+                $feedbacks         = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 15, 1);
                 $totalFeedbacks    = 0;
                 $satisfiedCount    = 0;
                 $dissatisfiedCount = 0;
@@ -345,7 +345,7 @@ class AdminBlogController extends Controller
             $courseCategories = collect();
             $hasOpenAiKey  = false;
             $backups       = [];
-            $feedbacks         = null;
+            $feedbacks         = new \Illuminate\Pagination\LengthAwarePaginator([], 0, 15, 1);
             $totalFeedbacks    = 0;
             $satisfiedCount    = 0;
             $dissatisfiedCount = 0;
@@ -368,6 +368,7 @@ class AdminBlogController extends Controller
         $totalEnrolledOrPaid     = 0;
         $totalPaymentsCount      = 0;
         $totalPaymentsAmount     = 0;
+        $ordersList              = collect();
         if (!isset($scholarshipSettings) || empty($scholarshipSettings)) {
             $scholarshipSettings = class_exists(\App\Services\ScholarshipSettingService::class)
                 ? \App\Services\ScholarshipSettingService::getDefaultSettings()
@@ -395,6 +396,7 @@ class AdminBlogController extends Controller
         try {
             if (Schema::hasTable('orders')) {
                 $totalPaymentsCount = DB::table('orders')->count();
+                $ordersList = DB::table('orders')->orderBy('id', 'desc')->take(50)->get();
                 $amountCol = Schema::hasColumn('orders', 'net_amount') ? 'net_amount'
                     : (Schema::hasColumn('orders', 'total_amount') ? 'total_amount'
                     : (Schema::hasColumn('orders', 'amount') ? 'amount' : null));
@@ -431,7 +433,7 @@ class AdminBlogController extends Controller
             'feedbacks', 'totalFeedbacks', 'satisfiedCount', 'dissatisfiedCount', 'fbCourseList',
             'feedbackJsonData', 'feedbackRatings', 'feedbackCourses',
             'trainingApplications', 'scholarshipAttempts', 'totalTrainingApplicants', 'totalScholarshipAttempts',
-            'totalEnrolledOrPaid', 'totalPaymentsCount', 'totalPaymentsAmount',
+            'totalEnrolledOrPaid', 'totalPaymentsCount', 'totalPaymentsAmount', 'ordersList',
             'scholarshipSettings', 'scholarshipQuestionStats'
         ));
     }

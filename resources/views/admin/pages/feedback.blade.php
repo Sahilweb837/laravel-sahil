@@ -98,9 +98,9 @@
             <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 10px;">
                 <i class="fa-solid fa-table-list" style="color: var(--primary-color);"></i>
                 Feedback Records
-                <span class="badge-total">{{ $feedbacks->total() }} records</span>
+                <span class="badge-total">{{ $feedbacks ? $feedbacks->total() : 0 }} records</span>
             </h3>
-            <span style="font-size: 0.85rem; color: var(--text-muted);">Page {{ $feedbacks->currentPage() }} of {{ $feedbacks->lastPage() }}</span>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Page {{ $feedbacks ? $feedbacks->currentPage() : 1 }} of {{ $feedbacks ? $feedbacks->lastPage() : 1 }}</span>
         </div>
         
         <div style="overflow-x: auto;">
@@ -190,7 +190,7 @@
         </div>
         
         {{-- Pagination --}}
-        @if($feedbacks->hasPages())
+        @if($feedbacks && $feedbacks->hasPages())
         <div style="padding: 16px 24px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
             <span style="font-size: 0.85rem; color: var(--text-muted);">
                 Showing {{ $feedbacks->firstItem() }}–{{ $feedbacks->lastItem() }} of {{ $feedbacks->total() }}
