@@ -1128,6 +1128,7 @@
             }
         });
     }
+    window.switchTrainingSubTab = switchTrainingSubTab;
 
     // Interactive Scholarship Settings Save via AJAX
     async function saveScholarshipConfig(event) {
@@ -1402,11 +1403,6 @@
                 row.style.display = 'none';
             }
         });
-
-        if (countBadge) {
-            countBadge.textContent = `Showing ${visibleCount} of ${rows.length} applicants`;
-        }
-    }
 
         if (countBadge) {
             countBadge.textContent = `Showing ${visibleCount} of ${rows.length} applicants`;

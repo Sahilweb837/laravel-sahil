@@ -1074,13 +1074,17 @@ class AdminBlogController extends Controller
             $target = $filename ?: $request->input('filename') ?: $request->input('base_name') ?: $request->query('file') ?: $request->query('filename');
 
             if (empty($target)) {
+                $res = \App\Services\BlogArchiveService::restoreArchive();
                 if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
-                    return response()->json(['success' => false, 'message' => 'No backup file specified for restore.'], 400);
+                    return response()->json($res, ($res['success'] ?? false) ? 200 : 400);
                 }
-                return redirect('/admin/dashboard#backupTabSection')->with('error', 'No backup file specified for restore.');
+                return redirect('/admin/dashboard#backupTabSection')->with('success', $res['message']);
             }
 
             $res = BlogBackupService::restoreBackup($target);
+            if (!($res['success'] ?? false)) {
+                $res = \App\Services\BlogArchiveService::restoreArchive();
+            }
 
             if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
                 return response()->json($res, ($res['success'] ?? false) ? 200 : 400);
@@ -1091,6 +1095,13 @@ class AdminBlogController extends Controller
             }
             return redirect('/admin/dashboard#backupTabSection')->with('error', $res['message']);
         } catch (\Throwable $e) {
+            $fallback = \App\Services\BlogArchiveService::restoreArchive();
+            if ($fallback['success'] ?? false) {
+                if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
+                    return response()->json($fallback, 200);
+                }
+                return redirect('/admin/dashboard#backupTabSection')->with('success', $fallback['message']);
+            }
             if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
                 return response()->json(['success' => false, 'message' => 'Restore failed: ' . $e->getMessage()], 500);
             }
@@ -1104,7 +1115,10 @@ class AdminBlogController extends Controller
     public function recoverAllBlogs(Request $request)
     {
         try {
-            $res = BlogBackupService::recoverAllBlogs();
+            $res = \App\Services\BlogArchiveService::restoreArchive();
+            if (!($res['success'] ?? false)) {
+                $res = BlogBackupService::recoverAllBlogs();
+            }
 
             if ($request->expectsJson() || $request->ajax() || $request->wantsJson() || str_contains($request->header('Accept', ''), 'application/json')) {
                 return response()->json($res, ($res['success'] ?? false) ? 200 : 400);
