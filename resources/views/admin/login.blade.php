@@ -412,7 +412,7 @@
             @endif
 
             <!-- Standard Username & Password Form -->
-            <form method="POST" action="{{ url('/admin/login') }}" autocomplete="off">
+            <form method="POST" action="{{ admin_url('/login') }}" autocomplete="off">
                 @csrf
                 <div class="form-group">
                     <label for="username">USER PROFILE</label>

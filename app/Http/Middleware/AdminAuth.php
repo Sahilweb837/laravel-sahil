@@ -14,7 +14,7 @@ class AdminAuth
     public function handle(Request $request, Closure $next): Response
     {
         if (!$request->session()->get('admin_logged_in')) {
-            return redirect('/admin/login');
+            return redirect(admin_url('/login'));
         }
 
         return $next($request);

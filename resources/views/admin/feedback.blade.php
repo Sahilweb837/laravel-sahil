@@ -204,8 +204,8 @@ tbody td { padding:14px 16px; font-size:.88rem; vertical-align:middle; }
         <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" loading="lazy">
     </div>
     <ul class="sidebar-menu">
-        <li><a href="{{ url('/admin/dashboard') }}" class="menu-link"><i class="fa-solid fa-square-rss"></i><span>Blog Studio & AI</span></a></li>
-        <li><a href="{{ url('/admin/feedback') }}" class="menu-link active"><i class="fa-solid fa-comment-dots"></i><span>Feedback Submissions</span></a></li>
+        <li><a href="{{ admin_url('/dashboard') }}" class="menu-link"><i class="fa-solid fa-square-rss"></i><span>Blog Studio & AI</span></a></li>
+        <li><a href="{{ admin_url('/feedback') }}" class="menu-link active"><i class="fa-solid fa-comment-dots"></i><span>Feedback Submissions</span></a></li>
         <li><a href="{{ url('/blog') }}" class="menu-link" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>View Live Website</span></a></li>
         <li><a href="{{ url('/auth/logout') }}" class="menu-link" style="color:#ef4444;"><i class="fa-solid fa-right-from-bracket"></i><span>Log Out</span></a></li>
     </ul>
@@ -231,7 +231,7 @@ tbody td { padding:14px 16px; font-size:.88rem; vertical-align:middle; }
             <a href="{{ url('/feedback') }}" target="_blank" class="btn-filter btn-outline-f" style="text-decoration:none;">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i> View Public Form
             </a>
-            <a href="{{ url('/admin/feedback?export=csv' . (request('search')? '&search='.urlencode(request('search')):'') . (request('assessment')? '&assessment='.urlencode(request('assessment')):'') ) }}" class="btn-filter btn-csv" style="text-decoration:none;">
+            <a href="{{ admin_url('/feedback?export=csv' . (request('search')? '&search='.urlencode(request('search')):'') . (request('assessment')? '&assessment='.urlencode(request('assessment')):'') ) }}" class="btn-filter btn-csv" style="text-decoration:none;">
                 <i class="fa-solid fa-file-csv"></i> Export CSV
             </a>
         </div>
@@ -271,7 +271,7 @@ tbody td { padding:14px 16px; font-size:.88rem; vertical-align:middle; }
     </div>
 
     <!-- Filter Bar -->
-    <form method="GET" action="{{ url('/admin/feedback') }}">
+    <form method="GET" action="{{ admin_url('/feedback') }}">
         <div class="filter-bar">
             <div>
                 <label>Search</label>
@@ -299,7 +299,7 @@ tbody td { padding:14px 16px; font-size:.88rem; vertical-align:middle; }
                 <i class="fa-solid fa-filter"></i> Filter
             </button>
             @if(request()->hasAny(['search','assessment','date_from','date_to']))
-            <a href="{{ url('/admin/feedback') }}" class="btn-filter btn-outline-f" style="text-decoration:none;">
+            <a href="{{ admin_url('/feedback') }}" class="btn-filter btn-outline-f" style="text-decoration:none;">
                 <i class="fa-solid fa-xmark"></i> Clear
             </a>
             @endif
@@ -420,7 +420,7 @@ tbody td { padding:14px 16px; font-size:.88rem; vertical-align:middle; }
                                     ]) }})">
                                     <i class="fa-solid fa-eye"></i> View
                                 </button>
-                                <form method="POST" action="{{ url('/admin/feedback/delete/'.$fb->id) }}"
+                                <form method="POST" action="{{ admin_url('/feedback/delete/'.$fb->id) }}"
                                     onsubmit="return confirm('Delete this feedback record permanently?');" style="display:inline;">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn-detail btn-del">
@@ -436,7 +436,7 @@ tbody td { padding:14px 16px; font-size:.88rem; vertical-align:middle; }
                             <i class="fa-solid fa-inbox fa-2x" style="display:block;margin-bottom:12px;"></i>
                             No feedback records found.
                             @if(request()->hasAny(['search','assessment','date_from','date_to']))
-                            <br><a href="{{ url('/admin/feedback') }}" style="color:var(--primary);font-weight:600;">Clear filters</a>
+                            <br><a href="{{ admin_url('/feedback') }}" style="color:var(--primary);font-weight:600;">Clear filters</a>
                             @endif
                         </td>
                     </tr>

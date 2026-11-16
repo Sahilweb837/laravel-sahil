@@ -1,4 +1,4 @@
-@extends('layouts.app')
+<!-- @extends('layouts.app') -->
 
 @section('title', 'Industrial Training & Internship in Dharamshala | Netcoder Technology')
 @section('meta_description', 'Join Netcoder Technology’s Industrial Training & Internship program in Dharamshala for BCA, MCA, B.Tech, Polytechnic, MBA, and IT students with live projects and practical training.')
@@ -7,6 +7,9 @@
 @endsection
 
 @section('head')
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
@@ -167,6 +170,258 @@
   };
 </script>
 <style>
+
+    /* ================================================================
+       STRICT HORIZONTAL OVERFLOW & SCROLLBAR GUARD
+       ================================================================ */
+    html,
+    body {
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+      width: 100% !important;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    #hero,
+    .ncx-marquee-section,
+    #training-tracks,
+    .ncx-proof,
+    .nc-services-section,
+    .tm-fees,
+    #registration,
+    .timeline,
+    .hiring-section,
+    .itraining-alumni,
+    .faq,
+    #itFaqSection,
+    #cta {
+      max-width: 100% !important;
+      overflow-x: clip !important;
+    }
+
+    /* ================================================================
+       PRE-REGISTRATION & PAYMENT FORM STYLING
+       ================================================================ */
+    .it-reg-section {
+      scroll-margin-top: 80px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .reg-mode-selector {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 2px;
+    }
+    .reg-mode-card {
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      user-select: none;
+    }
+    .reg-mode-card:hover {
+      border-color: #fdba74;
+    }
+    .reg-mode-card.is-active {
+      border-color: #ff5532;
+      background: #fff7ed;
+      box-shadow: 0 4px 14px rgba(255, 85, 50, 0.12);
+    }
+    .reg-mode-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .reg-mode-card.is-active .reg-mode-title {
+      color: #ea580c;
+    }
+    .reg-mode-sub {
+      font-size: 11.5px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+    .reg-form-input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #1f2937;
+      background: #ffffff;
+      border: 1.5px solid #fed7aa;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+      outline: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .reg-form-input:focus {
+      border-color: #fb8454;
+      box-shadow: 0 0 0 3px rgba(251, 132, 84, 0.18);
+    }
+    .reg-form-input::placeholder {
+      color: #9ca3af;
+      font-weight: 400;
+    }
+    .reg-payment-section {
+      background: #fffaf5;
+      border: 1.5px solid #fed7aa;
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 6px;
+    }
+    .reg-payment-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2937;
+      margin: 0 0 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reg-type-card {
+      border: 2px solid #e5e7eb;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .reg-type-card:hover {
+      border-color: #fdba74;
+      transform: translateY(-1px);
+    }
+    .reg-type-card.is-active-reg {
+      border-color: #ea580c;
+      background: #fff7ed;
+    }
+    .reg-type-card.is-active-full {
+      border-color: #10b981;
+      background: #f0fdf4;
+    }
+    .reg-type-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .reg-type-price-reg {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ea580c;
+    }
+    .reg-type-price-full {
+      font-size: 22px;
+      font-weight: 700;
+      color: #10b981;
+    }
+    .reg-type-sub {
+      font-size: 12px;
+      color: #6b7280;
+      margin: 4px 0 6px 0;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    .reg-type-tag {
+      font-size: 11px;
+      color: #16a34a;
+      font-weight: 500;
+    }
+    .reg-summary-box {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      margin-top: 4px;
+    }
+    .reg-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      color: #4b5563;
+      font-weight: 400;
+    }
+    .reg-summary-val {
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .reg-summary-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #f3f4f6;
+      padding-top: 10px;
+      margin-top: 8px;
+    }
+    .reg-summary-total-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111827;
+    }
+    .reg-summary-total-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ea580c;
+    }
+    .reg-method-card {
+      border: 1.5px solid #e5e7eb;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .reg-method-card:hover {
+      border-color: #fdba74;
+    }
+    .reg-method-card.is-active {
+      border-color: #ea580c;
+      background: #fff7ed;
+    }
+    .reg-method-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+    }
+    .reg-method-card.is-active .reg-method-label {
+      color: #ea580c;
+    }
+    .reg-submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ff5532 0%, #ea580c 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(234, 88, 12, 0.28);
+      transition: all 0.2s ease;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .reg-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(234, 88, 12, 0.38);
+    }
 
     /* ================================================================
        HERO SECTION — COMPLETE STYLING MATCHING ITRANING.HTML & STYLE.CSS
@@ -581,13 +836,27 @@
       .hero-grid {
         grid-template-columns: 1fr;
         gap: 40px;
+        padding: 0 16px;
       }
       .hero-visual {
-        max-width: 540px;
+        max-width: 100%;
         margin: 0 auto;
       }
-      .chip-offer { right: 0; }
-      .chip-mentor { left: 0; }
+      .chip-offer { right: 8px; top: 0; }
+      .chip-mentor { left: 8px; bottom: 0; }
+      .chip-progress { right: 8px; }
+    }
+
+    @media (max-width: 520px) {
+      .float-chip {
+        display: none !important;
+      }
+      .hero-grid {
+        padding: 0 14px !important;
+      }
+      .reg-mode-selector {
+        grid-template-columns: 1fr !important;
+      }
     }
 
     html,
@@ -1054,8 +1323,7 @@
 
     .modal-split-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
+       gap: 24px;
       margin-top: 18px;
     }
 
@@ -1761,6 +2029,12 @@
 
     .tm-fees-table tbody tr {
       border-bottom: 1px solid #f1f0ec;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .tm-fees-table tbody tr:hover {
+      background: #fafaf9;
     }
 
     .tm-fees-table tbody tr:last-child {
@@ -2753,14 +3027,6 @@
     ====================================== -->
       <div class="hero-copy">
 
-        <!-- Scholarship Test Banner Pill -->
-        <div style="margin-bottom: 16px;">
-          <a href="{{ url('/scholarshiptest') }}" style="display: inline-flex; align-items: center; gap: 8px; background: #fff3ec; border: 1.5px solid #ff5532; color: #ff5532; padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; transition: all 0.2s ease;">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <span>All-India IT Scholarship Test 2026 &bull; Win up to 30% Fee Grant</span>
-            <i class="fa-solid fa-arrow-right text-[11px]"></i>
-          </a>
-        </div>
         <span class="eyebrow">
           <i class="fa-solid fa-bolt icon-small" aria-hidden="true"></i>
           Industrial Training 2026–27 / B.Tech · BCA · Polytechnic
@@ -2775,7 +3041,7 @@
 
         <!-- Hero description -->
         <p class="sub">
-          28-day, 45-day and 6-month industrial training at Netcoder
+          28-day, 45-day, 3-month and 6-month industrial training at Netcoder
           Technology, Dharamshala. Build real-world projects, learn in
           mentor-led labs and earn a certificate for your training.
           Choose offline, online or hybrid learning.
@@ -2784,7 +3050,7 @@
         <!-- Primary and secondary calls to action -->
         <div class="hero-ctas">
 
-          <a href="{{ url('/contact') }}" class="btn btn-primary">
+          <a href="#registration" onclick="if(typeof scrollToRegistration==='function'){scrollToRegistration();return false;}" class="btn btn-primary">
             <i class="fa-solid fa-rocket" aria-hidden="true"></i>
             Start Your Journey
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -3489,150 +3755,7 @@
           </div>
         </div>
 
-        <!-- Column 2: Direct Admission Form & Two Payment Options -->
-        <div class="modal-col-right">
-          <div class="enroll-form-card">
-            <div class="ef-header">
-              <span class="ef-pill" id="efStepPill"><i class="fa-solid fa-graduation-cap"></i> Step 1 of 2: Candidate Details</span>
-              <h4 id="efCardTitle">Reserve Your Batch Seat</h4>
-              <p id="efCardSub">Enter your basic contact details to unlock payment options &amp; batch confirmation.</p>
-            </div>
-
-            <!-- Form Inputs -->
-            <form id="trackEnrollmentForm" onsubmit="event.preventDefault();">
-              <input type="hidden" id="formTrackTitle" name="track_title" value="">
-              <input type="hidden" id="formTrackDuration" name="duration" value="45_days">
-              <input type="hidden" id="formTrackMode" name="mode" value="online">
-
-              <!-- STEP 1: Candidate & Specialization Details -->
-              <div id="efStep1">
-                <div class="ef-group">
-                  <label for="efApplicantName">Full Name *</label>
-                  <div class="ef-input-wrap">
-                    <i class="fa-solid fa-user"></i>
-                    <input type="text" id="efApplicantName" name="name" placeholder="Enter student full name" required>
-                  </div>
-                </div>
-
-                <div class="ef-group">
-                  <label for="efApplicantPhone">Mobile / WhatsApp Number *</label>
-                  <div class="ef-input-wrap">
-                    <i class="fa-solid fa-phone"></i>
-                    <input type="tel" id="efApplicantPhone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
-                  </div>
-                </div>
-
-                <div class="ef-group">
-                  <label for="efApplicantEmail">Email Address *</label>
-                  <div class="ef-input-wrap">
-                    <i class="fa-solid fa-envelope"></i>
-                    <input type="email" id="efApplicantEmail" name="email" placeholder="student@example.com" required>
-                  </div>
-                </div>
-
-                <div class="ef-group">
-                  <label for="efApplicantCollege">College / University / City</label>
-                  <div class="ef-input-wrap">
-                    <i class="fa-solid fa-building-columns"></i>
-                    <input type="text" id="efApplicantCollege" name="college" placeholder="e.g. HPU / CU / Kangra">
-                  </div>
-                </div>
-
-                <!-- Learning Mode & Duration Choosers -->
-                <div class="ef-row-split">
-                  <div class="ef-group">
-                    <label>Training Mode</label>
-                    <div class="ef-mode-toggle">
-                      <button type="button" class="ef-mode-btn is-active" id="efModeOnline" onclick="setEnrollMode('online')">
-                        <i class="fa-solid fa-laptop"></i> Online
-                      </button>
-                      <button type="button" class="ef-mode-btn" id="efModeOffline" onclick="setEnrollMode('offline')">
-                        <i class="fa-solid fa-users"></i> Offline
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="ef-group">
-                    <label>Tenure</label>
-                    <select id="efTenureSelect" onchange="setEnrollTenure(this.value)" class="ef-select">
-                      <option value="28_days">28 Days Bootcamp</option>
-                      <option value="45_days" selected>45 Days Training</option>
-                      <option value="3_months">3 Months Core</option>
-                      <option value="6_months">6 Months Diploma</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div style="margin-top: 14px;">
-                  <button type="button" onclick="validateEfStep1AndProceed()" class="ef-btn ef-btn-full" style="width:100%; justify-content:center; padding:12px; font-weight:800; cursor:pointer;">
-                    <span>Continue to Payment Options</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                  </button>
-                </div>
-              </div>
-
-              <!-- STEP 2: Show Payment Options -->
-              <div id="efStep2" style="display:none;">
-                {{-- Recap Candidate Details Box --}}
-                <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:10px 14px; margin-bottom:12px; font-size:12px;">
-                  <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                    <div>
-                      <div style="font-weight:800; color:#0f172a;" id="efRecapName">Student Name</div>
-                      <div style="color:#64748b; font-size:11px;" id="efRecapPhone">+91 00000 00000</div>
-                      <div style="color:#ff5532; font-weight:700; margin-top:2px;" id="efRecapTrack">Full Stack</div>
-                      <div style="color:#475569; font-size:11px;" id="efRecapMode">Classroom Campus</div>
-                    </div>
-                    <button type="button" onclick="goBackToEfStep1()" style="background:#ffffff; border:1px solid #fed7aa; border-radius:6px; padding:4px 9px; font-size:11px; font-weight:700; color:#ff5532; cursor:pointer;">
-                      <i class="fa-solid fa-pen-to-square"></i> Edit
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Live Pricing Breakdown -->
-                <div class="ef-pricing-box" style="margin-bottom:12px;">
-                  <div class="ef-price-row">
-                    <span>Base Program Fee:</span>
-                    <span id="efBasePriceDisplay" style="font-weight:600; color:#64748b;">₹4,500</span>
-                  </div>
-                  <div class="ef-price-row" style="color:#059669;">
-                    <span>10% Pre-Registration Discount:</span>
-                    <span id="efDiscountDisplay" style="font-weight:700;">- ₹450</span>
-                  </div>
-                  <div class="ef-price-row" style="border-top:1px dashed #e2e8f0; padding-top:6px; margin-top:4px;">
-                    <span style="font-weight:700; color:#0f172a;">Full Tuition (with 10% OFF):</span>
-                    <strong class="ef-full-price" id="efFullPriceDisplay">₹4,050</strong>
-                  </div>
-                </div>
-
-                <!-- Two Payment Options & Submit -->
-                <div class="ef-actions">
-                  <!-- Option 1: Pay Registration Advance Fee -->
-                  <button type="button" onclick="submitEnrollmentPayment('registration')" class="ef-btn ef-btn-reg" id="btnPayRegFee">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>Lock Seat Advance (<span id="regBtnAmtText">₹500</span>)</span>
-                  </button>
-
-                  <!-- Option 2: Pay Full Course Fee with 10% OFF -->
-                  <button type="button" onclick="submitEnrollmentPayment('full')" class="ef-btn ef-btn-full" id="btnPayFullFee">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span>Pay Full Fees (<span id="fullBtnAmtText">₹4,050</span>)</span>
-                  </button>
-
-                  <!-- Option 3: WhatsApp Direct Enquiry -->
-                  <a href="https://wa.me/917590832055?text=Hello%20Netcoder%2C%20I%20want%20to%20enquire%20about%20Industrial%20Training." id="efWhatsappLink" target="_blank" class="ef-btn ef-btn-wa">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>Chat on WhatsApp with Academic Desk</span>
-                  </a>
-
-                  <button type="button" onclick="goBackToEfStep1()" style="width:100%; background:transparent; border:none; color:#64748b; font-size:11.5px; font-weight:700; padding:6px; cursor:pointer; text-align:center;">
-                    <i class="fa-solid fa-arrow-left"></i> Change candidate name or training mode
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-
+   
       </div>
 
       <div class="modal-actions" style="margin-top: 18px;">
@@ -3655,6 +3778,7 @@
           <div class="tm-fees-durations" id="tmDurationTabs" role="group" aria-label="Choose training duration">
             <button class="tm-duration" type="button" data-duration="28" aria-pressed="false">28 days</button>
             <button class="tm-duration" type="button" data-duration="45" aria-pressed="false">45 days</button>
+            <button class="tm-duration" type="button" data-duration="90" aria-pressed="false">3 months</button>
             <button class="tm-duration is-active" type="button" data-duration="180" aria-pressed="true">6 months</button>
           </div>
         </div>
@@ -3665,17 +3789,17 @@
         <article class="tm-fee-card tm-fee-card--featured" data-tm-card="offline">
           <span class="tm-fee-badge">On campus</span>
           <div class="tm-fee-mode" data-tm-mode>Offline · 6 months</div>
-          <p class="tm-fee-price" data-tm-price>&#8377;25,000</p>
+          <p class="tm-fee-price" data-tm-price>&#8377;20,500</p>
           <p class="tm-fee-note" data-tm-note>Classroom + lab at our Dharamshala campus.</p>
-          <a class="color-btn tm-fee-cta" data-tm-cta href="{{ url('/contact') }}?mode=offline&amp;duration=6%20months">Book this seat <span aria-hidden="true">&#8594;</span></a>
+          <a class="color-btn tm-fee-cta" data-tm-cta href="#registration" onclick="if(typeof selectPlan==='function'){selectPlan('6 months', '₹20,500', 'offline');return false;}">Book this seat <span aria-hidden="true">&#8594;</span></a>
         </article>
 
         <article class="tm-fee-card" data-tm-card="online">
           <span class="tm-fee-badge">Live online</span>
           <div class="tm-fee-mode" data-tm-mode>Online · 6 months</div>
-          <p class="tm-fee-price" data-tm-price>&#8377;12,000</p>
-          <p class="tm-fee-note" data-tm-note>Live classes · <span class="tm-fee-save">save &#8377;13,000</span> vs offline.</p>
-          <a class="color-btn tm-fee-cta" data-tm-cta href="{{ url('/contact') }}?mode=online&amp;duration=6%20months">Book this seat <span aria-hidden="true">&#8594;</span></a>
+          <p class="tm-fee-price" data-tm-price>&#8377;15,500</p>
+          <p class="tm-fee-note" data-tm-note>Live classes · <span class="tm-fee-save">save &#8377;5,000</span> vs offline.</p>
+          <a class="color-btn tm-fee-cta" data-tm-cta href="#registration" onclick="if(typeof selectPlan==='function'){selectPlan('6 months', '₹15,500', 'online');return false;}">Book this seat <span aria-hidden="true">&#8594;</span></a>
         </article>
 
         <article class="tm-fee-card" data-tm-card="hybrid">
@@ -3696,9 +3820,10 @@
               <tr><th scope="col">Duration</th><th scope="col">Offline</th><th scope="col">Online</th><th scope="col">Hybrid</th></tr>
             </thead>
             <tbody>
-              <tr data-tm-row="28"><td>28 days</td><td>&#8377;1,000</td><td>&#8377;1,500</td><td class="tm-ask">Ask counsellor</td></tr>
-              <tr data-tm-row="45"><td>45 days</td><td>&#8377;3,000</td><td>&#8377;2,500</td><td class="tm-ask">Ask counsellor</td></tr>
-              <tr data-tm-row="180" class="is-active"><td>6 months</td><td>&#8377;25,000</td><td>&#8377;12,000</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="28"><td>28 days</td><td>&#8377;2,500</td><td>&#8377;1,500</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="45"><td>45 days</td><td>&#8377;4,500</td><td>&#8377;3,500</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="90"><td>3 months</td><td>&#8377;12,500</td><td>&#8377;9,500</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="180" class="is-active"><td>6 months</td><td>&#8377;20,500</td><td>&#8377;15,500</td><td class="tm-ask">Ask counsellor</td></tr>
             </tbody>
           </table>
         </div>
@@ -3707,6 +3832,265 @@
 
     </div>
   </section>
+
+  <!-- ================= PRE-REGISTRATION & PAYMENT FORM ================= -->
+  <section id="registration" class="it-reg-section" style="padding: 70px 20px; background: #f8fafc; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
+    <div style="max-width: 720px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 28px;">
+        <h2 style="font-size: clamp(26px, 4vw, 36px); font-weight: 800; color: #1e293b; margin: 0 0 10px 0; letter-spacing: -0.02em;">
+          Pre-Register Now &amp; <span style="background: linear-gradient(135deg, #ff5532, #ea580c); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Save 10%</span>
+        </h2>
+        <p style="font-size: 15px; color: #64748b; margin: 0; font-weight: 500;">
+          Join hundreds of students who have transformed their careers with Netcoder Technology.
+        </p>
+      </div>
+
+      <div style="background: #ffffff; border-radius: 20px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08); border: 1.5px solid rgba(251, 132, 84, 0.2); padding: clamp(22px, 4vw, 36px);">
+        <div style="text-align: center; margin-bottom: 22px;">
+          <span style="display: inline-flex; align-items: center; gap: 6px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 6px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;">
+            Official Batch Pre-Registration &bull; Offline Campus &amp; Live Interactive Online
+          </span>
+        </div>
+
+        <form id="pageRegistrationForm" class="it-reg-form" style="display: flex; flex-direction: column; gap: 18px;">
+          <input type="hidden" name="_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="training_mode" id="regModeInput" value="offline">
+
+          <!-- Select Training Mode -->
+          <div>
+            <label style="display: block; font-size: 13.5px; font-weight: 600; color: #374151; margin-bottom: 8px;">
+              Select Training Mode <span style="color: #ea580c;">*</span>
+            </label>
+            <div class="reg-mode-selector">
+              <div class="reg-mode-card is-active" id="regModeCardOffline" onclick="setRegMode('offline')">
+                <span class="reg-mode-title">Offline (Dharamshala Campus)</span>
+                <span class="reg-mode-sub">In-Person Labs &bull; 28D: ₹2,500 | 45D: ₹4,500</span>
+              </div>
+              <div class="reg-mode-card" id="regModeCardOnline" onclick="setRegMode('online')">
+                <span class="reg-mode-title">Live Interactive Online</span>
+                <span class="reg-mode-sub">Remote Mentorship &bull; 28D: ₹1,500 | 45D: ₹3,500</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 1: Full Name & WhatsApp Number -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+            <div>
+              <label for="regFullName" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
+                Full Name <span style="color: #ea580c;">*</span>
+              </label>
+              <input type="text" id="regFullName" name="name" required class="reg-form-input" placeholder="Enter your full name">
+            </div>
+            <div>
+              <label for="regPhone" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
+                WhatsApp Number <span style="color: #ea580c;">*</span>
+              </label>
+              <input type="tel" id="regPhone" name="phone" required class="reg-form-input" placeholder="+91 98167 32055" pattern="[0-9+\s\-]{10,15}">
+            </div>
+          </div>
+
+          <!-- Row 2: Email Address -->
+          <div>
+            <label for="regEmail" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
+              Email Address <span style="color: #ea580c;">*</span>
+            </label>
+            <input type="email" id="regEmail" name="email" required class="reg-form-input" placeholder="your.email@example.com">
+          </div>
+
+          <!-- Row 3: College/Institute & Academic Course -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+            <div>
+              <label for="regCollege" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
+                College/Institute <span style="color: #ea580c;">*</span>
+              </label>
+              <input type="text" id="regCollege" name="college" required class="reg-form-input" placeholder="Your college name">
+            </div>
+            <div>
+              <label for="regAcademicCourse" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
+                Course <span style="color: #ea580c;">*</span>
+              </label>
+              <select id="regAcademicCourse" name="course" required class="reg-form-input" style="cursor: pointer;">
+                <option value="">Select your course</option>
+                <option value="polytechnic-cse">Polytechnic - CSE</option>
+                <option value="polytechnic-electronics">Polytechnic - Electronics</option>
+                <option value="polytechnic-civil">Polytechnic - Civil</option>
+                <option value="polytechnic-mechanical">Polytechnic - Mechanical</option>
+                <option value="polytechnic-architectural">Polytechnic - Architectural</option>
+                <option value="polytechnic-mechatronics">Polytechnic - Mechatronics</option>
+                <option value="bca">BCA</option>
+                <option value="mca">MCA</option>
+                <option value="btech">B.Tech</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 4: Preferred Course & Training Duration -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+            <div>
+              <label for="regPreferredCourse" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
+                Preferred Course <span style="color: #ea580c;">*</span>
+              </label>
+              <select id="regPreferredCourse" name="preferred_course" required class="reg-form-input" style="cursor: pointer;">
+                <option value="">Select training course</option>
+                <option value="web-development" selected>Web Development</option>
+                <option value="ethical-hacking">Ethical Hacking</option>
+                <option value="python-ai">Python with AI</option>
+                <option value="web-design">Web Design</option>
+                <option value="ui-ux">UI/UX Design</option>
+                <option value="iot">IoT Development</option>
+                <option value="data-analytics">Data Analytics</option>
+                <option value="graphic-design">Graphic Design</option>
+                <option value="digital-marketing">Digital Marketing</option>
+                <option value="autocad">AutoCAD</option>
+                <option value="embedded-systems">Embedded Systems</option>
+              </select>
+            </div>
+            <div>
+              <label for="regDurationSelect" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
+                Training Duration <span style="color: #ea580c;">*</span>
+              </label>
+              <select id="regDurationSelect" name="duration" required class="reg-form-input" style="cursor: pointer;">
+                <option value="28-days" data-price="2500">28 Days - ₹2,500</option>
+                <option value="45-days" data-price="4500" selected>45 Days - ₹4,500</option>
+                <option value="3-months" data-price="12500">3 Months - ₹12,500</option>
+                <option value="6-months" data-price="20500">6 Months - ₹20,500</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Payment Options Box -->
+          <div id="regPaymentSection" class="reg-payment-section">
+            <h4 class="reg-payment-title">
+              <span>Payment Options</span>
+            </h4>
+
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <!-- Payment Type Selection -->
+              <div>
+                <label style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 10px;">
+                  Choose Payment Type <span style="color: #ea580c;">*</span>
+                </label>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+                  <!-- Option 1: Registration Fee -->
+                  <div class="reg-type-card is-active-reg" id="regCardOptionReg" onclick="setRegPaymentType('registration')">
+                    <input type="radio" name="payment_type" id="payTypeReg" value="registration" checked style="position: absolute; opacity: 0; pointer-events: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                      <span class="reg-type-title">Registration Fee</span>
+                      <span class="reg-type-price-reg" id="regCardPriceReg">₹500</span>
+                    </div>
+                    <p class="reg-type-sub">Pay registration fee now to lock your seat, remaining on joining</p>
+                    <div class="reg-type-tag">Recommended for pre-registration</div>
+                  </div>
+
+                  <!-- Option 2: Full Payment -->
+                  <div class="reg-type-card" id="regCardOptionFull" onclick="setRegPaymentType('full')">
+                    <input type="radio" name="payment_type" id="payTypeFull" value="full" style="position: absolute; opacity: 0; pointer-events: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                      <span class="reg-type-title">Full Payment</span>
+                      <span class="reg-type-price-full" id="regFullFeeDisplay">₹4,050</span>
+                    </div>
+                    <p class="reg-type-sub">Pay complete course fee now</p>
+                    <div class="reg-type-tag" id="regDiscountTag">Get 10% instant discount</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Summary Box -->
+              <div class="reg-summary-box">
+                <div class="reg-summary-row">
+                  <span>Selected Mode:</span>
+                  <span class="reg-summary-val" id="regSummaryMode">Offline Dharamshala</span>
+                </div>
+                <div class="reg-summary-row">
+                  <span>Course Fee:</span>
+                  <span class="reg-summary-val" id="regSummaryCourseFee">₹4,500</span>
+                </div>
+                <div class="reg-summary-row" style="color: #16a34a;">
+                  <span>Discount (10%):</span>
+                  <span class="reg-summary-val" id="regSummaryDiscount" style="color: #16a34a;">- ₹450</span>
+                </div>
+                <div class="reg-summary-row">
+                  <span>Amount to Pay:</span>
+                  <span class="reg-summary-val" id="regSummaryPayAmount">₹500</span>
+                </div>
+                <div class="reg-summary-total-row">
+                  <span class="reg-summary-total-label">Total Payable:</span>
+                  <span class="reg-summary-total-price" id="regSummaryTotalPayable">₹500</span>
+                </div>
+              </div>
+
+              <!-- Payment Gateway / Method Selection -->
+              <div>
+                <label style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 8px;">
+                  Select Payment Method <span style="color: #ea580c;">*</span>
+                </label>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                  <div class="reg-method-card is-active" id="regMethodUPI" onclick="setRegPaymentMethod('upi')">
+                    <input type="radio" name="payment_method" value="upi" checked style="position: absolute; opacity: 0; pointer-events: none;">
+                    <div class="reg-method-label">UPI</div>
+                  </div>
+                  <div class="reg-method-card" id="regMethodCard" onclick="setRegPaymentMethod('card')">
+                    <input type="radio" name="payment_method" value="card" style="position: absolute; opacity: 0; pointer-events: none;">
+                    <div class="reg-method-label">Card</div>
+                  </div>
+                  <div class="reg-method-card" id="regMethodNetBanking" onclick="setRegPaymentMethod('netbanking')">
+                    <input type="radio" name="payment_method" value="netbanking" style="position: absolute; opacity: 0; pointer-events: none;">
+                    <div class="reg-method-label">Net Banking</div>
+                  </div>
+                  <div class="reg-method-card" id="regMethodWallet" onclick="setRegPaymentMethod('wallet')">
+                    <input type="radio" name="payment_method" value="wallet" style="position: absolute; opacity: 0; pointer-events: none;">
+                    <div class="reg-method-label">Wallet</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Security Badge -->
+              <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 12px; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px; margin-top: 4px;">
+                <span>Secure Payment Gateway &bull; SSL Encrypted &bull; Official GST Invoice</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message (Optional) -->
+          <div>
+            <label for="regMessage" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
+              Message (Optional)
+            </label>
+            <textarea id="regMessage" name="message" class="reg-form-input" style="height: 84px; resize: vertical;" placeholder="Any specific questions or batch preference..."></textarea>
+          </div>
+
+          <!-- WhatsApp & Email updates consent -->
+          <div style="display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #4b5563;">
+            <input type="checkbox" id="regAgreeUpdates" required checked style="margin-top: 3px; accent-color: #ea580c; width: 16px; height: 16px; cursor: pointer;">
+            <label for="regAgreeUpdates" style="cursor: pointer; line-height: 1.45; font-weight: 400;">
+              I agree to receive updates about the training program via WhatsApp and email
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="regSubmitBtn" class="reg-submit-btn">
+            <span id="regSubmitBtnText">Pay Registration Fee ₹500</span>
+          </button>
+
+          <!-- Success / Status Alert Box -->
+          <div id="regSuccessAlert" style="display: none; background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px; padding: 16px; color: #166534; font-size: 13.5px; line-height: 1.5;">
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div id="regSuccessContent">
+                <div style="font-weight: 700; font-size: 15px; margin-bottom: 4px;">Registration Successful!</div>
+                <div>Your training seat enquiry has been confirmed.</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align: center; font-size: 12px; color: #9ca3af; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: -6px;">
+            <span>100% secure registration. We respect your privacy.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
 <!-- Training Roadmap -->
 <section class="timeline container">
 
@@ -4122,7 +4506,14 @@
         details.className = "details-btn";
         details.type = "button";
         details.innerHTML = 'Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
-        details.addEventListener("click", e => { e.stopPropagation(); openModal(track); });
+        details.addEventListener("click", e => { 
+          e.stopPropagation(); 
+          if (typeof window.selectTrackAndScroll === "function") {
+            window.selectTrackAndScroll(track.title, duration);
+          } else {
+            openModal(track);
+          }
+        });
         bottom.append(eligibility, details);
         card.append(top, title, summary, durationBadge, tech, bottom);
         card.addEventListener("click", () => openModal(track));
@@ -4190,13 +4581,12 @@
 
       const enrollLink = document.getElementById("enrollLink");
       if (enrollLink) {
-        enrollLink.textContent = "Fill Admission Form ↓";
+        enrollLink.textContent = "Pre-Register for this Track ↓";
         enrollLink.onclick = function(e) {
           e.preventDefault();
-          const inp = document.getElementById('efApplicantName');
-          if (inp) {
-            inp.focus();
-            inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          closeModal();
+          if (typeof window.selectTrackAndScroll === "function") {
+            window.selectTrackAndScroll(track.title, duration);
           }
         };
       }
@@ -4225,6 +4615,503 @@
     });
     render();
   })();
+</script>
+
+<script>
+  /* ================================================================
+     PAGE PRE-REGISTRATION & RAZORPAY PAYMENT GATEWAY INTEGRATION
+     ================================================================ */
+  window.currentRegMode = 'offline';
+  window.currentRegPaymentType = 'registration';
+  window.currentRegPaymentMethod = 'upi';
+
+  window.REG_FEE_MATRIX = {
+    'offline': {
+      '28-days': { label: '28 Days Bootcamp', fee: 2500, reg: 500 },
+      '45-days': { label: '45 Days Industrial Training', fee: 4500, reg: 500 },
+      '3-months': { label: '3 Months Specialization', fee: 12500, reg: 1000 },
+      '6-months': { label: '6 Months Professional Diploma', fee: 20500, reg: 1000 }
+    },
+    'online': {
+      '28-days': { label: '28 Days Bootcamp', fee: 1500, reg: 500 },
+      '45-days': { label: '45 Days Industrial Training', fee: 3500, reg: 500 },
+      '3-months': { label: '3 Months Specialization', fee: 9500, reg: 1000 },
+      '6-months': { label: '6 Months Professional Diploma', fee: 15500, reg: 1000 }
+    }
+  };
+
+  window.setRegMode = function(mode) {
+    window.currentRegMode = (mode === 'online') ? 'online' : 'offline';
+    const hiddenInp = document.getElementById('regModeInput');
+    if (hiddenInp) hiddenInp.value = window.currentRegMode;
+
+    const cardOff = document.getElementById('regModeCardOffline');
+    const cardOn = document.getElementById('regModeCardOnline');
+    if (cardOff) cardOff.classList.toggle('is-active', window.currentRegMode === 'offline');
+    if (cardOn) cardOn.classList.toggle('is-active', window.currentRegMode === 'online');
+
+    const durSelect = document.getElementById('regDurationSelect');
+    if (durSelect) {
+      const cur = durSelect.value || '45-days';
+      const m = window.REG_FEE_MATRIX[window.currentRegMode];
+      durSelect.innerHTML = `
+        <option value="28-days" data-price="${m['28-days'].fee}" ${cur === '28-days' ? 'selected' : ''}>28 Days - ₹${m['28-days'].fee.toLocaleString('en-IN')}</option>
+        <option value="45-days" data-price="${m['45-days'].fee}" ${cur === '45-days' ? 'selected' : ''}>45 Days - ₹${m['45-days'].fee.toLocaleString('en-IN')}</option>
+        <option value="3-months" data-price="${m['3-months'].fee}" ${cur === '3-months' ? 'selected' : ''}>3 Months - ₹${m['3-months'].fee.toLocaleString('en-IN')}</option>
+        <option value="6-months" data-price="${m['6-months'].fee}" ${cur === '6-months' ? 'selected' : ''}>6 Months - ₹${m['6-months'].fee.toLocaleString('en-IN')}</option>
+      `;
+    }
+
+    window.updateRegPaymentSummary();
+  };
+
+  window.setRegPaymentType = function(type) {
+    window.currentRegPaymentType = type;
+    const cardReg = document.getElementById('regCardOptionReg');
+    const cardFull = document.getElementById('regCardOptionFull');
+    const radioReg = document.getElementById('payTypeReg');
+    const radioFull = document.getElementById('payTypeFull');
+
+    if (type === 'full') {
+      if (cardReg) cardReg.classList.remove('is-active-reg');
+      if (cardFull) cardFull.classList.add('is-active-full');
+      if (radioFull) radioFull.checked = true;
+    } else {
+      if (cardReg) cardReg.classList.add('is-active-reg');
+      if (cardFull) cardFull.classList.remove('is-active-full');
+      if (radioReg) radioReg.checked = true;
+    }
+    window.updateRegPaymentSummary();
+  };
+
+  window.setRegPaymentMethod = function(method) {
+    window.currentRegPaymentMethod = method;
+    const methods = ['upi', 'card', 'netbanking', 'wallet'];
+    const map = {
+      'upi': 'regMethodUPI',
+      'card': 'regMethodCard',
+      'netbanking': 'regMethodNetBanking',
+      'wallet': 'regMethodWallet'
+    };
+    methods.forEach(m => {
+      const el = document.getElementById(map[m]);
+      if (el) {
+        if (m === method) {
+          el.classList.add('is-active');
+          const radio = el.querySelector('input[type="radio"]');
+          if (radio) radio.checked = true;
+        } else {
+          el.classList.remove('is-active');
+        }
+      }
+    });
+  };
+
+  window.updateRegPaymentSummary = function() {
+    const durSelect = document.getElementById('regDurationSelect');
+    const durKey = durSelect ? durSelect.value : '45-days';
+    const matrix = window.REG_FEE_MATRIX[window.currentRegMode] || window.REG_FEE_MATRIX['offline'];
+    const cfg = matrix[durKey] || matrix['45-days'];
+
+    const basePrice = cfg.fee;
+    const discount = Math.round(basePrice * 0.10);
+    const discountedFull = basePrice - discount;
+    const regFee = cfg.reg || 500;
+
+    const fullFeeDisplay = document.getElementById('regFullFeeDisplay');
+    if (fullFeeDisplay) fullFeeDisplay.textContent = '₹' + discountedFull.toLocaleString('en-IN');
+
+    const regFeeCardPrice = document.getElementById('regCardPriceReg');
+    if (regFeeCardPrice) regFeeCardPrice.textContent = '₹' + regFee.toLocaleString('en-IN');
+
+    const modeSummaryEl = document.getElementById('regSummaryMode');
+    if (modeSummaryEl) modeSummaryEl.textContent = (window.currentRegMode === 'online') ? 'Live Online' : 'Offline Dharamshala';
+
+    const courseFeeEl = document.getElementById('regSummaryCourseFee');
+    if (courseFeeEl) courseFeeEl.textContent = '₹' + basePrice.toLocaleString('en-IN');
+
+    const discountEl = document.getElementById('regSummaryDiscount');
+    if (discountEl) discountEl.textContent = '- ₹' + discount.toLocaleString('en-IN');
+
+    const payAmountEl = document.getElementById('regSummaryPayAmount');
+    const totalPayableEl = document.getElementById('regSummaryTotalPayable');
+    const submitBtnText = document.getElementById('regSubmitBtnText');
+
+    if (window.currentRegPaymentType === 'full') {
+      if (payAmountEl) payAmountEl.textContent = '₹' + discountedFull.toLocaleString('en-IN');
+      if (totalPayableEl) totalPayableEl.textContent = '₹' + discountedFull.toLocaleString('en-IN');
+      if (submitBtnText) submitBtnText.textContent = 'Pay Full Course Fee ₹' + discountedFull.toLocaleString('en-IN') + ' (10% Discount Applied)';
+    } else {
+      if (payAmountEl) payAmountEl.textContent = '₹' + regFee.toLocaleString('en-IN');
+      if (totalPayableEl) totalPayableEl.textContent = '₹' + regFee.toLocaleString('en-IN');
+      if (submitBtnText) submitBtnText.textContent = 'Pay Registration Fee ₹' + regFee.toLocaleString('en-IN');
+    }
+  };
+
+  window.scrollToRegistration = function() {
+    const target = document.getElementById('registration');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const nameInp = document.getElementById('regFullName');
+      if (nameInp) {
+        setTimeout(() => nameInp.focus(), 600);
+      }
+    }
+  };
+
+  window.selectPlan = function(duration, price, mode) {
+    if (mode && typeof window.setRegMode === 'function') {
+      window.setRegMode(mode);
+    }
+    const durSelect = document.getElementById('regDurationSelect');
+    if (durSelect) {
+      const d = String(duration || '').toLowerCase();
+      if (d.includes('28')) durSelect.value = '28-days';
+      else if (d.includes('45')) durSelect.value = '45-days';
+      else if (d.includes('3') || d.includes('90')) durSelect.value = '3-months';
+      else if (d.includes('6') || d.includes('180')) durSelect.value = '6-months';
+    }
+    if (typeof window.updateRegPaymentSummary === 'function') {
+      window.updateRegPaymentSummary();
+    }
+    if (typeof window.scrollToRegistration === 'function') {
+      window.scrollToRegistration();
+    }
+  };
+
+  window.selectTrackAndScroll = function(trackTitle, durationKey) {
+    const t = String(trackTitle || '').toLowerCase();
+    const pref = document.getElementById('regPreferredCourse');
+    if (pref) {
+      if (t.includes('web design')) pref.value = 'web-design';
+      else if (t.includes('web dev') || t.includes('full stack') || t.includes('mern') || t.includes('php') || t.includes('02')) pref.value = 'web-development';
+      else if (t.includes('hack') || t.includes('cyber') || t.includes('security')) pref.value = 'ethical-hacking';
+      else if (t.includes('python') || t.includes('ai') || t.includes('machine') || t.includes('data science')) pref.value = 'python-ai';
+      else if (t.includes('ui') || t.includes('ux') || t.includes('figma')) pref.value = 'ui-ux';
+      else if (t.includes('data') || t.includes('analytics') || t.includes('power bi')) pref.value = 'data-analytics';
+      else if (t.includes('graphic') || t.includes('photoshop')) pref.value = 'graphic-design';
+      else if (t.includes('marketing') || t.includes('seo') || t.includes('sem') || t.includes('social media')) pref.value = 'digital-marketing';
+      else if (t.includes('autocad') || t.includes('cad')) pref.value = 'autocad';
+      else if (t.includes('iot')) pref.value = 'iot';
+      else if (t.includes('embedded')) pref.value = 'embedded-systems';
+    }
+
+    if (durationKey) {
+      const dur = document.getElementById('regDurationSelect');
+      if (dur) {
+        const d = String(durationKey).toLowerCase();
+        if (d === '28' || d.includes('28')) dur.value = '28-days';
+        else if (d === '45' || d.includes('45')) dur.value = '45-days';
+        else if (d === '90' || d.includes('3') || d.includes('90')) dur.value = '3-months';
+        else if (d === '180' || d.includes('6') || d.includes('180')) dur.value = '6-months';
+      }
+    }
+
+    window.updateRegPaymentSummary();
+    window.scrollToRegistration();
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const durSelectEl = document.getElementById('regDurationSelect');
+    if (durSelectEl) {
+      durSelectEl.addEventListener('change', window.updateRegPaymentSummary);
+    }
+    window.updateRegPaymentSummary();
+
+    const regForm = document.getElementById('pageRegistrationForm');
+    if (regForm) {
+      regForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const btn = document.getElementById('regSubmitBtn');
+        const btnText = document.getElementById('regSubmitBtnText');
+        const originalText = btnText ? btnText.innerHTML : 'Submit';
+
+        const name = (document.getElementById('regFullName')?.value || '').trim();
+        const phone = (document.getElementById('regPhone')?.value || '').replace(/[^0-9]/g, '');
+        const email = (document.getElementById('regEmail')?.value || '').trim();
+        const college = (document.getElementById('regCollege')?.value || '').trim();
+        const course = (document.getElementById('regAcademicCourse')?.value || '').trim();
+        const preferredCourse = (document.getElementById('regPreferredCourse')?.value || '').trim();
+        const duration = (document.getElementById('regDurationSelect')?.value || '45-days').trim();
+        const message = (document.getElementById('regMessage')?.value || '').trim();
+        const paymentType = window.currentRegPaymentType || 'registration';
+        const paymentMethod = window.currentRegPaymentMethod || 'upi';
+
+        if (!name) {
+          alert('Please enter your full name.');
+          document.getElementById('regFullName')?.focus();
+          return;
+        }
+        if (!phone || phone.length < 10) {
+          alert('Please enter a valid 10-digit WhatsApp number.');
+          document.getElementById('regPhone')?.focus();
+          return;
+        }
+        if (!email || !email.includes('@')) {
+          alert('Please enter a valid email address.');
+          document.getElementById('regEmail')?.focus();
+          return;
+        }
+
+        const mode = window.currentRegMode || 'offline';
+        const matrix = window.REG_FEE_MATRIX[mode] || window.REG_FEE_MATRIX['offline'];
+        const cfg = matrix[duration] || matrix['45-days'];
+        const baseFee = cfg.fee;
+        const discount = Math.round(baseFee * 0.10);
+        const discountedFee = baseFee - discount;
+        const payAmount = paymentType === 'registration' ? (cfg.reg || 500) : discountedFee;
+        const planLabel = paymentType === 'registration' ? 'Registration Fee' : 'Full Payment (10% Discount)';
+
+        // Set loading state
+        if (btn) {
+          btn.disabled = true;
+          btn.style.opacity = '0.75';
+        }
+        if (btnText) {
+          btnText.innerHTML = 'Submitting & Opening Payment...';
+        }
+
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ||
+                          document.querySelector('input[name="_token"]')?.value || '';
+
+        // 1. Submit lead to database
+        try {
+          await fetch('{{ url("/training-program/apply") }}', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRF-TOKEN': csrfToken,
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              name: name,
+              phone: phone,
+              email: email,
+              college: college,
+              course: course,
+              qualification: course,
+              preferred_course: preferredCourse,
+              course_domain: preferredCourse,
+              duration: duration,
+              training_mode: mode,
+              mode: mode,
+              payment_type: paymentType,
+              amount: payAmount,
+              notes: message
+            })
+          });
+        } catch (applyErr) {
+          console.warn('Application registration notice:', applyErr);
+        }
+
+        const slugMap = {
+          'web-development': 'full-stack-web-development',
+          'web-design': 'full-stack-web-development',
+          'python-ai': 'data-science-machine-learning',
+          'ethical-hacking': 'cyber-security-ethical-hacking',
+          'ui-ux': 'ui-ux-design-masterclass',
+          'data-analytics': 'data-science-machine-learning',
+          'graphic-design': 'ui-ux-design-masterclass',
+          'digital-marketing': 'digital-marketing-growth',
+          'autocad': 'autocad-2d-3d',
+          'iot': 'full-stack-web-development',
+          'embedded-systems': 'full-stack-web-development'
+        };
+        const matchedSlug = slugMap[preferredCourse] || 'full-stack-web-development';
+        const waUrl = `https://wa.me/919816732055?text=Hello%20Netcoder%2C%20I%20have%20submitted%20my%20Pre-Registration%20for%20${encodeURIComponent(preferredCourse)}%20(${encodeURIComponent(duration)}).%0AName%3A%20${encodeURIComponent(name)}%0APhone%3A%20${phone}%0AEmail%3A%20${encodeURIComponent(email)}%0APlan%3A%20${encodeURIComponent(planLabel)}%20(%E2%82%B9${payAmount}).%20Please%20confirm%20my%20seat.`;
+
+        // 2. Initiate checkout via /api/checkout/process
+        try {
+          const checkoutRes = await fetch('{{ route("api.checkout.process") }}', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRF-TOKEN': csrfToken,
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              course_slug: matchedSlug,
+              tech_track: preferredCourse,
+              name: name,
+              full_name: name,
+              email: email,
+              phone: phone,
+              payment_method: paymentMethod,
+              country: 'India',
+              tenure: duration,
+              mode: mode,
+              payment_plan: paymentType,
+              amount: payAmount
+            })
+          });
+          const checkoutData = await checkoutRes.json();
+
+          if (typeof Razorpay !== 'undefined' && checkoutData.success && checkoutData.order) {
+            const order = checkoutData.order;
+            const options = {
+              key: order.gatewayKey || "{{ config('services.razorpay.key', 'rzp_live_RemqBc7DHJSmfa') }}",
+              amount: order.amount,
+              currency: 'INR',
+              name: 'Netcoder Technology',
+              description: `Pre-Registration: ${preferredCourse} (${duration})`,
+              image: "{{ asset('images/logo.png') }}",
+              prefill: {
+                name: name,
+                email: email,
+                contact: phone
+              },
+              theme: { color: '#ff5532' },
+              modal: {
+                ondismiss: function() {
+                  resetButton();
+                  showRegSuccessOrAlert(name, preferredCourse, duration, payAmount, planLabel, waUrl);
+                }
+              },
+              handler: async function(paymentResponse) {
+                try {
+                  const verifyRes = await fetch('{{ route("api.checkout.verify") }}', {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json',
+                      'Accept': 'application/json',
+                      'X-CSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify({
+                      razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                      razorpay_order_id: paymentResponse.razorpay_order_id || '',
+                      razorpay_signature: paymentResponse.razorpay_signature || '',
+                      order_number: order.orderId
+                    })
+                  });
+                  const verified = await verifyRes.json();
+                  resetButton();
+
+                  if (verified.success && verified.receipt && typeof openPaymentSlipModal === 'function') {
+                    openPaymentSlipModal(verified.receipt, verified.redirect || "{{ route('lms.dashboard') }}");
+                  } else {
+                    showRegPaymentSuccess(name, paymentResponse.razorpay_payment_id, payAmount, paymentMethod);
+                  }
+                } catch (err) {
+                  resetButton();
+                  showRegPaymentSuccess(name, paymentResponse.razorpay_payment_id, payAmount, paymentMethod);
+                }
+              }
+            };
+
+            if (order.gatewayOrderId && order.gatewayOrderId.startsWith('order_') && !order.gatewayOrderId.startsWith('order_test_')) {
+              options.order_id = order.gatewayOrderId;
+            }
+
+            const rzp = new Razorpay(options);
+            rzp.on('payment.failed', function(resp) {
+              resetButton();
+              showRegSuccessOrAlert(name, preferredCourse, duration, payAmount, planLabel, waUrl);
+            });
+            rzp.open();
+            return;
+          }
+        } catch (err) {
+          console.warn('Checkout error:', err);
+        }
+
+        resetButton();
+        showRegSuccessOrAlert(name, preferredCourse, duration, payAmount, planLabel, waUrl);
+
+        function resetButton() {
+          if (btn) {
+            btn.disabled = false;
+            btn.style.opacity = '1';
+          }
+          if (btnText) {
+            btnText.innerHTML = originalText;
+          }
+        }
+      });
+    }
+  });
+
+  function showRegPaymentSuccess(name, paymentId, amount, method) {
+    const alertBox = document.getElementById('regSuccessAlert');
+    const alertContent = document.getElementById('regSuccessContent');
+    if (alertBox && alertContent) {
+      alertContent.innerHTML = `
+        <div style="font-weight: 700; font-size: 15px; margin-bottom: 4px;">Payment &amp; Pre-Registration Successful! 🎉</div>
+        <div>Thank you <strong>${name}</strong>! Your seat has been confirmed.</div>
+        <div style="margin-top: 8px; font-size: 12.5px; opacity: 0.95;">
+          <div><strong>Payment ID:</strong> ${paymentId}</div>
+          <div><strong>Amount Paid:</strong> ₹${amount.toLocaleString('en-IN')} via ${method.toUpperCase()}</div>
+        </div>
+        <div style="margin-top: 6px; font-size: 12px; color: #15803d;">Our team will contact you within 24 hours with batch details.</div>
+      `;
+      alertBox.style.display = 'block';
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({
+        icon: 'success',
+        title: '<span style="font-family: Inter, sans-serif; font-size: 22px; font-weight: 800; color: #0f172a;">Payment Successful! 🎉</span>',
+        html: `
+          <div style="font-size: 13.5px; color: #475569; line-height: 1.6; margin-top: 6px; text-align: left;">
+            <p style="margin-bottom: 8px;">
+              Congratulations <strong style="color: #059669;">${name}</strong>! Your payment of <strong style="color: #0f172a;">₹${amount.toLocaleString('en-IN')}</strong> is confirmed.
+            </p>
+            <div style="background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 12px 14px; margin: 12px 0;">
+              <div style="font-size: 11px; font-weight: 800; color: #15803d; text-transform: uppercase;">Payment Reference</div>
+              <div style="font-size: 13px; font-weight: 700; color: #0f172a; margin-top: 2px;">ID: ${paymentId}</div>
+              <div style="font-size: 12px; color: #166534; margin-top: 4px;">Official Seat Reserved &bull; Batch Allocation In Progress</div>
+            </div>
+            <p style="font-size: 12px; color: #64748b; margin: 0;">Our academic desk has sent your confirmation details to your registered phone &amp; email.</p>
+          </div>
+        `,
+        confirmButtonColor: '#ff5532',
+        confirmButtonText: 'Great, Thank You!'
+      });
+    }
+  }
+
+  function showRegSuccessOrAlert(name, track, duration, amount, planLabel, waUrl) {
+    if (typeof Swal !== 'undefined') {
+      Swal.fire({
+        title: `<span style="font-family: Inter, sans-serif; font-size: 20px; font-weight: 800; color: #0f172a;">Application Recorded &bull; <span style="color: #ea580c;">Payment Incomplete</span></span>`,
+        html: `
+          <div style="font-size: 13.5px; color: #475569; line-height: 1.6; margin-top: 6px; text-align: left;">
+            <p style="margin-bottom: 8px;">
+              Thank you <strong style="color: #ea580c;">${name}</strong>! Your seat application for <strong>${track}</strong> (${duration}) is recorded in our system.
+            </p>
+            <div style="background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 12px 14px; margin: 12px 0;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <span style="font-size: 11px; font-weight: 700; color: #c2410c; text-transform: uppercase;">Selected Plan</span>
+                <span style="font-size: 15px; font-weight: 800; color: #ea580c;">₹${amount.toLocaleString('en-IN')}</span>
+              </div>
+              <div style="font-size: 12.5px; color: #334155; font-weight: 500;">${planLabel}</div>
+              <div style="margin-top: 6px; display: inline-flex; align-items: center; gap: 5px; background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">
+                <i class="fa-solid fa-triangle-exclamation"></i> Online Payment Not Completed
+              </div>
+              <div style="font-size: 11.5px; color: #64748b; margin-top: 6px;">
+                Our Senior Counsellor will reach out to you within 24 hours to confirm your seat, assist with payment options, and finalize your batch.
+              </div>
+            </div>
+            <p style="font-size: 12px; color: #059669; font-weight: 600; margin: 0;">
+              <i class="fa-solid fa-circle-check"></i> Instant WhatsApp verification link is ready. Connect now for immediate assistance!
+            </p>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: '<i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp Now',
+        cancelButtonText: 'Done',
+        confirmButtonColor: '#25D366',
+        cancelButtonColor: '#94a3b8'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.open(waUrl, '_blank');
+        }
+      });
+    } else {
+      alert(`Thank you ${name}! Your pre-registration for ${track} (${duration}) has been recorded. Online payment was incomplete — our counsellor will contact you.`);
+      window.open(waUrl, '_blank');
+    }
+  }
 </script>
 
 <script>
@@ -4434,22 +5321,25 @@
   function showEnquiryPhotoAlert(name, track, p, amount, planLabel, waUrl) {
     if (typeof Swal !== 'undefined') {
       Swal.fire({
-        title: `<span style="font-family: Outfit, sans-serif; font-size: 22px; font-weight: 800; color: #0f172a;">Seat Reservation Submitted!</span>`,
+        title: `<span style="font-family: Outfit, sans-serif; font-size: 21px; font-weight: 800; color: #0f172a;">Application Received &bull; <span style="color: #ea580c;">Payment Incomplete</span></span>`,
         html: `
           <div style="font-size: 13.5px; color: #475569; line-height: 1.6; margin-top: 6px;">
             <p style="margin-bottom: 8px;">
-              Thank you <strong style="color: #ff5532;">${name}</strong>! Your seat registration for <strong>${track}</strong> (<em>${p.label} &bull; ${window.currentEnrollMode.toUpperCase()}</em>) is successfully recorded.
+              Thank you <strong style="color: #ea580c;">${name}</strong>! Your seat registration for <strong>${track}</strong> (<em>${p.label} &bull; ${window.currentEnrollMode.toUpperCase()}</em>) has been recorded in our database.
             </p>
-            <div style="background: #fff7ed; border: 1.5px solid #ffedd5; border-radius: 12px; padding: 12px 16px; margin: 14px 0; text-align: left;">
+            <div style="background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 12px 16px; margin: 14px 0; text-align: left;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                 <span style="font-size: 11px; font-weight: 800; color: #c2410c; text-transform: uppercase; letter-spacing: 0.05em;">Selected Option</span>
                 <span style="font-size: 15px; font-weight: 900; color: #ea580c;">₹${amount.toLocaleString('en-IN')}</span>
               </div>
               <div style="font-size: 12.5px; color: #334155; font-weight: 600;">${planLabel}</div>
-              <div style="font-size: 11.5px; color: #64748b; margin-top: 4px;">Our Senior Academic Counsellor is reviewing your batch allocation &amp; lab orientation.</div>
+              <div style="margin-top: 6px; display: inline-flex; align-items: center; gap: 5px; background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">
+                <i class="fa-solid fa-triangle-exclamation"></i> Online Payment Not Completed
+              </div>
+              <div style="font-size: 11.5px; color: #64748b; margin-top: 6px;">Our Senior Academic Counsellor will reach out within 24 hours to confirm your seat, assist with payment, and schedule your batch orientation.</div>
             </div>
             <p style="font-size: 12px; color: #059669; font-weight: 700; margin: 0;">
-              <i class="fa-solid fa-circle-check"></i> Instant WhatsApp verification link is ready.
+              <i class="fa-solid fa-circle-check"></i> Instant WhatsApp link is ready. Connect now for immediate assistance!
             </p>
           </div>
         `,
@@ -4532,9 +5422,10 @@
     if (!root) return;
 
     const fees = {
-      "28":  { label: "28 days",  offline: "₹1,000",  online: "₹1,500",  save: "" },
-      "45":  { label: "45 days",  offline: "₹3,000",  online: "₹2,500",  save: "₹500" },
-      "180": { label: "6 months", offline: "₹25,000", online: "₹12,000", save: "₹13,000" }
+      "28":  { label: "28 days",  offline: "₹2,500",  online: "₹1,500",  save: "₹1,000" },
+      "45":  { label: "45 days",  offline: "₹4,500",  online: "₹3,500",  save: "₹1,000" },
+      "90":  { label: "3 months", offline: "₹12,500", online: "₹9,500",  save: "₹3,000" },
+      "180": { label: "6 months", offline: "₹20,500", online: "₹15,500", save: "₹5,000" }
     };
 
     const tabs = [...root.querySelectorAll(".tm-duration")];
@@ -4563,23 +5454,46 @@
           mode.textContent = "Hybrid · " + fee.label;
           price.textContent = "Ask a counsellor";
           note.textContent = "Get the fee on WhatsApp in 2 minutes.";
+          if (cta) {
+            cta.href = "#registration";
+            cta.onclick = function(e) {
+              e.preventDefault();
+              if (typeof window.scrollToRegistration === "function") window.scrollToRegistration();
+            };
+          }
         } else if (kind === "offline") {
           mode.textContent = "Offline · " + fee.label;
           price.textContent = fee.offline;
           note.textContent = "Classroom + lab at our Dharamshala campus.";
-          cta.href = "/contact?mode=offline&duration=" + encodeURIComponent(fee.label);
+          if (cta) {
+            cta.href = "#registration";
+            cta.onclick = function(e) {
+              e.preventDefault();
+              if (typeof window.selectPlan === "function") window.selectPlan(fee.label, fee.offline, 'offline');
+            };
+          }
         } else {
           mode.textContent = "Online · " + fee.label;
           price.textContent = fee.online;
           note.innerHTML = fee.save
             ? 'Live classes · <span class="tm-fee-save">save ' + fee.save + '</span> vs offline.'
             : "Live classes with the same project work.";
-          cta.href = "/contact?mode=online&duration=" + encodeURIComponent(fee.label);
+          if (cta) {
+            cta.href = "#registration";
+            cta.onclick = function(e) {
+              e.preventDefault();
+              if (typeof window.selectPlan === "function") window.selectPlan(fee.label, fee.online, 'online');
+            };
+          }
         }
       });
     }
 
     tabs.forEach(tab => tab.addEventListener("click", () => setDuration(tab.dataset.duration)));
+    rows.forEach(row => row.addEventListener("click", () => {
+      const d = row.dataset.tmRow;
+      if (d) setDuration(d);
+    }));
     setDuration("180");
   })();
 </script>

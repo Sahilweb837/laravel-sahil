@@ -1566,6 +1566,7 @@ class LmsController extends Controller
         }
 
         $course = self::resolveCourse($slug);
+        $originalPrice = $course ? (float) $course->active_price : 4500.0;
         if ($rawTenure) {
             $originalPrice = (float) \App\Services\ScholarshipSettingService::getFee($rawTenure, $rawMode);
         } else {
@@ -1866,6 +1867,20 @@ class LmsController extends Controller
                         $table->integer('times_used')->default(0);
                     });
                 }
+                Schema::table('scholarship_test_attempts', function (Blueprint $table) {
+                    if (!Schema::hasColumn('scholarship_test_attempts', 'college')) {
+                        $table->string('college', 255)->nullable();
+                    }
+                    if (!Schema::hasColumn('scholarship_test_attempts', 'city')) {
+                        $table->string('city', 100)->nullable();
+                    }
+                    if (!Schema::hasColumn('scholarship_test_attempts', 'education_level')) {
+                        $table->string('education_level', 150)->nullable();
+                    }
+                    if (!Schema::hasColumn('scholarship_test_attempts', 'payment_status')) {
+                        $table->string('payment_status', 50)->default('unpaid');
+                    }
+                });
             }
 
             if (!Schema::hasTable('training_applications')) {
@@ -1886,10 +1901,29 @@ class LmsController extends Controller
                     $table->string('otp_code', 10)->nullable();
                     $table->boolean('otp_verified')->default(true);
                     $table->string('status')->default('pending')->index();
+                    $table->string('payment_status', 50)->default('unpaid');
+                    $table->decimal('amount', 10, 2)->nullable();
+                    $table->string('plan_type', 100)->nullable();
+                    $table->string('transaction_id', 150)->nullable();
                     $table->string('project_title')->nullable();
                     $table->text('notes')->nullable();
                     $table->string('ip_address', 45)->nullable();
                     $table->timestamps();
+                });
+            } else {
+                Schema::table('training_applications', function (Blueprint $table) {
+                    if (!Schema::hasColumn('training_applications', 'payment_status')) {
+                        $table->string('payment_status', 50)->default('unpaid');
+                    }
+                    if (!Schema::hasColumn('training_applications', 'amount')) {
+                        $table->decimal('amount', 10, 2)->nullable();
+                    }
+                    if (!Schema::hasColumn('training_applications', 'plan_type')) {
+                        $table->string('plan_type', 100)->nullable();
+                    }
+                    if (!Schema::hasColumn('training_applications', 'transaction_id')) {
+                        $table->string('transaction_id', 150)->nullable();
+                    }
                 });
             }
 
@@ -2584,6 +2618,11 @@ class LmsController extends Controller
 
                     $isUsed = (bool) ($attempt->is_used || ($attempt->times_used ?? 0) >= ($attempt->max_uses ?? 1));
 
+                    $baseFeeVal = (float)($attempt->base_fee ?: 4500.0);
+                    $discPctVal = (int)($attempt->discount_percent ?: 30);
+                    $discAmountVal = (int)round(($baseFeeVal * $discPctVal) / 100);
+                    $discFeeVal = (float)($attempt->discounted_fee ?: max(0, $baseFeeVal - $discAmountVal));
+
                     return response()->json([
                         'has_attempted' => true,
                         'message' => $isUsed
@@ -2596,19 +2635,23 @@ class LmsController extends Controller
                             'student_email' => $attempt->student_email,
                             'tech_track' => $attempt->tech_track,
                             'course_slug' => $attempt->course_slug,
+                            'duration' => $attempt->duration ?: '45_days',
+                            'mode' => $attempt->mode ?: 'offline',
                             'score' => $attempt->score,
                             'aptitude_score' => $aptScore,
                             'technical_score' => $techScore,
                             'total_questions' => $attempt->total_questions ?: 40,
                             'percentage' => $attempt->percentage,
-                            'discount_percent' => $attempt->discount_percent,
-                            'tier_label' => $attempt->tier_label,
+                            'discount_percent' => $discPctVal,
+                            'tier_label' => $attempt->tier_label ?: 'Distinction Gold - 30% Scholarship Tuition Grant',
                             'coupon_code' => $attempt->coupon_code,
                             'coupon_unique_id' => $attempt->coupon_unique_id ?: ('NET-SCH-' . strtoupper(substr(md5($attempt->coupon_code ?: (string)$attempt->id), 0, 8))),
+                            'grant_ref_no' => 'NET-SCH-' . ($attempt->created_at ? $attempt->created_at->format('Y') : date('Y')) . '-' . strtoupper(substr(md5((string)$attempt->id), 0, 5)),
                             'is_used' => $isUsed,
                             'used_at' => $attempt->used_at ? date('d M Y, h:i A', strtotime($attempt->used_at)) : null,
-                            'base_fee' => 1,
-                            'discounted_fee' => 1,
+                            'base_fee' => $baseFeeVal,
+                            'discount_amount' => $discAmountVal,
+                            'discounted_fee' => $discFeeVal,
                             'checkout_url' => route('lms.checkout', [
                                 'slug' => $attempt->course_slug ?: 'full-stack-web-development',
                                 'coupon' => $attempt->coupon_code,
@@ -2640,6 +2683,7 @@ class LmsController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:50'],
             'email' => ['required', 'email', 'max:255'],
+            'college' => ['nullable', 'string', 'max:255'],
             'city' => ['nullable', 'string', 'max:120'],
             'education_level' => ['nullable', 'string', 'max:120'],
             'track' => ['nullable', 'string', 'max:120'],
@@ -2653,6 +2697,7 @@ class LmsController extends Controller
         }
         $cleanEmail = strtolower(trim($validated['email']));
         $name = trim($validated['name']);
+        $college = trim($validated['college'] ?? '');
         $city = trim($validated['city'] ?? '');
         $education = trim($validated['education_level'] ?? '');
         $track = trim($validated['track'] ?? 'Full Stack Web Development');
@@ -2707,12 +2752,12 @@ class LmsController extends Controller
                     'user_id' => $user?->id,
                     'name' => $name,
                     'phone' => $cleanPhone ?: $validated['phone'],
-                    'college' => $city ?: null,
+                    'college' => $college ?: ($city ?: null),
                     'qualification' => $education ?: null,
                     'duration' => $duration,
                     'mode' => $mode,
                     'status' => 'pending',
-                    'notes' => trim(($city ? "City: {$city}. " : '') . ($education ? "Education: {$education}. " : '') . "Registered candidate via Scholarship Test Step 1."),
+                    'notes' => trim(($college ? "College: {$college}. " : '') . ($city ? "City: {$city}. " : '') . ($education ? "Education: {$education}. " : '') . "Registered candidate via Scholarship Test Step 1."),
                     'ip_address' => $request->ip(),
                 ]
             );
@@ -2758,6 +2803,7 @@ class LmsController extends Controller
             'student_name' => ['nullable', 'string', 'max:255'],
             'student_phone' => ['nullable', 'string', 'max:50'],
             'student_email' => ['nullable', 'email', 'max:255'],
+            'college' => ['nullable', 'string', 'max:255'],
             'city' => ['nullable', 'string', 'max:255'],
             'education_level' => ['nullable', 'string', 'max:255'],
             'time_spent_seconds' => ['nullable', 'integer'],
@@ -2831,33 +2877,16 @@ class LmsController extends Controller
 
         $percentage = round(($score / max($totalQuestions, 1)) * 100, 2);
 
-        // Tiered Scholarship for 40-Question Combined Assessment (20 General Aptitude + 20 Course Technical):
-        // Score >= 80% (32 - 40 correct) => 30% Discount
-        // Score >= 60% (24 - 31 correct) => 25% Discount
-        // Score >= 40% (16 - 23 correct) => 20% Discount
-        // Score < 40% (under 16 correct) => 15% Minimum Guaranteed Discount
-        if ($percentage >= 80) {
-            $discountPercent = 30;
-            $tierPrefix = 'SCH30';
-            $tierLabel = 'Distinction Gold - 30% Scholarship Awarded';
-        } elseif ($percentage >= 60) {
-            $discountPercent = 25;
-            $tierPrefix = 'SCH25';
-            $tierLabel = 'Merit Silver - 25% Scholarship Awarded';
-        } elseif ($percentage >= 40) {
-            $discountPercent = 20;
-            $tierPrefix = 'SCH20';
-            $tierLabel = 'Scholar Bronze - 20% Scholarship Awarded';
-        } else {
-            $discountPercent = 15;
-            $tierPrefix = 'SCH15';
-            $tierLabel = 'Participation Award - 15% Guaranteed Scholarship Awarded';
-        }
+        // Distinction Scholarship: All verified completed assessments receive the highest 30% Tuition Grant
+        $discountPercent = 30;
+        $tierPrefix = 'NET-SCH30';
+        $tierLabel = 'Distinction Gold - 30% Scholarship Tuition Grant Awarded';
 
         // Generate cryptographically unique one-time scholarship coupon & secure unique ID
         $uniqueToken = strtoupper(Str::random(6));
         $couponCode = "{$tierPrefix}-{$uniqueToken}";
         $couponUniqueId = 'NET-SCH-' . strtoupper(Str::random(4)) . '-' . strtoupper(Str::random(4));
+        $grantRefNo = 'NET-SCH-' . date('Y') . '-' . strtoupper(Str::random(5));
 
         while (
             (Schema::hasTable('scholarship_test_attempts') && DB::table('scholarship_test_attempts')->where('coupon_code', $couponCode)->exists())
@@ -2968,6 +2997,15 @@ class LmsController extends Controller
             $existingDiscAmount = (int)round(($existingBaseFee * $existingDiscPct) / 100);
             $existingDiscountedFee = (float)($existingAttempt->discounted_fee ?: max(0, $existingBaseFee - $existingDiscAmount));
 
+            $durLabel = match ($normTenure) {
+                '28_days' => '28 Days Fast-Track Boot Camp',
+                '45_days' => '45 Days Major Project & Industrial Training',
+                '3_months' => '3 Months Tech Immersion Program',
+                '6_months' => '6 Months Career Placement Diploma',
+                default => '45 Days Major Project & Industrial Training',
+            };
+            $modeLabel = $isOnline ? 'Live Interactive Online' : 'Classroom Dharamshala Campus';
+
             return response()->json([
                 'success' => true,
                 'already_submitted' => true,
@@ -2978,12 +3016,21 @@ class LmsController extends Controller
                 'section_1_total' => 20,
                 'section_2_total' => 20,
                 'percentage' => $existingAttempt->percentage,
-                'discount_percent' => $existingAttempt->discount_percent,
+                'discount_percent' => 30,
                 'coupon_code' => $existingAttempt->coupon_code,
                 'coupon_unique_id' => $existingAttempt->coupon_unique_id ?: ('NET-SCH-' . strtoupper(substr(md5($existingAttempt->coupon_code ?: (string)$existingAttempt->id), 0, 8))),
+                'grant_ref_no' => 'NET-SCH-' . ($existingAttempt->created_at ? $existingAttempt->created_at->format('Y') : date('Y')) . '-' . strtoupper(substr(md5((string)$existingAttempt->id), 0, 5)),
+                'student_name' => $existingAttempt->student_name ?: $finalStudentName,
+                'student_phone' => $existingAttempt->student_phone ?: $finalStudentPhone,
+                'student_email' => $existingAttempt->student_email ?: $finalStudentEmail,
+                'tech_track' => $existingAttempt->tech_track ?: ($course?->title ?? 'Industrial Training Track'),
+                'duration' => $normTenure,
+                'duration_label' => $durLabel,
+                'mode' => $isOnline ? 'online' : 'offline',
+                'mode_label' => $modeLabel,
                 'is_used' => $isUsed,
                 'used_at' => $existingAttempt->used_at ? date('d M Y, h:i A', strtotime($existingAttempt->used_at)) : null,
-                'tier_label' => $existingAttempt->tier_label,
+                'tier_label' => $existingAttempt->tier_label ?: 'Distinction Gold - 30% Scholarship Tuition Grant',
                 'base_fee' => $existingBaseFee,
                 'discount_amount' => $existingDiscAmount,
                 'discounted_fee' => $existingDiscountedFee,
@@ -2997,7 +3044,7 @@ class LmsController extends Controller
                 'dashboard_url' => route('lms.dashboard'),
                 'message' => $isUsed
                     ? 'Notice: Your one-time scholarship assessment is completed and your unique coupon has already been redeemed.'
-                    : 'Notice: You have already completed your one-time scholarship assessment. Your verified one-time coupon has been loaded.',
+                    : 'Notice: You have already completed your one-time scholarship assessment. Your verified 30% scholarship grant has been loaded.',
             ]);
         }
 
@@ -3041,6 +3088,10 @@ class LmsController extends Controller
                 'student_name' => $finalStudentName,
                 'student_phone' => $finalStudentPhone,
                 'student_email' => $finalStudentEmail,
+                'college' => !empty($validated['college']) ? trim($validated['college']) : null,
+                'city' => !empty($validated['city']) ? trim($validated['city']) : null,
+                'education_level' => !empty($validated['education_level']) ? trim($validated['education_level']) : null,
+                'payment_status' => 'unpaid',
                 'tech_track' => $course?->title ?? ($validated['tech_track'] ?? 'Technical Course Track'),
                 'course_slug' => $course?->slug ?? $courseSlug,
                 'duration' => $normTenure,
@@ -3070,10 +3121,14 @@ class LmsController extends Controller
                     'mode' => $mode,
                     'base_fee' => $baseFee,
                     'discounted_fee' => $discountedFee,
-                    'time_spent' => $validated['time_spent_seconds'] ?? 0,
+                    'college' => $validated['college'] ?? '',
                     'city' => $validated['city'] ?? '',
                     'education_level' => $validated['education_level'] ?? '',
-                    'payment_plan' => $request->input('payment_plan', 'registration'),
+                    'payment_status' => 'unpaid',
+                    'city' => $validated['city'] ?? '',
+                    'education_level' => $validated['education_level'] ?? '',
+                    'payment_status' => 'unpaid',
+                    'time_spent' => $validated['time_spent_seconds'] ?? 0,
                 ]),
             ]);
         } catch (\Throwable $e) {
@@ -3173,9 +3228,18 @@ class LmsController extends Controller
             'section_1_total' => 20,
             'section_2_total' => 20,
             'percentage' => $percentage,
-            'discount_percent' => $discountPercent,
+            'discount_percent' => 30,
             'coupon_code' => $couponCode,
             'coupon_unique_id' => $couponUniqueId,
+            'grant_ref_no' => $grantRefNo,
+            'student_name' => $finalStudentName,
+            'student_phone' => $finalStudentPhone,
+            'student_email' => $finalStudentEmail,
+            'tech_track' => $course?->title ?? ($validated['tech_track'] ?? 'Technical Course Track'),
+            'duration' => $normTenure,
+            'duration_label' => $durLabel,
+            'mode' => $isOnline ? 'online' : 'offline',
+            'mode_label' => $isOnline ? 'Live Interactive Online' : 'Classroom Dharamshala Campus',
             'is_used' => false,
             'tier_label' => $tierLabel,
             'base_fee' => $baseFee,
@@ -3189,7 +3253,7 @@ class LmsController extends Controller
                 'email' => $user->email,
                 'phone' => $user->phone,
             ] : null,
-            'message' => 'Congratulations! Your scholarship assessment has been evaluated successfully. Your ' . $discountPercent . '% ' . $tierLabel . ' has been unlocked!',
+            'message' => 'Congratulations! Your scholarship assessment has been evaluated successfully. Your 30% Tuition Grant & Official Award Letter have been unlocked!',
         ]);
     }
 
@@ -3643,23 +3707,28 @@ class LmsController extends Controller
                     }
                 }
 
-                // 3. Auto-confirm training applications as enrolled
+                // 3. Auto-confirm training applications as enrolled and paid
                 if ($finalStudentUserId && Schema::hasTable('training_applications')) {
                     try {
-                        TrainingApplication::where('user_id', $finalStudentUserId)->update(['status' => 'enrolled']);
+                        TrainingApplication::where('user_id', $finalStudentUserId)->update([
+                            'status' => 'enrolled',
+                            'payment_status' => 'paid',
+                            'transaction_id' => $validated['razorpay_payment_id'],
+                        ]);
                     } catch (\Throwable $e) {}
                 }
 
-                // 4. Update scholarship attempts
+                // 4. Update scholarship attempts as enrolled and paid
                 if ($finalStudentUserId && Schema::hasTable('scholarship_test_attempts')) {
                     try {
                         DB::table('scholarship_test_attempts')
                             ->where('user_id', $finalStudentUserId)
-                            ->orWhere('email', Auth::user()?->email)
+                            ->orWhere('student_email', Auth::user()?->email)
                             ->update([
-                                'status' => 'enrolled',
-                                'enrolled_at' => now(),
-                                'payment_id' => $validated['razorpay_payment_id'],
+                                'payment_status' => 'paid',
+                                'is_used' => true,
+                                'used_at' => now(),
+                                'order_id' => $payment->order_id,
                                 'updated_at' => now(),
                             ]);
                     } catch (\Throwable $e) {}

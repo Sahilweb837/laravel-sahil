@@ -1019,7 +1019,7 @@
             if (btnElement) setButtonLoading(btnElement, true);
             showToast('info', 'Recovering...', 'Restoring all blogs from master archive...');
             try {
-                const response = await fetch('/admin/blog/backup/recover-all', {
+                const response = await fetch('{{ admin_url("/blog/backup/recover-all") }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1050,7 +1050,7 @@
             if (btnElement) setButtonLoading(btnElement, true);
             showToast('info', 'Restoring...', 'Please wait while we restore the backup');
             try {
-                const response = await fetch('/admin/blog/backup/restore', {
+                const response = await fetch('{{ admin_url("/blog/backup/restore") }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1074,14 +1074,14 @@
         }
         
         function downloadBackup(filename) {
-            window.location.href = '/admin/blog/backup/download?file=' + encodeURIComponent(filename);
+            window.location.href = '{{ admin_url("/blog/backup/download") }}?file=' + encodeURIComponent(filename);
         }
         
         async function deleteBackup(filename, btnElement) {
             if (!confirm('Are you sure you want to delete this backup?')) return;
             if (btnElement) setButtonLoading(btnElement, true);
             try {
-                const response = await fetch('/admin/blog/backup/delete', {
+                const response = await fetch('{{ admin_url("/blog/backup/delete") }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

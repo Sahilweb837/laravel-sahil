@@ -15,6 +15,10 @@ class ScholarshipTestAttempt extends Model
         'student_name',
         'student_phone',
         'student_email',
+        'college',
+        'city',
+        'education_level',
+        'payment_status',
         'tech_track',
         'course_slug',
         'duration',
@@ -79,6 +83,21 @@ class ScholarshipTestAttempt extends Model
             return (int) $sum['technical_score'];
         }
         return max(0, $this->score - $this->aptitude_score);
+    }
+
+    public function getCollegeAttribute(): ?string
+    {
+        if (!empty($this->attributes['college'])) {
+            return $this->attributes['college'];
+        }
+        $sum = $this->answers_decoded;
+        if (!empty($sum['college'])) {
+            return $sum['college'];
+        }
+        $app = TrainingApplication::where('phone', $this->student_phone)
+            ->orWhere('email', $this->student_email)
+            ->first();
+        return $app?->college ?: null;
     }
 
     public function getCityAttribute(): ?string

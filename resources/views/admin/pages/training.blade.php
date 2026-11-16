@@ -1,3 +1,71 @@
+<style>
+    /* Responsive Styles for Training & Scholarship Studio */
+    .dash-table-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        margin-bottom: 24px;
+    }
+    .dash-table {
+        width: 100%;
+        min-width: 980px;
+        border-collapse: collapse;
+        text-align: left;
+    }
+    .dash-table th {
+        background: #f8fafc;
+        padding: 12px 14px;
+        font-size: 0.76rem;
+        font-weight: 800;
+        color: #475569;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid #e2e8f0;
+        white-space: nowrap;
+    }
+    .dash-table td {
+        padding: 13px 14px;
+        font-size: 0.85rem;
+        color: #1e293b;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+    }
+    .dash-table tbody tr:hover {
+        background-color: #fafbfc;
+    }
+    .badge-college {
+        font-size: 0.74rem;
+        color: #4338ca;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        max-width: 220px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+        .dash-table-container {
+            border-radius: 10px;
+        }
+        .dash-table {
+            min-width: 820px;
+        }
+        .panel {
+            padding: 1rem !important;
+        }
+    }
+</style>
+
 <div class="panel">
     {{-- Top Header --}}
     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
@@ -114,6 +182,12 @@
                     <option value="redeemed">Redeemed / Enrolled</option>
                 </select>
 
+                <select id="adminScholarPaymentFilter" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; color: #334155;" onchange="filterScholarshipTable()">
+                    <option value="">All Payment Statuses</option>
+                    <option value="paid">🟢 Paid &amp; Enrolled</option>
+                    <option value="unpaid">🟡 Unpaid • Pending Fee</option>
+                </select>
+
                 <span id="adminScholarCountBadge" style="font-size: 0.8rem; font-weight: 700; color: #475569; background: #e2e8f0; padding: 6px 14px; border-radius: 999px;">
                     Showing {{ $sList->count() }} candidates
                 </span>
@@ -124,13 +198,13 @@
             <table class="dash-table" id="adminScholarTable">
                 <thead>
                     <tr>
-                        <th>Candidate Profile (Form Data)</th>
+                        <th>Candidate Profile (Form Data &amp; College)</th>
                         <th>Mobile &amp; WhatsApp</th>
                         <th>Track, Tenure &amp; Mode</th>
                         <th>Exam Marks &amp; Sections</th>
                         <th>Scholarship &amp; Coupon</th>
-                        <th>Redemption &amp; Fees</th>
-                        <th>Attempt Date</th>
+                        <th>Payment &amp; Fees</th>
+                        <th>Attempt Date &amp; Time</th>
                         <th style="text-align: center;">Actions</th>
                     </tr>
                 </thead>
@@ -142,26 +216,30 @@
                             $pctColor = $pct >= 75 ? '#059669' : ($pct >= 50 ? '#2563eb' : ($pct >= 35 ? '#d97706' : '#ea580c'));
                             $aptScore = $attempt->aptitude_score;
                             $techScore = $attempt->technical_score;
+                            $college = $attempt->college;
                             $city = $attempt->city;
                             $edu = $attempt->education_level;
                             $durLabel = $attempt->duration_label;
                             $modeLabel = $attempt->mode_label;
                             $timeSpent = $attempt->time_spent_formatted;
                             $isUsed = (bool) ($attempt->is_used || ($attempt->times_used ?? 0) >= ($attempt->max_uses ?? 1));
+                            $isPaid = (bool) ($attempt->payment_status === 'paid' || $isUsed);
                         @endphp
                         <tr class="admin-scholar-row"
                             data-name="{{ strtolower($attempt->student_name ?? '') }}"
                             data-phone="{{ strtolower($attempt->student_phone ?? '') }}"
                             data-email="{{ strtolower($attempt->student_email ?? '') }}"
+                            data-college="{{ strtolower($college ?? '') }}"
                             data-track="{{ strtolower($attempt->tech_track ?? '') }}"
                             data-coupon="{{ strtolower($attempt->coupon_code ?? '') }}"
                             data-city="{{ strtolower($city ?? '') }}"
                             data-tier="{{ $attempt->discount_percent }}"
-                            data-status="{{ $isUsed ? 'redeemed' : 'active' }}">
-                            {{-- 1. Candidate Form Profile --}}
+                            data-status="{{ $isUsed ? 'redeemed' : 'active' }}"
+                            data-payment-status="{{ $isPaid ? 'paid' : 'unpaid' }}">
+                            {{-- 1. Candidate Form Profile & College --}}
                             <td>
                                 <div style="display: flex; align-items: flex-start; gap: 10px;">
-                                    <div style="width: 38px; height: 38px; border-radius: 50%; background: #fff7ed; border: 1.5px solid #ffedd5; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #ea580c; font-size: 0.9rem; shrink-0;">
+                                    <div style="width: 38px; height: 38px; border-radius: 50%; background: #fff7ed; border: 1.5px solid #ffedd5; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #ea580c; font-size: 0.9rem; flex-shrink: 0;">
                                         {{ strtoupper(substr($attempt->student_name ?? 'S', 0, 1)) }}
                                     </div>
                                     <div>
@@ -183,6 +261,11 @@
                                                 </span>
                                             @endif
                                         </div>
+                                        @if($college)
+                                            <div class="badge-college" style="margin-top: 4px;" title="{{ $college }}">
+                                                <i class="fa-solid fa-building-columns"></i> {{ $college }}
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
@@ -257,16 +340,16 @@
                                 </small>
                             </td>
 
-                            {{-- 6. Redemption & Fees --}}
+                            {{-- 6. Payment & Fees --}}
                             <td>
                                 <div>
-                                    @if($isUsed)
-                                        <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;">
-                                            <i class="fa-solid fa-lock text-[10px]"></i> Redeemed / Enrolled
+                                    @if($isPaid)
+                                        <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">
+                                            <i class="fa-solid fa-circle-check text-[10px]"></i> Paid &amp; Enrolled
                                         </span>
                                     @else
-                                        <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">
-                                            <i class="fa-solid fa-shield-halved text-[10px]"></i> Active • Locked
+                                        <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: #fffbeb; color: #b45309; border: 1px solid #fde68a;">
+                                            <i class="fa-regular fa-clock text-[10px]"></i> Unpaid • Fee Pending
                                         </span>
                                     @endif
                                 </div>
@@ -276,14 +359,16 @@
                                 </div>
                             </td>
 
-                            {{-- 7. Attempt Date --}}
+                            {{-- 7. Attempt Date & Time --}}
                             <td>
-                                <div style="font-size: 0.78rem; color: #334155; font-weight: 700;">
-                                    {{ $attempt->created_at ? $attempt->created_at->format('M d, Y') : 'Recent' }}
+                                <div style="font-size: 0.78rem; color: #1e293b; font-weight: 750; display: flex; align-items: center; gap: 5px;">
+                                    <i class="fa-regular fa-calendar-days" style="color: #ea580c; font-size: 0.74rem;"></i>
+                                    <span>{{ $attempt->created_at ? $attempt->created_at->format('d M Y') : 'Recent' }}</span>
                                 </div>
-                                <small style="font-size: 0.7rem; color: #94a3b8;">
-                                    {{ $attempt->created_at ? $attempt->created_at->format('h:i A') : '' }}
-                                </small>
+                                <div style="font-size: 0.7rem; color: #64748b; font-weight: 600; margin-top: 2px; display: flex; align-items: center; gap: 4px;">
+                                    <i class="fa-regular fa-clock" style="color: #94a3b8; font-size: 0.68rem;"></i>
+                                    <span>{{ $attempt->created_at ? $attempt->created_at->format('h:i A') : '' }}</span>
+                                </div>
                             </td>
 
                             {{-- 8. Interactive Actions --}}
@@ -294,6 +379,7 @@
                                             'name' => $attempt->student_name,
                                             'phone' => $attempt->student_phone,
                                             'email' => $attempt->student_email,
+                                            'college' => $college,
                                             'city' => $city,
                                             'education' => $edu,
                                             'track' => $attempt->tech_track,
@@ -312,6 +398,7 @@
                                             'base_fee' => $attempt->base_fee ?: 9500,
                                             'discounted_fee' => $attempt->discounted_fee ?: 6650,
                                             'is_used' => $isUsed,
+                                            'payment_status' => $attempt->payment_status ?? ($isPaid ? 'paid' : 'unpaid'),
                                             'created_at' => $attempt->created_at ? $attempt->created_at->format('d M Y, h:i A') : 'Recent'
                                         ]) }})"
                                         class="btn-action-top" 
@@ -355,12 +442,18 @@
                 </select>
 
                 <select id="adminTrainingStatusFilter" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; color: #334155;" onchange="filterAdminTrainingTable()">
-                    <option value="">All Statuses</option>
+                    <option value="">All Lead Statuses</option>
                     <option value="pending">Pending</option>
                     <option value="contacted">Contacted</option>
                     <option value="enrolled">Enrolled</option>
                     <option value="completed">Completed</option>
                     <option value="cancelled">Cancelled</option>
+                </select>
+
+                <select id="adminTrainingPaymentFilter" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; color: #334155;" onchange="filterAdminTrainingTable()">
+                    <option value="">All Payment Statuses</option>
+                    <option value="paid">🟢 Paid (Confirmed Seat)</option>
+                    <option value="unpaid">🟡 Unpaid • Pending Fee</option>
                 </select>
 
                 <span id="adminTrainingCountBadge" style="font-size: 0.8rem; font-weight: 700; color: #475569; background: #e2e8f0; padding: 6px 12px; border-radius: 999px;">
@@ -378,10 +471,11 @@
                         <th>Candidate</th>
                         <th>Track Duration</th>
                         <th>Technology Domain</th>
-                        <th>College / City</th>
+                        <th>College / University</th>
                         <th>Mode &amp; Batch</th>
-                        <th>Status</th>
-                        <th>Applied Date</th>
+                        <th>Payment &amp; Fees</th>
+                        <th>Lead Status</th>
+                        <th>Applied Date &amp; Time</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -389,6 +483,7 @@
                         @php
                             $dColor = $app->duration_badge_color;
                             $sColor = $app->status_color;
+                            $isAppPaid = ($app->payment_status === 'paid' || in_array($app->status, ['enrolled', 'completed']));
                         @endphp
                         <tr class="admin-training-row" 
                             data-name="{{ strtolower($app->name) }}"
@@ -397,7 +492,8 @@
                             data-college="{{ strtolower($app->college ?? '') }}"
                             data-domain="{{ strtolower($app->course_domain) }}"
                             data-duration="{{ $app->duration }}"
-                            data-status="{{ $app->status }}">
+                            data-status="{{ $app->status }}"
+                            data-payment-status="{{ $isAppPaid ? 'paid' : 'unpaid' }}">
                             <td>
                                 <strong style="color: #0f172a; font-family: monospace; font-size: 0.86rem;">#{{ $app->application_no }}</strong>
                                 <div style="font-size: 0.72rem; color: #10b981;"><i class="fa-solid fa-circle-check"></i> Verified</div>
@@ -422,16 +518,43 @@
                             </td>
                             <td>
                                 <div style="font-weight: 600; color: #1e293b; max-width: 220px;">{{ $app->course_domain }}</div>
+                                @if(!empty($app->notes))
+                                <div style="font-size: 0.72rem; color: #ea580c; font-weight: 600; margin-top: 3px; max-width: 240px; line-height: 1.3;">
+                                    <i class="fa-solid fa-receipt"></i> {{ $app->notes }}
+                                </div>
+                                @endif
                             </td>
                             <td>
-                                <div style="font-weight: 600; color: #334155;">{{ $app->college ?: 'Direct Application' }}</div>
-                                <small style="color: #64748b;">{{ $app->qualification ?: '—' }}</small>
+                                <div style="font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 5px;">
+                                    <i class="fa-solid fa-building-columns" style="color: #6366f1; font-size: 0.78rem;"></i>
+                                    <span>{{ $app->college ?: 'Direct Application' }}</span>
+                                </div>
+                                <small style="color: #64748b; display: block; margin-top: 2px;">{{ $app->qualification ?: '—' }}</small>
                             </td>
                             <td>
                                 <span style="font-size: 0.78rem; font-weight: 600; color: #0f172a; text-transform: capitalize;">
                                     <i class="fa-solid fa-location-dot" style="color: #ea580c; margin-right: 4px;"></i> {{ $app->mode }}
                                 </span>
                                 <div style="font-size: 0.72rem; color: #64748b;">{{ $app->batch_start ?: 'Standard Batch' }}</div>
+                            </td>
+                            {{-- Payment & Fees --}}
+                            <td>
+                                @if($isAppPaid)
+                                    <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">
+                                        <i class="fa-solid fa-circle-check text-[10px]"></i> Paid Seat
+                                    </span>
+                                    @if(!empty($app->amount))
+                                        <div style="font-size: 0.84rem; font-weight: 800; color: #059669; margin-top: 3px;">₹{{ number_format($app->amount) }}</div>
+                                    @endif
+                                    @if(!empty($app->plan_type))
+                                        <div style="font-size: 0.68rem; color: #64748b; font-weight: 600; text-transform: uppercase;">{{ str_replace('_', ' ', $app->plan_type) }}</div>
+                                    @endif
+                                @else
+                                    <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: #fffbeb; color: #b45309; border: 1px solid #fde68a;">
+                                        <i class="fa-regular fa-clock text-[10px]"></i> Unpaid • Incomplete
+                                    </span>
+                                    <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 600; margin-top: 3px;">Awaiting Fee</div>
+                                @endif
                             </td>
                             <td>
                                 <select class="admin-status-select" 
@@ -445,17 +568,19 @@
                                 </select>
                             </td>
                             <td>
-                                <span style="font-size: 0.78rem; color: #64748b;">
-                                    {{ $app->created_at ? $app->created_at->format('M d, Y') : 'Recent' }}
-                                </span>
-                                <div style="font-size: 0.7rem; color: #94a3b8;">
-                                    {{ $app->created_at ? $app->created_at->format('h:i A') : '' }}
+                                <div style="font-size: 0.78rem; color: #1e293b; font-weight: 750; display: flex; align-items: center; gap: 5px;">
+                                    <i class="fa-regular fa-calendar-days" style="color: #ea580c; font-size: 0.74rem;"></i>
+                                    <span>{{ $app->created_at ? $app->created_at->format('d M Y') : 'Recent' }}</span>
+                                </div>
+                                <div style="font-size: 0.7rem; color: #64748b; font-weight: 600; margin-top: 2px; display: flex; align-items: center; gap: 4px;">
+                                    <i class="fa-regular fa-clock" style="color: #94a3b8; font-size: 0.68rem;"></i>
+                                    <span>{{ $app->created_at ? $app->created_at->format('h:i A') : '' }}</span>
                                 </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" style="text-align: center; padding: 40px; color: #94a3b8;">
+                            <td colspan="9" style="text-align: center; padding: 40px; color: #94a3b8;">
                                 <i class="fa-solid fa-graduation-cap" style="font-size: 2.2rem; margin-bottom: 10px; display: block; color: #cbd5e1;"></i>
                                 <strong style="color: #0f172a; display: block; font-size: 1rem; margin-bottom: 4px;">No Industrial Training applications yet</strong>
                                 <span>Candidates who register on the public <strong>/training-program</strong> or <strong>/scholarship-test</strong> page will show up here immediately with verified phone numbers.</span>
@@ -829,6 +954,9 @@
                             <span id="mScholarEduBadge" style="font-size: 0.74rem; background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; padding: 2px 8px; border-radius: 6px; font-weight: 700;">
                                 <i class="fa-solid fa-user-graduate"></i> <span id="mScholarEduText">—</span>
                             </span>
+                            <span id="mScholarCollegeBadge" style="font-size: 0.74rem; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; padding: 2px 8px; border-radius: 6px; font-weight: 700; display: none;">
+                                <i class="fa-solid fa-building-columns"></i> <span id="mScholarCollegeText">—</span>
+                            </span>
                         </div>
                     </div>
 
@@ -843,7 +971,7 @@
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed #cbd5e1;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed #cbd5e1;">
                     <div>
                         <small style="color: #64748b; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;">Primary Phone</small>
                         <div id="mScholarPhone" style="font-size: 0.92rem; font-weight: 800; color: #0f172a; margin-top: 2px;">—</div>
@@ -851,6 +979,14 @@
                     <div>
                         <small style="color: #64748b; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;">Registered Email</small>
                         <div id="mScholarEmail" style="font-size: 0.88rem; font-weight: 700; color: #334155; margin-top: 2px;">—</div>
+                    </div>
+                    <div>
+                        <small style="color: #64748b; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;">College / University</small>
+                        <div id="mScholarCollegeGrid" style="font-size: 0.88rem; font-weight: 800; color: #4338ca; margin-top: 2px;">—</div>
+                    </div>
+                    <div>
+                        <small style="color: #64748b; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;">Payment Status</small>
+                        <div id="mScholarPaymentStatusGrid" style="font-size: 0.88rem; font-weight: 800; margin-top: 2px;">—</div>
                     </div>
                     <div>
                         <small style="color: #64748b; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;">Assessment Date</small>
@@ -1037,6 +1173,7 @@
         const query = (document.getElementById('adminScholarSearchInput')?.value || '').toLowerCase().trim();
         const tier = (document.getElementById('adminScholarTierFilter')?.value || '').trim();
         const status = (document.getElementById('adminScholarStatusFilter')?.value || '').trim();
+        const payment = (document.getElementById('adminScholarPaymentFilter')?.value || '').trim();
         const rows = document.querySelectorAll('.admin-scholar-row');
         const countBadge = document.getElementById('adminScholarCountBadge');
 
@@ -1045,17 +1182,20 @@
             const name = row.getAttribute('data-name') || '';
             const phone = row.getAttribute('data-phone') || '';
             const email = row.getAttribute('data-email') || '';
+            const college = row.getAttribute('data-college') || '';
             const track = row.getAttribute('data-track') || '';
             const coupon = row.getAttribute('data-coupon') || '';
             const city = row.getAttribute('data-city') || '';
             const rTier = row.getAttribute('data-tier') || '';
             const rStatus = row.getAttribute('data-status') || '';
+            const rPayment = row.getAttribute('data-payment-status') || '';
 
-            const matchQuery = !query || name.includes(query) || phone.includes(query) || email.includes(query) || track.includes(query) || coupon.includes(query) || city.includes(query);
+            const matchQuery = !query || name.includes(query) || phone.includes(query) || email.includes(query) || college.includes(query) || track.includes(query) || coupon.includes(query) || city.includes(query);
             const matchTier = !tier || rTier === tier;
             const matchStatus = !status || rStatus === status;
+            const matchPayment = !payment || rPayment === payment;
 
-            if (matchQuery && matchTier && matchStatus) {
+            if (matchQuery && matchTier && matchStatus && matchPayment) {
                 row.style.display = '';
                 visibleCount++;
             } else {
@@ -1097,6 +1237,27 @@
             eduBadge.style.display = 'inline-block';
         } else {
             eduBadge.style.display = 'none';
+        }
+
+        const colEl = document.getElementById('mScholarCollegeText');
+        const colBadge = document.getElementById('mScholarCollegeBadge');
+        const colGrid = document.getElementById('mScholarCollegeGrid');
+        if (data.college) {
+            if (colEl) colEl.textContent = data.college;
+            if (colBadge) colBadge.style.display = 'inline-block';
+            if (colGrid) colGrid.textContent = data.college;
+        } else {
+            if (colBadge) colBadge.style.display = 'none';
+            if (colGrid) colGrid.textContent = 'Direct Candidate';
+        }
+
+        const payGrid = document.getElementById('mScholarPaymentStatusGrid');
+        if (payGrid) {
+            if (data.payment_status === 'paid' || data.is_used) {
+                payGrid.innerHTML = '<span style="color: #059669; font-weight: 800;"><i class="fa-solid fa-circle-check"></i> Paid &amp; Enrolled</span>';
+            } else {
+                payGrid.innerHTML = '<span style="color: #d97706; font-weight: 800;"><i class="fa-regular fa-clock"></i> Unpaid • Pending Fee</span>';
+            }
         }
 
         document.getElementById('mScholarPhone').textContent = data.phone || '—';
@@ -1150,10 +1311,10 @@
         document.getElementById('mScholarUniqueId').textContent = data.unique_id ? `Security ID: ${data.unique_id}` : `ID: RET-SCH-${data.id}`;
 
         const statusPill = document.getElementById('mScholarStatusPill');
-        if (data.is_used) {
-            statusPill.innerHTML = `<span style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;"><i class="fa-solid fa-lock"></i> Redeemed / Enrolled</span>`;
+        if (data.is_used || data.payment_status === 'paid') {
+            statusPill.innerHTML = `<span style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;"><i class="fa-solid fa-circle-check"></i> Paid &amp; Enrolled</span>`;
         } else {
-            statusPill.innerHTML = `<span style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;"><i class="fa-solid fa-shield-halved"></i> Active • Single-Use Locked</span>`;
+            statusPill.innerHTML = `<span style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; background: #fffbeb; color: #b45309; border: 1px solid #fde68a;"><i class="fa-regular fa-clock"></i> Active • Unpaid Voucher</span>`;
         }
 
         // Show Modal
@@ -1207,6 +1368,7 @@
         const query = (document.getElementById('adminTrainingSearchInput')?.value || '').toLowerCase().trim();
         const duration = (document.getElementById('adminTrainingDurationFilter')?.value || '').trim();
         const status = (document.getElementById('adminTrainingStatusFilter')?.value || '').trim();
+        const payment = (document.getElementById('adminTrainingPaymentFilter')?.value || '').trim();
         const rows = document.querySelectorAll('.admin-training-row');
         const countBadge = document.getElementById('adminTrainingCountBadge');
 
@@ -1219,18 +1381,25 @@
             const domain = row.getAttribute('data-domain') || '';
             const rDuration = row.getAttribute('data-duration') || '';
             const rStatus = row.getAttribute('data-status') || '';
+            const rPayment = row.getAttribute('data-payment-status') || '';
 
             const matchQuery = !query || name.includes(query) || phone.includes(query) || email.includes(query) || college.includes(query) || domain.includes(query);
             const matchDuration = !duration || rDuration === duration;
             const matchStatus = !status || rStatus === status;
+            const matchPayment = !payment || rPayment === payment;
 
-            if (matchQuery && matchDuration && matchStatus) {
+            if (matchQuery && matchDuration && matchStatus && matchPayment) {
                 row.style.display = '';
                 visibleCount++;
             } else {
                 row.style.display = 'none';
             }
         });
+
+        if (countBadge) {
+            countBadge.textContent = `Showing ${visibleCount} of ${rows.length} applicants`;
+        }
+    }
 
         if (countBadge) {
             countBadge.textContent = `Showing ${visibleCount} of ${rows.length} applicants`;

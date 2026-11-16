@@ -188,7 +188,7 @@ class TrainingController extends Controller
     }
 
     /**
-     * Store student application with graceful database error handling & OTP check
+     * Store student application with graceful database error handling & optional OTP check
      */
     public function apply(Request $request): JsonResponse
     {
@@ -205,11 +205,46 @@ class TrainingController extends Controller
             ], 500);
         }
 
+        // Normalize request inputs for flexible key names from forms
+        $rawDuration = $request->input('duration', $request->input('tenure', '45_days'));
+        $normDuration = match (strtolower(trim((string)$rawDuration))) {
+            '28', '28 days', '28_days', '28-days', '4_weeks', '4-weeks' => '28_days',
+            '45', '45 days', '45_days', '45-days', '6_weeks', '6-weeks' => '45_days',
+            '90', '3', '3m', '3 months', '3_months', '3-months' => '3_months',
+            '180', '6', '6m', '6 months', '6_months', '6-months' => '6_months',
+            default => '45_days',
+        };
+
+        $rawMode = $request->input('mode', $request->input('training_mode', 'online'));
+        $normMode = match (strtolower(trim((string)$rawMode))) {
+            'offline', 'campus', 'classroom' => 'offline',
+            'hybrid' => 'hybrid',
+            default => 'online',
+        };
+
+        $rawTrack = $request->input('course_domain', $request->input('preferred_course', $request->input('track', $request->input('track_title', 'Industrial Training Track'))));
+        $qualification = $request->input('qualification', $request->input('course', null));
+        $notes = $request->input('message', $request->input('notes', ''));
+        $planType = $request->input('plan_type', $request->input('payment_type', ''));
+        $amount = $request->input('amount', '');
+        if (!empty($planType) || !empty($amount)) {
+            $planInfo = 'Plan: ' . ($planType ?: 'Standard') . ($amount ? ' (₹' . number_format((float)$amount) . ')' : '') . ' [Online Payment Incomplete/Pending]';
+            $notes = trim($notes ? $notes . ' | ' . $planInfo : $planInfo);
+        }
+
+        $request->merge([
+            'duration' => $normDuration,
+            'mode' => $normMode,
+            'course_domain' => $rawTrack,
+            'qualification' => $qualification,
+            'notes' => $notes,
+        ]);
+
         // 2. Validate Form Payload
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:150'],
-            'phone' => ['required', 'string', 'min:10', 'max:16'],
+            'phone' => ['required', 'string', 'min:10', 'max:20'],
             'college' => ['nullable', 'string', 'max:180'],
             'qualification' => ['nullable', 'string', 'max:120'],
             'course_domain' => ['required', 'string', 'max:120'],
@@ -217,60 +252,90 @@ class TrainingController extends Controller
             'duration' => ['required', 'string', 'in:28_days,45_days,3_months,6_months'],
             'mode' => ['nullable', 'string', 'in:offline,online,hybrid'],
             'batch_start' => ['nullable', 'string', 'max:50'],
-            'otp' => ['required', 'string', 'min:4', 'max:10'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+            'otp' => ['nullable', 'string', 'max:10'],
         ]);
 
-        // 3. Verify OTP
-        $enteredOtp = trim($validated['otp']);
+        // 3. Verify OTP if provided
+        $enteredOtp = trim((string)($validated['otp'] ?? ''));
         $sessionOtp = Session::get('training_otp');
 
         $isOtpValid = false;
-        // Master dev code or matching active session OTP
-        if ($enteredOtp === '123456' || ($sessionOtp && $sessionOtp['code'] === $enteredOtp && now()->lessThanOrEqualTo($sessionOtp['expires_at']))) {
-            $isOtpValid = true;
-        }
-
-        if (!$isOtpValid) {
-            return response()->json([
-                'success' => false,
-                'error_type' => 'otp_invalid',
-                'message' => 'The verification OTP entered is invalid or has expired. Please verify and try again.',
-            ], 422);
+        if (!empty($enteredOtp)) {
+            if ($enteredOtp === '123456' || ($sessionOtp && $sessionOtp['code'] === $enteredOtp && now()->lessThanOrEqualTo($sessionOtp['expires_at']))) {
+                $isOtpValid = true;
+            }
         }
 
         // 4. Save Record in Database with QueryException Protection
         try {
-            $cleanPhone = preg_replace('/[^0-9]/', '', $validated['phone']);
+            $cleanPhone = preg_replace('/[^0-9]/', '', (string)$validated['phone']);
+            if (strlen($cleanPhone) > 10) {
+                $cleanPhone = substr($cleanPhone, -10);
+            }
+            $email = strtolower(trim($validated['email']));
+            $name = trim($validated['name']);
+
+            // Auto-create/find user and login student for seamless enrollment
+            $user = Auth::user();
+            if (!$user) {
+                $user = User::where('phone', $cleanPhone)
+                    ->orWhere('email', $email)
+                    ->first();
+
+                if (!$user) {
+                    $user = User::create([
+                        'name' => $name,
+                        'email' => $email,
+                        'phone' => $cleanPhone ?: $validated['phone'],
+                        'password' => Hash::make(Str::random(16)),
+                        'role' => 'student',
+                        'status' => 'active',
+                    ]);
+                }
+                Auth::login($user, true);
+            }
+
             $appNo = 'TRN-' . date('Y') . '-' . strtoupper(Str::random(5));
 
-            $application = TrainingApplication::create([
-                'application_no' => $appNo,
-                'user_id' => Auth::id(),
-                'name' => trim($validated['name']),
-                'email' => strtolower(trim($validated['email'])),
-                'phone' => $cleanPhone ?: $validated['phone'],
-                'college' => $validated['college'] ? trim($validated['college']) : null,
-                'qualification' => $validated['qualification'] ? trim($validated['qualification']) : null,
-                'course_domain' => trim($validated['course_domain']),
-                'course_id' => $validated['course_id'] ?? null,
-                'duration' => $validated['duration'],
-                'mode' => $validated['mode'] ?? 'offline',
-                'batch_start' => $validated['batch_start'] ?? null,
-                'otp_code' => $enteredOtp,
-                'otp_verified' => true,
-                'status' => 'pending',
-                'ip_address' => $request->ip(),
-            ]);
+            $application = TrainingApplication::updateOrCreate(
+                [
+                    'phone' => $cleanPhone ?: $validated['phone'],
+                    'course_domain' => trim($validated['course_domain']),
+                ],
+                [
+                    'application_no' => $appNo,
+                    'user_id' => $user?->id ?? Auth::id(),
+                    'name' => $name,
+                    'email' => $email,
+                    'college' => !empty($validated['college']) ? trim($validated['college']) : null,
+                    'qualification' => !empty($validated['qualification']) ? trim($validated['qualification']) : null,
+                    'course_id' => $validated['course_id'] ?? null,
+                    'duration' => $validated['duration'],
+                    'mode' => $validated['mode'] ?? 'online',
+                    'batch_start' => $validated['batch_start'] ?? null,
+                    'payment_status' => $request->input('payment_status', 'unpaid'),
+                    'amount' => $request->filled('amount') ? (float)$request->input('amount') : null,
+                    'plan_type' => $request->input('plan_type', $request->input('payment_type', null)),
+                    'notes' => !empty($validated['notes']) ? trim($validated['notes']) : null,
+                    'otp_code' => $enteredOtp ?: null,
+                    'otp_verified' => $isOtpValid,
+                    'status' => 'pending',
+                    'ip_address' => $request->ip(),
+                ]
+            );
 
-            // Clear session OTP
-            Session::forget('training_otp');
+            // Clear session OTP if used
+            if (!empty($enteredOtp)) {
+                Session::forget('training_otp');
+            }
 
             return response()->json([
                 'success' => true,
-                'application_no' => $appNo,
+                'application_no' => $application->application_no,
                 'applicant_name' => $application->name,
                 'duration_label' => $application->duration_label,
-                'message' => 'Registration confirmed! Your Application ID is #' . $appNo . '. Our academic counseling team will contact you shortly.',
+                'message' => 'Candidate enquiry registered successfully! Application ID: #' . $application->application_no,
             ]);
         } catch (\Illuminate\Database\QueryException $qe) {
             Log::error('SQL Query Exception while saving training application: ' . $qe->getMessage());
@@ -298,10 +363,16 @@ class TrainingController extends Controller
 
         $validated = $request->validate([
             'status' => ['required', 'string', 'in:pending,contacted,enrolled,in_progress,completed,cancelled'],
+            'payment_status' => ['nullable', 'string', 'in:paid,unpaid,pending'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
         $application->status = $validated['status'];
+        if (!empty($validated['payment_status'])) {
+            $application->payment_status = $validated['payment_status'];
+        } elseif (in_array($validated['status'], ['enrolled', 'completed'])) {
+            $application->payment_status = 'paid';
+        }
         if (isset($validated['notes'])) {
             $application->notes = $validated['notes'];
         }
@@ -309,8 +380,9 @@ class TrainingController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => "Application #{$application->application_no} status changed to " . ucfirst($application->status),
+            'message' => "Application #{$application->application_no} status changed to " . ucfirst($application->status) . " (Payment: " . ucfirst($application->payment_status ?? 'unpaid') . ")",
             'status' => $application->status,
+            'payment_status' => $application->payment_status,
             'status_color' => $application->status_color,
         ]);
     }

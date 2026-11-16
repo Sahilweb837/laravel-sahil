@@ -58,7 +58,7 @@
         </a>
     </li>
     <li>
-        <a href="{{ url('/admin/logout') }}" class="menu-link" style="color:#ef4444;">
+        <a href="{{ admin_url('/logout') }}" class="menu-link" style="color:#ef4444;">
             <i class="fa-solid fa-right-from-bracket"></i>
             <span>Log Out</span>
         </a>

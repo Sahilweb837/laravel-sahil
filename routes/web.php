@@ -161,9 +161,10 @@ if (strtolower($adminPrefix) !== 'admin') {
     })->where('any', '.*');
 }
 
-// SECURE OLD /ADMIN - Cloaked & Locked down: unauthorized bots/scanners get 404 Not Found
-Route::any('/admin{any?}', function () {
-    abort(404, 'Page not found');
+// Redirect legacy /admin to secure $adminPrefix (e.g. /nickadmin005)
+Route::any('/admin{any?}', function ($any = '') use ($adminPrefix) {
+    $clean = ltrim($any, '/');
+    return redirect('/' . $adminPrefix . ($clean ? '/' . $clean : ''), 302);
 })->where('any', '.*');
 
 // Secure Admin Gateway & Auth (under $adminPrefix)
@@ -585,7 +586,8 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/api/scholarship/questions', [\App\Http\Controllers\Student\LmsController::class, 'apiGetQuestions'])->name('api.scholarship.questions');
 Route::get('/api/scholarship/settings', [\App\Http\Controllers\Student\LmsController::class, 'apiGetSettings'])->name('api.scholarship.settings');
-Route::get('/api/scholarship/check-user', [\App\Http\Controllers\Student\LmsController::class, 'apiCheckUserAttempt'])->name('api.scholarship.check-user');
+Route::match(['GET', 'POST'], '/api/scholarship/check-user', [\App\Http\Controllers\Student\LmsController::class, 'apiCheckUserAttempt'])->name('api.scholarship.check-user');
+Route::match(['GET', 'POST'], '/api/scholarship/check-attempt', [\App\Http\Controllers\Student\LmsController::class, 'apiCheckUserAttempt'])->name('api.scholarship.check-attempt');
 Route::post('/api/scholarship/register-lead', [\App\Http\Controllers\Student\LmsController::class, 'registerLead'])->name('api.scholarship.register-lead');
 Route::get('/lms/checkout/{slug}', [\App\Http\Controllers\Student\LmsController::class, 'checkout'])->name('lms.checkout');
 Route::get('/lms/checkout/success/{orderNumber?}', [\App\Http\Controllers\Student\LmsController::class, 'checkoutStatus'])->name('lms.checkout.status');
