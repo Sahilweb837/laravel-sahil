@@ -396,7 +396,7 @@ class AdminBlogController extends Controller
         try {
             if (Schema::hasTable('orders')) {
                 $totalPaymentsCount = DB::table('orders')->count();
-                $ordersList = DB::table('orders')->orderBy('id', 'desc')->take(50)->get();
+                $rawOrders = DB::table('orders')->orderBy('id', 'desc')->take(50)->get();
                 $amountCol = Schema::hasColumn('orders', 'net_amount') ? 'net_amount'
                     : (Schema::hasColumn('orders', 'total_amount') ? 'total_amount'
                     : (Schema::hasColumn('orders', 'amount') ? 'amount' : null));
@@ -410,6 +410,70 @@ class AdminBlogController extends Controller
                     }
                     $totalPaymentsAmount = (float) ($q->sum($amountCol) ?: (DB::table('orders')->sum($amountCol) ?: 0));
                 }
+
+                // Map payments, users, and training applications to populate rich order fields
+                $orderIds = $rawOrders->pluck('id')->toArray();
+                $paymentsByOrder = Schema::hasTable('payments')
+                    ? DB::table('payments')->whereIn('order_id', $orderIds)->get()->keyBy('order_id')
+                    : collect();
+                $userIds = $rawOrders->pluck('user_id')->filter()->unique()->toArray();
+                $usersById = Schema::hasTable('users') && !empty($userIds)
+                    ? DB::table('users')->whereIn('id', $userIds)->get()->keyBy('id')
+                    : collect();
+                $trainingByEmail = Schema::hasTable('training_applications')
+                    ? DB::table('training_applications')->latest('id')->get()->keyBy('email')
+                    : collect();
+                $trainingByPhone = Schema::hasTable('training_applications')
+                    ? DB::table('training_applications')->latest('id')->get()->keyBy('phone')
+                    : collect();
+                $scholarByEmail = Schema::hasTable('scholarship_test_attempts')
+                    ? DB::table('scholarship_test_attempts')->latest('id')->get()->keyBy('student_email')
+                    : collect();
+
+                $ordersList = $rawOrders->map(function ($ord) use ($paymentsByOrder, $usersById, $trainingByEmail, $trainingByPhone, $scholarByEmail) {
+                    $pay = $paymentsByOrder->get($ord->id);
+                    $payload = [];
+                    if ($pay && !empty($pay->payload)) {
+                        $payload = is_array($pay->payload) ? $pay->payload : json_decode($pay->payload, true);
+                    }
+
+                    $customer = $payload['customer'] ?? [];
+                    $name = $customer['full_name'] ?? null;
+                    $email = $customer['email'] ?? null;
+                    $phone = $customer['phone'] ?? null;
+
+                    if (!$name && isset($usersById[$ord->user_id])) {
+                        $name = $usersById[$ord->user_id]->name;
+                        $email = $email ?: $usersById[$ord->user_id]->email;
+                    }
+
+                    $app = ($email && isset($trainingByEmail[$email])) ? $trainingByEmail[$email]
+                         : (($phone && isset($trainingByPhone[$phone])) ? $trainingByPhone[$phone] : null);
+
+                    if (!$name && $app) {
+                        $name = $app->name;
+                        $email = $email ?: $app->email;
+                        $phone = $phone ?: $app->phone;
+                    }
+
+                    $scholar = ($email && isset($scholarByEmail[$email])) ? $scholarByEmail[$email] : null;
+
+                    $courseTitle = $app ? ($app->course_domain . ' (' . ($app->duration ?? '45 Days') . ')')
+                                 : ($scholar ? ($scholar->tech_track . ' (Scholarship)')
+                                 : 'Industrial Training & Internship');
+
+                    $ord->user_name = $name ?: 'Enrolled Candidate';
+                    $ord->user_email = $email ?: '—';
+                    $ord->user_phone = $phone ?: '—';
+                    $ord->course_title = ucwords(str_replace(['-', '_'], ' ', $courseTitle));
+                    $ord->amount = (float) ($ord->net_amount ?? ($ord->total_amount ?? ($ord->amount ?? 0)));
+                    $ord->status = $ord->payment_status ?? ($pay?->status ?? 'pending');
+                    $ord->gateway = $pay?->payment_gateway ?? 'razorpay';
+                    $ord->gateway_txn = $pay?->transaction_reference ?? ($ord->transaction_id ?? '—');
+                    $ord->payment_method = $ord->payment_method ?? 'UPI / Card';
+
+                    return $ord;
+                });
             } elseif (Schema::hasTable('payments')) {
                 $totalPaymentsCount = DB::table('payments')->count();
                 $amountCol = Schema::hasColumn('payments', 'amount') ? 'amount' : (Schema::hasColumn('payments', 'total_amount') ? 'total_amount' : null);

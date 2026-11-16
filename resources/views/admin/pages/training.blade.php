@@ -140,6 +140,36 @@
         </div>
     </div>
 
+    {{-- Early Global Sub-Tab Switcher Definition --}}
+    <script>
+        window.switchTrainingSubTab = function(tabKey) {
+            const subTabs = ['scholarship', 'training', 'payments', 'scholarConfig'];
+            subTabs.forEach(function(k) {
+                const content = document.getElementById('subTab' + k.charAt(0).toUpperCase() + k.slice(1) + 'Content');
+                const btn = document.getElementById('tabBtn' + k.charAt(0).toUpperCase() + k.slice(1));
+                if (content) {
+                    content.style.display = (k === tabKey) ? 'block' : 'none';
+                }
+                if (btn) {
+                    if (k === tabKey) {
+                        btn.style.background = '#ea580c';
+                        btn.style.color = '#ffffff';
+                        btn.style.borderColor = 'transparent';
+                    } else {
+                        btn.style.background = '#ffffff';
+                        btn.style.color = '#475569';
+                        btn.style.borderColor = '#cbd5e1';
+                    }
+                }
+            });
+        };
+        function switchTrainingSubTab(tabKey) {
+            if (typeof window.switchTrainingSubTab === 'function') {
+                window.switchTrainingSubTab(tabKey);
+            }
+        }
+    </script>
+
     {{-- Sub-Navigation Pill Tabs --}}
     <div style="display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; flex-wrap: wrap;">
         <button type="button" id="tabBtnScholarship" onclick="switchTrainingSubTab('scholarship')" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: none; background: #ea580c; color: #fff; transition: all 0.2s ease;">
@@ -374,7 +404,8 @@
                             {{-- 8. Interactive Actions --}}
                             <td style="text-align: center;">
                                 <button type="button" 
-                                        onclick="openScholarAttemptDetailModal({{ json_encode([
+                                        class="btn-action-top btn-scholar-detail-trigger" 
+                                        data-details="{{ json_encode([
                                             'id' => $attempt->id,
                                             'name' => $attempt->student_name,
                                             'phone' => $attempt->student_phone,
@@ -400,8 +431,8 @@
                                             'is_used' => $isUsed,
                                             'payment_status' => $attempt->payment_status ?? ($isPaid ? 'paid' : 'unpaid'),
                                             'created_at' => $attempt->created_at ? $attempt->created_at->format('d M Y, h:i A') : 'Recent'
-                                        ]) }})"
-                                        class="btn-action-top" 
+                                        ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) }}"
+                                        onclick="triggerScholarDetailModal(this)"
                                         style="background: #fff7ed; border-color: #ffedd5; color: #ea580c; font-size: 0.76rem; padding: 4px 10px;">
                                     <i class="fa-solid fa-eye"></i> Details
                                 </button>
@@ -637,20 +668,58 @@
                 </thead>
                 <tbody>
                     @forelse($ordersList as $ord)
+                        @php
+                            $st = strtolower($ord->status ?? 'pending');
+                            $isPaid = in_array($st, ['paid', 'completed', 'success']);
+                            $isFailed = in_array($st, ['failed', 'cancelled']);
+                            $bgStatus = $isPaid ? '#059669' : ($isFailed ? '#ef4444' : '#f59e0b');
+                            $labelStatus = $isPaid ? 'Paid & Verified' : ($isFailed ? 'Failed' : 'Pending');
+                            $amt = (float) ($ord->amount ?? ($ord->net_amount ?? ($ord->total_amount ?? 0)));
+                        @endphp
                         <tr>
-                            <td><strong style="font-family: monospace;">#{{ $ord->order_number ?? $ord->id }}</strong></td>
                             <td>
-                                <div style="font-weight: 700; color: #0f172a;">{{ $ord->user_name ?? ($ord->customer_name ?? 'Enrolled Student') }}</div>
-                                <small style="color: #64748b;">{{ $ord->user_email ?? ($ord->customer_email ?? '') }}</small>
+                                <strong style="font-family: monospace; font-size: 0.88rem; color: #0f172a;">#{{ $ord->order_number ?? $ord->id }}</strong>
+                                @if(!empty($ord->gateway_txn) && $ord->gateway_txn !== '—')
+                                    <div style="font-size: 0.7rem; color: #64748b; font-family: monospace;" title="Gateway Reference">Ref: {{ $ord->gateway_txn }}</div>
+                                @endif
                             </td>
-                            <td><span style="font-weight: 600; color: #334155;">{{ $ord->course_title ?? ($ord->item_name ?? 'Training Course') }}</span></td>
-                            <td><strong style="color: #059669; font-size: 0.95rem;">₹{{ number_format($ord->amount ?? 0) }}</strong></td>
                             <td>
-                                <span style="display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: #fff; background: {{ ($ord->status ?? '') === 'paid' ? '#059669' : '#f59e0b' }};">
-                                    {{ $ord->status ?? 'pending' }}
+                                <div style="font-weight: 700; color: #0f172a;">{{ $ord->user_name ?? 'Enrolled Student' }}</div>
+                                <div style="display: flex; gap: 8px; align-items: center; margin-top: 3px;">
+                                    @if(!empty($ord->user_phone) && $ord->user_phone !== '—')
+                                        <a href="tel:{{ $ord->user_phone }}" style="font-size: 0.76rem; color: #4338ca; text-decoration: none;">
+                                            <i class="fa-solid fa-phone"></i> {{ $ord->user_phone }}
+                                        </a>
+                                        <span>•</span>
+                                    @endif
+                                    <small style="color: #64748b; font-size: 0.74rem;">{{ $ord->user_email ?? '—' }}</small>
+                                </div>
+                            </td>
+                            <td>
+                                <span style="font-weight: 600; color: #1e293b;">{{ $ord->course_title ?? 'Industrial Training Course' }}</span>
+                                <div style="font-size: 0.72rem; color: #64748b; margin-top: 2px;">
+                                    <i class="fa-solid fa-wallet" style="font-size: 10px;"></i> {{ strtoupper($ord->payment_method ?? 'UPI / Card') }} • {{ ucfirst($ord->gateway ?? 'Razorpay') }}
+                                </div>
+                            </td>
+                            <td>
+                                <strong style="color: #059669; font-size: 0.96rem;">₹{{ number_format($amt) }}</strong>
+                                @if(isset($ord->discount_amount) && $ord->discount_amount > 0)
+                                    <small style="color: #ea580c; font-size: 0.72rem; display: block;">Saved: ₹{{ number_format($ord->discount_amount) }}</small>
+                                @endif
+                            </td>
+                            <td>
+                                <span style="display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: #fff; background: {{ $bgStatus }};">
+                                    {{ $labelStatus }}
                                 </span>
                             </td>
-                            <td><span style="font-size: 0.78rem; color: #64748b;">{{ isset($ord->created_at) ? date('M d, Y h:i A', strtotime($ord->created_at)) : 'Recent' }}</span></td>
+                            <td>
+                                <div style="font-size: 0.78rem; color: #1e293b; font-weight: 600;">
+                                    {{ isset($ord->created_at) ? date('d M Y', strtotime($ord->created_at)) : 'Recent' }}
+                                </div>
+                                <div style="font-size: 0.7rem; color: #94a3b8;">
+                                    {{ isset($ord->created_at) ? date('h:i A', strtotime($ord->created_at)) : '' }}
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <tr>
@@ -1218,6 +1287,19 @@
 
     // Current open candidate coupon code
     let currentModalCouponCode = '';
+
+    // Safe Trigger for Candidate Modal
+    function triggerScholarDetailModal(btn) {
+        if (!btn) return;
+        try {
+            const raw = btn.getAttribute('data-details');
+            const data = typeof raw === 'string' ? JSON.parse(raw) : raw;
+            openScholarAttemptDetailModal(data);
+        } catch (e) {
+            console.error('Candidate modal open error:', e);
+        }
+    }
+    window.triggerScholarDetailModal = triggerScholarDetailModal;
 
     // Open Scholarship Candidate Details Modal
     function openScholarAttemptDetailModal(data) {

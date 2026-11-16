@@ -77,12 +77,19 @@ class FeedbackController extends Controller
             // Persist to permanent archive so data is never lost
             \App\Services\FeedbackArchiveService::syncArchive();
 
+            if ($request->ajax() || $request->wantsJson() || $request->expectsJson()) {
+                return response()->json(['success' => true, 'message' => 'Thank you! Your feedback has been submitted successfully.']);
+            }
+
             return redirect()->route('feedback.form')
                 ->with('success', 'Thank you! Your feedback has been submitted successfully.');
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::error('Feedback submission failed: ' . $e->getMessage(), [
                 'exception' => $e
             ]);
+            if ($request->ajax() || $request->wantsJson() || $request->expectsJson()) {
+                return response()->json(['success' => false, 'message' => 'Error: ' . $e->getMessage()], 500);
+            }
             $msg = config('app.debug') 
                 ? 'Error: ' . $e->getMessage() 
                 : 'Something went wrong. Please try again.';

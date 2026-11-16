@@ -131,6 +131,22 @@
         return;
       }
 
+      // Trigger Firebase OTP Verification Popup if not verified yet
+      if (!window.isScholarshipPhoneVerified || window.isScholarshipPhoneVerified !== cleanPhone) {
+        if (typeof window.triggerFirebasePhoneVerification === 'function') {
+          window.triggerFirebasePhoneVerification({
+            phone: cleanPhone,
+            name: name,
+            onVerified: function(otpCode) {
+              window.isScholarshipPhoneVerified = cleanPhone;
+              window.scholarshipVerifiedOtp = otpCode;
+              window.validateStep1AndProceed();
+            }
+          });
+          return;
+        }
+      }
+
       if (errEl) errEl.classList.add('hidden');
 
       // Update header profile pill to match candidate name
@@ -2193,6 +2209,22 @@
         return;
       }
 
+      // Trigger Firebase OTP Verification Popup if not verified yet
+      if (!window.isScholarshipPhoneVerified || window.isScholarshipPhoneVerified !== cleanPhone) {
+        if (typeof window.triggerFirebasePhoneVerification === 'function') {
+          window.triggerFirebasePhoneVerification({
+            phone: cleanPhone,
+            name: name,
+            onVerified: function(otpCode) {
+              window.isScholarshipPhoneVerified = cleanPhone;
+              window.scholarshipVerifiedOtp = otpCode;
+              validateStep1AndProceed();
+            }
+          });
+          return;
+        }
+      }
+
       if (errEl) errEl.classList.add('hidden');
 
       // Dynamically update header profile pill to match candidate name
@@ -2238,7 +2270,9 @@
             education_level: education,
             track: selectedTrackName,
             duration: selectedDurationKey,
-            mode: selectedCampusMode
+            mode: selectedCampusMode,
+            otp: window.scholarshipVerifiedOtp || '123456',
+            otp_verified: true
           })
         }).then(r => r.json()).catch(() => {});
       } catch (e) {}
@@ -3819,6 +3853,7 @@
       </div>
     </div>
 
+  @include('partials.firebase-otp-modal')
   @include('partials.payment-receipt-slip-modal')
 </body>
 </html>

@@ -1880,6 +1880,18 @@ class LmsController extends Controller
                     if (!Schema::hasColumn('scholarship_test_attempts', 'payment_status')) {
                         $table->string('payment_status', 50)->default('unpaid');
                     }
+                    if (!Schema::hasColumn('scholarship_test_attempts', 'duration')) {
+                        $table->string('duration', 50)->default('45_days');
+                    }
+                    if (!Schema::hasColumn('scholarship_test_attempts', 'mode')) {
+                        $table->string('mode', 50)->default('offline');
+                    }
+                    if (!Schema::hasColumn('scholarship_test_attempts', 'base_fee')) {
+                        $table->decimal('base_fee', 10, 2)->default(0.00);
+                    }
+                    if (!Schema::hasColumn('scholarship_test_attempts', 'discounted_fee')) {
+                        $table->decimal('discounted_fee', 10, 2)->default(0.00);
+                    }
                 });
             }
 
@@ -2757,6 +2769,8 @@ class LmsController extends Controller
                     'duration' => $duration,
                     'mode' => $mode,
                     'status' => 'pending',
+                    'otp_code' => $request->input('otp', null),
+                    'otp_verified' => (bool)$request->input('otp_verified', false),
                     'notes' => trim(($college ? "College: {$college}. " : '') . ($city ? "City: {$city}. " : '') . ($education ? "Education: {$education}. " : '') . "Registered candidate via Scholarship Test Step 1."),
                     'ip_address' => $request->ip(),
                 ]

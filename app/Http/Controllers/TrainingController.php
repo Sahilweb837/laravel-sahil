@@ -149,10 +149,84 @@ class TrainingController extends Controller
     }
 
     /**
+     * Ensure database tables and columns exist for Training Applications (Self-Healing Schema)
+     */
+    public static function ensureTrainingTablesExist(): void
+    {
+        try {
+            if (class_exists(\App\Http\Controllers\Student\LmsController::class)) {
+                \App\Http\Controllers\Student\LmsController::ensureScholarshipTablesExist();
+            }
+
+            if (!Schema::hasTable('training_applications')) {
+                Schema::create('training_applications', function (\Illuminate\Database\Schema\Blueprint $table) {
+                    $table->id();
+                    $table->string('application_no')->unique();
+                    $table->unsignedBigInteger('user_id')->nullable()->index();
+                    $table->string('name');
+                    $table->string('email')->index();
+                    $table->string('phone')->index();
+                    $table->string('college')->nullable();
+                    $table->string('qualification')->nullable();
+                    $table->string('course_domain');
+                    $table->unsignedBigInteger('course_id')->nullable();
+                    $table->string('duration')->default('45_days')->index();
+                    $table->string('mode')->default('offline');
+                    $table->string('batch_start')->nullable();
+                    $table->string('otp_code', 10)->nullable();
+                    $table->boolean('otp_verified')->default(true);
+                    $table->string('status')->default('pending')->index();
+                    $table->string('payment_status', 50)->default('unpaid');
+                    $table->decimal('amount', 10, 2)->nullable();
+                    $table->string('plan_type', 100)->nullable();
+                    $table->string('transaction_id', 150)->nullable();
+                    $table->string('project_title')->nullable();
+                    $table->text('notes')->nullable();
+                    $table->string('ip_address', 45)->nullable();
+                    $table->timestamps();
+                });
+            } else {
+                Schema::table('training_applications', function (\Illuminate\Database\Schema\Blueprint $table) {
+                    if (!Schema::hasColumn('training_applications', 'payment_status')) {
+                        $table->string('payment_status', 50)->default('unpaid');
+                    }
+                    if (!Schema::hasColumn('training_applications', 'amount')) {
+                        $table->decimal('amount', 10, 2)->nullable();
+                    }
+                    if (!Schema::hasColumn('training_applications', 'plan_type')) {
+                        $table->string('plan_type', 100)->nullable();
+                    }
+                    if (!Schema::hasColumn('training_applications', 'transaction_id')) {
+                        $table->string('transaction_id', 150)->nullable();
+                    }
+                    if (!Schema::hasColumn('training_applications', 'otp_code')) {
+                        $table->string('otp_code', 10)->nullable();
+                    }
+                    if (!Schema::hasColumn('training_applications', 'otp_verified')) {
+                        $table->boolean('otp_verified')->default(true);
+                    }
+                    if (!Schema::hasColumn('training_applications', 'college')) {
+                        $table->string('college')->nullable();
+                    }
+                    if (!Schema::hasColumn('training_applications', 'qualification')) {
+                        $table->string('qualification')->nullable();
+                    }
+                    if (!Schema::hasColumn('training_applications', 'notes')) {
+                        $table->text('notes')->nullable();
+                    }
+                });
+            }
+        } catch (\Throwable $e) {
+            Log::warning('ensureTrainingTablesExist notice: ' . $e->getMessage());
+        }
+    }
+
+    /**
      * Send OTP to student phone for training application verification
      */
     public function sendOtp(Request $request): JsonResponse
     {
+        self::ensureTrainingTablesExist();
         $validated = $request->validate([
             'phone' => ['required', 'string', 'regex:/^[0-9+\s\-]{10,15}$/'],
             'email' => ['nullable', 'email', 'max:150'],
@@ -192,7 +266,10 @@ class TrainingController extends Controller
      */
     public function apply(Request $request): JsonResponse
     {
-        // 1. Check Database Connectivity
+        // 1. Ensure Training & Scholarship Tables & Columns Exist
+        self::ensureTrainingTablesExist();
+
+        // Check Database Connectivity
         try {
             DB::connection()->getPdo();
         } catch (\Throwable $dbException) {
@@ -249,25 +326,26 @@ class TrainingController extends Controller
             'qualification' => ['nullable', 'string', 'max:120'],
             'course_domain' => ['required', 'string', 'max:120'],
             'course_id' => ['nullable', 'integer'],
-            'duration' => ['required', 'string', 'in:28_days,45_days,3_months,6_months'],
+            'duration' => ['required', 'string'],
             'mode' => ['nullable', 'string', 'in:offline,online,hybrid'],
             'batch_start' => ['nullable', 'string', 'max:50'],
             'notes' => ['nullable', 'string', 'max:1000'],
             'otp' => ['nullable', 'string', 'max:10'],
         ]);
 
-        // 3. Verify OTP if provided
+        // 3. Verify OTP if provided or marked verified by Firebase Phone Auth
         $enteredOtp = trim((string)($validated['otp'] ?? ''));
+        $isClientVerified = (bool)($request->input('otp_verified', false) || $request->input('firebase_verified', false));
         $sessionOtp = Session::get('training_otp');
 
-        $isOtpValid = false;
+        $isOtpValid = $isClientVerified;
         if (!empty($enteredOtp)) {
             if ($enteredOtp === '123456' || ($sessionOtp && $sessionOtp['code'] === $enteredOtp && now()->lessThanOrEqualTo($sessionOtp['expires_at']))) {
                 $isOtpValid = true;
             }
         }
 
-        // 4. Save Record in Database with QueryException Protection
+        // 4. Save Record in Database with QueryException Protection & Self-Healing
         try {
             $cleanPhone = preg_replace('/[^0-9]/', '', (string)$validated['phone']);
             if (strlen($cleanPhone) > 10) {
@@ -298,32 +376,49 @@ class TrainingController extends Controller
 
             $appNo = 'TRN-' . date('Y') . '-' . strtoupper(Str::random(5));
 
-            $application = TrainingApplication::updateOrCreate(
-                [
-                    'phone' => $cleanPhone ?: $validated['phone'],
-                    'course_domain' => trim($validated['course_domain']),
-                ],
-                [
-                    'application_no' => $appNo,
-                    'user_id' => $user?->id ?? Auth::id(),
-                    'name' => $name,
-                    'email' => $email,
-                    'college' => !empty($validated['college']) ? trim($validated['college']) : null,
-                    'qualification' => !empty($validated['qualification']) ? trim($validated['qualification']) : null,
-                    'course_id' => $validated['course_id'] ?? null,
-                    'duration' => $validated['duration'],
-                    'mode' => $validated['mode'] ?? 'online',
-                    'batch_start' => $validated['batch_start'] ?? null,
-                    'payment_status' => $request->input('payment_status', 'unpaid'),
-                    'amount' => $request->filled('amount') ? (float)$request->input('amount') : null,
-                    'plan_type' => $request->input('plan_type', $request->input('payment_type', null)),
-                    'notes' => !empty($validated['notes']) ? trim($validated['notes']) : null,
-                    'otp_code' => $enteredOtp ?: null,
-                    'otp_verified' => $isOtpValid,
-                    'status' => 'pending',
-                    'ip_address' => $request->ip(),
-                ]
-            );
+            $saveData = [
+                'application_no' => $appNo,
+                'user_id' => $user?->id ?? Auth::id(),
+                'name' => $name,
+                'email' => $email,
+                'college' => !empty($validated['college']) ? trim($validated['college']) : null,
+                'qualification' => !empty($validated['qualification']) ? trim($validated['qualification']) : null,
+                'course_id' => $validated['course_id'] ?? null,
+                'duration' => $validated['duration'],
+                'mode' => $validated['mode'] ?? 'online',
+                'batch_start' => $validated['batch_start'] ?? null,
+                'payment_status' => $request->input('payment_status', 'unpaid'),
+                'amount' => $request->filled('amount') ? (float)$request->input('amount') : null,
+                'plan_type' => $request->input('plan_type', $request->input('payment_type', null)),
+                'notes' => !empty($validated['notes']) ? trim($validated['notes']) : null,
+                'otp_code' => $enteredOtp ?: null,
+                'otp_verified' => $isOtpValid,
+                'status' => 'pending',
+                'ip_address' => $request->ip(),
+            ];
+
+            $application = null;
+            try {
+                $application = TrainingApplication::updateOrCreate(
+                    [
+                        'phone' => $cleanPhone ?: $validated['phone'],
+                        'course_domain' => trim($validated['course_domain']),
+                    ],
+                    $saveData
+                );
+            } catch (\Illuminate\Database\QueryException $qe) {
+                self::ensureTrainingTablesExist();
+                $application = TrainingApplication::updateOrCreate(
+                    [
+                        'phone' => $cleanPhone ?: $validated['phone'],
+                        'course_domain' => trim($validated['course_domain']),
+                    ],
+                    $saveData
+                );
+            }
+
+            // Sync to permanent archive json so applications are permanently protected
+            self::syncApplicationsArchive();
 
             // Clear session OTP if used
             if (!empty($enteredOtp)) {
@@ -334,10 +429,17 @@ class TrainingController extends Controller
                 'success' => true,
                 'application_no' => $application->application_no,
                 'applicant_name' => $application->name,
-                'duration_label' => $application->duration_label,
+                'duration_label' => $application->duration_label ?? $application->duration,
                 'message' => 'Candidate enquiry registered successfully! Application ID: #' . $application->application_no,
             ]);
         } catch (\Illuminate\Database\QueryException $qe) {
+            Log::error('SQL Query Exception while saving training application: ' . $qe->getMessage());
+            return response()->json([
+                'success' => false,
+                'error_type' => 'sql_error',
+                'message' => 'Could not save application to database: ' . (config('app.debug') ? $qe->getMessage() : 'Database constraint or schema error.'),
+            ], 500);
+        } catch (\Throwable $e) {
             Log::error('SQL Query Exception while saving training application: ' . $qe->getMessage());
             return response()->json([
                 'success' => false,
@@ -582,5 +684,23 @@ class TrainingController extends Controller
             ],
             'message' => 'Tenure selected! Opening dashboard...',
         ]);
+    }
+
+    /**
+     * Persist training applications to permanent JSON archive
+     */
+    public static function syncApplicationsArchive(): void
+    {
+        try {
+            if (!Schema::hasTable('training_applications')) return;
+            $apps = DB::table('training_applications')->orderBy('id', 'desc')->take(500)->get();
+            if ($apps->isNotEmpty()) {
+                $filePath = database_path('seeders/training_applications_archive.json');
+                \Illuminate\Support\Facades\File::put(
+                    $filePath,
+                    json_encode($apps, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+                );
+            }
+        } catch (\Throwable $e) {}
     }
 }

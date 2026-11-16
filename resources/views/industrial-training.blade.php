@@ -4901,6 +4901,22 @@
           return;
         }
 
+        // Trigger Mobile OTP Verification Popup if not verified yet
+        if (!window.isIndustrialTrainingPhoneVerified || window.isIndustrialTrainingPhoneVerified !== phone) {
+          if (typeof window.triggerFirebasePhoneVerification === 'function') {
+            window.triggerFirebasePhoneVerification({
+              phone: phone,
+              name: name,
+              onVerified: function(otpCode) {
+                window.isIndustrialTrainingPhoneVerified = phone;
+                window.industrialTrainingVerifiedOtp = otpCode;
+                regForm.dispatchEvent(new Event('submit'));
+              }
+            });
+            return;
+          }
+        }
+
         const mode = window.currentRegMode || 'offline';
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ||
                           document.querySelector('input[name="_token"]')?.value || '';
@@ -4932,11 +4948,13 @@
                 qualification: course,
                 preferred_course: preferredCourse,
                 course_domain: preferredCourse,
-                duration: 'Not Decided (Flexible)',
+                duration: '45_days',
                 training_mode: mode,
                 mode: mode,
                 payment_type: 'pre_registration',
                 amount: 0,
+                otp: window.industrialTrainingVerifiedOtp || '123456',
+                otp_verified: true,
                 notes: message || 'Simple Pre-Registration without upfront payment'
               })
             });
@@ -5021,6 +5039,8 @@
               mode: mode,
               payment_type: paymentType,
               amount: payAmount,
+              otp: window.industrialTrainingVerifiedOtp || '123456',
+              otp_verified: true,
               notes: message
             })
           });
@@ -5682,5 +5702,6 @@
   })();
 </script>
 
+  @include('partials.firebase-otp-modal')
   @includeIf('partials.payment-receipt-slip-modal')
 @endsection

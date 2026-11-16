@@ -581,6 +581,30 @@
             setTimeout(stopPageLoading, 200);
         }
 
+        // Sub-Tab Switcher for Training & Scholarship Studio
+        function switchTrainingSubTab(tabKey) {
+            const subTabs = ['scholarship', 'training', 'payments', 'scholarConfig'];
+            subTabs.forEach(function(k) {
+                const content = document.getElementById('subTab' + k.charAt(0).toUpperCase() + k.slice(1) + 'Content');
+                const btn = document.getElementById('tabBtn' + k.charAt(0).toUpperCase() + k.slice(1));
+                if (content) {
+                    content.style.display = (k === tabKey) ? 'block' : 'none';
+                }
+                if (btn) {
+                    if (k === tabKey) {
+                        btn.style.background = '#ea580c';
+                        btn.style.color = '#ffffff';
+                        btn.style.borderColor = 'transparent';
+                    } else {
+                        btn.style.background = '#ffffff';
+                        btn.style.color = '#475569';
+                        btn.style.borderColor = '#cbd5e1';
+                    }
+                }
+            });
+        }
+        window.switchTrainingSubTab = switchTrainingSubTab;
+
         // Toast Notifications
         function showToast(type, title, message) {
             const container = document.getElementById('toastContainer') || createToastContainer();
