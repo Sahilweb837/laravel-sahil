@@ -3603,7 +3603,7 @@
             <div><b>8–12</b><span>weeks, part-time<br>around college</span></div>
             <div><b>3+</b><span>shipped repos<br>by the end</span></div>
           </div>
-          <a href="{{ url('/contact') }}">Contact now <span aria-hidden="true"></span></a>
+          <a href="#registration" onclick="if(typeof window.scrollToRegistration==='function'){window.scrollToRegistration();}else{document.getElementById('registration')?.scrollIntoView({behavior:'smooth'});}return false;">Pre-Register Now <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
@@ -3726,7 +3726,7 @@
 
       <div class="cta">
         <div><h3>Not sure where to start?</h3><p>Find a learning path that matches your interests and goals.</p></div>
-        <a href="{{ url('/contact') }}">Talk to our team <span aria-hidden="true">↗</span></a>
+        <a href="#registration" onclick="if(typeof window.scrollToRegistration==='function'){window.scrollToRegistration();}else{document.getElementById('registration')?.scrollIntoView({behavior:'smooth'});}return false;">Talk to our team / Pre-Register <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </main>
@@ -3774,7 +3774,7 @@
 
       <div class="modal-actions" style="margin-top: 18px;">
         <button id="closeModalBtn" type="button">Back to tracks</button>
-        <a id="enrollLink" href="{{ url('/contact') }}">General Enquiry ↗</a>
+        <a id="enrollLink" href="#registration" onclick="if(typeof closeModal==='function') closeModal(); if(typeof window.scrollToRegistration==='function'){window.scrollToRegistration();}else{document.getElementById('registration')?.scrollIntoView({behavior:'smooth'});}return false;">Pre-Register for this Track ↓</a>
       </div>
     </div>
   </div>
@@ -4664,7 +4664,7 @@
     }
   };
 
-  window.setRegMode = function(mode) {
+  function setRegMode(mode) {
     window.currentRegMode = (mode === 'online') ? 'online' : 'offline';
     const hiddenInp = document.getElementById('regModeInput');
     if (hiddenInp) hiddenInp.value = window.currentRegMode;
@@ -4688,10 +4688,11 @@
       durSelect.value = cur;
     }
 
-    window.updateRegPaymentSummary();
-  };
+    updateRegPaymentSummary();
+  }
+  window.setRegMode = setRegMode;
 
-  window.setRegPaymentType = function(type) {
+  function setRegPaymentType(type) {
     window.currentRegPaymentType = type;
     const cardReg = document.getElementById('regCardOptionReg');
     const cardFull = document.getElementById('regCardOptionFull');
@@ -4707,10 +4708,11 @@
       if (cardFull) cardFull.classList.remove('is-active-full');
       if (radioReg) radioReg.checked = true;
     }
-    window.updateRegPaymentSummary();
-  };
+    updateRegPaymentSummary();
+  }
+  window.setRegPaymentType = setRegPaymentType;
 
-  window.setRegPaymentMethod = function(method) {
+  function setRegPaymentMethod(method) {
     window.currentRegPaymentMethod = method;
     const methods = ['upi', 'card', 'netbanking', 'wallet'];
     const map = {
@@ -4731,9 +4733,10 @@
         }
       }
     });
-  };
+  }
+  window.setRegPaymentMethod = setRegPaymentMethod;
 
-  window.updateRegPaymentSummary = function() {
+  function updateRegPaymentSummary() {
     const durSelect = document.getElementById('regDurationSelect');
     const paymentSection = document.getElementById('regPaymentSection');
     const durationPrompt = document.getElementById('regDurationPrompt');
@@ -4782,7 +4785,6 @@
 
     const payAmountEl = document.getElementById('regSummaryPayAmount');
     const totalPayableEl = document.getElementById('regSummaryTotalPayable');
-    const submitBtnText = document.getElementById('regSubmitBtnText');
 
     if (window.currentRegPaymentType === 'full') {
       if (payAmountEl) payAmountEl.textContent = '₹' + discountedFull.toLocaleString('en-IN');
@@ -4793,9 +4795,10 @@
       if (totalPayableEl) totalPayableEl.textContent = '₹' + regFee.toLocaleString('en-IN');
       if (submitBtnText) submitBtnText.textContent = 'Pay Registration Fee ₹' + regFee.toLocaleString('en-IN');
     }
-  };
+  }
+  window.updateRegPaymentSummary = updateRegPaymentSummary;
 
-  window.scrollToRegistration = function() {
+  function scrollToRegistration() {
     const target = document.getElementById('registration');
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -4804,11 +4807,12 @@
         setTimeout(() => nameInp.focus(), 600);
       }
     }
-  };
+  }
+  window.scrollToRegistration = scrollToRegistration;
 
-  window.selectPlan = function(duration, price, mode) {
-    if (mode && typeof window.setRegMode === 'function') {
-      window.setRegMode(mode);
+  function selectPlan(duration, price, mode) {
+    if (mode && typeof setRegMode === 'function') {
+      setRegMode(mode);
     }
     const durSelect = document.getElementById('regDurationSelect');
     if (durSelect) {
@@ -4818,15 +4822,12 @@
       else if (d.includes('3') || d.includes('90')) durSelect.value = '3-months';
       else if (d.includes('6') || d.includes('180')) durSelect.value = '6-months';
     }
-    if (typeof window.updateRegPaymentSummary === 'function') {
-      window.updateRegPaymentSummary();
-    }
-    if (typeof window.scrollToRegistration === 'function') {
-      window.scrollToRegistration();
-    }
-  };
+    updateRegPaymentSummary();
+    scrollToRegistration();
+  }
+  window.selectPlan = selectPlan;
 
-  window.selectTrackAndScroll = function(trackTitle, durationKey) {
+  function selectTrackAndScroll(trackTitle, durationKey) {
     const t = String(trackTitle || '').toLowerCase();
     const pref = document.getElementById('regPreferredCourse');
     if (pref) {
@@ -4854,9 +4855,10 @@
       }
     }
 
-    window.updateRegPaymentSummary();
-    window.scrollToRegistration();
-  };
+    updateRegPaymentSummary();
+    scrollToRegistration();
+  }
+  window.selectTrackAndScroll = selectTrackAndScroll;
 
   document.addEventListener('DOMContentLoaded', function() {
     const durSelectEl = document.getElementById('regDurationSelect');
@@ -5012,9 +5014,6 @@
         if (btnText) {
           btnText.innerHTML = 'Submitting & Opening Payment...';
         }
-
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ||
-                          document.querySelector('input[name="_token"]')?.value || '';
 
         // 1. Submit lead to database
         try {
