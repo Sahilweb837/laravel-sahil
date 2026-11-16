@@ -17,7 +17,63 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'sqlite'),
+    'default' => (function () {
+        // 1. Detect if running in Cloudways / Live Production Environment
+        $host = $_SERVER['HTTP_HOST'] ?? '';
+        $docRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
+        $isCloudways = str_contains($host, 'netcoder.in')
+            || str_contains($host, 'cloudwaysapps.com')
+            || str_contains($docRoot, 'cloudwaysapps.com')
+            || is_dir('/home/1264585.cloudwaysapps.com')
+            || file_exists('/home/1264585.cloudwaysapps.com')
+            || env('APP_ENV') === 'production';
+
+        if ($isCloudways) {
+            return 'mysql';
+        }
+
+        $connection = env('DB_CONNECTION');
+
+        // 2. If sqlite is specified or defaulted:
+        if ($connection === 'sqlite' || empty($connection)) {
+            $sqlitePath = env('DB_SQLITE_DATABASE', database_path('database.sqlite'));
+            if (!file_exists($sqlitePath)) {
+                // If sqlite file is missing but MySQL configuration is present, fallback to mysql
+                if (env('DB_DATABASE') === 'qzzgzqdsgr' || (!empty(env('DB_DATABASE')) && env('DB_DATABASE') !== 'database.sqlite')) {
+                    return 'mysql';
+                }
+                // Auto-create sqlite file if missing in local development
+                try {
+                    $dir = dirname($sqlitePath);
+                    if (!is_dir($dir)) {
+                        @mkdir($dir, 0755, true);
+                    }
+                    @touch($sqlitePath);
+                } catch (\Throwable $e) {}
+            }
+            return 'sqlite';
+        }
+
+        // 3. If mysql is specified, but on local Windows where mysql is not running and sqlite exists:
+        if ($connection === 'mysql' && PHP_OS_FAMILY === 'Windows' && file_exists(database_path('database.sqlite'))) {
+            $canConnectMysql = false;
+            try {
+                $mHost = env('DB_HOST', '127.0.0.1');
+                $mPort = (int) env('DB_PORT', 3306);
+                $fp = @fsockopen($mHost, $mPort, $errno, $errstr, 0.2);
+                if ($fp) {
+                    fclose($fp);
+                    $canConnectMysql = true;
+                }
+            } catch (\Throwable $e) {}
+
+            if (!$canConnectMysql) {
+                return 'sqlite';
+            }
+        }
+
+        return $connection ?: 'mysql';
+    })(),
 
     /*
     |--------------------------------------------------------------------------

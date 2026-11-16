@@ -21,6 +21,21 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Safe SQLite Self-Healing (ensure sqlite file exists if requested)
+        try {
+            $defaultConnection = config('database.default');
+            if ($defaultConnection === 'sqlite') {
+                $sqlitePath = config('database.connections.sqlite.database');
+                if ($sqlitePath && $sqlitePath !== ':memory:' && !file_exists($sqlitePath)) {
+                    $dir = dirname($sqlitePath);
+                    if (!is_dir($dir)) {
+                        @mkdir($dir, 0755, true);
+                    }
+                    @touch($sqlitePath);
+                }
+            }
+        } catch (\Throwable $e) {}
+
         \Illuminate\Support\Facades\View::composer([
             'index',
             'career',
