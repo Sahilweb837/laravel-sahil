@@ -53,10 +53,7 @@
   </div>
 </div>
 
-<!-- Dedicated Hidden Container for High-DPI PDF Rendering (576 x 240 pt) -->
-<div id="scholarshipRewardCouponForPdf" style="position: fixed; left: -9999px; top: 0; width: 576px; height: 240px; margin: 0; padding: 0; box-sizing: border-box; z-index: -9999; pointer-events: none; overflow: hidden; background: #f9fafb;">
-  @include('partials.scholarship-reward-coupon-card', ['cardId' => 'rewardCouponTicketHiddenForPdf', 'isForPdf' => true])
-</div>
+
 
 <style>
   .reward-coupon-modal-overlay {

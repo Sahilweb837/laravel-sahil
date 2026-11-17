@@ -85,262 +85,69 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
+  @php
+    $couponCleanImgPath = public_path('images/scholarship-reward-coupon-clean-base-2x.png');
+    $couponBase64Data = file_exists($couponCleanImgPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($couponCleanImgPath)) : asset('images/scholarship-reward-coupon-clean-base-2x.png');
+  @endphp
+  <script>
+    window.REWARD_COUPON_BASE64 = {!! json_encode($couponBase64Data) !!};
+    window.REWARD_COUPON_BASE_IMAGE = "{{ asset('images/scholarship-reward-coupon-clean-base-2x.png') }}";
+  </script>
+
   <style>
-    /* NETCODER REWARD COUPON TICKET (EXACT MATCH TO REFERENCE DESIGN) */
-    .netcoder-reward-coupon-card {
-      width: 576px;
-      max-width: 100%;
-      height: 240px;
-      position: relative;
-      background: #f9fafb;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 16px 40px -10px rgba(255, 71, 38, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.06);
-      display: flex;
-      box-sizing: border-box;
+    /* NETCODER REWARD COUPON TICKET (100% SAME-TO-SAME AS REFERENCE DESIGN) */
+    .netcoder-reward-coupon-card-wrap {
+      width: 100%;
+      max-width: 576px;
       margin: 0 auto;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       user-select: none;
     }
-
-    .coupon-left {
-      width: 366px;
-      flex: 1 1 366px;
-      height: 100%;
+    .coupon-ticket-stage {
       position: relative;
-      padding: 16px 20px 14px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-sizing: border-box;
-      background: #f9fafb;
+      width: 100%;
+      aspect-ratio: 576 / 240;
+      background: url('{{ asset("images/scholarship-reward-coupon-clean-base-2x.png") }}') center / 100% 100% no-repeat;
+      border-radius: clamp(10px, 2.5vw, 18px);
+      box-shadow: 0 16px 38px -10px rgba(255, 71, 38, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.06);
       overflow: hidden;
     }
-
-    .coupon-burst-top {
+    .coupon-ticket-student-name {
       position: absolute;
-      top: -30px;
-      right: 25px;
-      width: 140px;
-      height: 140px;
-      pointer-events: none;
-      opacity: 0.85;
-    }
-    .coupon-burst-bottom {
-      position: absolute;
-      bottom: -40px;
-      right: 50px;
-      width: 130px;
-      height: 130px;
-      pointer-events: none;
-      opacity: 0.85;
-    }
-
-    .coupon-gift-illustration {
-      position: absolute;
-      right: 18px;
-      top: 50%;
-      transform: translateY(-45%);
-      width: 110px;
-      height: 110px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .coupon-logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      position: relative;
-      z-index: 2;
-    }
-    .coupon-logo-brand {
-      font-size: 19px;
+      left: 4.51%;
+      top: 84.58%;
+      width: 41%;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-size: clamp(8.5px, 2.6vw, 15px);
       font-weight: 900;
       color: #111827;
-      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.25px;
       line-height: 1;
-    }
-    .coupon-logo-brand .dot-o {
-      color: #ff4726;
-    }
-    .coupon-logo-sub {
-      font-size: 7px;
-      font-weight: 800;
-      color: #4b5563;
-      letter-spacing: 2px;
-      margin-top: 1px;
-    }
-
-    .coupon-body {
-      position: relative;
-      z-index: 2;
-      margin-top: 4px;
-    }
-    .coupon-category-badge {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #ff4726;
-      letter-spacing: 0.2px;
-      margin-bottom: 2px;
-      text-transform: uppercase;
-    }
-    .coupon-main-heading {
-      font-size: 26px;
-      font-weight: 950;
-      color: #111827;
-      line-height: 0.95;
-      letter-spacing: -0.5px;
-      margin: 0 0 5px 0;
-      text-transform: uppercase;
-    }
-    .coupon-main-heading .accent-dot {
-      color: #ff4726;
-      display: inline-block;
-      margin-left: 1px;
-    }
-    .coupon-subtext {
-      font-size: 11px;
-      color: #4b5563;
-      font-weight: 500;
-      line-height: 1.25;
-      margin: 0 0 2px 0;
-    }
-    .coupon-validity {
-      font-size: 11px;
-      font-weight: 800;
-      color: #111827;
-      margin: 0;
-    }
-    .coupon-website {
-      font-size: 9.5px;
-      color: #6b7280;
-      font-weight: 500;
-      margin: 1px 0 0 0;
-    }
-
-    .coupon-student-footer {
-      position: relative;
-      z-index: 2;
-      margin-top: 6px;
-    }
-    .coupon-student-label {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #ff4726;
-      margin-bottom: 1px;
-    }
-    .coupon-student-name {
-      font-size: 16px;
-      font-weight: 900;
-      color: #111827;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin: 0;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 250px;
     }
-
-    .coupon-right {
-      width: 210px;
-      flex: 0 0 210px;
-      height: 100%;
-      position: relative;
-      background: #ff4726;
-      padding: 14px 12px 14px 18px;
+    .coupon-ticket-code-val {
+      position: absolute;
+      left: 67.71%;
+      top: 77.08%;
+      width: 27.95%;
+      height: 10.83%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      box-sizing: border-box;
+      font-family: 'Inter', 'Roboto Mono', ui-monospace, monospace, sans-serif;
+      font-size: clamp(8px, 2.5vw, 14.5px);
+      font-weight: 900;
+      letter-spacing: clamp(0.5px, 0.25vw, 1.4px);
       color: #ffffff;
-    }
-
-    .coupon-scallop-edge {
-      position: absolute;
-      top: 0;
-      left: -6px;
-      width: 12px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      pointer-events: none;
-      z-index: 5;
-    }
-    .coupon-scallop-hole {
-      width: 12px;
-      height: 12px;
-      background: #f9fafb;
-      border-radius: 50%;
-      margin: 2px 0;
-    }
-
-    .coupon-off-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 2px;
-    }
-    .coupon-off-percent {
-      font-size: 38px;
-      font-weight: 950;
-      line-height: 0.95;
-      letter-spacing: -1px;
-      color: #ffffff;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-    .coupon-off-label {
-      font-size: 24px;
-      font-weight: 950;
       line-height: 1;
-      letter-spacing: 2.5px;
-      color: #ffffff;
-    }
-
-    .coupon-code-prompt {
-      font-size: 9.5px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.92);
-      margin-top: 6px;
-      letter-spacing: 0.2px;
-    }
-    .coupon-code-box {
-      border: 2px dashed rgba(255, 255, 255, 0.95);
-      border-radius: 10px;
-      padding: 5px 12px;
-      margin-top: 4px;
-      background: rgba(0, 0, 0, 0.05);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-    .coupon-code-val {
-      font-family: 'Inter', monospace;
-      font-size: 16.5px;
-      font-weight: 950;
-      letter-spacing: 1.5px;
-      color: #ffffff;
+      text-align: center;
       white-space: nowrap;
-    }
-
-    @media (max-width: 620px) {
-      .netcoder-reward-coupon-card:not(.is-for-pdf) {
-        transform: scale(0.85);
-        transform-origin: center top;
-        margin-bottom: -30px;
-      }
-    }
-    @media (max-width: 480px) {
-      .netcoder-reward-coupon-card:not(.is-for-pdf) {
-        transform: scale(0.68);
-        transform-origin: center top;
-        margin-bottom: -70px;
-      }
     }
   </style>
 
@@ -3696,18 +3503,17 @@
 
     // Download Reward Coupon in Exact Frame Layout as PDF
     window.downloadRewardCouponPDF = function() {
-      const element = document.getElementById('scholarshipRewardCouponForPdf') ||
-                      document.getElementById('rewardCouponTicketVisible') ||
-                      document.getElementById('rewardCouponTicketPopup');
-      if (!element) {
-        return;
-      }
-
       const codeEl = document.getElementById('resCouponDisplay') || document.querySelector('.coupon-code-display-val');
-      const code = codeEl ? codeEl.textContent.trim().replace(/[^a-zA-Z0-9-]/g, '_') : 'NT-IDT-84920';
-      const nameEl = document.getElementById('pdfStudentName') || document.querySelector('.coupon-student-name-val');
-      const studentName = nameEl ? nameEl.textContent.trim().replace(/[^a-zA-Z0-9]/g, '_') : 'Candidate';
-      const filename = `Netcoder_Scholarship_Coupon_${code}_${studentName}.pdf`;
+      const couponCode = (codeEl ? codeEl.textContent.trim() : 'NT-IDT-84920') || 'NT-IDT-84920';
+
+      const nameEl = document.getElementById('pdfStudentName') ||
+                     document.querySelector('.coupon-student-name-val') ||
+                     document.getElementById('stuFullName');
+      const studentName = (nameEl ? (nameEl.value || nameEl.textContent).trim() : 'Candidate') || 'Candidate';
+
+      const safeCode = couponCode.replace(/[^a-zA-Z0-9-]/g, '_');
+      const safeName = studentName.replace(/[^a-zA-Z0-9]/g, '_');
+      const filename = `Netcoder_Scholarship_Coupon_${safeCode}_${safeName}.pdf`;
 
       const btns = document.querySelectorAll('.coupon-pdf-download-btn');
       btns.forEach(btn => {
@@ -3715,29 +3521,6 @@
         btn.dataset.origHtml = btn.innerHTML;
         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Generating PDF...</span>';
       });
-
-      const opt = {
-        margin: 0,
-        filename: filename,
-        image: { type: 'jpeg', quality: 1.0 },
-        html2canvas: {
-          scale: 3,
-          useCORS: true,
-          letterRendering: true,
-          logging: false,
-          windowWidth: 576,
-          windowHeight: 240
-        },
-        jsPDF: {
-          unit: 'pt',
-          format: [576, 240],
-          orientation: 'landscape'
-        }
-      };
-
-      const doDownload = () => {
-        return html2pdf().set(opt).from(element).save();
-      };
 
       const handleDone = (success) => {
         btns.forEach(btn => {
@@ -3753,31 +3536,115 @@
         });
       };
 
-      if (typeof html2pdf !== 'undefined') {
-        doDownload().then(() => handleDone(true)).catch(err => {
-          console.warn('Coupon PDF generation error, trying fallback:', err);
-          handleDone(false);
-          window.printCouponFallback();
-        });
-      } else {
-        const s = document.createElement('script');
-        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
-        s.onload = () => {
-          doDownload().then(() => handleDone(true)).catch(() => {
-            handleDone(false);
-            window.printCouponFallback();
-          });
-        };
-        s.onerror = () => {
-          handleDone(false);
-          window.printCouponFallback();
-        };
-        document.head.appendChild(s);
+      const canvas = document.createElement('canvas');
+      canvas.width = 1152;
+      canvas.height = 480;
+      const ctx = canvas.getContext('2d');
+
+      const img = new Image();
+      const imgSrc = window.REWARD_COUPON_BASE64 || window.REWARD_COUPON_BASE_IMAGE;
+      if (!imgSrc.startsWith('data:')) {
+        img.crossOrigin = 'anonymous';
       }
+
+      img.onload = function() {
+        try {
+          // 1. Draw base coupon template
+          ctx.drawImage(img, 0, 0, 1152, 480);
+
+          // 2. Draw Candidate Student Name at (X: 52, Y: 423)
+          ctx.fillStyle = '#111827';
+          let nameFontSize = 30;
+          ctx.font = `900 ${nameFontSize}px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          const upperName = studentName.toUpperCase();
+          while (ctx.measureText(upperName).width > 420 && nameFontSize > 16) {
+            nameFontSize -= 2;
+            ctx.font = `900 ${nameFontSize}px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+          }
+          ctx.fillText(upperName, 52, 423);
+
+          // 3. Draw Coupon Code centered inside dashed box at (X: 941, Y: 395)
+          ctx.fillStyle = '#ffffff';
+          let codeFontSize = 30;
+          ctx.font = `900 ${codeFontSize}px "Inter", "Roboto Mono", monospace, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          while (ctx.measureText(couponCode).width > 280 && codeFontSize > 18) {
+            codeFontSize -= 2;
+            ctx.font = `900 ${codeFontSize}px "Inter", "Roboto Mono", monospace, sans-serif`;
+          }
+          ctx.fillText(couponCode, 941, 395);
+
+          const imgData = canvas.toDataURL('image/png', 1.0);
+
+          // Helper to trigger save via jsPDF
+          const savePdfWithJsPdf = (JsPdfClass) => {
+            const pdf = new JsPdfClass({
+              orientation: 'landscape',
+              unit: 'pt',
+              format: [576, 240]
+            });
+            pdf.addImage(imgData, 'PNG', 0, 0, 576, 240, undefined, 'FAST');
+            pdf.save(filename);
+            handleDone(true);
+          };
+
+          const jspdfModule = window.jspdf || window;
+          const JsPdfConstructor = jspdfModule.jsPDF || window.jsPDF;
+
+          if (typeof JsPdfConstructor !== 'undefined') {
+            savePdfWithJsPdf(JsPdfConstructor);
+          } else {
+            // Dynamically load jspdf if not yet ready
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+            script.onload = () => {
+              const loadedClass = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+              if (loadedClass) {
+                savePdfWithJsPdf(loadedClass);
+              } else {
+                // Direct PNG image download fallback
+                const link = document.createElement('a');
+                link.download = filename.replace(/\.pdf$/i, '.png');
+                link.href = imgData;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                handleDone(true);
+              }
+            };
+            script.onerror = () => {
+              // Direct PNG image download fallback
+              const link = document.createElement('a');
+              link.download = filename.replace(/\.pdf$/i, '.png');
+              link.href = imgData;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              handleDone(true);
+            };
+            document.head.appendChild(script);
+          }
+        } catch (err) {
+          console.error('Coupon PDF canvas generation error:', err);
+          handleDone(false);
+          window.printCouponFallback();
+        }
+      };
+
+      img.onerror = function(err) {
+        console.error('Failed to load clean base image for coupon PDF:', err);
+        handleDone(false);
+        window.printCouponFallback();
+      };
+
+      img.src = imgSrc;
     };
 
     window.printCouponFallback = function() {
-      const element = document.getElementById('scholarshipRewardCouponForPdf') || document.getElementById('rewardCouponTicketVisible');
+      const element = document.getElementById('rewardCouponTicketVisible') || document.getElementById('rewardCouponTicketPopup');
       if (!element) { window.print(); return; }
       const printWindow = window.open('', '_blank');
       if (printWindow) {
