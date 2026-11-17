@@ -69,7 +69,7 @@ class ScholarshipAttempt extends Model
         if ($pct >= 85) {
             $discount = 30;
             $tier = 'Gold Merit Scholar - 30% Scholarship Awarded';
-            $prefix = 'SCH30';
+            $prefix = 'NT-IDT';
         } elseif ($pct >= 70) {
             $discount = 25;
             $tier = 'Silver Academic Scholar - 25% Scholarship Awarded';

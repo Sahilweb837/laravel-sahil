@@ -86,6 +86,263 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* NETCODER REWARD COUPON TICKET (EXACT MATCH TO REFERENCE DESIGN) */
+    .netcoder-reward-coupon-card {
+      width: 576px;
+      max-width: 100%;
+      height: 240px;
+      position: relative;
+      background: #f9fafb;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px -10px rgba(255, 71, 38, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.06);
+      display: flex;
+      box-sizing: border-box;
+      margin: 0 auto;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    .coupon-left {
+      width: 366px;
+      flex: 1 1 366px;
+      height: 100%;
+      position: relative;
+      padding: 16px 20px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      background: #f9fafb;
+      overflow: hidden;
+    }
+
+    .coupon-burst-top {
+      position: absolute;
+      top: -30px;
+      right: 25px;
+      width: 140px;
+      height: 140px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .coupon-burst-bottom {
+      position: absolute;
+      bottom: -40px;
+      right: 50px;
+      width: 130px;
+      height: 130px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .coupon-gift-illustration {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-45%);
+      width: 110px;
+      height: 110px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .coupon-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+    .coupon-logo-brand {
+      font-size: 19px;
+      font-weight: 900;
+      color: #111827;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .coupon-logo-brand .dot-o {
+      color: #ff4726;
+    }
+    .coupon-logo-sub {
+      font-size: 7px;
+      font-weight: 800;
+      color: #4b5563;
+      letter-spacing: 2px;
+      margin-top: 1px;
+    }
+
+    .coupon-body {
+      position: relative;
+      z-index: 2;
+      margin-top: 4px;
+    }
+    .coupon-category-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #ff4726;
+      letter-spacing: 0.2px;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+    .coupon-main-heading {
+      font-size: 26px;
+      font-weight: 950;
+      color: #111827;
+      line-height: 0.95;
+      letter-spacing: -0.5px;
+      margin: 0 0 5px 0;
+      text-transform: uppercase;
+    }
+    .coupon-main-heading .accent-dot {
+      color: #ff4726;
+      display: inline-block;
+      margin-left: 1px;
+    }
+    .coupon-subtext {
+      font-size: 11px;
+      color: #4b5563;
+      font-weight: 500;
+      line-height: 1.25;
+      margin: 0 0 2px 0;
+    }
+    .coupon-validity {
+      font-size: 11px;
+      font-weight: 800;
+      color: #111827;
+      margin: 0;
+    }
+    .coupon-website {
+      font-size: 9.5px;
+      color: #6b7280;
+      font-weight: 500;
+      margin: 1px 0 0 0;
+    }
+
+    .coupon-student-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 6px;
+    }
+    .coupon-student-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #ff4726;
+      margin-bottom: 1px;
+    }
+    .coupon-student-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: #111827;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 250px;
+    }
+
+    .coupon-right {
+      width: 210px;
+      flex: 0 0 210px;
+      height: 100%;
+      position: relative;
+      background: #ff4726;
+      padding: 14px 12px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-sizing: border-box;
+      color: #ffffff;
+    }
+
+    .coupon-scallop-edge {
+      position: absolute;
+      top: 0;
+      left: -6px;
+      width: 12px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .coupon-scallop-hole {
+      width: 12px;
+      height: 12px;
+      background: #f9fafb;
+      border-radius: 50%;
+      margin: 2px 0;
+    }
+
+    .coupon-off-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .coupon-off-percent {
+      font-size: 38px;
+      font-weight: 950;
+      line-height: 0.95;
+      letter-spacing: -1px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .coupon-off-label {
+      font-size: 24px;
+      font-weight: 950;
+      line-height: 1;
+      letter-spacing: 2.5px;
+      color: #ffffff;
+    }
+
+    .coupon-code-prompt {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 6px;
+      letter-spacing: 0.2px;
+    }
+    .coupon-code-box {
+      border: 2px dashed rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      padding: 5px 12px;
+      margin-top: 4px;
+      background: rgba(0, 0, 0, 0.05);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .coupon-code-val {
+      font-family: 'Inter', monospace;
+      font-size: 16.5px;
+      font-weight: 950;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 620px) {
+      .netcoder-reward-coupon-card:not(.is-for-pdf) {
+        transform: scale(0.85);
+        transform-origin: center top;
+        margin-bottom: -30px;
+      }
+    }
+    @media (max-width: 480px) {
+      .netcoder-reward-coupon-card:not(.is-for-pdf) {
+        transform: scale(0.68);
+        transform-origin: center top;
+        margin-bottom: -70px;
+      }
+    }
+  </style>
 
   {{-- Early Resilient Controller to Prevent validateStep1AndProceed ReferenceErrors --}}
   <script>
@@ -1537,9 +1794,9 @@
             </div>
           </div>
 
-          {{-- 3. VERIFIED SCHOLARSHIP TIER & COUPON CONTAINER --}}
-          <div class="rounded-2xl sm:rounded-3xl bg-white border border-orange-200 p-4 sm:p-6 mb-7 shadow-xs">
-            <div class="flex items-center justify-between flex-wrap gap-2.5 mb-3.5">
+          {{-- 3. VERIFIED SCHOLARSHIP TIER & REWARD COUPON TICKET (EXACT MATCH TO REFERENCE DESIGN) --}}
+          <div class="rounded-2xl sm:rounded-3xl bg-white border border-orange-200 p-4 sm:p-7 mb-7 shadow-xs">
+            <div class="flex items-center justify-between flex-wrap gap-2.5 mb-5">
               {{-- Left Pill: Verified Scholarship Tier --}}
               <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#ff6b4a] to-[#ff5532] text-white text-xs font-extrabold shadow-2xs">
                 <i class="fa-solid fa-star text-[11px]"></i>
@@ -1549,7 +1806,7 @@
               {{-- Middle Pill: Discount Awarded --}}
               <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#e8f7ee] border border-[#a7e8be] text-[#16813d] text-xs font-extrabold shadow-2xs" id="resBadgeTier">
                 <i class="fa-solid fa-circle-check text-[#16813d]"></i>
-                <span>15% Scholarship Awarded!</span>
+                <span>30% Scholarship Awarded!</span>
               </div>
 
               {{-- Right Pill: 1-Time Use Only --}}
@@ -1559,41 +1816,41 @@
               </div>
             </div>
 
-            {{-- Coupon Box Inner --}}
-            <div class="flex items-center justify-between gap-4 bg-[#fffaf6] p-4 sm:p-5 rounded-2xl border border-orange-200/80 flex-wrap sm:flex-nowrap">
-              <div class="min-w-0">
-                <span id="resCouponDisplay" class="font-mono text-2xl sm:text-3xl md:text-4xl font-black text-[#ff5532] tracking-wider block">
-                  SCH15-YQ3YKJ
-                </span>
-                <div class="text-xs text-gray-500 font-medium mt-1.5 flex items-center gap-3 flex-wrap">
-                  <span class="font-bold text-gray-700">Security ID:</span>
-                  <span id="resCouponUniqueIdDisplay" class="font-mono text-gray-800 font-bold bg-white px-2.5 py-0.5 rounded border border-gray-200 text-[11px]">
-                    RET-SCH-5Q9U-JF2R
-                  </span>
-                  <span class="text-[#00a859] font-bold flex items-center gap-1 text-[11px]">
-                    <i class="fa-solid fa-circle-check text-[#00a859]"></i> Single-Redemption Locked
-                  </span>
-                </div>
-              </div>
+            {{-- Centered Responsive Reward Coupon Ticket Card --}}
+            <div class="flex justify-center w-full my-3 overflow-x-auto pb-2">
+              @include('partials.scholarship-reward-coupon-card', ['cardId' => 'rewardCouponTicketVisible', 'isForPdf' => false])
+            </div>
 
-              <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto mt-2 sm:mt-0">
-                <button type="button" onclick="copyScholarCoupon()" id="copyResCouponBtn" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl border border-orange-300 bg-white text-[#ff5532] hover:bg-orange-50 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs">
-                  <i class="fa-regular fa-copy" id="copyResIcon"></i>
-                  <span id="copyResText">Copy Code</span>
+            <!-- Action Controls Beneath Coupon -->
+            <div class="mt-4 pt-4 border-t border-orange-100 flex items-center justify-between flex-wrap gap-3">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <button type="button" onclick="downloadRewardCouponPDF()" class="coupon-pdf-download-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ff4726] to-[#ea580c] hover:from-[#e63e1e] hover:to-[#c2410c] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-orange-500/20 transition hover:scale-[1.02] active:scale-95 cursor-pointer">
+                  <i class="fa-solid fa-file-pdf text-sm"></i>
+                  <span>Download Coupon (PDF)</span>
+                </button>
+                <button type="button" onclick="copyScholarCoupon()" id="copyResCouponBtn" class="px-4 py-2.5 rounded-xl border border-orange-300 bg-white text-[#ff5532] hover:bg-orange-50 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs">
+                  <i class="fa-regular fa-copy copy-coupon-btn-icon" id="copyResIcon"></i>
+                  <span class="copy-coupon-btn-text" id="copyResText">Copy Code</span>
+                </button>
+                <button type="button" onclick="openRewardCouponPopup()" class="px-4 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-expand text-xs"></i>
+                  <span>View Fullscreen</span>
                 </button>
               </div>
+
+              <div class="text-xs text-gray-500 font-medium flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-gray-700">Security ID:</span>
+                <span id="resCouponUniqueIdDisplay" class="font-mono text-gray-800 font-bold bg-gray-50 px-2 py-0.5 rounded border border-gray-200 text-[11px]">
+                  NET-SCH-84K2-9P21
+                </span>
+                <span class="text-[#00a859] font-bold flex items-center gap-1 text-[11px]">
+                  <i class="fa-solid fa-circle-check text-[#00a859]"></i> Single-Redemption Locked
+                </span>
+              </div>
             </div>
 
-            {{-- Auto PDF notification pill --}}
-            <div class="mt-3.5 pt-3 border-t border-orange-100 flex items-center justify-between text-xs text-gray-500 font-medium flex-wrap gap-2">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-file-pdf text-red-500 text-sm"></i>
-                <span>Your official verified scholarship award letter PDF will download automatically.</span>
-              </div>
-              <a href="javascript:void(0)" onclick="downloadScholarshipCertificatePDF()" class="text-[#ff5532] hover:underline font-bold text-xs inline-flex items-center gap-1">
-                Click here if download didn't start &rarr;
-              </a>
-            </div>
+            {{-- Hidden legacy container for seamless script bindings --}}
+            <span id="resCouponDisplay" class="hidden">NT-IDT-84920</span>
           </div>
 
           {{-- 4. OFFICIAL SCHOLARSHIP AWARD LETTER PDF DOWNLOAD CENTER --}}
@@ -3277,7 +3534,7 @@
       const tierBadge = document.getElementById('resBadgeTier');
       if (tierBadge) tierBadge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i><span>30% Scholarship Awarded!</span>';
 
-      const couponVal = data.coupon_code || ('NET-SCH30-' + Math.random().toString(36).substring(2, 8).toUpperCase());
+      const couponVal = data.coupon_code || ('NT-IDT-' + Math.random().toString(36).substring(2, 7).toUpperCase());
       const uniqueIdVal = data.coupon_unique_id || ('NET-SCH-' + Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase());
       const grantRefVal = data.grant_ref_no || ('NET-SCH-' + new Date().getFullYear() + '-' + (data.id ? String(data.id).padStart(4, '0') : Math.random().toString(36).substring(2, 6).toUpperCase()));
 
@@ -3286,6 +3543,11 @@
 
       const uniqueDisp = document.getElementById('resCouponUniqueIdDisplay');
       if (uniqueDisp) uniqueDisp.textContent = uniqueIdVal;
+
+      // Update All Dynamic Coupon Ticket Name & Code Nodes
+      const upperName = (name || 'Candidate Student').toUpperCase();
+      document.querySelectorAll('.coupon-student-name-val').forEach(el => el.textContent = upperName);
+      document.querySelectorAll('.coupon-code-display-val').forEach(el => el.textContent = couponVal);
 
       const statusBadge = document.getElementById('resCouponStatusBadge');
       if (statusBadge) {
@@ -3371,10 +3633,202 @@
       }
 
       goToScholarStep(4);
-      triggerAutoAwardLetterDownload(data);
+      openRewardCouponPopup(data);
+      triggerAutoRewardCouponDownload(data);
     }
 
     window.renderCelebrationStage = renderCelebrationStage;
+
+    // Confetti celebration helper
+    window.fireCelebrationConfetti = function() {
+      if (typeof confetti === 'function') {
+        try {
+          confetti({
+            particleCount: 90,
+            spread: 75,
+            origin: { y: 0.6 }
+          });
+          setTimeout(() => {
+            confetti({
+              particleCount: 60,
+              angle: 60,
+              spread: 55,
+              origin: { x: 0 }
+            });
+            confetti({
+              particleCount: 60,
+              angle: 120,
+              spread: 55,
+              origin: { x: 1 }
+            });
+          }, 250);
+        } catch (e) {}
+      }
+    };
+
+    // Open Reward Coupon Popup
+    window.openRewardCouponPopup = function(data) {
+      const modal = document.getElementById('rewardCouponPopupModal');
+      if (modal) {
+        modal.style.display = 'flex';
+      }
+      window.fireCelebrationConfetti();
+    };
+
+    // Close Reward Coupon Popup
+    window.closeRewardCouponPopup = function() {
+      const modal = document.getElementById('rewardCouponPopupModal');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    // Auto-trigger coupon PDF download with delay
+    function triggerAutoRewardCouponDownload(data) {
+      setTimeout(() => {
+        try {
+          window.downloadRewardCouponPDF();
+        } catch (e) {
+          console.warn('Auto coupon PDF download notice:', e);
+        }
+      }, 1400);
+    }
+
+    // Download Reward Coupon in Exact Frame Layout as PDF
+    window.downloadRewardCouponPDF = function() {
+      const element = document.getElementById('scholarshipRewardCouponForPdf') ||
+                      document.getElementById('rewardCouponTicketVisible') ||
+                      document.getElementById('rewardCouponTicketPopup');
+      if (!element) {
+        return;
+      }
+
+      const codeEl = document.getElementById('resCouponDisplay') || document.querySelector('.coupon-code-display-val');
+      const code = codeEl ? codeEl.textContent.trim().replace(/[^a-zA-Z0-9-]/g, '_') : 'NT-IDT-84920';
+      const nameEl = document.getElementById('pdfStudentName') || document.querySelector('.coupon-student-name-val');
+      const studentName = nameEl ? nameEl.textContent.trim().replace(/[^a-zA-Z0-9]/g, '_') : 'Candidate';
+      const filename = `Netcoder_Scholarship_Coupon_${code}_${studentName}.pdf`;
+
+      const btns = document.querySelectorAll('.coupon-pdf-download-btn');
+      btns.forEach(btn => {
+        btn.disabled = true;
+        btn.dataset.origHtml = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Generating PDF...</span>';
+      });
+
+      const opt = {
+        margin: 0,
+        filename: filename,
+        image: { type: 'jpeg', quality: 1.0 },
+        html2canvas: {
+          scale: 3,
+          useCORS: true,
+          letterRendering: true,
+          logging: false,
+          windowWidth: 576,
+          windowHeight: 240
+        },
+        jsPDF: {
+          unit: 'pt',
+          format: [576, 240],
+          orientation: 'landscape'
+        }
+      };
+
+      const doDownload = () => {
+        return html2pdf().set(opt).from(element).save();
+      };
+
+      const handleDone = (success) => {
+        btns.forEach(btn => {
+          btn.disabled = false;
+          if (success) {
+            btn.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i> <span>Downloaded Successfully!</span>';
+            setTimeout(() => {
+              if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+            }, 3500);
+          } else {
+            if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+          }
+        });
+      };
+
+      if (typeof html2pdf !== 'undefined') {
+        doDownload().then(() => handleDone(true)).catch(err => {
+          console.warn('Coupon PDF generation error, trying fallback:', err);
+          handleDone(false);
+          window.printCouponFallback();
+        });
+      } else {
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+        s.onload = () => {
+          doDownload().then(() => handleDone(true)).catch(() => {
+            handleDone(false);
+            window.printCouponFallback();
+          });
+        };
+        s.onerror = () => {
+          handleDone(false);
+          window.printCouponFallback();
+        };
+        document.head.appendChild(s);
+      }
+    };
+
+    window.printCouponFallback = function() {
+      const element = document.getElementById('scholarshipRewardCouponForPdf') || document.getElementById('rewardCouponTicketVisible');
+      if (!element) { window.print(); return; }
+      const printWindow = window.open('', '_blank');
+      if (printWindow) {
+        printWindow.document.write('<!DOCTYPE html><html><head><title>Netcoder Technology - 30% Reward Coupon</title>');
+        printWindow.document.write('<style>@page { size: 576pt 240pt landscape; margin: 0; } body { margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }</style>');
+        printWindow.document.write('</head><body>');
+        printWindow.document.write(element.outerHTML);
+        printWindow.document.write('</body></html>');
+        printWindow.document.close();
+        printWindow.focus();
+        setTimeout(() => { printWindow.print(); }, 400);
+      } else {
+        window.print();
+      }
+    };
+
+    // Copy Coupon Code with Multielement Feedback
+    window.copyScholarCoupon = function() {
+      const codeEl = document.getElementById('resCouponDisplay') || document.querySelector('.coupon-code-display-val');
+      const code = codeEl ? codeEl.textContent.trim() : 'NT-IDT-84920';
+
+      const showCopied = () => {
+        document.querySelectorAll('.copy-coupon-btn-text').forEach(t => t.textContent = 'Copied!');
+        document.querySelectorAll('.copy-coupon-btn-icon').forEach(i => i.className = 'fa-solid fa-check text-emerald-600');
+        setTimeout(() => {
+          document.querySelectorAll('.copy-coupon-btn-text').forEach(t => t.textContent = 'Copy Code');
+          document.querySelectorAll('.copy-coupon-btn-icon').forEach(i => i.className = 'fa-regular fa-copy');
+        }, 3000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(showCopied).catch(() => {
+          fallbackClipboardCopy(code);
+          showCopied();
+        });
+      } else {
+        fallbackClipboardCopy(code);
+        showCopied();
+      }
+    };
+
+    function fallbackClipboardCopy(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
 
     // PDF Certificate & Award Letter Downloader (Global Window Method)
     window.downloadScholarshipCertificatePDF = function() {
@@ -3478,35 +3932,6 @@
         } catch (e) {
           console.warn('Auto PDF download notice:', e);
         }
-      }, 1200);
-    }
-
-    // Copy Coupon Code
-    function copyScholarCoupon() {
-      const codeEl = document.getElementById('resCouponDisplay');
-      const code = codeEl ? codeEl.textContent.trim() : 'NET-SCH30-OFFICIAL';
-
-      navigator.clipboard.writeText(code).then(() => {
-        const text = document.getElementById('copyResText');
-        const icon = document.getElementById('copyResIcon');
-        if (text) text.textContent = 'Copied!';
-        if (icon) icon.className = 'fa-solid fa-check';
-        setTimeout(() => {
-          if (text) text.textContent = 'Copy Code';
-          if (icon) icon.className = 'fa-regular fa-copy';
-        }, 3000);
-      }).catch(() => {
-        const temp = document.createElement('textarea');
-        temp.value = code;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        const text = document.getElementById('copyResText');
-        if (text) text.textContent = 'Copied!';
-      });
-    }
-
     function selectScholarPaymentOption(plan) {
       // Safe stub for legacy listeners
     }
@@ -3821,6 +4246,7 @@
       </div>
     </div>
 
+  @include('partials.scholarship-reward-coupon-popup-modal')
   @include('partials.payment-receipt-slip-modal')
 </body>
 </html>

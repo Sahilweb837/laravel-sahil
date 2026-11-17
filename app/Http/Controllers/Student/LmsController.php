@@ -2893,12 +2893,11 @@ class LmsController extends Controller
 
         // Distinction Scholarship: All verified completed assessments receive the highest 30% Tuition Grant
         $discountPercent = 30;
-        $tierPrefix = 'NET-SCH30';
         $tierLabel = 'Distinction Gold - 30% Scholarship Tuition Grant Awarded';
 
-        // Generate cryptographically unique one-time scholarship coupon & secure unique ID
-        $uniqueToken = strtoupper(Str::random(6));
-        $couponCode = "{$tierPrefix}-{$uniqueToken}";
+        // Generate cryptographically unique one-time scholarship coupon with NT-IDT- prefix
+        $uniqueToken = strtoupper(Str::random(5));
+        $couponCode = "NT-IDT-{$uniqueToken}";
         $couponUniqueId = 'NET-SCH-' . strtoupper(Str::random(4)) . '-' . strtoupper(Str::random(4));
         $grantRefNo = 'NET-SCH-' . date('Y') . '-' . strtoupper(Str::random(5));
 
@@ -2906,8 +2905,8 @@ class LmsController extends Controller
             (Schema::hasTable('scholarship_test_attempts') && DB::table('scholarship_test_attempts')->where('coupon_code', $couponCode)->exists())
             || (Schema::hasTable('coupons') && DB::table('coupons')->where('code', $couponCode)->exists())
         ) {
-            $uniqueToken = strtoupper(Str::random(6));
-            $couponCode = "{$tierPrefix}-{$uniqueToken}";
+            $uniqueToken = strtoupper(Str::random(5));
+            $couponCode = "NT-IDT-{$uniqueToken}";
         }
 
         // Student identity & automatic guest sign-in
@@ -3300,9 +3299,9 @@ class LmsController extends Controller
         $courseId = $course ? $course->id : (int) ($validated['course_id'] ?? preg_replace('/\D/', '', $validated['course_slug'] ?? '1'));
         if (!$courseId) $courseId = rand(10, 99);
 
-        // One-time dynamic scholarship coupon code generated according to course ID
-        $randomToken = strtoupper(Str::random(4));
-        $couponCode = "SCHOLAR30-CRS{$courseId}-{$randomToken}";
+        // One-time dynamic scholarship coupon code generated with NT-IDT- prefix
+        $randomToken = strtoupper(Str::random(5));
+        $couponCode = "NT-IDT-{$randomToken}";
         $discountPercent = 30;
         $tierLabel = 'Active 30% Scholarship Award';
 
@@ -3430,7 +3429,7 @@ class LmsController extends Controller
                     );
                     $pct = (float) ($attempt->discount_percent ?: 30);
                     $discount = $price * min($pct, 100) / 100;
-                } elseif (str_starts_with($couponCode, 'SCHOLAR30') || preg_match('/^SCHOLAR30(-.*)?$/i', $couponCode)) {
+                } elseif (str_starts_with($couponCode, 'NT-IDT-') || str_starts_with($couponCode, 'SCHOLAR30') || preg_match('/^(NT-IDT|SCHOLAR30)(-.*)?$/i', $couponCode)) {
                     $pct = 30.0;
                     $discount = $price * 0.30;
                 } elseif (isset($knownScholarshipCodes[$couponCode])) {
