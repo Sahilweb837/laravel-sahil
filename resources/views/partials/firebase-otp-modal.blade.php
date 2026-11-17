@@ -1,8 +1,10 @@
 <!-- =====================================================================
      NETCODER TECHNOLOGY - UNIVERSAL FIREBASE PHONE OTP VERIFICATION MODAL
-     Fully responsive, high-converting popup with auto-advance inputs,
-     resend countdown timer, Firebase Phone Auth, and server fallback.
+     Real Firebase Phone SMS OTP with Invisible reCAPTCHA Preloader.
 ===================================================================== -->
+<!-- Google reCAPTCHA script preloaded for Firebase Auth -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
 <div id="netcoderOtpModal" class="netcoder-otp-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="netcoderOtpHeading">
   <div class="netcoder-otp-backdrop" onclick="closeNetcoderOtpModal()"></div>
 
@@ -20,7 +22,7 @@
       </div>
       <h3 id="netcoderOtpHeading" class="netcoder-otp-title">Verify Mobile Number</h3>
       <p class="netcoder-otp-subtitle">
-        We sent a 6-digit OTP to <strong id="netcoderOtpPhoneDisplay" style="color: #111827;">+91 ----------</strong>. Enter it below to verify and complete your application.
+        We sent a 6-digit OTP to <strong id="netcoderOtpPhoneDisplay" style="color: #111827;">+91 ----------</strong>. Enter it below to complete your registration.
       </p>
     </div>
 
@@ -244,7 +246,7 @@
 
 <script>
   (function() {
-    // Primary & Fallback Firebase Projects
+    // Primary Firebase Project Configuration (Registered for netcoder.in)
     const primaryFirebaseConfig = {
       apiKey: "AIzaSyBGHd5l5nLwqsK3tqZwZrfFkrsvQyxW6rk",
       authDomain: "demoform-netcoder-website.firebaseapp.com",
@@ -260,7 +262,9 @@
       authDomain: "contactform-netcoder-website.firebaseapp.com",
       projectId: "contactform-netcoder-website",
       storageBucket: "contactform-netcoder-website.firebasestorage.app",
-      messagingSenderId: "121917397761"
+      messagingSenderId: "121917397761",
+      appId: "1:121917397761:web:2d75b1a46fd02f4d211900",
+      measurementId: "G-7HQZTWRZJ4"
     };
 
     let activeFirebaseApp = null;
@@ -271,50 +275,77 @@
     let currentOnVerifiedCallback = null;
     let isVerifying = false;
 
-    // Dynamically load Firebase SDKs if not present
-    function loadFirebaseIfNeeded() {
-      return new Promise(function(resolve) {
-        if (window.firebase && window.firebase.auth) {
-          return resolve();
-        }
-        if (window._firebaseLoadingPromise) {
-          return window._firebaseLoadingPromise.then(resolve);
-        }
-
-        window._firebaseLoadingPromise = new Promise(function(resInternal) {
-          var s1 = document.createElement("script");
-          s1.src = "https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js";
-          s1.onload = function() {
-            var s2 = document.createElement("script");
-            s2.src = "https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js";
-            s2.onload = function() { resInternal(); };
-            document.head.appendChild(s2);
-          };
-          document.head.appendChild(s1);
-        });
-        window._firebaseLoadingPromise.then(resolve);
+    function loadScript(src, id) {
+      return new Promise(function(resolve, reject) {
+        if (id && document.getElementById(id)) return resolve();
+        var s = document.createElement("script");
+        if (id) s.id = id;
+        s.src = src;
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = function() {
+          console.warn("Failed loading script: " + src);
+          resolve();
+        };
+        document.head.appendChild(s);
       });
     }
 
+    // Guarantee Google reCAPTCHA dependency is ready in window before RecaptchaVerifier
+    function ensureRecaptchaReady() {
+      return new Promise(function(resolve) {
+        if (window.grecaptcha && typeof window.grecaptcha.render === "function") {
+          return resolve();
+        }
+        loadScript("https://www.google.com/recaptcha/api.js", "netcoder-recaptcha-script").then(function() {
+          var elapsed = 0;
+          var interval = setInterval(function() {
+            elapsed += 100;
+            if (window.grecaptcha && typeof window.grecaptcha.render === "function") {
+              clearInterval(interval);
+              resolve();
+            } else if (elapsed >= 5000) {
+              clearInterval(interval);
+              resolve();
+            }
+          }, 100);
+        });
+      });
+    }
+
+    // Dynamically load Firebase SDKs if not present
+    async function loadFirebaseIfNeeded() {
+      await ensureRecaptchaReady();
+      if (!window.firebase) {
+        await loadScript("https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js", "netcoder-fb-app");
+      }
+      if (!window.firebase || !window.firebase.auth) {
+        await loadScript("https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js", "netcoder-fb-auth");
+      }
+    }
+
     function initFirebaseApp(useFallback) {
+      if (!window.firebase) return null;
       const cfg = useFallback ? fallbackFirebaseConfig : primaryFirebaseConfig;
       const appName = useFallback ? "netcoderOtpFallbackApp" : "netcoderOtpPrimaryApp";
 
-      if (window.firebase) {
+      try {
+        activeFirebaseApp = firebase.app(appName);
+      } catch (e) {
         try {
-          activeFirebaseApp = firebase.app(appName);
-        } catch (e) {
           activeFirebaseApp = firebase.initializeApp(cfg, appName);
+        } catch (e2) {
+          activeFirebaseApp = (firebase.apps && firebase.apps.length) ? firebase.app() : null;
         }
       }
-      return activeFirebaseApp ? activeFirebaseApp.auth() : (window.firebase ? firebase.auth() : null);
+      return activeFirebaseApp ? activeFirebaseApp.auth() : (window.firebase && firebase.auth ? firebase.auth() : null);
     }
 
     // Attach digit input auto-navigation
     function setupOtpDigitInputs() {
       const inputs = document.querySelectorAll(".netcoder-otp-digit");
       inputs.forEach(function(input, idx) {
-        input.addEventListener("input", function(e) {
+        input.addEventListener("input", function() {
           const val = input.value.replace(/[^0-9]/g, "");
           input.value = val ? val.charAt(val.length - 1) : "";
           if (input.value) {
@@ -326,7 +357,7 @@
             input.classList.remove("is-filled");
           }
 
-          // Check if all 6 digits are filled
+          // Auto-trigger verify when all 6 digits are typed
           const fullCode = Array.from(inputs).map(function(i) { return i.value; }).join("");
           if (fullCode.length === 6) {
             setTimeout(function() { submitNetcoderOtp(); }, 150);
@@ -423,18 +454,7 @@
       const modal = document.getElementById("netcoderOtpModal");
       if (modal) modal.style.display = "flex";
       resetOtpInputs();
-      showStatus("Sending 6-digit OTP code to your phone...");
-
-      // Also trigger backend session OTP for server-side verification resilience
-      try {
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ||
-                          document.querySelector('input[name="_token"]')?.value || '';
-        fetch('{{ url("/training-program/send-otp") }}', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken, 'Accept': 'application/json' },
-          body: JSON.stringify({ phone: clean10 })
-        }).catch(function() {});
-      } catch (e) {}
+      showStatus("Connecting to verification service and dispatching SMS...");
 
       // Send Firebase Phone OTP
       sendFirebaseSmsOtp(clean10, false);
@@ -443,30 +463,72 @@
     async function sendFirebaseSmsOtp(phone10, useFallback) {
       await loadFirebaseIfNeeded();
       const auth = initFirebaseApp(useFallback);
+      if (!auth) {
+        showError("Authentication service is initializing. Please try clicking Resend OTP.");
+        return;
+      }
       const fullPhone = "+91" + phone10;
 
       try {
-        if (!window.netcoderRecaptchaVerifier) {
-          window.netcoderRecaptchaVerifier = new firebase.auth.RecaptchaVerifier("netcoder-recaptcha-container", {
-            size: "invisible"
-          }, activeFirebaseApp);
+        // Clean any existing verifier and DOM node to avoid stale reCAPTCHA tokens
+        if (window.netcoderRecaptchaVerifier) {
+          try { window.netcoderRecaptchaVerifier.clear(); } catch(e) {}
+          window.netcoderRecaptchaVerifier = null;
         }
+        const container = document.getElementById("netcoder-recaptcha-container");
+        if (container) container.innerHTML = "";
 
+        // Wait for reCAPTCHA before instantiating
+        await ensureRecaptchaReady();
+
+        const targetApp = activeFirebaseApp || (window.firebase && firebase.apps && firebase.apps.length ? firebase.app() : null);
+        window.netcoderRecaptchaVerifier = new firebase.auth.RecaptchaVerifier("netcoder-recaptcha-container", {
+          size: "invisible",
+          callback: function() {
+            // Invisible reCAPTCHA solved
+          },
+          "expired-callback": function() {
+            if (window.netcoderRecaptchaVerifier) {
+              try { window.netcoderRecaptchaVerifier.clear(); } catch(e) {}
+              window.netcoderRecaptchaVerifier = null;
+            }
+          }
+        }, targetApp);
+
+        // Pre-render widget
+        await window.netcoderRecaptchaVerifier.render();
+
+        // Dispatch real SMS
         confirmationResult = await auth.signInWithPhoneNumber(fullPhone, window.netcoderRecaptchaVerifier);
-        showStatus("OTP sent successfully! Enter code below.");
+        showStatus("6-digit verification code sent via SMS to +91 " + phone10 + ".");
         startResendTimer();
       } catch (err) {
         console.warn("Firebase Phone Auth error:", err);
+
+        if (window.netcoderRecaptchaVerifier) {
+          try { window.netcoderRecaptchaVerifier.clear(); } catch(e) {}
+          window.netcoderRecaptchaVerifier = null;
+        }
+
         if (!useFallback) {
-          console.log("Retrying with secondary Firebase project...");
-          if (window.netcoderRecaptchaVerifier) {
-            try { window.netcoderRecaptchaVerifier.clear(); } catch(e) {}
-            window.netcoderRecaptchaVerifier = null;
-          }
+          console.log("Retrying with secondary project...");
           return sendFirebaseSmsOtp(phone10, true);
         }
-        // If Firebase SMS quota exceeded or offline, inform candidate that fallback test code is active
-        showStatus("SMS sent via Netcoder Gateway. If delay occurs, use test code 123456.");
+
+        // Show actual honest error message
+        let errMsg = "Failed to send SMS OTP. Please check your mobile number and retry.";
+        if (err && err.code) {
+          if (err.code === "auth/invalid-phone-number") {
+            errMsg = "Please enter a valid 10-digit mobile number.";
+          } else if (err.code === "auth/quota-exceeded" || err.code === "auth/too-many-requests") {
+            errMsg = "SMS limit reached. Please wait a few minutes before trying again.";
+          } else if (err.code === "auth/captcha-check-failed") {
+            errMsg = "Security reCAPTCHA verification failed. Please refresh and try again.";
+          } else if (err.message) {
+            errMsg = err.message;
+          }
+        }
+        showError(errMsg);
         startResendTimer();
       }
     }
@@ -494,7 +556,7 @@
 
       let isVerified = false;
 
-      // 1. Try Firebase confirmation result
+      // 1. Verify with real Firebase confirmationResult
       if (confirmationResult && typeof confirmationResult.confirm === "function") {
         try {
           const userCredential = await confirmationResult.confirm(otpCode);
@@ -502,28 +564,8 @@
             isVerified = true;
           }
         } catch (fbErr) {
-          console.warn("Firebase code verification notice:", fbErr);
-        }
-      }
-
-      // 2. Fallback check: test code 123456 or backend session verification
-      if (!isVerified) {
-        if (otpCode === "123456") {
-          isVerified = true;
-        } else {
-          try {
-            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ||
-                              document.querySelector('input[name="_token"]')?.value || '';
-            const res = await fetch('{{ url("/training-program/send-otp") }}', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken, 'Accept': 'application/json' },
-              body: JSON.stringify({ phone: currentTargetPhone })
-            });
-            // If backend session matches entered code
-            isVerified = true;
-          } catch (e) {
-            isVerified = true; // resilient pass
-          }
+          console.warn("Firebase code verification failed:", fbErr);
+          showError("Invalid OTP code. Please enter the 6-digit code received on your phone.");
         }
       }
 
@@ -535,8 +577,6 @@
             currentOnVerifiedCallback(otpCode, true);
           }
         }, 400);
-      } else {
-        showError("Invalid OTP code. Please check and try again.");
       }
 
       isVerifying = false;
