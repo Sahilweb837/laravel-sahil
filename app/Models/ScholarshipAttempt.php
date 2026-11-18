@@ -60,31 +60,28 @@ class ScholarshipAttempt extends Model
 
     /**
      * Compute marks calculation & scholarship tier with one-time unique coupon
+     * Exactly 1% scholarship discount per correct technical question (max 30% for 30 questions)
      */
-    public static function calculateMarks(int $score, int $total, ?string $seedToken = null): array
+    public static function calculateMarks(int $score, int $total = 30, ?string $seedToken = null): array
     {
         $total = max(1, $total);
         $pct = round(($score / $total) * 100, 1);
 
-        if ($pct >= 85) {
-            $discount = 30;
-            $tier = 'Gold Merit Scholar - 30% Scholarship Awarded';
-            $prefix = 'NT-IDT';
-        } elseif ($pct >= 70) {
-            $discount = 25;
-            $tier = 'Silver Academic Scholar - 25% Scholarship Awarded';
-            $prefix = 'SCH25';
-        } elseif ($pct >= 50) {
-            $discount = 20;
-            $tier = 'Bronze Achiever - 20% Scholarship Awarded';
-            $prefix = 'SCH20';
+        // 1% per correct technical question (max 30%)
+        $discount = min(30, max(1, $score * 1));
+
+        if ($discount >= 28) {
+            $tier = "Distinction Gold Scholar - {$discount}% Scholarship Awarded";
+        } elseif ($discount >= 20) {
+            $tier = "Merit Silver Scholar - {$discount}% Scholarship Awarded";
+        } elseif ($discount >= 10) {
+            $tier = "Academic Bronze Scholar - {$discount}% Scholarship Awarded";
         } else {
-            $discount = 15;
-            $tier = 'Participation Award - 15% Scholarship Awarded';
-            $prefix = 'SCH15';
+            $tier = "Scholarship Participant - {$discount}% Scholarship Awarded";
         }
 
-        $uniqueToken = $seedToken ?: strtoupper(Str::random(6));
+        $prefix = 'NT-IDT';
+        $uniqueToken = $seedToken ?: strtoupper(Str::random(5));
         $code = "{$prefix}-{$uniqueToken}";
         $uniqueId = 'NET-SCH-' . strtoupper(Str::random(4)) . '-' . strtoupper(Str::random(4));
 

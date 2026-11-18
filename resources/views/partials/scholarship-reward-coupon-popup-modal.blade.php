@@ -12,7 +12,7 @@
     <!-- Celebration Badge -->
     <div class="reward-coupon-modal-badge">
       <i class="fa-solid fa-gift"></i>
-      <span>30% SCHOLARSHIP REWARD UNLOCKED</span>
+      <span id="popupCouponDiscountBadge">30% SCHOLARSHIP REWARD UNLOCKED</span>
     </div>
 
     <!-- Modal Heading -->
@@ -20,7 +20,7 @@
       Congratulations, <span class="coupon-student-name-val" style="color: #ff4726;">STUDENT</span>!
     </h3>
     <p class="reward-coupon-modal-subtitle">
-      You've qualified for an official <strong style="color: #111827;">30% Tuition Grant</strong> on Netcoder Technology Industrial Training. Here is your exclusive single-use reward coupon:
+      You've qualified for an official <strong style="color: #111827;" id="popupCouponDiscountText">30% Tuition Grant</strong> on Netcoder Technology Industrial Training. Here is your exclusive single-use reward coupon:
     </p>
 
     <!-- Center Card Preview (Responsive) -->

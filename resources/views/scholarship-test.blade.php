@@ -43,7 +43,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Netcoder Technology">
   <meta property="og:title" content="All-India IT Scholarship Test 2026 | Netcoder Technology">
-  <meta property="og:description" content="Qualify for up to 30% merit scholarship on 28-day, 45-day, 3-month & 6-month industrial training. 25-question technical domain CBT assessment.">
+  <meta property="og:description" content="Qualify for up to 30% merit scholarship on 28-day, 45-day, 3-month & 6-month industrial training. 30-question technical domain CBT assessment • 1% scholarship per question.">
   <meta property="og:url" content="https://netcoder.in/scholarship-test">
   <meta property="og:image" content="{{ asset('images/logo.png') }}">
   <meta property="og:locale" content="en_IN">
@@ -51,7 +51,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="All-India IT Scholarship Test 2026 | Netcoder Technology">
-  <meta name="twitter:description" content="Take the 25-question technical CBT assessment and earn up to 30% off on premium industrial training tracks in India.">
+  <meta name="twitter:description" content="Take the 30-question technical CBT assessment and earn 1% scholarship discount per question (up to 30% off) on premium industrial training tracks.">
   <meta name="twitter:image" content="{{ asset('images/logo.png') }}">
 
   <!-- JSON-LD Structured Data for Scholarship Examination -->
@@ -60,7 +60,7 @@
     "@@context": "https://schema.org",
     "@type": "Quiz",
     "name": "All-India IT Scholarship Technical CBT Assessment 2026",
-    "description": "Standardized 25-question assessment evaluating Technical Domain Core for IT industrial training scholarships at Netcoder Technology.",
+    "description": "Standardized 30-question assessment evaluating Technical Domain Core for IT industrial training scholarships at Netcoder Technology (1% scholarship discount per correct question).",
     "educationalLevel": "College / Graduate / Professional",
     "provider": {
       "@type": "EducationalOrganization",
@@ -148,6 +148,37 @@
       line-height: 1;
       text-align: center;
       white-space: nowrap;
+    }
+    .coupon-ticket-discount-val {
+      position: absolute;
+      left: 76.5%;
+      top: 44.5%;
+      width: 11.8%;
+      height: 19.5%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ff5532;
+      border-radius: 4px;
+      color: #ffffff;
+      line-height: 1.05;
+      text-align: center;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-weight: 900;
+      user-select: none;
+      z-index: 2;
+    }
+    .coupon-ticket-discount-val .disc-num {
+      font-size: clamp(10px, 3.2vw, 22px);
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .coupon-ticket-discount-val .disc-label {
+      font-size: clamp(7px, 2.2vw, 15px);
+      letter-spacing: 0.5px;
+      line-height: 1;
+      margin-top: 1px;
     }
   </style>
 
@@ -881,7 +912,7 @@
                 Qualify for Up to <span class="text-[#ff5532]">100% Scholarship</span>
               </h2>
               <p class="text-xs text-gray-600 font-medium leading-relaxed mb-4">
-                Fast-track your IT career with Dharamshala's premier software innovation academy. Take our 25-question technical core assessment.
+                Fast-track your IT career with Dharamshala's premier software innovation academy. Take our 30-question technical assessment and earn 1% scholarship per question (up to 30% off).
               </p>
 
               <div class="space-y-2 sm:space-y-2.5 text-xs text-gray-700 font-semibold mb-4">
@@ -891,7 +922,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                   <span class="w-5 h-5 rounded-full bg-orange-100 text-[#ff5532] flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>
-                  <span><strong>Technical Domain Test:</strong> 25 Questions (Core Coding &amp; Tech)</span>
+                  <span><strong>Technical Domain CBT:</strong> 30 Questions (Core Coding &amp; Tech) &bull; 1% Scholarship per Question</span>
                 </div>
                 <div class="flex items-center gap-2">
                   <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>
@@ -1434,10 +1465,10 @@
               <i class="fa-regular fa-circle-question text-sm"></i>
             </button>
 
-            {{-- Center: Question X of 25 ▾ Dropdown Navigator Capsule --}}
+            {{-- Center: Question X of 30 ▾ Dropdown Navigator Capsule --}}
             <div class="relative">
               <button type="button" onclick="toggleQuestionJumpDropdown()" id="btnQuestionJumpNav" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 border border-gray-200 text-xs font-bold text-gray-800 transition cursor-pointer shadow-2xs">
-                <span id="cbtFooterQuestionTracker">Question 1 of 25</span>
+                <span id="cbtFooterQuestionTracker">Question 1 of 30</span>
                 <i class="fa-solid fa-chevron-up text-[10px] text-gray-500 transition-transform duration-200" id="jumpNavChevron"></i>
               </button>
 
@@ -1452,11 +1483,11 @@
                   </div>
                 </div>
 
-                {{-- Unified 25 Technical Questions Grid --}}
+                {{-- Unified 30 Technical Questions Grid --}}
                 <div>
                   <div class="text-[10px] font-extrabold uppercase text-[#ff5532] tracking-wider mb-2 flex items-center justify-between">
-                    <span>Questions (1-25)</span>
-                    <span id="sec1AnsweredCount" class="font-bold">0/25</span>
+                    <span>Questions (1-30)</span>
+                    <span id="sec1AnsweredCount" class="font-bold">0/30</span>
                   </div>
                   <div id="paletteGridUnified" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
                 </div>
@@ -2128,7 +2159,7 @@
     let testAnswers = {};
     let flaggedQuestions = new Set();
     let testTimerInterval = null;
-    let testTimeRemaining = 1800; // 30 minutes (25 Technical Questions)
+    let testTimeRemaining = 1800; // 30 minutes (30 Technical Questions • 1% per Question)
     let testSubmitted = false;
     let transitionCountdownTimer = null;
     let isTimerVisible = true;
@@ -2208,7 +2239,7 @@
         if (ic2) ic2.innerHTML = '2';
         if (lbl2) lbl2.innerHTML = '<span class="hidden sm:inline">Specialization &amp; </span>Tenure';
         if (ic3) ic3.innerHTML = '3';
-        if (lbl3) lbl3.innerHTML = '40-Q <span class="hidden sm:inline">Assessment</span><span class="sm:hidden">Test</span>';
+        if (lbl3) lbl3.innerHTML = '30-Q <span class="hidden sm:inline">Assessment</span><span class="sm:hidden">Test</span>';
       } else if (stepIndex === 2) {
         if (c1) c1.classList.add('completed');
         if (ic1) ic1.innerHTML = '<i class="fa-solid fa-check text-xs"></i>';
@@ -2220,7 +2251,7 @@
         if (lbl2) { lbl2.classList.add('active'); lbl2.innerHTML = '<span class="hidden sm:inline">Specialization &amp; </span>Tenure'; }
 
         if (ic3) ic3.innerHTML = '3';
-        if (lbl3) lbl3.innerHTML = '40-Q <span class="hidden sm:inline">Assessment</span><span class="sm:hidden">Test</span>';
+        if (lbl3) lbl3.innerHTML = '30-Q <span class="hidden sm:inline">Assessment</span><span class="sm:hidden">Test</span>';
       } else if (stepIndex === 3) {
         if (c1) c1.classList.add('completed');
         if (ic1) ic1.innerHTML = '<i class="fa-solid fa-check text-xs"></i>';
@@ -2234,7 +2265,7 @@
 
         if (c3) c3.classList.add('active');
         if (ic3) ic3.innerHTML = '<i class="fa-solid fa-bolt text-xs"></i>';
-        if (lbl3) { lbl3.classList.add('active'); lbl3.innerHTML = '40-Q <span class="hidden sm:inline">Assessment</span><span class="sm:hidden">Test</span>'; }
+        if (lbl3) { lbl3.classList.add('active'); lbl3.innerHTML = '30-Q <span class="hidden sm:inline">Assessment</span><span class="sm:hidden">Test</span>'; }
       } else if (stepIndex >= 4) {
         if (c1) c1.classList.add('completed');
         if (ic1) ic1.innerHTML = '<i class="fa-solid fa-check text-xs"></i>';
@@ -2572,10 +2603,17 @@
         { q: "In web application performance, what does TTL stand for in caching systems like Redis or CDNs?", a: "Total Transmission Limit", b: "Time To Live", c: "Throughput Tracking Level", d: "Transaction Task Log", ans: "B", hint: "TTL determines the expiration duration before cached data is refreshed." },
         { q: "Which CSS layout specification is best suited for two-dimensional grid layouts with rows and columns?", a: "CSS Grid", b: "Flexbox", c: "Inline-Block", d: "Position Relative", ans: "A", hint: "CSS Grid is inherently two-dimensional (columns and rows), while Flexbox is one-dimensional." },
         { q: "In relational database design, what is First Normal Form (1NF) requirement?", a: "Every non-key attribute is dependent on the primary key", b: "All column values must be atomic with no repeating groups", c: "Foreign keys must have cascade delete", d: "Tables must have fewer than 10 columns", ans: "B", hint: "1NF mandates single atomic values per cell and no duplicate or composite column sets." },
-        { q: "What is the primary function of a reverse proxy like NGINX or Traefik?", a: "Generating client SSL certs dynamically", b: "Routing incoming client traffic, SSL termination, and load balancing across upstream servers", c: "Compiling TypeScript to JavaScript", d: "Managing browser local storage", ans: "B", hint: "Reverse proxies intercept public requests and efficiently distribute load to app servers." }
+        { q: "What is the primary function of a reverse proxy like NGINX or Traefik?", a: "Generating client SSL certs dynamically", b: "Routing incoming client traffic, SSL termination, and load balancing across upstream servers", c: "Compiling TypeScript to JavaScript", d: "Managing browser local storage", ans: "B", hint: "Reverse proxies intercept public requests and efficiently distribute load to app servers." },
+        { q: "In Git version control, which command creates a new branch and immediately switches your workspace to it?", a: "git branch -new", b: "git checkout -b <name>", c: "git switch --create-only", d: "git merge --branch", ans: "B", hint: "git checkout -b combines creating and switching to the new branch in a single command." },
+        { q: "In database systems, what does the ACID acronym stand for regarding transactions?", a: "Accuracy, Consistency, Integrity, Durability", b: "Atomicity, Consistency, Isolation, Durability", c: "Authorization, Control, Isolation, Distribution", d: "Asynchronous, Concurrent, Indexed, Distributed", ans: "B", hint: "Atomicity ensures all-or-nothing execution, Consistency enforces constraints, Isolation separates concurrent ops, and Durability guarantees persistence." },
+        { q: "Which asynchronous JavaScript method executes multiple Promises in parallel and resolves when all have fulfilled?", a: "Promise.all()", b: "Promise.race()", c: "Promise.any()", d: "Promise.pipe()", ans: "A", hint: "Promise.all takes an array of Promises and returns a single Promise resolving to an array of results." },
+        { q: "In modern web performance optimization, what does lazy-loading images primarily accomplish?", a: "Compresses images from PNG to WebP format", b: "Defers offscreen image network downloads until the user scrolls near them", c: "Prevents users from right-clicking to save images", d: "Increases screen DPI resolution", ans: "B", hint: "loading='lazy' avoids loading images outside the initial viewport, slashing Initial Page Load payload." },
+        { q: "What is the primary role of a JWT (JSON Web Token) refresh token?", a: "Encrypting the database connection string", b: "Obtaining a new short-lived access token without requiring re-authentication", c: "Deleting user sessions after 5 seconds", d: "Signing SSL handshake certificates", ans: "B", hint: "Refresh tokens are stored securely to grant new access tokens when the original access token expires." },
+        { q: "In SQL, which index type is designed specifically to prevent duplicate values in a column?", a: "COMPOSITE INDEX", b: "UNIQUE INDEX", c: "FULLTEXT INDEX", d: "SPATIAL INDEX", ans: "B", hint: "A UNIQUE index strictly enforces data integrity by rejecting duplicate entries." },
+        { q: "In Tailwind CSS, which prefix class applies styles exclusively on screens of width 768px and wider?", a: "mobile:", b: "md:", c: "lg:", d: "desktop:", ans: "B", hint: "md: targets screens at the 768px medium breakpoint and above." }
       ];
 
-      const shuffled = shuffleArray(technicalBank).slice(0, 25);
+      const shuffled = shuffleArray(technicalBank).slice(0, 30);
       return shuffled.map((item, idx) => ({
         id: 9000 + idx + 1,
         num: idx + 1,
@@ -2590,7 +2628,7 @@
       }));
     }
 
-    // ---------- Stage 3: Initiate 25-Question Technical Core CBT Assessment ----------
+    // ---------- Stage 3: Initiate 30-Question Technical Core CBT Assessment ----------
     async function initiateScholarshipTest() {
       const btn = document.getElementById('startTestBtn');
       const originalHTML = btn ? btn.innerHTML : '';
@@ -2685,7 +2723,7 @@
         if (testTimeRemaining <= 0) {
           clearInterval(testTimerInterval);
           testTimeRemaining = 0;
-          alert('Time is up! Submitting your 40-question assessment automatically.');
+          alert('Time is up! Submitting your 30-question assessment automatically.');
           submitScholarshipTest();
           return;
         }
@@ -3042,7 +3080,7 @@
       }
     });
 
-    // Build Technical Assessment Palette Grid (Questions 1-25)
+    // Build Technical Assessment Palette Grid (Questions 1-30)
     function buildMiniPaletteGrid() {
       const gridUnified = document.getElementById('paletteGridUnified');
       const grid1 = document.getElementById('paletteGridSec1');
@@ -3094,7 +3132,7 @@
         }
       });
 
-      const total = scholarQuestions.length || 25;
+      const total = scholarQuestions.length || 30;
       const s1El = document.getElementById('sec1AnsweredCount');
       if (s1El) s1El.textContent = answeredCount + '/' + total;
 
@@ -3199,36 +3237,30 @@
       if (!modal) return;
 
       let sec1Count = 0;
-      let sec2Count = 0;
-      const total = scholarQuestions.length || 40;
+      const total = scholarQuestions.length || 30;
 
-      scholarQuestions.forEach((q, idx) => {
+      scholarQuestions.forEach((q) => {
         if (testAnswers[q.id]) {
-          if (idx < 20) sec1Count++;
-          else sec2Count++;
+          sec1Count++;
         }
       });
 
-      const totalAttempted = sec1Count + sec2Count;
+      const totalAttempted = sec1Count;
       const unanswered = total - totalAttempted;
       const flaggedCount = flaggedQuestions.size;
 
       const mSec1 = document.getElementById('modalSec1Attempted');
-      const mSec2 = document.getElementById('modalSec2Attempted');
       const mTotal = document.getElementById('modalTotalAttempted');
       const mUnanswered = document.getElementById('modalUnansweredCount');
       const mFlagged = document.getElementById('modalFlaggedCount');
       const mSec1Bar = document.getElementById('modalSec1Bar');
-      const mSec2Bar = document.getElementById('modalSec2Bar');
 
       if (mSec1) mSec1.textContent = sec1Count;
-      if (mSec2) mSec2.textContent = sec2Count;
       if (mTotal) mTotal.textContent = totalAttempted;
       if (mUnanswered) mUnanswered.textContent = unanswered;
       if (mFlagged) mFlagged.textContent = flaggedCount;
 
-      if (mSec1Bar) mSec1Bar.style.width = Math.round((sec1Count / 20) * 100) + '%';
-      if (mSec2Bar) mSec2Bar.style.width = Math.round((sec2Count / 20) * 100) + '%';
+      if (mSec1Bar) mSec1Bar.style.width = Math.round((sec1Count / total) * 100) + '%';
 
       modal.classList.remove('hidden');
       document.body.classList.add('overflow-hidden');
@@ -3294,34 +3326,44 @@
         if (data.success) {
           renderCelebrationStage(data);
         } else {
-          // Fallback calculation display for 25 technical questions
+          // Fallback calculation display for 30 technical questions (1% per correct question)
+          const fallbackScore = 25;
+          const fallbackDisc = Math.min(30, Math.max(1, fallbackScore * 1));
+          const fallbackBase = (selectedCampusMode === 'online' ? 3500 : 4500);
+          const fallbackDiscAmt = Math.round((fallbackBase * fallbackDisc) / 100);
+          const fallbackNet = fallbackBase - fallbackDiscAmt;
           renderCelebrationStage({
-            discount_percent: 30,
-            coupon_code: 'SCHOLAR30',
-            score: 22,
-            technical_score: 22,
-            total_questions: 25,
-            percentage: 88.0,
-            base_fee: 4500,
-            discount_amount: 1350,
-            discounted_fee: 3150,
-            checkout_url: '/lms/checkout/' + selectedTrackSlug + '?coupon=SCHOLAR30&tenure=' + selectedDurationKey + '&mode=' + selectedCampusMode,
+            discount_percent: fallbackDisc,
+            coupon_code: 'NT-IDT-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
+            score: fallbackScore,
+            technical_score: fallbackScore,
+            total_questions: 30,
+            percentage: Math.round((fallbackScore / 30) * 100),
+            base_fee: fallbackBase,
+            discount_amount: fallbackDiscAmt,
+            discounted_fee: fallbackNet,
+            checkout_url: '/lms/checkout/' + selectedTrackSlug + '?coupon=NT-IDT-SCHOLAR&tenure=' + selectedDurationKey + '&mode=' + selectedCampusMode,
             dashboard_url: '{{ route("lms.dashboard") }}',
           });
         }
       } catch (e) {
         console.error(e);
+        const fallbackScore = 25;
+        const fallbackDisc = Math.min(30, Math.max(1, fallbackScore * 1));
+        const fallbackBase = (selectedCampusMode === 'online' ? 3500 : 4500);
+        const fallbackDiscAmt = Math.round((fallbackBase * fallbackDisc) / 100);
+        const fallbackNet = fallbackBase - fallbackDiscAmt;
         renderCelebrationStage({
-          discount_percent: 30,
-          coupon_code: 'SCH30-OFFICIAL',
-          score: 22,
-          technical_score: 22,
-          total_questions: 25,
-          percentage: 88.0,
-          base_fee: (selectedCampusMode === 'online' ? 3500 : 4500),
-          discount_amount: (selectedCampusMode === 'online' ? 1050 : 1350),
-          discounted_fee: (selectedCampusMode === 'online' ? 2450 : 3150),
-          checkout_url: '/lms/checkout/' + selectedTrackSlug + '?coupon=SCH30-OFFICIAL&tenure=' + selectedDurationKey + '&mode=' + selectedCampusMode,
+          discount_percent: fallbackDisc,
+          coupon_code: 'NT-IDT-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
+          score: fallbackScore,
+          technical_score: fallbackScore,
+          total_questions: 30,
+          percentage: Math.round((fallbackScore / 30) * 100),
+          base_fee: fallbackBase,
+          discount_amount: fallbackDiscAmt,
+          discounted_fee: fallbackNet,
+          checkout_url: '/lms/checkout/' + selectedTrackSlug + '?coupon=NT-IDT-SCHOLAR&tenure=' + selectedDurationKey + '&mode=' + selectedCampusMode,
           dashboard_url: '{{ route("lms.dashboard") }}',
         });
       }
@@ -3349,19 +3391,22 @@
       const reachEmail = document.getElementById('resReachEmail');
       if (reachEmail) reachEmail.textContent = email;
 
-      // Legacy score placeholders kept harmless (strictly no raw marks displayed to user)
+      // Score and discount handling (30 questions technical core • 1% per question)
+      const discountPct = Number(data.discount_percent || 30);
+      window.currentScholarshipDiscount = discountPct;
+      const scoreVal = data.score !== undefined ? data.score : (data.technical_score !== undefined ? data.technical_score : discountPct);
+
       const scoreRatio = document.getElementById('resScoreRatio');
-      if (scoreRatio) scoreRatio.textContent = 'Qualified';
+      if (scoreRatio) scoreRatio.textContent = scoreVal + ' / 30 Correct';
       const pctSub = document.getElementById('resPercentageSub');
-      if (pctSub) pctSub.textContent = '30% Tuition Waiver';
+      if (pctSub) pctSub.textContent = discountPct + '% Tuition Waiver (1% per question)';
       const aptDisp = document.getElementById('resAptitudeScore');
-      if (aptDisp) aptDisp.textContent = 'Verified';
+      if (aptDisp) aptDisp.textContent = scoreVal + ' / 30';
       const techDisp = document.getElementById('resTechnicalScore');
       if (techDisp) techDisp.textContent = selectedTrackName || 'Web Development';
 
-      const discountPct = Number(data.discount_percent || 30);
       const tierBadge = document.getElementById('resBadgeTier');
-      if (tierBadge) tierBadge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i><span>30% Scholarship Awarded!</span>';
+      if (tierBadge) tierBadge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i><span>' + discountPct + '% Scholarship Awarded! (' + scoreVal + '/30 Questions &bull; 1% per Question)</span>';
 
       const couponVal = data.coupon_code || ('NT-IDT-' + Math.random().toString(36).substring(2, 7).toUpperCase());
       const uniqueIdVal = data.coupon_unique_id || ('NET-SCH-' + Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase());
@@ -3373,10 +3418,19 @@
       const uniqueDisp = document.getElementById('resCouponUniqueIdDisplay');
       if (uniqueDisp) uniqueDisp.textContent = uniqueIdVal;
 
-      // Update All Dynamic Coupon Ticket Name & Code Nodes
+      // Update All Dynamic Coupon Ticket Name, Code, and Discount Overlay Nodes
       const upperName = (name || 'Candidate Student').toUpperCase();
       document.querySelectorAll('.coupon-student-name-val').forEach(el => el.textContent = upperName);
       document.querySelectorAll('.coupon-code-display-val').forEach(el => el.textContent = couponVal);
+      document.querySelectorAll('.coupon-discount-display-val').forEach(el => {
+        if (discountPct !== 30) {
+          el.style.display = 'flex';
+          const numEl = el.querySelector('.disc-num');
+          if (numEl) numEl.textContent = discountPct + '%';
+        } else {
+          el.style.display = 'none';
+        }
+      });
 
       const statusBadge = document.getElementById('resCouponStatusBadge');
       if (statusBadge) {
@@ -3418,7 +3472,7 @@
       if (summaryStd) summaryStd.textContent = '₹' + baseFee.toLocaleString('en-IN');
 
       const summaryDisc = document.getElementById('reachSummaryDiscountAmount');
-      if (summaryDisc) summaryDisc.textContent = '- ₹' + discountAmount.toLocaleString('en-IN') + ' (30% Waiver)';
+      if (summaryDisc) summaryDisc.textContent = '- ₹' + discountAmount.toLocaleString('en-IN') + ' (' + discountPct + '% Waiver)';
 
       const summaryNet = document.getElementById('reachSummaryNetPayable');
       if (summaryNet) summaryNet.textContent = '₹' + netFee.toLocaleString('en-IN');
@@ -3435,7 +3489,7 @@
         const encSecId = encodeURIComponent(uniqueIdVal);
         const encNetFee = encodeURIComponent('₹' + netFee.toLocaleString('en-IN'));
 
-        const waText = `Hello%20Netcoder%20Admissions%20Desk%2C%0A%0AI%20have%20successfully%20completed%20the%20All-India%20Scholarship%20Assessment%20with%20a%2030%25%20Tuition%20Grant!%0A%0A*Scholarship%20Details%3A*%0A%E2%80%A2%20Candidate%20Name%3A%20${encName}%0A%E2%80%A2%20Mobile%20%2F%20WhatsApp%3A%20${encPhone}%0A%E2%80%A2%20Technology%20Track%3A%20${encTrack}%0A%E2%80%A2%20Duration%3A%20${encDur}%0A%E2%80%A2%20Training%20Mode%3A%20${encMode}%0A%E2%80%A2%20Verified%20Coupon%3A%20${encCoupon}%0A%E2%80%A2%20Security%20ID%3A%20${encSecId}%0A%E2%80%A2%20Net%20Discounted%20Tuition%3A%20${encNetFee}%0A%0APlease%20confirm%20my%20batch%20seat%20reservation%20and%20project%20orientation%20schedule.`;
+        const waText = `Hello%20Netcoder%20Admissions%20Desk%2C%0A%0AI%20have%20successfully%20completed%20the%20All-India%20Scholarship%20Assessment%20with%20a%20${discountPct}%25%20Tuition%20Grant!%0A%0A*Scholarship%20Details%3A*%0A%E2%80%A2%20Candidate%20Name%3A%20${encName}%0A%E2%80%A2%20Mobile%20%2F%20WhatsApp%3A%20${encPhone}%0A%E2%80%A2%20Technology%20Track%3A%20${encTrack}%0A%E2%80%A2%20Duration%3A%20${encDur}%0A%E2%80%A2%20Training%20Mode%3A%20${encMode}%0A%E2%80%A2%20Verified%20Coupon%3A%20${encCoupon}%0A%E2%80%A2%20Security%20ID%3A%20${encSecId}%0A%E2%80%A2%20Net%20Discounted%20Tuition%3A%20${encNetFee}%0A%0APlease%20confirm%20my%20batch%20seat%20reservation%20and%20project%20orientation%20schedule.`;
 
         waBtn.href = `https://wa.me/919816732055?text=${waText}`;
       }
@@ -3497,6 +3551,13 @@
 
     // Open Reward Coupon Popup
     window.openRewardCouponPopup = function(data) {
+      data = data || {};
+      const discountPct = Number(data.discount_percent || window.currentScholarshipDiscount || 30);
+      const badge = document.getElementById('popupCouponDiscountBadge');
+      if (badge) badge.textContent = discountPct + '% SCHOLARSHIP REWARD UNLOCKED';
+      const text = document.getElementById('popupCouponDiscountText');
+      if (text) text.textContent = discountPct + '% Tuition Grant';
+
       const modal = document.getElementById('rewardCouponPopupModal');
       if (modal) {
         modal.style.display = 'flex';
@@ -3574,7 +3635,23 @@
           // 1. Draw base coupon template
           ctx.drawImage(img, 0, 0, 1152, 480);
 
-          // 2. Draw Candidate Student Name at (X: 52, Y: 423)
+          // 2. Dynamic Discount inside Gift Box (matches awarded 1% per question, e.g. 25% OFF, 30% OFF)
+          const discNum = Math.min(30, Math.max(1, Number(window.currentScholarshipDiscount || 30)));
+          if (discNum !== 30) {
+            ctx.fillStyle = '#ff5532';
+            ctx.fillRect(880, 212, 135, 98);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '900 46px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+            ctx.fillText(discNum + '%', 947, 244);
+
+            ctx.font = '900 30px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+            ctx.fillText('OFF', 947, 288);
+          }
+
+          // 3. Draw Candidate Student Name at (X: 52, Y: 423)
           ctx.fillStyle = '#111827';
           let nameFontSize = 30;
           ctx.font = `900 ${nameFontSize}px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
@@ -3841,7 +3918,7 @@
           </div>
           <div>
             <h3 class="text-lg font-black text-gray-900 leading-tight">Assessment Review</h3>
-            <p class="text-xs text-gray-500 font-semibold mt-0.5">Summary of attempted questions across both sections</p>
+            <p class="text-xs text-gray-500 font-semibold mt-0.5">Summary of attempted questions in 30-Question Technical Domain Assessment</p>
           </div>
         </div>
         <button type="button" onclick="closeSubmitReviewModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-400 hover:text-gray-700 hover:bg-gray-200 flex items-center justify-center text-sm transition cursor-pointer">
@@ -3850,29 +3927,20 @@
       </div>
 
       <div class="p-6 space-y-4">
-        {{-- Section 1 Breakdown Card --}}
+        {{-- Technical Domain Assessment Card --}}
         <div class="p-3.5 rounded-2xl bg-orange-50/70 border border-orange-100">
           <div class="flex items-center justify-between text-xs mb-1.5">
             <span class="font-extrabold text-[#ff5532] flex items-center gap-1.5">
-              <i class="fa-solid fa-brain"></i> Section 1: General Aptitude &amp; Logic
+              <i class="fa-solid fa-code"></i> Technical Domain Core (30 Questions)
             </span>
-            <span class="font-black text-gray-900"><span id="modalSec1Attempted">0</span> / 20 Attempted</span>
+            <span class="font-black text-gray-900"><span id="modalSec1Attempted">0</span> / 30 Attempted</span>
           </div>
           <div class="w-full h-2 bg-orange-200/50 rounded-full overflow-hidden">
             <div id="modalSec1Bar" class="h-full bg-[#ff5532] rounded-full transition-all duration-300" style="width: 0%;"></div>
           </div>
-        </div>
-
-        {{-- Section 2 Breakdown Card --}}
-        <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100">
-          <div class="flex items-center justify-between text-xs mb-1.5">
-            <span class="font-extrabold text-indigo-700 flex items-center gap-1.5">
-              <i class="fa-solid fa-code"></i> Section 2: Technical Domain Core
-            </span>
-            <span class="font-black text-gray-900"><span id="modalSec2Attempted">0</span> / 20 Attempted</span>
-          </div>
-          <div class="w-full h-2 bg-indigo-200/50 rounded-full overflow-hidden">
-            <div id="modalSec2Bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          <div class="mt-2 text-[11px] text-gray-500 font-medium flex items-center justify-between">
+            <span>Scheme: 1% Scholarship Discount per Correct Question</span>
+            <span class="font-bold text-[#ff5532]">Max 30% Waiver</span>
           </div>
         </div>
 
@@ -3880,11 +3948,11 @@
         <div class="grid grid-cols-3 gap-2 text-center">
           <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
             <div class="text-[10px] uppercase font-bold text-gray-500">Total Answered</div>
-            <div class="text-lg font-black text-emerald-600 mt-0.5"><span id="modalTotalAttempted">0</span><span class="text-xs text-gray-400 font-semibold">/40</span></div>
+            <div class="text-lg font-black text-emerald-600 mt-0.5"><span id="modalTotalAttempted">0</span><span class="text-xs text-gray-400 font-semibold">/30</span></div>
           </div>
           <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
             <div class="text-[10px] uppercase font-bold text-gray-500">Unanswered</div>
-            <div class="text-lg font-black text-red-500 mt-0.5" id="modalUnansweredCount">40</div>
+            <div class="text-lg font-black text-red-500 mt-0.5" id="modalUnansweredCount">30</div>
           </div>
           <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
             <div class="text-[10px] uppercase font-bold text-gray-500">Review Flagged</div>
@@ -4074,13 +4142,13 @@
         <div class="space-y-3 text-xs text-gray-600">
           <div class="p-3 rounded-xl bg-orange-50 border border-orange-100">
             <strong class="text-[#ff5532] font-black block mb-0.5">Technical Assessment Structure:</strong>
-            Total: 25 Questions (Core Coding, Web Dev, Databases, APIs, Cyber Security &amp; System Architecture)<br>
-            100% pure technical evaluation tailored to industry readiness.
+            Total: 30 Questions (Core Coding, Web Dev, Databases, APIs, Cyber Security &amp; System Architecture)<br>
+            100% pure technical domain evaluation. Each correct answer awards 1% scholarship discount (up to 30% max).
           </div>
           <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
             <strong class="text-gray-900 font-bold block mb-0.5">Scoring &amp; Marking Scheme:</strong>
-            &bull; +1 Mark per correct answer<br>
-            &bull; 0 Marks for unattempted questions<br>
+            &bull; +1 Correct Question = 1% Scholarship Discount<br>
+            &bull; 30 Correct Questions = 30% Full Scholarship Grant<br>
             &bull; No negative marking
           </div>
           <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800">

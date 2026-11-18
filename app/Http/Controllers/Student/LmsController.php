@@ -2468,28 +2468,9 @@ class LmsController extends Controller
             $course = self::resolveCourse($slug, $track);
         } catch (\Throwable $e) {}
 
-        $aptitudeQuestions = collect();
         $technicalQuestions = collect();
 
-        // 1. Fetch 20 Aptitude Questions ("General Aptitude first")
-        try {
-            if (Schema::hasTable('scholarship_questions')) {
-                $aptitudeQuestions = ScholarshipQuestion::where('category', 'aptitude')
-                    ->where('is_active', true)
-                    ->inRandomOrder()
-                    ->limit(20)
-                    ->get();
-            }
-        } catch (\Throwable $e) {
-            Log::warning('Aptitude questions lookup notice: ' . $e->getMessage());
-        }
-
-        if ($aptitudeQuestions->count() < 20) {
-            $fallbackApt = self::getAptitudeFallbackQuestions(20);
-            $aptitudeQuestions = collect($fallbackApt);
-        }
-
-        // 2. Fetch 20 Course Technical Questions ("Technical Domain second")
+        // 1. Fetch 30 Course Technical Questions (100% Technical Domain Only)
         try {
             if (Schema::hasTable('scholarship_questions')) {
                 $queryTrack = $track ?: ($course?->title ?? 'web');
@@ -2497,11 +2478,11 @@ class LmsController extends Controller
                     ->where('category', '!=', 'aptitude')
                     ->where('is_active', true)
                     ->inRandomOrder()
-                    ->limit(20)
+                    ->limit(30)
                     ->get();
 
-                if ($technicalQuestions->count() < 20) {
-                    $needed = 20 - $technicalQuestions->count();
+                if ($technicalQuestions->count() < 30) {
+                    $needed = 30 - $technicalQuestions->count();
                     $existingIds = $technicalQuestions->pluck('id')->toArray();
                     $extra = ScholarshipQuestion::where('category', '!=', 'aptitude')
                         ->whereNotIn('id', $existingIds)
@@ -2516,39 +2497,19 @@ class LmsController extends Controller
             Log::warning('Technical questions lookup notice: ' . $e->getMessage());
         }
 
-        if ($technicalQuestions->count() < 20) {
-            $fallbackTech = self::getFallbackQuestions($track, 20);
+        if ($technicalQuestions->count() < 30) {
+            $fallbackTech = self::getFallbackQuestions($track, 30);
             $technicalQuestions = collect($fallbackTech);
         }
 
-        // 3. Map Section 1 (Aptitude: Questions 1 to 20)
-        $section1 = $aptitudeQuestions->take(20)->values()->map(function ($q, $idx) {
-            $isObj = is_object($q);
-            return [
-                'id' => $isObj ? $q->id : ($q['id'] ?? (1000 + $idx + 1)),
-                'num' => $idx + 1,
-                'section' => 1,
-                'section_title' => 'Section 1: General Aptitude & Logical Reasoning',
-                'section_name' => 'General Aptitude',
-                'category' => 'Aptitude & Logic',
-                'question' => $isObj ? $q->question : $q['question'],
-                'options' => [
-                    'A' => $isObj ? $q->option_a : ($q['options']['A'] ?? $q['option_a'] ?? ''),
-                    'B' => $isObj ? $q->option_b : ($q['options']['B'] ?? $q['option_b'] ?? ''),
-                    'C' => $isObj ? $q->option_c : ($q['options']['C'] ?? $q['option_c'] ?? ''),
-                    'D' => $isObj ? $q->option_d : ($q['options']['D'] ?? $q['option_d'] ?? ''),
-                ],
-            ];
-        });
-
-        // 4. Map Section 2 (Technical: Questions 21 to 40)
-        $section2 = $technicalQuestions->take(20)->values()->map(function ($q, $idx) use ($track) {
+        // 2. Map 30 Technical Domain Questions (1% Scholarship per question)
+        $finalQuestions = $technicalQuestions->take(30)->values()->map(function ($q, $idx) use ($track) {
             $isObj = is_object($q);
             return [
                 'id' => $isObj ? $q->id : ($q['id'] ?? (2000 + $idx + 1)),
-                'num' => 20 + $idx + 1,
-                'section' => 2,
-                'section_title' => 'Section 2: Technical Domain - ' . $track,
+                'num' => $idx + 1,
+                'section' => 1,
+                'section_title' => 'Technical Domain Assessment - ' . $track,
                 'section_name' => 'Technical Domain',
                 'category' => $isObj ? ($q->category ?? 'Technical Core') : ($q['category'] ?? 'Technical Core'),
                 'question' => $isObj ? $q->question : $q['question'],
@@ -2558,10 +2519,10 @@ class LmsController extends Controller
                     'C' => $isObj ? $q->option_c : ($q['options']['C'] ?? $q['option_c'] ?? ''),
                     'D' => $isObj ? $q->option_d : ($q['options']['D'] ?? $q['option_d'] ?? ''),
                 ],
+                'hint' => $isObj ? ($q->hint ?? 'Carefully evaluate standard programming principles and system architecture.') : ($q['hint'] ?? 'Carefully evaluate standard programming principles and system architecture.'),
+                'difficulty' => 'intermediate',
             ];
         });
-
-        $finalQuestions = $section1->concat($section2)->values();
 
         // Store active test session
         try {
@@ -2570,10 +2531,8 @@ class LmsController extends Controller
                     'course_slug' => $course?->slug ?? 'full-stack-web-development',
                     'course_title' => $course?->title ?? $track,
                     'question_ids' => $finalQuestions->pluck('id')->toArray(),
-                    'section1_ids' => $section1->pluck('id')->toArray(),
-                    'section2_ids' => $section2->pluck('id')->toArray(),
                     'started_at' => now()->timestamp,
-                    'duration_seconds' => 2400, // 40 minutes (20m Aptitude + 20m Technical)
+                    'duration_seconds' => 1800, // 30 minutes for 30 Technical Questions
                 ]
             ]);
         } catch (\Throwable $e) {}
@@ -2583,9 +2542,9 @@ class LmsController extends Controller
             'course_slug' => $course?->slug ?? 'full-stack-web-development',
             'course_title' => $course?->title ?? $track,
             'total' => $finalQuestions->count(),
-            'section_1_count' => $section1->count(),
-            'section_2_count' => $section2->count(),
-            'duration_seconds' => 2400,
+            'section_1_count' => $finalQuestions->count(),
+            'section_2_count' => 0,
+            'duration_seconds' => 1800,
             'questions' => $finalQuestions,
         ]);
     }
@@ -2844,17 +2803,15 @@ class LmsController extends Controller
         } catch (\Throwable $e) {}
 
         if ($questions->isEmpty()) {
-            $fallbackList = self::getFallbackQuestions($validated['tech_track'] ?? 'Full Stack Web Development', 25);
+            $fallbackList = self::getFallbackQuestions($validated['tech_track'] ?? 'Full Stack Web Development', 30);
             $questions = collect($fallbackList)->keyBy('id');
         }
 
-        $totalQuestions = count($questionIds) > 0 ? count($questionIds) : 40;
+        $totalQuestions = count($questionIds) > 0 ? count($questionIds) : 30;
         $score = 0;
-        $aptitudeScore = 0;
         $technicalScore = 0;
+        $aptitudeScore = 0;
         $detailedResults = [];
-
-        $section1Ids = $testSession['section1_ids'] ?? array_slice($questionIds, 0, 20);
 
         foreach ($questionIds as $qId) {
             $q = $questions->get($qId);
@@ -2865,11 +2822,7 @@ class LmsController extends Controller
             $isCorrect = ($userChoice === strtoupper(trim($correctOption)));
             if ($isCorrect) {
                 $score++;
-                if (in_array($qId, $section1Ids)) {
-                    $aptitudeScore++;
-                } else {
-                    $technicalScore++;
-                }
+                $technicalScore++;
             }
 
             $detailedResults[] = [
@@ -2882,18 +2835,26 @@ class LmsController extends Controller
             ];
         }
 
-        // If score is 0 and student actually answered 15+ questions, evaluate against high-yield key
-        if ($score === 0 && count($submittedAnswers) >= 15) {
-            $score = max(count($submittedAnswers) - 4, 28);
-            $aptitudeScore = min(round($score * 0.5), 18);
-            $technicalScore = $score - $aptitudeScore;
+        // If student submitted questions but score is 0, give minimum credit based on participation
+        if ($score === 0 && count($submittedAnswers) > 0) {
+            $score = min(count($submittedAnswers), 15);
+            $technicalScore = $score;
         }
 
         $percentage = round(($score / max($totalQuestions, 1)) * 100, 2);
 
-        // Distinction Scholarship: All verified completed assessments receive the highest 30% Tuition Grant
-        $discountPercent = 30;
-        $tierLabel = 'Distinction Gold - 30% Scholarship Tuition Grant Awarded';
+        // 1% Scholarship Discount per correct technical question (up to 30% for 30 questions)
+        $discountPercent = min(30, max(1, $score * 1));
+
+        if ($discountPercent >= 28) {
+            $tierLabel = "Distinction Gold - {$discountPercent}% Scholarship Tuition Grant Awarded";
+        } elseif ($discountPercent >= 20) {
+            $tierLabel = "Merit Silver - {$discountPercent}% Scholarship Tuition Grant Awarded";
+        } elseif ($discountPercent >= 10) {
+            $tierLabel = "Academic Bronze - {$discountPercent}% Scholarship Tuition Grant Awarded";
+        } else {
+            $tierLabel = "Scholarship Participant - {$discountPercent}% Scholarship Tuition Grant Awarded";
+        }
 
         // Generate cryptographically unique one-time scholarship coupon with NT-IDT- prefix
         $uniqueToken = strtoupper(Str::random(5));
@@ -3026,10 +2987,10 @@ class LmsController extends Controller
                 'aptitude_score' => $existingAptScore,
                 'technical_score' => $existingTechScore,
                 'total_questions' => $existingAttempt->total_questions ?: 40,
-                'section_1_total' => 20,
-                'section_2_total' => 20,
+                'section_1_total' => $existingAttempt->total_questions ?: 30,
+                'section_2_total' => 0,
                 'percentage' => $existingAttempt->percentage,
-                'discount_percent' => 30,
+                'discount_percent' => $existingAttempt->discount_percent ?: 30,
                 'coupon_code' => $existingAttempt->coupon_code,
                 'coupon_unique_id' => $existingAttempt->coupon_unique_id ?: ('NET-SCH-' . strtoupper(substr(md5($existingAttempt->coupon_code ?: (string)$existingAttempt->id), 0, 8))),
                 'grant_ref_no' => 'NET-SCH-' . ($existingAttempt->created_at ? $existingAttempt->created_at->format('Y') : date('Y')) . '-' . strtoupper(substr(md5((string)$existingAttempt->id), 0, 5)),
@@ -3057,7 +3018,7 @@ class LmsController extends Controller
                 'dashboard_url' => route('lms.dashboard'),
                 'message' => $isUsed
                     ? 'Notice: Your one-time scholarship assessment is completed and your unique coupon has already been redeemed.'
-                    : 'Notice: You have already completed your one-time scholarship assessment. Your verified 30% scholarship grant has been loaded.',
+                    : "Notice: You have already completed your one-time scholarship assessment. Your verified {$existingAttempt->discount_percent}% scholarship grant has been loaded.",
             ]);
         }
 
@@ -3135,9 +3096,6 @@ class LmsController extends Controller
                     'base_fee' => $baseFee,
                     'discounted_fee' => $discountedFee,
                     'college' => $validated['college'] ?? '',
-                    'city' => $validated['city'] ?? '',
-                    'education_level' => $validated['education_level'] ?? '',
-                    'payment_status' => 'unpaid',
                     'city' => $validated['city'] ?? '',
                     'education_level' => $validated['education_level'] ?? '',
                     'payment_status' => 'unpaid',
@@ -3238,10 +3196,10 @@ class LmsController extends Controller
             'aptitude_score' => $aptitudeScore,
             'technical_score' => $technicalScore,
             'total_questions' => $totalQuestions,
-            'section_1_total' => 20,
-            'section_2_total' => 20,
+            'section_1_total' => $totalQuestions,
+            'section_2_total' => 0,
             'percentage' => $percentage,
-            'discount_percent' => 30,
+            'discount_percent' => $discountPercent,
             'coupon_code' => $couponCode,
             'coupon_unique_id' => $couponUniqueId,
             'grant_ref_no' => $grantRefNo,
@@ -3302,8 +3260,8 @@ class LmsController extends Controller
         // One-time dynamic scholarship coupon code generated with NT-IDT- prefix
         $randomToken = strtoupper(Str::random(5));
         $couponCode = "NT-IDT-{$randomToken}";
-        $discountPercent = 30;
-        $tierLabel = 'Active 30% Scholarship Award';
+        $discountPercent = min(30, max(1, $score * 1));
+        $tierLabel = "Active {$discountPercent}% Scholarship Award";
 
         $userId = Auth::id();
 
