@@ -258,6 +258,25 @@
 
       window.goToScholarStep(2);
     };
+
+    window.initiateScholarshipTest = function() {
+      if (typeof window.executeScholarshipTest === 'function') {
+        return window.executeScholarshipTest();
+      }
+      const btn = document.getElementById('startTestBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Loading CBT Engine...</span>';
+      }
+      setTimeout(() => {
+        if (typeof window.executeScholarshipTest === 'function') {
+          window.executeScholarshipTest();
+        } else if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<span>Start 45-Day Assessment Now</span><i class="fa-solid fa-chevron-right text-xs"></i>';
+        }
+      }, 400);
+    };
   </script>
 
   <style>
@@ -2619,6 +2638,9 @@
       goToScholarStep(3);
     }
 
+    window.executeScholarshipTest = initiateScholarshipTest;
+    window.initiateScholarshipTest = initiateScholarshipTest;
+
     // Timer logic: 30 Minutes (1800 Seconds) with Eye Visibility Toggle
     function toggleTimerVisibility() {
       isTimerVisible = !isTimerVisible;
@@ -3799,6 +3821,11 @@
         } catch (e) {
           console.warn('Auto PDF download notice:', e);
         }
+      }, 1600);
+    }
+
+    window.initiateScholarshipTest = initiateScholarshipTest;
+
     function selectScholarPaymentOption(plan) {
       // Safe stub for legacy listeners
     }
