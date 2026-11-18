@@ -1526,44 +1526,8 @@
         </div>
       </div>
 
-      {{-- AUTOMATED INTERSTITIAL TRANSITION MODAL (WINDOW 1 -> WINDOW 2) --}}
-      <div id="sectionTransitionModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-950/75 backdrop-blur-sm hidden" style="z-index: 99999;">
-        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-orange-100 p-6 sm:p-7 text-center transform transition-all animate-scaleIn relative overflow-hidden">
-          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg shadow-emerald-500/20">
-            <i class="fa-solid fa-circle-check"></i>
-          </div>
-          <h3 class="text-xl sm:text-2xl font-black text-gray-900 mb-1">
-            Section 1 Complete!
-          </h3>
-          <p class="text-xs text-gray-500 font-semibold mb-4">
-            General Aptitude &amp; Logical Reasoning assessment recorded.
-          </p>
-
-          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 mb-5 text-left">
-            <div class="text-[11px] font-extrabold uppercase text-indigo-700 tracking-wider mb-1 flex items-center gap-1.5">
-              <i class="fa-solid fa-code"></i> Next: Window 2 Technical Domain
-            </div>
-            <div class="text-xs font-bold text-gray-800" id="transModalTrackName">
-              Full-Stack Web Development Core (20 Questions)
-            </div>
-            <div class="text-[11px] text-gray-500 mt-0.5">
-              Course-specific questions tailored to your chosen specialization.
-            </div>
-          </div>
-
-          <div class="mb-4">
-            <div class="w-full bg-gray-100 h-2 rounded-full overflow-hidden mb-2">
-              <div id="transitionCountdownBar" class="h-full bg-gradient-to-r from-[#ff5532] to-indigo-600 transition-all duration-1000" style="width: 100%;"></div>
-            </div>
-            <span class="text-xs font-black text-[#ff5532]" id="transitionCountdownText">Loading Technical Window in 3s...</span>
-          </div>
-
-          <button type="button" onclick="startTechnicalWindowNow()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
-            <span>Start Window 2: Technical Test Now</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </div>
-      </div>
+      {{-- 100% Technical Core Assessment (No Aptitude or Window Interstitials) --}}
+      <div id="sectionTransitionModal" class="hidden" aria-hidden="true"></div>
 
       {{-- STAGE 4: THANKS FOR TAKING THE TEST & OUR TEAM WILL REACH OUT & PAY NOW (Exact Match to Reference Screenshot with Two Payment Options) --}}
       <div id="scholarStage4" class="scholar-stage relative">
@@ -2818,7 +2782,6 @@
       if (!scholarQuestions.length) return;
       const q = scholarQuestions[currentTestIndex];
       const total = scholarQuestions.length;
-      const isAptitude = false;
       currentTestWindow = 1;
 
       // Update Section Header Title & Sub-heading
@@ -2831,7 +2794,6 @@
       const hintBox = document.getElementById('cbtHintBox');
       const hintToggle = document.getElementById('cbtToggleHint');
       const footerTracker = document.getElementById('cbtFooterQuestionTracker');
-      const btnEarlyTrans = document.getElementById('btnTransitionEarly');
       const prevBtn = document.getElementById('testBtnPrev');
       const nextBtnText = document.getElementById('cbtBtnNextText');
 
@@ -2840,9 +2802,6 @@
       if (wBadge) {
         wBadge.textContent = 'Technical Domain Assessment';
         wBadge.className = 'px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-wider bg-orange-50 text-[#ff5532] border border-orange-200';
-      }
-      if (btnEarlyTrans) {
-        btnEarlyTrans.style.display = 'none';
       }
 
       if (trkBadge) trkBadge.textContent = selectedTrackName;
@@ -2866,8 +2825,6 @@
           hintText.innerHTML = formatCodeSnippet(q.explanation);
         } else if (q.hint) {
           hintText.innerHTML = formatCodeSnippet(q.hint);
-        } else if (isAptitude) {
-          hintText.textContent = 'Analyze the sample space, separate independent components, and apply basic deduction or union rules.';
         } else {
           hintText.textContent = 'Evaluate standard library functions, algorithm efficiency, and best practices for ' + selectedTrackName + '.';
         }
@@ -3006,54 +2963,10 @@
       }
     }
 
-    // Automated Window 1 -> Window 2 Transition Modal Logic
-    function triggerAutomatedTransitionToTechnical() {
-      const modal = document.getElementById('sectionTransitionModal');
-      const trackNameEl = document.getElementById('transModalTrackName');
-      const countdownText = document.getElementById('transitionCountdownText');
-      const countdownBar = document.getElementById('transitionCountdownBar');
-
-      if (trackNameEl) trackNameEl.textContent = selectedTrackName + ' Core (20 Questions)';
-      if (modal) modal.classList.remove('hidden');
-
-      let timeLeft = 3;
-      if (countdownText) countdownText.textContent = 'Loading Technical Window in ' + timeLeft + 's...';
-      if (countdownBar) {
-        countdownBar.style.width = '100%';
-        setTimeout(() => { if (countdownBar) countdownBar.style.width = '0%'; }, 50);
-      }
-
-      if (transitionCountdownTimer) clearInterval(transitionCountdownTimer);
-      transitionCountdownTimer = setInterval(() => {
-        timeLeft--;
-        if (timeLeft <= 0) {
-          clearInterval(transitionCountdownTimer);
-          startTechnicalWindowNow();
-        } else {
-          if (countdownText) countdownText.textContent = 'Loading Technical Window in ' + timeLeft + 's...';
-        }
-      }, 1000);
-    }
-
-    function triggerManualTransitionToTechnical() {
-      if (currentTestIndex < 20) {
-        triggerAutomatedTransitionToTechnical();
-      } else {
-        currentTestIndex = 0;
-        renderTestQuestion();
-      }
-    }
-
-    function startTechnicalWindowNow() {
-      if (transitionCountdownTimer) clearInterval(transitionCountdownTimer);
-      const modal = document.getElementById('sectionTransitionModal');
-      if (modal) modal.classList.add('hidden');
-
-      currentTestIndex = 20;
-      currentTestWindow = 2;
-      renderTestQuestion();
-      window.scrollTo({ top: 120, behavior: 'smooth' });
-    }
+    // Legacy Transition Stubs (Assessment is 100% Technical Domain - No Aptitude)
+    function triggerAutomatedTransitionToTechnical() {}
+    function triggerManualTransitionToTechnical() {}
+    function startTechnicalWindowNow() {}
 
     function navTestQuestion(direction) {
       if (direction === 1) {
@@ -4059,44 +3972,44 @@
           </button>
         </div>
         <div class="p-6 overflow-y-auto space-y-4 text-xs">
-          {{-- Probability & Statistics --}}
+          {{-- Technical Architecture & Data Structures --}}
           <div class="p-4 rounded-2xl bg-orange-50/60 border border-orange-100">
             <div class="font-extrabold text-[#ff5532] uppercase tracking-wide text-[11px] mb-2 flex items-center gap-1.5">
-              <i class="fa-solid fa-shapes"></i> Probability Theory &amp; Statistics
+              <i class="fa-solid fa-shapes"></i> Data Structures &amp; Algorithm Complexity (Big-O)
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-700">
               <div class="bg-white p-2.5 rounded-xl border border-orange-100 font-mono text-[11px]">
-                <strong>Probability of Event:</strong><br>P(E) = n(E) / n(S)
+                <strong>Array / List Access:</strong> O(1) &bull; Search: O(n)
               </div>
               <div class="bg-white p-2.5 rounded-xl border border-orange-100 font-mono text-[11px]">
-                <strong>Union Probability:</strong><br>P(A ∪ B) = P(A) + P(B) - P(A ∩ B)
+                <strong>Hash Map / Object Lookup:</strong> Avg O(1) &bull; Worst O(n)
               </div>
               <div class="bg-white p-2.5 rounded-xl border border-orange-100 font-mono text-[11px]">
-                <strong>Conditional Probability:</strong><br>P(A | B) = P(A ∩ B) / P(B)
+                <strong>Binary Search (Sorted Array):</strong> O(log n)
               </div>
               <div class="bg-white p-2.5 rounded-xl border border-orange-100 font-mono text-[11px]">
-                <strong>Combinations &amp; Permutations:</strong><br>ⁿCᵣ = n! / (r!(n-r)!); ⁿPᵣ = n! / (n-r)!
+                <strong>Merge / Quick Sort:</strong> Avg O(n log n)
               </div>
             </div>
           </div>
 
-          {{-- Quantitative Aptitude --}}
+          {{-- Database & SQL Essentials --}}
           <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-100">
             <div class="font-extrabold text-blue-700 uppercase tracking-wide text-[11px] mb-2 flex items-center gap-1.5">
-              <i class="fa-solid fa-calculator"></i> Speed, Time, Work &amp; Percentages
+              <i class="fa-solid fa-database"></i> Database Architecture &amp; ACID Properties
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-700">
               <div class="bg-white p-2.5 rounded-xl border border-blue-100 font-mono text-[11px]">
-                <strong>Speed Conversion:</strong><br>1 km/h = (5 / 18) m/s
+                <strong>Atomicity:</strong> All-or-nothing execution
               </div>
               <div class="bg-white p-2.5 rounded-xl border border-blue-100 font-mono text-[11px]">
-                <strong>Work &amp; Time Rate:</strong><br>1/A + 1/B = 1/T_together
+                <strong>Consistency:</strong> Valid state transitions &amp; constraints
               </div>
               <div class="bg-white p-2.5 rounded-xl border border-blue-100 font-mono text-[11px]">
-                <strong>Profit Percentage:</strong><br>Profit% = [(SP - CP) / CP] × 100
+                <strong>Isolation:</strong> Concurrent transactions independent
               </div>
               <div class="bg-white p-2.5 rounded-xl border border-blue-100 font-mono text-[11px]">
-                <strong>Simple Interest:</strong><br>SI = (P × R × T) / 100
+                <strong>Durability:</strong> Committed data saved permanently
               </div>
             </div>
           </div>
