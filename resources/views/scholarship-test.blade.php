@@ -124,13 +124,13 @@
       left: 4.51%;
       top: 84.58%;
       width: 41%;
-      font-family: 'Inter', 'Poppins', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif !important;
-      font-size: clamp(10px, 2.9vw, 16px) !important;
+      font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', -apple-system, sans-serif !important;
+      font-size: clamp(10.5px, 3.1vw, 17px) !important;
       font-weight: 900 !important;
-      -webkit-text-stroke: 0.35px currentColor;
+      -webkit-text-stroke: 0.55px currentColor;
       color: #0f172a !important;
       text-transform: uppercase;
-      letter-spacing: 0.35px;
+      letter-spacing: 0.4px;
       line-height: 1;
       white-space: nowrap;
       overflow: hidden;
@@ -151,11 +151,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Inter', 'Poppins', 'Roboto Mono', ui-monospace, monospace, sans-serif !important;
-      font-size: clamp(10px, 3.1vw, 17px) !important;
+      font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', 'Roboto Mono', sans-serif !important;
+      font-size: clamp(10.5px, 3.2vw, 18px) !important;
       font-weight: 900 !important;
-      -webkit-text-stroke: 0.35px #ffffff;
-      letter-spacing: clamp(0.7px, 0.3vw, 1.8px);
+      -webkit-text-stroke: 0.55px #ffffff;
+      letter-spacing: clamp(0.8px, 0.3vw, 1.8px);
       color: #ffffff !important;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
       line-height: 1;
@@ -3352,8 +3352,18 @@
 
       // Update All Dynamic Coupon Ticket Name, Code, and Discount Overlay Nodes
       const upperName = (name || 'Candidate Student').toUpperCase();
-      document.querySelectorAll('.coupon-student-name-val').forEach(el => el.textContent = upperName);
-      document.querySelectorAll('.coupon-code-display-val').forEach(el => el.textContent = couponVal);
+      document.querySelectorAll('.coupon-student-name-val').forEach(el => {
+        el.innerHTML = '<strong style="font-weight:900 !important; font-family:\'Arial Black\', Impact, \'Segoe UI Black\', \'Inter\', sans-serif;">' + upperName + '</strong>';
+        el.style.fontWeight = '900';
+        el.style.fontFamily = "'Arial Black', Impact, 'Segoe UI Black', 'Inter', sans-serif";
+        el.style.webkitTextStroke = '0.55px currentColor';
+      });
+      document.querySelectorAll('.coupon-code-display-val').forEach(el => {
+        el.innerHTML = '<strong style="font-weight:900 !important; font-family:\'Arial Black\', Impact, \'Segoe UI Black\', \'Inter\', sans-serif;">' + couponVal + '</strong>';
+        el.style.fontWeight = '900';
+        el.style.fontFamily = "'Arial Black', Impact, 'Segoe UI Black', 'Inter', sans-serif";
+        el.style.webkitTextStroke = '0.55px #ffffff';
+      });
       document.querySelectorAll('.coupon-discount-display-val').forEach(el => {
         if (discountPct !== 30) {
           el.style.display = 'flex';
@@ -3586,26 +3596,34 @@
           // 3. Draw Candidate Student Name at (X: 52, Y: 423)
           ctx.fillStyle = '#0f172a';
           let nameFontSize = 34;
-          ctx.font = `900 ${nameFontSize}px "Inter", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+          ctx.font = `900 ${nameFontSize}px "Arial Black", Impact, "Segoe UI Black", "Inter", Arial, sans-serif`;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
           const upperName = studentName.toUpperCase();
           while (ctx.measureText(upperName).width > 420 && nameFontSize > 18) {
             nameFontSize -= 2;
-            ctx.font = `900 ${nameFontSize}px "Inter", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+            ctx.font = `900 ${nameFontSize}px "Arial Black", Impact, "Segoe UI Black", "Inter", Arial, sans-serif`;
           }
+          // Extra stroke outline ensures physical heavy bold weight in canvas & PDF
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = '#0f172a';
+          ctx.strokeText(upperName, 52, 423);
           ctx.fillText(upperName, 52, 423);
 
           // 4. Draw Coupon Code centered inside dashed box at (X: 941, Y: 395)
           ctx.fillStyle = '#ffffff';
           let codeFontSize = 34;
-          ctx.font = `900 ${codeFontSize}px "Inter", "Poppins", "Roboto Mono", monospace, sans-serif`;
+          ctx.font = `900 ${codeFontSize}px "Arial Black", Impact, "Segoe UI Black", "Roboto Mono", "Courier New", monospace, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           while (ctx.measureText(couponCode).width > 280 && codeFontSize > 18) {
             codeFontSize -= 2;
-            ctx.font = `900 ${codeFontSize}px "Inter", "Poppins", "Roboto Mono", monospace, sans-serif`;
+            ctx.font = `900 ${codeFontSize}px "Arial Black", Impact, "Segoe UI Black", "Roboto Mono", "Courier New", monospace, sans-serif`;
           }
+          // Extra stroke outline ensures physical heavy bold weight in canvas & PDF
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = '#ffffff';
+          ctx.strokeText(couponCode, 941, 395);
           ctx.fillText(couponCode, 941, 395);
 
           const imgData = canvas.toDataURL('image/png', 1.0);

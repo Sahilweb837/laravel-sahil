@@ -5,7 +5,9 @@
 <div class="netcoder-reward-coupon-card-wrap {{ $isForPdf ? 'is-for-pdf' : '' }}" id="{{ $cardId }}">
   <div class="coupon-ticket-stage">
     {{-- Dynamic Student Name --}}
-    <div class="coupon-ticket-student-name coupon-student-name-val">NITIN KAPOOR</div>
+    <div class="coupon-ticket-student-name coupon-student-name-val" style="font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', sans-serif !important; font-weight: 900 !important; -webkit-text-stroke: 0.5px currentColor;">
+      <strong style="font-weight: 900 !important;">NITIN KAPOOR</strong>
+    </div>
 
     {{-- Dynamic Discount Percentage inside Gift Box (e.g. 25% OFF, 30% OFF) --}}
     <div class="coupon-ticket-discount-val coupon-discount-display-val">
@@ -14,7 +16,9 @@
     </div>
 
     {{-- Dynamic Coupon Code inside Dashed Box --}}
-    <div class="coupon-ticket-code-val coupon-code-display-val">NT-IDT-84920</div>
+    <div class="coupon-ticket-code-val coupon-code-display-val" style="font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', 'Roboto Mono', sans-serif !important; font-weight: 900 !important; -webkit-text-stroke: 0.5px #ffffff;">
+      <strong style="font-weight: 900 !important;">NT-IDT-84920</strong>
+    </div>
   </div>
 </div>
 
@@ -36,7 +40,9 @@
     overflow: hidden;
   }
   .coupon-ticket-student-name,
-  .coupon-student-name-val {
+  .coupon-student-name-val,
+  .coupon-ticket-code-val,
+  .coupon-code-display-val {
     font-weight: 900 !important;
   }
   .coupon-ticket-student-name {
@@ -44,23 +50,19 @@
     left: 4.51%;
     top: 84.58%;
     width: 41%;
-    font-family: 'Inter', 'Poppins', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif !important;
-    font-size: clamp(10px, 2.9vw, 16px) !important;
+    font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', -apple-system, sans-serif !important;
+    font-size: clamp(10.5px, 3.1vw, 17px) !important;
     font-weight: 900 !important;
-    -webkit-text-stroke: 0.35px currentColor;
+    -webkit-text-stroke: 0.55px currentColor;
     color: #0f172a !important;
     text-transform: uppercase;
-    letter-spacing: 0.35px;
+    letter-spacing: 0.4px;
     line-height: 1;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-  .coupon-ticket-code-val,
-  .coupon-code-display-val {
-    font-weight: 900 !important;
   }
   .coupon-ticket-code-val {
     position: absolute;
@@ -71,11 +73,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Inter', 'Poppins', 'Roboto Mono', ui-monospace, monospace, sans-serif !important;
-    font-size: clamp(10px, 3.1vw, 17px) !important;
+    font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', 'Roboto Mono', sans-serif !important;
+    font-size: clamp(10.5px, 3.2vw, 18px) !important;
     font-weight: 900 !important;
-    -webkit-text-stroke: 0.35px #ffffff;
-    letter-spacing: clamp(0.7px, 0.3vw, 1.8px);
+    -webkit-text-stroke: 0.55px #ffffff;
+    letter-spacing: clamp(0.8px, 0.3vw, 1.8px);
     color: #ffffff !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
     line-height: 1;

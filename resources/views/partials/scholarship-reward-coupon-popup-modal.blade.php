@@ -129,12 +129,19 @@
     margin: 0 0 6px 0;
   }
   .reward-coupon-modal-title .coupon-student-name-val {
+    font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', sans-serif !important;
     font-weight: 950 !important;
     text-transform: uppercase;
   }
-  .coupon-student-name-val,
-  .coupon-code-display-val {
+  .coupon-student-name-val {
+    font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', sans-serif !important;
     font-weight: 900 !important;
+    -webkit-text-stroke: 0.4px currentColor;
+  }
+  .coupon-code-display-val {
+    font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', sans-serif !important;
+    font-weight: 900 !important;
+    -webkit-text-stroke: 0.4px #ffffff;
   }
   .reward-coupon-modal-subtitle {
     font-size: 13px;
