@@ -128,6 +128,14 @@
     letter-spacing: -0.02em;
     margin: 0 0 6px 0;
   }
+  .reward-coupon-modal-title .coupon-student-name-val {
+    font-weight: 950 !important;
+    text-transform: uppercase;
+  }
+  .coupon-student-name-val,
+  .coupon-code-display-val {
+    font-weight: 900 !important;
+  }
   .reward-coupon-modal-subtitle {
     font-size: 13px;
     color: #475569;

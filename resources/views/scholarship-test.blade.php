@@ -115,21 +115,32 @@
       box-shadow: 0 16px 38px -10px rgba(255, 71, 38, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.06);
       overflow: hidden;
     }
+    .coupon-ticket-student-name,
+    .coupon-student-name-val {
+      font-weight: 900 !important;
+    }
     .coupon-ticket-student-name {
       position: absolute;
       left: 4.51%;
       top: 84.58%;
       width: 41%;
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-      font-size: clamp(8.5px, 2.6vw, 15px);
-      font-weight: 900;
-      color: #111827;
+      font-family: 'Inter', 'Poppins', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif !important;
+      font-size: clamp(10px, 2.9vw, 16px) !important;
+      font-weight: 900 !important;
+      -webkit-text-stroke: 0.35px currentColor;
+      color: #0f172a !important;
       text-transform: uppercase;
-      letter-spacing: 0.25px;
+      letter-spacing: 0.35px;
       line-height: 1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .coupon-ticket-code-val,
+    .coupon-code-display-val {
+      font-weight: 900 !important;
     }
     .coupon-ticket-code-val {
       position: absolute;
@@ -140,14 +151,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Inter', 'Roboto Mono', ui-monospace, monospace, sans-serif;
-      font-size: clamp(8px, 2.5vw, 14.5px);
-      font-weight: 900;
-      letter-spacing: clamp(0.5px, 0.25vw, 1.4px);
-      color: #ffffff;
+      font-family: 'Inter', 'Poppins', 'Roboto Mono', ui-monospace, monospace, sans-serif !important;
+      font-size: clamp(10px, 3.1vw, 17px) !important;
+      font-weight: 900 !important;
+      -webkit-text-stroke: 0.35px #ffffff;
+      letter-spacing: clamp(0.7px, 0.3vw, 1.8px);
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
       line-height: 1;
       text-align: center;
       white-space: nowrap;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
     .coupon-ticket-discount-val {
       position: absolute;
@@ -164,8 +179,8 @@
       color: #ffffff;
       line-height: 1.05;
       text-align: center;
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-      font-weight: 900;
+      font-family: 'Inter', 'Poppins', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif !important;
+      font-weight: 900 !important;
       user-select: none;
       z-index: 2;
     }
@@ -173,12 +188,16 @@
       font-size: clamp(10px, 3.2vw, 22px);
       letter-spacing: -0.5px;
       line-height: 1;
+      font-weight: 900 !important;
+      -webkit-text-stroke: 0.3px #ffffff;
     }
     .coupon-ticket-discount-val .disc-label {
       font-size: clamp(7px, 2.2vw, 15px);
       letter-spacing: 0.5px;
       line-height: 1;
       margin-top: 1px;
+      font-weight: 900 !important;
+      -webkit-text-stroke: 0.25px #ffffff;
     }
   </style>
 
@@ -3652,27 +3671,27 @@
           }
 
           // 3. Draw Candidate Student Name at (X: 52, Y: 423)
-          ctx.fillStyle = '#111827';
-          let nameFontSize = 30;
-          ctx.font = `900 ${nameFontSize}px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+          ctx.fillStyle = '#0f172a';
+          let nameFontSize = 34;
+          ctx.font = `900 ${nameFontSize}px "Inter", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
           const upperName = studentName.toUpperCase();
-          while (ctx.measureText(upperName).width > 420 && nameFontSize > 16) {
+          while (ctx.measureText(upperName).width > 420 && nameFontSize > 18) {
             nameFontSize -= 2;
-            ctx.font = `900 ${nameFontSize}px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+            ctx.font = `900 ${nameFontSize}px "Inter", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
           }
           ctx.fillText(upperName, 52, 423);
 
-          // 3. Draw Coupon Code centered inside dashed box at (X: 941, Y: 395)
+          // 4. Draw Coupon Code centered inside dashed box at (X: 941, Y: 395)
           ctx.fillStyle = '#ffffff';
-          let codeFontSize = 30;
-          ctx.font = `900 ${codeFontSize}px "Inter", "Roboto Mono", monospace, sans-serif`;
+          let codeFontSize = 34;
+          ctx.font = `900 ${codeFontSize}px "Inter", "Poppins", "Roboto Mono", monospace, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           while (ctx.measureText(couponCode).width > 280 && codeFontSize > 18) {
             codeFontSize -= 2;
-            ctx.font = `900 ${codeFontSize}px "Inter", "Roboto Mono", monospace, sans-serif`;
+            ctx.font = `900 ${codeFontSize}px "Inter", "Poppins", "Roboto Mono", monospace, sans-serif`;
           }
           ctx.fillText(couponCode, 941, 395);
 
