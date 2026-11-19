@@ -84,6 +84,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -120,7 +123,7 @@
     .coupon-ticket-code-val,
     .coupon-code-display-val {
       font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-      font-weight: 600 !important;
+      font-weight: 500 !important;
     }
     .coupon-ticket-student-name {
       position: absolute;
@@ -129,7 +132,7 @@
       width: 41%;
       font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
       font-size: clamp(10.5px, 3.1vw, 17px) !important;
-      font-weight: 600 !important;
+      font-weight: 500 !important;
       color: #0f172a !important;
       text-transform: uppercase;
       letter-spacing: 0.3px;
@@ -151,7 +154,7 @@
       justify-content: center;
       font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
       font-size: clamp(10.5px, 3.2vw, 18px) !important;
-      font-weight: 600 !important;
+      font-weight: 500 !important;
       letter-spacing: clamp(0.5px, 0.25vw, 1.4px);
       color: #ffffff !important;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
@@ -1578,116 +1581,41 @@
             </div>
           </div>
 
-          {{-- 2. VERIFIED MERIT STATUS (No Raw Marks Displayed - Honor & Merit Certification Tier) --}}
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-6">
-            {{-- Card 1: Assessment Status --}}
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-100 shadow-2xs flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0 border border-emerald-200">
-                <i class="fa-solid fa-circle-check"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-500">Assessment Status</div>
-                <div class="text-lg sm:text-xl font-black text-gray-950 mt-0.5">
-                  Qualified &amp; Verified
-                </div>
-                <div class="text-[11px] font-semibold text-emerald-600">Official Merit Approved</div>
-              </div>
-            </div>
-
-            {{-- Card 2: Scholarship Grant Tier --}}
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-orange-100 shadow-2xs flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-orange-50 text-[#ff5532] flex items-center justify-center text-xl shrink-0 border border-orange-200">
-                <i class="fa-solid fa-award"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-500">Scholarship Grant</div>
-                <div class="text-lg sm:text-xl font-black text-[#ff5532] mt-0.5" id="resGrantTierDisplay">
-                  30% Tuition Waiver
-                </div>
-                <div class="text-[11px] font-semibold text-orange-600">Maximum Merit Tier Grant</div>
-              </div>
-            </div>
-
-            {{-- Card 3: One-Time Attempt Security --}}
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-blue-100 shadow-2xs flex items-center gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0 border border-blue-200">
-                <i class="fa-solid fa-shield-halved"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-500">Integrity &amp; Security</div>
-                <div class="text-lg sm:text-xl font-black text-gray-950 mt-0.5">
-                  1-Time Exam Locked
-                </div>
-                <div class="text-[11px] font-semibold text-blue-600">Single Verified Attempt</div>
-              </div>
-            </div>
-
-            {{-- Hidden compatibility containers for legacy JS bindings --}}
-            <div class="hidden" aria-hidden="true">
-              <span id="resScoreRatio">Qualified</span>
-              <span id="resPercentageSub">30%</span>
-              <span id="resAptitudeScore">Passed</span>
-              <span id="resTechnicalScore">Verified</span>
-            </div>
+          {{-- Hidden compatibility containers for legacy JS bindings --}}
+          <div class="hidden" aria-hidden="true" style="display: none;">
+            <span id="resGrantTierDisplay">30% Tuition Waiver</span>
+            <span id="resScoreRatio">Qualified</span>
+            <span id="resPercentageSub">30%</span>
+            <span id="resAptitudeScore">Passed</span>
+            <span id="resTechnicalScore">Verified</span>
+            <span id="resBadgeTier">30% Scholarship Awarded!</span>
+            <span id="resCouponStatusBadge">Strictly 1-Time Use Only</span>
+            <span id="resCouponUniqueIdDisplay">NET-SCH-84K2-9P21</span>
+            <span id="resCouponDisplay">NT-IDT-84920</span>
           </div>
 
-          {{-- 3. VERIFIED SCHOLARSHIP TIER & REWARD COUPON TICKET (EXACT MATCH TO REFERENCE DESIGN) --}}
+          {{-- 2. VERIFIED SCHOLARSHIP REWARD COUPON TICKET (SIMPLE & RESPONSIVE) --}}
           <div class="rounded-2xl sm:rounded-3xl bg-white border border-orange-200 p-4 sm:p-7 mb-7 shadow-xs">
-            <div class="flex items-center justify-between flex-wrap gap-2.5 mb-5">
-              {{-- Left Pill: Verified Scholarship Tier --}}
-              <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#ff6b4a] to-[#ff5532] text-white text-xs font-extrabold shadow-2xs">
-                <i class="fa-solid fa-star text-[11px]"></i>
-                <span>Verified Scholarship Tier</span>
-              </div>
-
-              {{-- Middle Pill: Discount Awarded --}}
-              <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#e8f7ee] border border-[#a7e8be] text-[#16813d] text-xs font-extrabold shadow-2xs" id="resBadgeTier">
-                <i class="fa-solid fa-circle-check text-[#16813d]"></i>
-                <span>30% Scholarship Awarded!</span>
-              </div>
-
-              {{-- Right Pill: 1-Time Use Only --}}
-              <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#e8f7ee] border border-[#a7e8be] text-[#16813d] text-xs font-bold" id="resCouponStatusBadge">
-                <i class="fa-solid fa-circle-check text-[#16813d]"></i>
-                <span>Strictly 1-Time Use Only</span>
-              </div>
-            </div>
-
             {{-- Centered Responsive Reward Coupon Ticket Card --}}
-            <div class="flex justify-center w-full my-3 overflow-x-auto pb-2">
+            <div class="flex justify-center w-full my-2 overflow-x-auto pb-2">
               @include('partials.scholarship-reward-coupon-card', ['cardId' => 'rewardCouponTicketVisible', 'isForPdf' => false])
             </div>
 
             <!-- Action Controls Beneath Coupon -->
-            <div class="mt-4 pt-4 border-t border-orange-100 flex items-center justify-between flex-wrap gap-3">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <button type="button" onclick="downloadRewardCouponPDF()" class="coupon-pdf-download-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ff4726] to-[#ea580c] hover:from-[#e63e1e] hover:to-[#c2410c] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-orange-500/20 transition hover:scale-[1.02] active:scale-95 cursor-pointer">
-                  <i class="fa-solid fa-file-pdf text-sm"></i>
-                  <span>Download Coupon (PDF)</span>
-                </button>
-                <button type="button" onclick="copyScholarCoupon()" id="copyResCouponBtn" class="px-4 py-2.5 rounded-xl border border-orange-300 bg-white text-[#ff5532] hover:bg-orange-50 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs">
-                  <i class="fa-regular fa-copy copy-coupon-btn-icon" id="copyResIcon"></i>
-                  <span class="copy-coupon-btn-text" id="copyResText">Copy Code</span>
-                </button>
-                <button type="button" onclick="openRewardCouponPopup()" class="px-4 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
-                  <i class="fa-solid fa-expand text-xs"></i>
-                  <span>View Fullscreen</span>
-                </button>
-              </div>
-
-              <div class="text-xs text-gray-500 font-medium flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-gray-700">Security ID:</span>
-                <span id="resCouponUniqueIdDisplay" class="font-mono text-gray-800 font-bold bg-gray-50 px-2 py-0.5 rounded border border-gray-200 text-[11px]">
-                  NET-SCH-84K2-9P21
-                </span>
-                <span class="text-[#00a859] font-bold flex items-center gap-1 text-[11px]">
-                  <i class="fa-solid fa-circle-check text-[#00a859]"></i> Single-Redemption Locked
-                </span>
-              </div>
+            <div class="mt-4 pt-4 border-t border-orange-100 flex items-center justify-center flex-wrap gap-3">
+              <button type="button" onclick="downloadRewardCouponPDF()" class="coupon-pdf-download-btn px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#ff4726] to-[#ea580c] hover:from-[#e63e1e] hover:to-[#c2410c] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-orange-500/20 transition hover:scale-[1.02] active:scale-95 cursor-pointer">
+                <i class="fa-solid fa-file-pdf text-sm"></i>
+                <span>Download Coupon (PDF)</span>
+              </button>
+              <button type="button" onclick="copyScholarCoupon()" id="copyResCouponBtn" class="px-5 py-2.5 rounded-xl border border-orange-300 bg-white text-[#ff5532] hover:bg-orange-50 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs">
+                <i class="fa-regular fa-copy copy-coupon-btn-icon" id="copyResIcon"></i>
+                <span class="copy-coupon-btn-text" id="copyResText">Copy Code</span>
+              </button>
+              <button type="button" onclick="openRewardCouponPopup()" class="px-5 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-expand text-xs"></i>
+                <span>View Fullscreen</span>
+              </button>
             </div>
-
-            {{-- Hidden legacy container for seamless script bindings --}}
-            <span id="resCouponDisplay" class="hidden">NT-IDT-84920</span>
           </div>
 
 
@@ -1786,34 +1714,13 @@
 
             </div>
 
-            {{-- ITEMIZED SCHOLARSHIP TUITION CONCESSION SUMMARY --}}
-            <div class="p-4 sm:p-5 rounded-2xl bg-[#fff7f2] border border-[#ffdfd5]">
-              <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div class="space-y-1">
-                  <div class="text-xs font-bold text-gray-500 uppercase tracking-wider">Selected Specialization &amp; Format:</div>
-                  <div class="text-sm sm:text-base font-black text-gray-950" id="reachSummaryTrack">
-                    Full-Stack Web Development &bull; 45 Days Major Track
-                  </div>
-                  <div class="text-xs text-gray-600 font-semibold flex items-center gap-2">
-                    <span id="reachSummaryTenureMode">45 Days &bull; Classroom Dharamshala Campus</span>
-                  </div>
-                </div>
-
-                <div class="w-full sm:w-auto pt-3 sm:pt-0 border-t sm:border-t-0 border-orange-200/70 sm:pl-6 sm:border-l sm:border-gray-200 text-left sm:text-right space-y-1">
-                  <div class="text-xs text-gray-500 font-medium flex items-center justify-between sm:justify-end gap-3">
-                    <span>Standard Program Fee:</span>
-                    <span id="reachSummaryStandardFee" class="text-gray-700 font-bold">₹4,500</span>
-                  </div>
-                  <div class="text-xs text-[#00a859] font-bold flex items-center justify-between sm:justify-end gap-3">
-                    <span>30% Scholarship Grant:</span>
-                    <span id="reachSummaryDiscountAmount" class="text-[#00a859] font-black">&minus; ₹1,350</span>
-                  </div>
-                  <div class="pt-1.5 border-t border-orange-200 flex items-center justify-between sm:justify-end gap-3">
-                    <span class="text-xs font-extrabold text-gray-800">Net Payable at Admission:</span>
-                    <span id="reachSummaryNetPayable" class="text-2xl sm:text-3xl font-black text-[#ff5532]">₹3,150</span>
-                  </div>
-                </div>
-              </div>
+            {{-- Hidden compatibility elements for fee calculation script bindings --}}
+            <div class="hidden" aria-hidden="true" style="display: none;">
+              <span id="reachSummaryTrack"></span>
+              <span id="reachSummaryTenureMode"></span>
+              <span id="reachSummaryStandardFee"></span>
+              <span id="reachSummaryDiscountAmount"></span>
+              <span id="reachSummaryNetPayable"></span>
             </div>
 
           </div>
@@ -2265,7 +2172,7 @@
         const checkRes = await fetch(checkUrl, { headers: { 'Accept': 'application/json' } });
         const checkData = await checkRes.json();
         if (checkData.has_attempted && checkData.attempt) {
-          alert('Notice: You have already completed your one-time scholarship assessment. Loading your verified 30% scholarship grant and award letter.');
+          alert('Notice: You have already completed your one-time scholarship assessment. Loading your verified scholarship grant and reward coupon.');
           renderCelebrationStage(checkData.attempt);
           return;
         }
@@ -2275,32 +2182,50 @@
 
       updateScholarFees();
 
-      // Register candidate lead in database
-      try {
-        fetch('{{ route("api.scholarship.register-lead") }}', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
-          },
-          body: JSON.stringify({
-            name: name,
-            phone: phone,
-            email: email,
-            college: college,
-            city: city,
-            education_level: education,
-            track: selectedTrackName,
-            duration: selectedDurationKey,
-            mode: selectedCampusMode,
-            otp: window.scholarshipVerifiedOtp || '123456',
-            otp_verified: true
-          })
-        }).then(r => r.json()).catch(() => {});
-      } catch (e) {}
+      const proceedToNextStep = () => {
+        // Register candidate lead in database
+        try {
+          fetch('{{ route("api.scholarship.register-lead") }}', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+            },
+            body: JSON.stringify({
+              name: name,
+              phone: phone,
+              email: email,
+              college: college,
+              city: city,
+              education_level: education,
+              track: selectedTrackName,
+              duration: selectedDurationKey,
+              mode: selectedCampusMode,
+              otp: window.scholarshipVerifiedOtp || '',
+              otp_verified: true
+            })
+          }).then(r => r.json()).catch(() => {});
+        } catch (e) {}
 
-      goToScholarStep(2);
+        goToScholarStep(2);
+      };
+
+      // Real Firebase Phone OTP Verification Gateway (Fast White & Black Theme)
+      if (!window.scholarshipPhoneVerified) {
+        window.onScholarshipPhoneVerifiedSuccess = function() {
+          proceedToNextStep();
+        };
+
+        if (typeof window.openScholarshipOtpModal === 'function') {
+          window.openScholarshipOtpModal(cleanPhone);
+        } else {
+          proceedToNextStep();
+        }
+        return;
+      }
+
+      proceedToNextStep();
     }
 
     function showStep1Error(msg) {
@@ -3312,13 +3237,13 @@
       const upperName = (name || 'Candidate Student').toUpperCase();
       document.querySelectorAll('.coupon-student-name-val').forEach(el => {
         el.textContent = upperName;
-        el.style.fontWeight = '600';
+        el.style.fontWeight = '500';
         el.style.fontFamily = "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
         el.style.webkitTextStroke = '0px transparent';
       });
       document.querySelectorAll('.coupon-code-display-val').forEach(el => {
         el.textContent = couponVal;
-        el.style.fontWeight = '600';
+        el.style.fontWeight = '500';
         el.style.fontFamily = "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
         el.style.webkitTextStroke = '0px transparent';
       });
@@ -3554,25 +3479,25 @@
           // 3. Draw Candidate Student Name at (X: 52, Y: 423)
           ctx.fillStyle = '#0f172a';
           let nameFontSize = 33;
-          ctx.font = `600 ${nameFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+          ctx.font = `500 ${nameFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
           const upperName = studentName.toUpperCase();
           while (ctx.measureText(upperName).width > 420 && nameFontSize > 18) {
             nameFontSize -= 2;
-            ctx.font = `600 ${nameFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+            ctx.font = `500 ${nameFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
           }
           ctx.fillText(upperName, 52, 423);
 
           // 4. Draw Coupon Code centered inside dashed box at (X: 941, Y: 395)
           ctx.fillStyle = '#ffffff';
           let codeFontSize = 33;
-          ctx.font = `600 ${codeFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+          ctx.font = `500 ${codeFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           while (ctx.measureText(couponCode).width > 280 && codeFontSize > 18) {
             codeFontSize -= 2;
-            ctx.font = `600 ${codeFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+            ctx.font = `500 ${codeFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
           }
           ctx.fillText(couponCode, 941, 395);
 
@@ -4110,6 +4035,7 @@
 
   @include('partials.scholarship-reward-coupon-popup-modal')
   @include('partials.payment-receipt-slip-modal')
+  @include('partials.scholarship-white-black-otp-modal')
 </body>
 </html>
 

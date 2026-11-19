@@ -5,7 +5,7 @@
 <div class="netcoder-reward-coupon-card-wrap {{ $isForPdf ? 'is-for-pdf' : '' }}" id="{{ $cardId }}">
   <div class="coupon-ticket-stage">
     {{-- Dynamic Student Name --}}
-    <div class="coupon-ticket-student-name coupon-student-name-val" style="font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 600 !important;">
+    <div class="coupon-ticket-student-name coupon-student-name-val" style="font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 500 !important;">
       NITIN KAPOOR
     </div>
 
@@ -16,7 +16,7 @@
     </div>
 
     {{-- Dynamic Coupon Code inside Dashed Box --}}
-    <div class="coupon-ticket-code-val coupon-code-display-val" style="font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 600 !important;">
+    <div class="coupon-ticket-code-val coupon-code-display-val" style="font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 500 !important;">
       NT-IDT-84920
     </div>
   </div>
@@ -44,7 +44,7 @@
   .coupon-ticket-code-val,
   .coupon-code-display-val {
     font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-    font-weight: 600 !important;
+    font-weight: 500 !important;
   }
   .coupon-ticket-student-name {
     position: absolute;
@@ -53,7 +53,7 @@
     width: 41%;
     font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     font-size: clamp(10.5px, 3.1vw, 17px) !important;
-    font-weight: 600 !important;
+    font-weight: 500 !important;
     color: #0f172a !important;
     text-transform: uppercase;
     letter-spacing: 0.3px;
@@ -75,7 +75,7 @@
     justify-content: center;
     font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     font-size: clamp(10.5px, 3.2vw, 18px) !important;
-    font-weight: 600 !important;
+    font-weight: 500 !important;
     letter-spacing: clamp(0.5px, 0.25vw, 1.4px);
     color: #ffffff !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);

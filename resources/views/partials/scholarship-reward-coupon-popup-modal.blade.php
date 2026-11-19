@@ -130,16 +130,16 @@
   }
   .reward-coupon-modal-title .coupon-student-name-val {
     font-family: 'Poppins', sans-serif !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     text-transform: uppercase;
   }
   .coupon-student-name-val {
     font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-    font-weight: 600 !important;
+    font-weight: 500 !important;
   }
   .coupon-code-display-val {
     font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-    font-weight: 600 !important;
+    font-weight: 500 !important;
   }
   .reward-coupon-modal-subtitle {
     font-size: 13px;
