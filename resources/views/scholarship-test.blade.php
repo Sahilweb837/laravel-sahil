@@ -82,7 +82,7 @@
 
   {{-- Tailwind CSS & Google Fonts --}}
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -909,175 +909,267 @@
     </div>
 
     {{-- Main Studio Card --}}
-    <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-orange-100 p-4 sm:p-8 lg:p-10 min-h-[500px] relative overflow-hidden">
+    <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-orange-100 p-2 sm:p-5 lg:p-7 min-h-[500px] relative overflow-hidden">
 
-      {{-- STAGE 1: SCHOLARSHIP REGISTRATION FORM (Form-Style Landing Experience) --}}
+      {{-- STAGE 1: SCHOLARSHIP REGISTRATION FORM (Exact Match to media_1795067604765_8d194552.jpg) --}}
       <div id="scholarStage1" class="scholar-stage active">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-
-          {{-- Left Column: Brand Scholarship Advantage & Official Scholarship Notice --}}
-          <div class="lg:col-span-5 flex flex-col justify-center">
-            {{-- Official Scholarship Notice Banner --}}
-            <div class="mb-4 rounded-2xl overflow-hidden border border-orange-200/80 shadow-sm bg-white">
-              <img src="{{ asset('images/scholarship-details-banner.jpg') }}" alt="Scholarship Program Official Notice" class="w-full h-auto object-cover max-h-[160px] sm:max-h-[190px]" onerror="this.src='{{ asset('images/scholarship-hero-banner.jpg') }}';">
-            </div>
-
-            <div class="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-orange-50/80 via-amber-50/50 to-orange-50/80 border border-orange-100 shadow-sm relative overflow-hidden mb-4">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ff5532] text-white text-[11px] font-extrabold uppercase tracking-wider mb-3 shadow-xs">
-                <i class="fa-solid fa-graduation-cap"></i>
-                <span>Merit Scholarship 2026–27</span>
-              </div>
-              <h2 class="text-xl sm:text-3xl font-black text-gray-900 tracking-tight leading-tight mb-2">
-                Qualify for Up to <span class="text-[#ff5532]">100% Scholarship</span>
-              </h2>
-              <p class="text-xs text-gray-600 font-medium leading-relaxed mb-4">
-                Fast-track your IT career with Dharamshala's premier software innovation academy. Take our 30-question technical assessment and earn 1% scholarship per question (up to 30% off).
-              </p>
-
-              <div class="space-y-2 sm:space-y-2.5 text-xs text-gray-700 font-semibold mb-4">
-                <div class="flex items-center gap-2">
-                  <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>
-                  <span><strong>100% Free Assessment Entry</strong> (No Exam Fee)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="w-5 h-5 rounded-full bg-orange-100 text-[#ff5532] flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>
-                  <span><strong>Technical Domain CBT:</strong> 30 Questions (Core Coding &amp; Tech) &bull; 1% Scholarship per Question</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>
-                  <span><strong>Duration:</strong> 30 Minutes &bull; No Negative Marking</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="w-5 h-5 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>
-                  <span><strong>Mode:</strong> Dharamshala HQ Campus &amp; Live Online</span>
-                </div>
-              </div>
-
-              {{-- Student Graphic Image with Trophy Tag --}}
-              <div class="relative w-full max-w-[220px] sm:max-w-[280px] mx-auto text-center pt-2">
-                <img src="{{ asset('images/scholarship-student-girl-brand.jpg') }}" alt="Scholarship Student" class="w-full h-auto max-h-[170px] sm:max-h-[260px] object-contain rounded-2xl drop-shadow-md mx-auto" onerror="this.src='{{ asset('images/scholarship-student-girl.png') }}';">
-                <div class="absolute bottom-2 left-2 bg-white/95 backdrop-blur-md rounded-xl shadow-md border border-orange-100 px-2.5 py-1 sm:px-3 sm:py-1.5 flex items-center gap-1.5 sm:gap-2 text-left">
-                  <i class="fa-solid fa-trophy text-[#ff5532] text-xs sm:text-sm"></i>
-                  <div>
-                    <div class="text-[10px] sm:text-[11px] font-black text-gray-900 leading-tight">One-Time Test</div>
-                    <div class="text-[9px] sm:text-[9.5px] font-bold text-[#ff5532]">Verified Candidate</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#fff7f4] via-[#fff1eb] to-[#fff6f2] p-3.5 sm:p-6 lg:p-8 border border-orange-200/80 shadow-md relative overflow-hidden">
+          
+          {{-- Subtle Architectural / Mountain Sketch Background at Bottom Left --}}
+          <div class="absolute bottom-0 left-0 w-64 sm:w-80 opacity-20 pointer-events-none select-none -z-0">
+            <svg viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto text-rose-400 stroke-current" stroke-width="1.2">
+              <path d="M10 120 L45 55 L75 85 L120 30 L165 95 L195 65 L240 120 Z" fill="rgba(254, 215, 170, 0.2)"/>
+              <path d="M35 120 L65 75 L95 105 L135 55 L175 105 Z"/>
+              <rect x="25" y="85" width="30" height="35" stroke="currentColor"/>
+              <polygon points="40,65 20,85 60,85" stroke="currentColor"/>
+              <rect x="85" y="75" width="40" height="45" stroke="currentColor"/>
+              <polygon points="105,50 80,75 130,75" stroke="currentColor"/>
+              <rect x="145" y="85" width="30" height="35" stroke="currentColor"/>
+              <polygon points="160,65 140,85 180,85" stroke="currentColor"/>
+            </svg>
           </div>
 
-          {{-- Right Column: Modern Form Style Application --}}
-          <div class="lg:col-span-7">
-            <div class="bg-white p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-gray-200/90 shadow-sm relative">
-              <div class="mb-6">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#ff5532] text-xs font-bold uppercase tracking-wider mb-2">
-                  <i class="fa-solid fa-user-pen"></i> Step 1 of 2: Candidate Registration
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
+
+            {{-- Left Column: Visual Hero, Mascot Girl & Value Propositions --}}
+            <div class="lg:col-span-7 flex flex-col justify-between">
+              
+              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
+                {{-- Student Girl Visual with Floating Cap & Accents --}}
+                <div class="relative shrink-0 w-44 sm:w-52 lg:w-56 text-center mx-auto sm:mx-0">
+                  {{-- Floating 3D Graduation Cap --}}
+                  <div class="absolute -top-4 right-1 sm:right-3 w-12 sm:w-14 drop-shadow-md animate-bounce duration-1000 z-10 pointer-events-none">
+                    <img src="{{ asset('images/scholarship-cap-3d.png') }}" alt="Cap" class="w-full h-auto">
+                  </div>
+                  {{-- Doodle Sparkles --}}
+                  <div class="absolute top-1 -left-2 text-orange-400 text-lg font-bold select-none pointer-events-none animate-pulse">
+                    ✦
+                  </div>
+                  <div class="absolute bottom-16 -right-2 text-orange-400 text-base font-bold select-none pointer-events-none animate-pulse">
+                    ✦
+                  </div>
+                  {{-- Backdrop Radial Glow --}}
+                  <div class="absolute inset-0 bg-radial from-orange-200/50 to-transparent rounded-full filter blur-xl transform scale-90 -z-0"></div>
+                  {{-- Student Cutout with Book & Thumbs Up --}}
+                  <img src="{{ asset('images/scholarship-student-girl.png') }}" alt="Netcoder Scholarship Candidate" class="relative z-1 w-full h-auto max-h-[300px] sm:max-h-[360px] object-contain drop-shadow-xl mx-auto" onerror="this.src='{{ asset('images/scholarship-student-girl-brand.jpg') }}';">
                 </div>
-                <h3 class="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">
-                  Enter <span class="text-[#ff5532]">Your Details</span>
-                </h3>
-                <p class="text-xs text-gray-500 font-medium mt-1">
-                  Please provide your contact information to verify your one-time examination ticket.
-                </p>
+
+                {{-- Headline & Value Details --}}
+                <div class="flex-1 text-center sm:text-left space-y-2.5">
+                  {{-- Pill Badge --}}
+                  <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f97316] text-white text-[11px] font-black uppercase tracking-wider shadow-xs">
+                    <i class="fa-solid fa-trophy text-amber-300 text-xs"></i>
+                    <span>Merit Scholarship 2026–27</span>
+                  </div>
+
+                  {{-- Main Typography --}}
+                  <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-950 tracking-tight leading-tight">
+                    Qualify for Up to
+                    <span class="block text-5xl sm:text-6xl font-black text-[#ff5532] tracking-tight leading-none my-1">
+                      100%
+                    </span>
+                    <span class="block text-2xl sm:text-3xl font-black text-gray-950 tracking-tight">
+                      Scholarship
+                    </span>
+                  </h2>
+
+                  {{-- Subtitle --}}
+                  <p class="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed max-w-sm mx-auto sm:mx-0">
+                    Fast-track your IT career with NetCoder's premier software innovation academy.
+                  </p>
+                </div>
               </div>
 
-              <div class="space-y-4">
-                {{-- Field 1: Full Name --}}
-                <div>
-                  <label class="block text-xs font-bold text-gray-700 mb-1.5">Full Name *</label>
-                  <div class="relative">
-                    <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                    <input type="text" id="stuFullName" class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-sm font-semibold transition outline-none" placeholder="e.g. Sahil Sharma" value="{{ $authUser['name'] ?? '' }}">
+              {{-- 4 Value Points (Exact match with colored round icons) --}}
+              <div class="space-y-2.5 sm:space-y-3 pt-4 sm:pt-5 border-t border-orange-200/50 mt-4 sm:mt-5">
+                {{-- 1. Free Entry --}}
+                <div class="flex items-center gap-3 text-left">
+                  <div class="w-7 h-7 rounded-full bg-[#dcfce7] text-[#16a34a] flex items-center justify-center text-xs shrink-0 font-bold shadow-2xs">
+                    <i class="fa-solid fa-check"></i>
+                  </div>
+                  <div class="text-xs sm:text-[13px] leading-tight">
+                    <span class="font-extrabold text-gray-950">100% Free Assessment Entry</span>
+                    <span class="text-gray-500 font-medium text-[11px] sm:text-xs block sm:inline sm:ml-1">(No Exam Fee)</span>
                   </div>
                 </div>
 
-                {{-- Field 2: Mobile Number with +91 Indian Flag Badge --}}
-                <div>
-                  <label class="block text-xs font-bold text-gray-700 mb-1.5">Mobile Number *</label>
-                  <div class="relative flex items-center">
-                    <div class="absolute left-3.5 flex items-center gap-1.5 text-xs font-bold text-gray-600 border-r border-gray-200 pr-2.5 py-0.5">
-                      <span>🇮🇳</span>
-                      <span>+91</span>
-                    </div>
-                    <input type="tel" id="stuPhone" class="w-full pl-20 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-sm font-semibold transition outline-none" placeholder="10-digit mobile number" value="{{ $authUser['phone'] ?? '' }}">
+                {{-- 2. Technical Domain CEE --}}
+                <div class="flex items-center gap-3 text-left">
+                  <div class="w-7 h-7 rounded-full bg-[#f3e8ff] text-[#9333ea] flex items-center justify-center text-xs shrink-0 font-bold shadow-2xs">
+                    <i class="fa-solid fa-gear"></i>
+                  </div>
+                  <div class="text-xs sm:text-[13px] leading-tight">
+                    <span class="font-extrabold text-gray-950">Technical Domain CEE:</span>
+                    <span class="text-gray-600 font-semibold text-[11px] sm:text-xs block">30 Questions (Core Coding &amp; Tech) - 1%</span>
                   </div>
                 </div>
 
-                {{-- Field 3: Email Address --}}
-                <div>
-                  <label class="block text-xs font-bold text-gray-700 mb-1.5">Email Address *</label>
-                  <div class="relative">
-                    <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                    <input type="email" id="stuEmail" class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-sm font-semibold transition outline-none" placeholder="e.g. sahil@gmail.com" value="{{ $authUser['email'] ?? '' }}">
+                {{-- 3. Duration --}}
+                <div class="flex items-center gap-3 text-left">
+                  <div class="w-7 h-7 rounded-full bg-[#ffedd5] text-[#ea580c] flex items-center justify-center text-xs shrink-0 font-bold shadow-2xs">
+                    <i class="fa-regular fa-clock"></i>
+                  </div>
+                  <div class="text-xs sm:text-[13px] font-extrabold text-gray-950 leading-tight">
+                    Duration: 30 Minutes &bull; No Negative Marking
                   </div>
                 </div>
 
-                {{-- Field 4: College / Institute --}}
-                <div>
-                  <label class="block text-xs font-bold text-gray-700 mb-1.5">College / University / Institute *</label>
-                  <div class="relative">
-                    <i class="fa-solid fa-building-columns absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                    <input type="text" id="stuCollege" class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-sm font-semibold transition outline-none" placeholder="e.g. Govt Polytechnic Kangra, CU, HPU, GNDU">
+                {{-- 4. Mode --}}
+                <div class="flex items-center gap-3 text-left">
+                  <div class="w-7 h-7 rounded-full bg-[#fce7f3] text-[#db2777] flex items-center justify-center text-xs shrink-0 font-bold shadow-2xs">
+                    <i class="fa-solid fa-laptop-code"></i>
+                  </div>
+                  <div class="text-xs sm:text-[13px] font-extrabold text-gray-950 leading-tight">
+                    Mode: Online - Dharamshala HQ Campus &amp; Live Online
                   </div>
                 </div>
+              </div>
 
-                {{-- Two-Column Row: City & Education --}}
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {{-- Field 4: Select City --}}
+              {{-- Bottom Callouts: One-Time Test & Handwritten Script --}}
+              <div class="flex items-center justify-between pt-4 mt-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 border border-orange-200/80 shadow-2xs">
+                  <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-400 to-orange-500 text-white flex items-center justify-center text-xs shadow-2xs">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </div>
                   <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1.5">Current City *</label>
-                    <div class="relative">
-                      <i class="fa-solid fa-location-dot absolute left-4 top-1/2 -translate-y-1/2 text-[#ff5532] text-sm pointer-events-none z-10"></i>
-                      <select id="stuCity" class="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-sm font-semibold text-gray-800 transition appearance-none bg-white outline-none cursor-pointer">
-                        <option value="" disabled selected>Select City</option>
-                        <option value="Dharamshala">Dharamshala</option>
-                        <option value="Kangra">Kangra</option>
-                        <option value="Palampur">Palampur</option>
-                        <option value="Shimla">Shimla</option>
-                        <option value="Mandi">Mandi</option>
-                        <option value="Kullu/Manali">Kullu / Manali</option>
-                        <option value="Hamirpur">Hamirpur</option>
-                        <option value="Chandigarh">Chandigarh / Mohali</option>
-                        <option value="Delhi NCR">Delhi NCR</option>
-                        <option value="Other">Other City</option>
-                      </select>
-                      <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-xs z-10"></i>
-                    </div>
-                  </div>
-
-                  {{-- Field 5: Education Level --}}
-                  <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1.5">Highest Qualification *</label>
-                    <div class="relative">
-                      <i class="fa-solid fa-graduation-cap absolute left-4 top-1/2 -translate-y-1/2 text-[#ff5532] text-sm pointer-events-none z-10"></i>
-                      <select id="stuEducation" class="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-sm font-semibold text-gray-800 transition appearance-none bg-white outline-none cursor-pointer">
-                        <option value="" disabled selected>Education Level</option>
-                        <option value="B.Tech / BE (CSE / IT / ECE)">B.Tech / BE (CSE / IT / ECE)</option>
-                        <option value="BCA">BCA (Bachelor of Computer Applications)</option>
-                        <option value="MCA / M.Tech">MCA / M.Tech</option>
-                        <option value="Polytechnic Diploma">Polytechnic / Diploma</option>
-                        <option value="BSc IT / Computer Science">BSc IT / Computer Science</option>
-                        <option value="12th / School Student">12th / School Student</option>
-                        <option value="Working Professional">Working Professional</option>
-                        <option value="Other">Other</option>
-                      </select>
-                      <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-xs z-10"></i>
-                    </div>
+                    <div class="text-[11px] font-black text-gray-950 leading-tight">One-Time Test</div>
+                    <div class="text-[9.5px] font-semibold text-gray-500">Verified Candidates</div>
                   </div>
                 </div>
 
-                {{-- Error Message Box --}}
-                <div id="step1Error" class="text-xs text-red-600 font-bold hidden py-1"></div>
+                <div class="text-right">
+                  <div class="font-['Caveat',cursive] text-2xl sm:text-3xl text-[#ff5532] font-bold leading-none -rotate-3 select-none">
+                    Your Dream,<br>Our Support!
+                  </div>
+                </div>
+              </div>
 
-                {{-- Submit Button --}}
-                <button type="button" onclick="validateStep1AndProceed()" class="w-full py-3.5 rounded-xl bg-[#ff5532] hover:bg-[#e64522] text-white font-extrabold text-sm sm:text-base shadow-md shadow-orange-500/25 transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer mt-3">
-                  <span>Continue to Specialization &amp; Tenure</span>
-                  <i class="fa-solid fa-arrow-right"></i>
-                </button>
+            </div>
+
+            {{-- Right Column: Candidate Registration Card (Exact Match to Reference Design) --}}
+            <div class="lg:col-span-5">
+              <div class="bg-white p-5 sm:p-7 rounded-3xl border border-gray-100 shadow-xl relative">
+                
+                {{-- Card Header --}}
+                <div class="mb-5">
+                  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff7ed] border border-[#ffedd5] text-[#ea580c] text-[11px] font-bold uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-user-plus text-xs"></i>
+                    <span>Step 1 of 2: Candidate Registration</span>
+                  </div>
+                  <h3 class="text-2xl sm:text-3xl font-black text-gray-950 tracking-tight">
+                    Enter <span class="text-[#ff5532]">Your Details</span>
+                  </h3>
+                  <p class="text-xs sm:text-[13px] text-gray-500 font-medium mt-1 leading-snug">
+                    Please provide your contact information to verify your one-time examination ticket.
+                  </p>
+                </div>
+
+                {{-- Registration Form Fields --}}
+                <div class="space-y-3.5">
+                  {{-- Field 1: Full Name --}}
+                  <div>
+                    <label class="block text-xs font-bold text-gray-800 mb-1">Full Name *</label>
+                    <div class="relative">
+                      <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none"></i>
+                      <input type="text" id="stuFullName" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100/80 text-sm font-semibold transition outline-none" placeholder="Enter your full name" value="{{ $authUser['name'] ?? '' }}">
+                    </div>
+                  </div>
+
+                  {{-- Field 2: Mobile Number with +91 Indian Prefix --}}
+                  <div>
+                    <label class="block text-xs font-bold text-gray-800 mb-1">Mobile Number *</label>
+                    <div class="relative flex items-center">
+                      <div class="absolute left-3.5 flex items-center gap-1.5 text-xs font-bold text-gray-500 border-r border-gray-200 pr-2.5 py-0.5 pointer-events-none">
+                        <i class="fa-solid fa-phone text-xs text-gray-400"></i>
+                        <span>+91</span>
+                      </div>
+                      <input type="tel" id="stuPhone" class="w-full pl-20 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100/80 text-sm font-semibold transition outline-none" placeholder="Enter 10 digit mobile number" value="{{ $authUser['phone'] ?? '' }}">
+                    </div>
+                  </div>
+
+                  {{-- Field 3: Email Address --}}
+                  <div>
+                    <label class="block text-xs font-bold text-gray-800 mb-1">Email Address *</label>
+                    <div class="relative">
+                      <i class="fa-regular fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none"></i>
+                      <input type="email" id="stuEmail" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100/80 text-sm font-semibold transition outline-none" placeholder="you@example.com" value="{{ $authUser['email'] ?? '' }}">
+                    </div>
+                  </div>
+
+                  {{-- Field 4: College / Institute --}}
+                  <div>
+                    <label class="block text-xs font-bold text-gray-800 mb-1">College / University / Institute *</label>
+                    <div class="relative">
+                      <i class="fa-solid fa-building-columns absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none"></i>
+                      <input type="text" id="stuCollege" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100/80 text-sm font-semibold transition outline-none" placeholder="Enter your college or institute name">
+                    </div>
+                  </div>
+
+                  {{-- Two-Column Row: Current City & Highest Qualification --}}
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {{-- Field 5: Current City --}}
+                    <div>
+                      <label class="block text-xs font-bold text-gray-800 mb-1">Current City *</label>
+                      <div class="relative">
+                        <i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-[#ff5532] text-sm pointer-events-none z-10"></i>
+                        <select id="stuCity" class="w-full pl-9 pr-7 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-xs sm:text-[13px] font-semibold text-gray-800 transition appearance-none bg-white outline-none cursor-pointer">
+                          <option value="Kangra" selected>Kangra</option>
+                          <option value="Dharamshala">Dharamshala</option>
+                          <option value="Palampur">Palampur</option>
+                          <option value="Shimla">Shimla</option>
+                          <option value="Mandi">Mandi</option>
+                          <option value="Kullu/Manali">Kullu / Manali</option>
+                          <option value="Hamirpur">Hamirpur</option>
+                          <option value="Chandigarh">Chandigarh / Mohali</option>
+                          <option value="Delhi NCR">Delhi NCR</option>
+                          <option value="Other">Other City</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-xs z-10"></i>
+                      </div>
+                    </div>
+
+                    {{-- Field 6: Highest Qualification --}}
+                    <div>
+                      <label class="block text-xs font-bold text-gray-800 mb-1">Highest Qualification *</label>
+                      <div class="relative">
+                        <i class="fa-solid fa-graduation-cap absolute left-3.5 top-1/2 -translate-y-1/2 text-[#ff5532] text-sm pointer-events-none z-10"></i>
+                        <select id="stuEducation" class="w-full pl-9 pr-7 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100 text-xs sm:text-[13px] font-semibold text-gray-800 transition appearance-none bg-white outline-none cursor-pointer">
+                          <option value="BCA" selected>BCA (Bachelor of Computer Application)</option>
+                          <option value="B.Tech (CSE/IT)">B.Tech (CSE / IT)</option>
+                          <option value="MCA">MCA (Master of Computer Application)</option>
+                          <option value="B.Sc IT / CS">B.Sc (IT / Computer Science)</option>
+                          <option value="Polytechnic Diploma">Polytechnic / Diploma in CSE/IT</option>
+                          <option value="M.Tech / M.Sc">M.Tech / M.Sc Computer Science</option>
+                          <option value="12th / School">12th / School Student</option>
+                          <option value="Other">Other Graduate / Non-IT</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-xs z-10"></i>
+                      </div>
+                    </div>
+                  </div>
+
+                  {{-- Error Message Box --}}
+                  <div id="step1Error" class="text-xs text-red-600 font-bold hidden py-1"></div>
+
+                  {{-- Big Vibrant Orange Action Button --}}
+                  <button type="button" onclick="validateStep1AndProceed()" class="w-full py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-[#ff5532] to-[#ea580c] hover:from-[#e64522] hover:to-[#c2410c] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-orange-500/25 transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer mt-3">
+                    <span>Continue to Specialization &amp; Tenure</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                  </button>
+
+                  {{-- Privacy & Security Guarantee Note --}}
+                  <div class="text-[11.5px] text-gray-400 font-medium flex items-center justify-center gap-1.5 pt-1">
+                    <i class="fa-solid fa-lock text-gray-400 text-xs"></i>
+                    <span>Your information is safe with us</span>
+                  </div>
+                </div>
+
               </div>
             </div>
+
           </div>
+        </div>
+      </div>
 
         </div>
       </div>
