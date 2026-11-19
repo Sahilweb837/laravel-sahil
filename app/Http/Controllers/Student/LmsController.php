@@ -2011,312 +2011,940 @@ class LmsController extends Controller
     /**
      * In-memory question bank: Returns 25 authentic technical multiple-choice questions per track.
      */
-    public static function getFallbackQuestions(string $track = 'Full Stack Web Development', int $count = 25): array
+    public static function getFallbackQuestions(string $track = 'Full Stack Web Development', int $count = 30): array
     {
         $normalized = strtolower(trim($track));
         $category = match (true) {
-            str_contains($normalized, 'data') || str_contains($normalized, 'python') || str_contains($normalized, 'ai') || str_contains($normalized, 'machine') || str_contains($normalized, 'ml') => 'data-science-ai',
+            str_contains($normalized, 'php') || str_contains($normalized, 'laravel') => 'php-laravel',
+            str_contains($normalized, 'mern') || str_contains($normalized, 'react') || str_contains($normalized, 'node') || str_contains($normalized, 'express') || str_contains($normalized, 'mongo') => 'mern-stack',
+            str_contains($normalized, 'data') || str_contains($normalized, 'python') || str_contains($normalized, 'ai') || str_contains($normalized, 'machine') || str_contains($normalized, 'ml') || str_contains($normalized, 'analytics') => 'data-science-ai',
+            str_contains($normalized, 'c++') || str_contains($normalized, 'java') || str_contains($normalized, 'dsa') || str_contains($normalized, 'algorithm') || str_contains($normalized, 'spring') || str_contains($normalized, 'oop') => 'core-programming',
             str_contains($normalized, 'cyber') || str_contains($normalized, 'hack') || str_contains($normalized, 'security') => 'cyber-security',
-            str_contains($normalized, 'ui') || str_contains($normalized, 'ux') || str_contains($normalized, 'design') => 'ui-ux-design',
-            str_contains($normalized, 'cloud') || str_contains($normalized, 'devops') || str_contains($normalized, 'aws') => 'cloud-devops',
-            str_contains($normalized, 'market') || str_contains($normalized, 'seo') || str_contains($normalized, 'digital') => 'digital-marketing',
-            str_contains($normalized, 'c++') || str_contains($normalized, 'java') || str_contains($normalized, 'dsa') => 'core-programming',
+            str_contains($normalized, 'cloud') || str_contains($normalized, 'devops') || str_contains($normalized, 'aws') || str_contains($normalized, 'docker') => 'cloud-devops',
+            str_contains($normalized, 'ui') || str_contains($normalized, 'ux') || str_contains($normalized, 'design') || str_contains($normalized, 'figma') => 'ui-ux-design',
+            str_contains($normalized, 'market') || str_contains($normalized, 'seo') || str_contains($normalized, 'digital') || str_contains($normalized, 'ads') => 'digital-marketing',
             default => 'web-development',
         };
 
         $bank = [
-            // 1. Web Development (Full Stack, React, Node, PHP Laravel)
-            'web-development' => [
+            'data-science-ai' => [
                 [
-                    'q' => 'Which HTML5 element is most semantically appropriate for marking up the primary navigation bar?',
-                    'a' => '<menu>', 'b' => '<nav>', 'c' => '<header>', 'd' => '<section>',
-                    'ans' => 'B', 'exp' => '<nav> is the dedicated semantic container for major site navigation links in HTML5.'
+                    'q' => 'In Python, what is the evaluated output of the list comprehension [x**2 for x in range(4)]?',
+                    'a' => '[1, 4, 9, 16]', 'b' => '[0, 1, 4, 9]', 'c' => '[0, 2, 4, 6]', 'd' => '[1, 2, 3, 4]',
+                    'ans' => 'B', 'exp' => 'range(4) yields 0, 1, 2, 3; their squares are 0, 1, 4, 9.'
                 ],
                 [
-                    'q' => 'In CSS Flexbox, which property aligns flex items along the cross-axis?',
+                    'q' => 'Which Python library provides high-performance multidimensional arrays and vector math operations?',
+                    'a' => 'Flask', 'b' => 'NumPy', 'c' => 'Requests', 'd' => 'Pygame',
+                    'ans' => 'B', 'exp' => 'NumPy is the core numerical array computing library in Python.'
+                ],
+                [
+                    'q' => 'In Pandas, which data structure represents a 2-dimensional labeled tabular dataset?',
+                    'a' => 'Series', 'b' => 'DataFrame', 'c' => 'Tensor', 'd' => 'Panel',
+                    'ans' => 'B', 'exp' => 'A DataFrame is a 2D tabular data structure with labeled rows and columns.'
+                ],
+                [
+                    'q' => 'In Supervised Machine Learning, what type of problem predicts a continuous numerical target (e.g. house prices)?',
+                    'a' => 'Classification', 'b' => 'Regression', 'c' => 'Clustering', 'd' => 'Association',
+                    'ans' => 'B', 'exp' => 'Regression predicts continuous numerical quantities; classification predicts discrete classes.'
+                ],
+                [
+                    'q' => 'When an ML model scores 99% on training data but drops to 60% on unseen test data, it suffers from:',
+                    'a' => 'Underfitting', 'b' => 'Overfitting', 'c' => 'Convergence', 'd' => 'Optimal Generalization',
+                    'ans' => 'B', 'exp' => 'Overfitting occurs when a model memorizes training noise rather than general patterns.'
+                ],
+                [
+                    'q' => 'Which optimization algorithm is the primary industry standard for training deep neural networks?',
+                    'a' => 'Dijkstra Algorithm', 'b' => 'Adam / Stochastic Gradient Descent', 'c' => 'Binary Search', 'd' => 'K-Means',
+                    'ans' => 'B', 'exp' => 'Gradient descent variants (SGD, Adam) minimize loss functions via backpropagation.'
+                ],
+                [
+                    'q' => 'What is the primary role of an Activation Function like ReLU in neural network hidden layers?',
+                    'a' => 'Compress weights for disk storage', 'b' => 'Introduce non-linearity so the network can learn non-linear patterns', 'c' => 'Sort input features alphabetically', 'd' => 'Reset GPU memory',
+                    'ans' => 'B', 'exp' => 'Without non-linear activations, multi-layer networks collapse into simple linear models.'
+                ],
+                [
+                    'q' => 'Which deep learning architecture relies on the Self-Attention mechanism and powers modern LLMs?',
+                    'a' => 'Convolutional Neural Network (CNN)', 'b' => 'Transformer', 'c' => 'Recurrent Neural Network (RNN)', 'd' => 'Multi-Layer Perceptron (MLP)',
+                    'ans' => 'B', 'exp' => 'The Transformer architecture uses multi-head self-attention to process sequential tokens in parallel.'
+                ],
+                [
+                    'q' => 'In machine learning evaluation, what does Precision measure?',
+                    'a' => 'True Positives / (True Positives + False Negatives)', 'b' => 'True Positives / (True Positives + False Positives)', 'c' => 'True Negatives / Total Samples', 'd' => 'Mean Absolute Error',
+                    'ans' => 'B', 'exp' => 'Precision measures the accuracy of positive predictions (TP / (TP + FP)).'
+                ],
+                [
+                    'q' => 'In Python, which keyword transforms a regular function into a generator that yields values lazily?',
+                    'a' => 'return', 'b' => 'yield', 'c' => 'await', 'd' => 'generator',
+                    'ans' => 'B', 'exp' => 'yield suspends function execution and produces intermediate values without losing local scope.'
+                ],
+                [
+                    'q' => 'What regularization technique randomly zeroes neuron activations during training to reduce co-adaptation?',
+                    'a' => 'Batch Normalization', 'b' => 'Dropout', 'c' => 'Weight Pruning', 'd' => 'Gradient Clipping',
+                    'ans' => 'B', 'exp' => 'Dropout deactivates random neurons during training passes to avoid overfitting.'
+                ],
+                [
+                    'q' => 'What is the average time complexity of searching for a key in a Python dictionary?',
+                    'a' => 'O(n)', 'b' => 'O(1)', 'c' => 'O(log n)', 'd' => 'O(n^2)',
+                    'ans' => 'B', 'exp' => 'Python dictionaries are implemented as hash tables, yielding average O(1) lookups.'
+                ],
+                [
+                    'q' => 'Which unsupervised clustering algorithm partitions observations into K clusters around centroid means?',
+                    'a' => 'Logistic Regression', 'b' => 'K-Means Clustering', 'c' => 'Random Forest', 'd' => 'Linear Discriminant Analysis',
+                    'ans' => 'B', 'exp' => 'K-Means iteratively minimizes distances between points and their assigned cluster centroids.'
+                ],
+                [
+                    'q' => 'What does the "temperature" parameter regulate in Large Language Model (LLM) generation?',
+                    'a' => 'Hardware processor thermal levels', 'b' => 'Randomness and diversity in next-token probability sampling', 'c' => 'Maximum output character length', 'd' => 'Context window token memory',
+                    'ans' => 'B', 'exp' => 'Lower temperature makes generation deterministic; higher temperature increases creativity.'
+                ],
+                [
+                    'q' => 'In NLP, what is the process of converting discrete word tokens into dense real-valued vectors?',
+                    'a' => 'Tokenization', 'b' => 'Word Embedding (e.g. Word2Vec, BERT)', 'c' => 'Stemming', 'd' => 'Serialization',
+                    'ans' => 'B', 'exp' => 'Embeddings map semantic relationships between words into dense continuous vector spaces.'
+                ],
+                [
+                    'q' => 'Which Python module is standard for serializing and deserializing native Python object hierarchies to bytes?',
+                    'a' => 'json', 'b' => 'pickle', 'c' => 'sys', 'd' => 'os',
+                    'ans' => 'B', 'exp' => 'pickle serializes Python object structures into binary byte streams.'
+                ],
+                [
+                    'q' => 'Which loss function is the standard choice for multi-class classification problems in Deep Learning?',
+                    'a' => 'Mean Squared Error (MSE)', 'b' => 'Categorical Cross-Entropy', 'c' => 'Hinge Loss', 'd' => 'Huber Loss',
+                    'ans' => 'B', 'exp' => 'Categorical cross-entropy measures divergence between predicted softmax probabilities and true one-hot labels.'
+                ],
+                [
+                    'q' => 'What is the primary architectural purpose of RAG (Retrieval-Augmented Generation) in AI?',
+                    'a' => 'Pre-training LLMs on GPUs', 'b' => 'Grounding LLM answers with relevant real-time retrieved documents from vector stores', 'c' => 'Compressing neural network weights', 'd' => 'Auto-translating Python to C++',
+                    'ans' => 'B', 'exp' => 'RAG fetches domain facts from external knowledge bases and injects them into LLM prompts.'
+                ],
+                [
+                    'q' => 'In PyTorch, which method call computes the backward gradients of a loss tensor automatically?',
+                    'a' => 'loss.step()', 'b' => 'loss.backward()', 'c' => 'loss.zero_grad()', 'd' => 'loss.forward()',
+                    'ans' => 'B', 'exp' => 'loss.backward() triggers PyTorch Autograd to compute gradients across the computation graph.'
+                ],
+                [
+                    'q' => 'What does PCA (Principal Component Analysis) primarily achieve in data science?',
+                    'a' => 'Supervised target classification', 'b' => 'Unsupervised dimensionality reduction by projecting data onto orthogonal variance axes', 'c' => 'Generating synthetic tabular rows', 'd' => 'Cleaning missing null values',
+                    'ans' => 'B', 'exp' => 'PCA finds orthogonal directions of maximum variance to compress high-dimensional feature spaces.'
+                ],
+                [
+                    'q' => 'In Python, what is the key difference between a tuple and a list?',
+                    'a' => 'Tuples are immutable; lists are mutable', 'b' => 'Tuples store only strings; lists store numbers', 'c' => 'Lists cannot be indexed', 'd' => 'Tuples use square brackets',
+                    'ans' => 'A', 'exp' => 'Tuples are immutable sequences, while lists can be mutated in-place.'
+                ],
+                [
+                    'q' => 'Which Scikit-Learn function fits parameters on training data and transforms it in one step?',
+                    'a' => 'predict()', 'b' => 'fit_transform()', 'c' => 'score()', 'd' => 'evaluate()',
+                    'ans' => 'B', 'exp' => 'fit_transform() computes training statistics and outputs the scaled/transformed matrix.'
+                ],
+                [
+                    'q' => 'What does the Global Interpreter Lock (GIL) in standard CPython enforce?',
+                    'a' => 'Prevents disk write operations', 'b' => 'Allows only one native thread to execute Python bytecode at a time', 'c' => 'Encrypts all variables in RAM', 'd' => 'Disables recursion',
+                    'ans' => 'B', 'exp' => 'The GIL is a mutex in CPython that prevents multi-core parallel execution of Python bytecode in threads.'
+                ],
+                [
+                    'q' => 'In deep learning, what does the "vanishing gradient problem" cause?',
+                    'a' => 'Loss grows to infinity', 'b' => 'Gradients in backpropagation shrink near zero, preventing early layers from updating weights', 'c' => 'Memory overflow on GPUs', 'd' => 'Dataset corruption',
+                    'ans' => 'B', 'exp' => 'Repeated multiplication of small derivatives causes gradients to vanish in deep networks.'
+                ],
+                [
+                    'q' => 'Which ensemble method trains multiple decision trees independently on bootstrapped datasets (Bagging)?',
+                    'a' => 'AdaBoost', 'b' => 'Random Forest', 'c' => 'Linear Regression', 'd' => 'K-Nearest Neighbors',
+                    'ans' => 'B', 'exp' => 'Random Forest uses bootstrap aggregation and random feature subsets to build robust ensembles.'
+                ],
+                [
+                    'q' => 'What is the role of the Softmax function when applied to the final output layer of a neural network?',
+                    'a' => 'Computes square root of weights', 'b' => 'Converts unnormalized raw logits into normalized probabilities that sum to 1.0', 'c' => 'Zeroes negative values like ReLU', 'd' => 'Saves models to disk',
+                    'ans' => 'B', 'exp' => 'Softmax exponentiates and normalizes logits into valid probability distributions.'
+                ],
+                [
+                    'q' => 'In Python, what is the difference between "==" and "is" operators?',
+                    'a' => '"==" checks value equality; "is" checks object identity (same memory address)', 'b' => 'They are completely identical', 'c' => '"is" is used only for math', 'd' => '"==" is deprecated',
+                    'ans' => 'A', 'exp' => '== evaluates whether values are equal, while is checks if both variables point to the exact same object in RAM.'
+                ],
+                [
+                    'q' => 'Which metric evaluates the trade-off between True Positive Rate and False Positive Rate across all thresholds?',
+                    'a' => 'Confusion Matrix', 'b' => 'ROC-AUC (Area Under the Receiver Operating Characteristic curve)', 'c' => 'Mean Absolute Error', 'd' => 'R-Squared',
+                    'ans' => 'B', 'exp' => 'ROC-AUC evaluates classification discrimination performance across all possible decision thresholds.'
+                ],
+                [
+                    'q' => 'In Python function definitions, what does the syntax *args and **kwargs accomplish?',
+                    'a' => 'Enforces strict type checking', 'b' => 'Accepts an arbitrary number of positional (*args) and keyword (**kwargs) arguments', 'c' => 'Allocates pointer memory like in C++', 'd' => 'Imports external libraries',
+                    'ans' => 'B', 'exp' => '*args collects extra positional arguments into a tuple, while **kwargs collects extra keyword arguments into a dict.'
+                ],
+                [
+                    'q' => 'Which Python framework is celebrated for async REST APIs with automatic OpenAPI (Swagger) documentation?',
+                    'a' => 'Django', 'b' => 'FastAPI', 'c' => 'Tkinter', 'd' => 'PyQt',
+                    'ans' => 'B', 'exp' => 'FastAPI uses Python type hints and Starlette/Pydantic to provide rapid asynchronous API development.'
+                ],
+                [
+                    'q' => 'In convolutional neural networks (CNNs), what does the Max-Pooling layer primarily do?',
+                    'a' => 'Adds trainable parameters', 'b' => 'Reduces spatial dimensions (downsampling) while retaining prominent features', 'c' => 'Inverts pixel colors', 'd' => 'Normalizes batch gradients',
+                    'ans' => 'B', 'exp' => 'Max-Pooling reduces height/width dimensions, cutting computation and providing translation invariance.'
+                ],
+                [
+                    'q' => 'What hyperparameter determines the step size taken towards a minimum during loss gradient optimization?',
+                    'a' => 'Batch Size', 'b' => 'Learning Rate', 'c' => 'Epochs', 'd' => 'Momentum',
+                    'ans' => 'B', 'exp' => 'The learning rate scales the magnitude of parameter updates during gradient descent.'
+                ],
+                [
+                    'q' => 'In Pandas, which indexing attribute selects data based strictly on integer index positions rather than label names?',
+                    'a' => '.loc[]', 'b' => '.iloc[]', 'c' => '.ix[]', 'd' => '.at[]',
+                    'ans' => 'B', 'exp' => '.iloc[] uses zero-based integer positional indexing, whereas .loc[] uses labels.'
+                ],
+                [
+                    'q' => 'What does K-Fold Cross Validation prevent when evaluating a machine learning model?',
+                    'a' => 'Data leakage and sample selection bias', 'b' => 'Slow training times', 'c' => 'Code compilation errors', 'd' => 'Memory leaks',
+                    'ans' => 'A', 'exp' => 'K-Fold splits data into K subsets to ensure the model is evaluated on every observation without bias.'
+                ],
+                [
+                    'q' => 'Which Python library is standard for creating static, animated, and interactive data visualizations?',
+                    'a' => 'NumPy', 'b' => 'Matplotlib', 'c' => 'Keras', 'd' => 'SQLAlchemy',
+                    'ans' => 'B', 'exp' => 'Matplotlib is the foundational charting and visualization library in the Python data ecosystem.'
+                ],
+            ],
+            'php-laravel' => [
+                [
+                    'q' => 'In PHP Laravel, which Artisan command executes all pending database migrations?',
+                    'a' => 'php artisan db:sync', 'b' => 'php artisan migrate', 'c' => 'php artisan schema:run', 'd' => 'php artisan db:seed',
+                    'ans' => 'B', 'exp' => 'php artisan migrate runs all unexecuted migration files against the database.'
+                ],
+                [
+                    'q' => 'What architectural design pattern does Laravel Eloquent ORM implement?',
+                    'a' => 'Data Mapper', 'b' => 'Active Record', 'c' => 'Repository Pattern', 'd' => 'Singleton',
+                    'ans' => 'B', 'exp' => 'Eloquent uses Active Record: each model class corresponds to a table row and encapsulates database logic.'
+                ],
+                [
+                    'q' => 'In PHP 8+, what does the nullsafe operator (?->) accomplish?',
+                    'a' => 'Converts strings to lowercase', 'b' => 'Safely chains method/property calls, returning null instead of throwing an error if a link is null', 'c' => 'Forces strict type casting', 'd' => 'Validates database schema',
+                    'ans' => 'B', 'exp' => '?-> prevents fatal errors when accessing nested properties on potentially null objects.'
+                ],
+                [
+                    'q' => 'What is the primary purpose of the Laravel Service Container?',
+                    'a' => 'Storing session cookies in Redis', 'b' => 'Managing class dependencies and performing automatic dependency injection', 'c' => 'Compiling Blade templates to HTML', 'd' => 'Encrypting user passwords',
+                    'ans' => 'B', 'exp' => 'The Service Container resolves class dependencies via inversion of control (IoC) and dependency injection.'
+                ],
+                [
+                    'q' => 'In Laravel Eloquent, how do you prevent the notorious N+1 query problem when fetching relationships?',
+                    'a' => 'By using lazy loading', 'b' => 'By using eager loading via the with() method', 'c' => 'By running raw SQL queries exclusively', 'd' => 'By disabling database foreign keys',
+                    'ans' => 'B', 'exp' => 'Model::with("relation")->get() loads related models in a single combined query, eliminating N+1 queries.'
+                ],
+                [
+                    'q' => 'Which middleware in Laravel automatically guards state-altering web requests (POST, PUT, DELETE) against CSRF attacks?',
+                    'a' => 'Authenticate', 'b' => 'VerifyCsrfToken / ValidateCsrfToken', 'c' => 'EncryptCookies', 'd' => 'TrimStrings',
+                    'ans' => 'B', 'exp' => 'VerifyCsrfToken compares incoming request _token with the token stored in the authenticated user session.'
+                ],
+                [
+                    'q' => 'In Laravel Blade template engine, what is the difference between {{ $data }} and {!! $data !!}?',
+                    'a' => '{{ $data }} escapes HTML via htmlspecialchars; {!! $data !!} renders raw unescaped HTML', 'b' => '{!! $data !!} is used only for comments', 'c' => '{{ $data }} is deprecated in Laravel 11', 'd' => 'There is no difference',
+                    'ans' => 'A', 'exp' => 'Curly braces {{ }} automatically sanitize data to prevent XSS; exclamation marks {!! !!} render raw HTML.'
+                ],
+                [
+                    'q' => 'In PHP, what package dependency manager uses composer.json and the PSR-4 autoloading standard?',
+                    'a' => 'npm', 'b' => 'Composer', 'c' => 'pip', 'd' => 'Cargo',
+                    'ans' => 'B', 'exp' => 'Composer is the standard package and autoloading management tool for PHP applications.'
+                ],
+                [
+                    'q' => 'Which Artisan command flushes application route, configuration, view, and compiled class caches simultaneously?',
+                    'a' => 'php artisan clear:all', 'b' => 'php artisan optimize:clear', 'c' => 'php artisan cache:wipe', 'd' => 'php artisan reboot',
+                    'ans' => 'B', 'exp' => 'optimize:clear resets configuration, compiled events, routes, and compiled views.'
+                ],
+                [
+                    'q' => 'What is the primary function of Laravel Route Model Binding?',
+                    'a' => 'Validates incoming JSON payloads', 'b' => 'Automatically retrieves and injects model instances into route actions matching wildcard IDs/slugs', 'c' => 'Generates client JavaScript code', 'd' => 'Encrypts route URLs',
+                    'ans' => 'B', 'exp' => 'Route model binding automatically resolves Eloquent models matching route URI parameters (e.g. {user}).'
+                ],
+                [
+                    'q' => 'In PHP 8.0+, which modern language construct provides strict equality comparison and replaces switch statements?',
+                    'a' => 'if-else', 'b' => 'match expression', 'c' => 'ternary operator', 'd' => 'when block',
+                    'ans' => 'B', 'exp' => 'The match expression evaluates values using strict type checking (===) and returns results directly.'
+                ],
+                [
+                    'q' => 'How are multi-query atomic operations handled in Laravel to ensure rollback on unexpected failure?',
+                    'a' => 'DB::transaction(function() { ... })', 'b' => 'DB::commit_all()', 'c' => 'Schema::atomic()', 'd' => 'Model::rollbackSafe()',
+                    'ans' => 'A', 'exp' => 'DB::transaction wraps database queries into an ACID transaction, rolling back automatically if an exception is thrown.'
+                ],
+                [
+                    'q' => 'In Eloquent models, which trait enables Soft Deletes by writing a timestamp to the deleted_at column?',
+                    'a' => 'HasFactory', 'b' => 'SoftDeletes', 'c' => 'Notifiable', 'd' => 'CascadeOnDelete',
+                    'ans' => 'B', 'exp' => 'The SoftDeletes trait keeps deleted rows in the database with a deleted_at timestamp.'
+                ],
+                [
+                    'q' => 'Which Laravel component allows transforming Eloquent models into formatted JSON API responses?',
+                    'a' => 'Blade Views', 'b' => 'API Resources (JsonResource)', 'c' => 'Migrations', 'd' => 'Seeders',
+                    'ans' => 'B', 'exp' => 'API Resources provide an intermediary transformation layer between Eloquent models and JSON HTTP responses.'
+                ],
+                [
+                    'q' => 'In PHP, what language mechanism allows horizontal code reuse across independent classes without multiple inheritance?',
+                    'a' => 'Interfaces', 'b' => 'Traits', 'c' => 'Namespaces', 'd' => 'Abstract Classes',
+                    'ans' => 'B', 'exp' => 'Traits allow developers to reuse method implementations freely across distinct class hierarchies.'
+                ],
+                [
+                    'q' => 'Which hashing algorithm does Laravel Hash facade use by default for securing user passwords?',
+                    'a' => 'MD5', 'b' => 'Bcrypt (or Argon2)', 'c' => 'SHA-1', 'd' => 'Base64',
+                    'ans' => 'B', 'exp' => 'Laravel utilizes Bcrypt with configurable salt and work factor to store cryptographically hashed passwords.'
+                ],
+                [
+                    'q' => 'What is the role of Form Request classes (php artisan make:request) in Laravel?',
+                    'a' => 'Creates HTML web forms', 'b' => 'Encapsulates request authorization and input validation rules away from controllers', 'c' => 'Sends HTTP requests to third-party APIs', 'd' => 'Caches database queries',
+                    'ans' => 'B', 'exp' => 'Form Requests isolate complex validation logic and authorization checks in dedicated reusable classes.'
+                ],
+                [
+                    'q' => 'What is the primary function of Laravel Queues?',
+                    'a' => 'Sorting database records alphabetically', 'b' => 'Deferring time-consuming tasks (e.g. sending emails, processing media) to background workers', 'c' => 'Managing browser tabs', 'd' => 'Balancing web server CPU load',
+                    'ans' => 'B', 'exp' => 'Queues offload intensive tasks to background workers, keeping web requests snappy.'
+                ],
+                [
+                    'q' => 'How does PDO in PHP inherently prevent SQL Injection vulnerabilities?',
+                    'a' => 'By disabling SQL comments', 'b' => 'By using Prepared Statements and parameterized inputs that separate code from data', 'c' => 'By encrypting database tables', 'd' => 'By limiting query length',
+                    'ans' => 'B', 'exp' => 'Prepared statements send SQL query templates and parameter data separately, neutralizing injection attempts.'
+                ],
+                [
+                    'q' => 'In Laravel Blade, which directive defines a placeholder section that child views can fill with content?',
+                    'a' => '@include', 'b' => '@yield (or @stack)', 'c' => '@extends', 'd' => '@section',
+                    'ans' => 'B', 'exp' => '@yield("content") marks the placeholder area in the master layout that child views populate via @section.'
+                ],
+                [
+                    'q' => 'Which Artisan command generates a complete RESTful Resource Controller with boilerplate CRUD methods?',
+                    'a' => 'php artisan make:controller PostController --resource', 'b' => 'php artisan make:crud Post', 'c' => 'php artisan controller:create Post', 'd' => 'php artisan generate:api Post',
+                    'ans' => 'A', 'exp' => 'Adding the --resource flag creates index, create, store, show, edit, update, and destroy action stubs.'
+                ],
+                [
+                    'q' => 'What is the purpose of Laravel Task Scheduling?',
+                    'a' => 'Compiling CSS files', 'b' => 'Defining scheduled tasks and cron jobs fluently within PHP without managing multiple server crontabs', 'c' => 'Restarting the Apache web server', 'd' => 'Monitoring browser cookies',
+                    'ans' => 'B', 'exp' => 'Laravel Task Scheduler allows defining schedule jobs fluently with a single server cron entry.'
+                ],
+                [
+                    'q' => 'In Eloquent, which relationship method represents the inverse of a hasOne or hasMany relationship?',
+                    'a' => 'belongsToMany()', 'b' => 'belongsTo()', 'c' => 'hasManyThrough()', 'd' => 'morphTo()',
+                    'ans' => 'B', 'exp' => 'belongsTo() is declared on the model holding the foreign key pointing back to the parent table.'
+                ],
+                [
+                    'q' => 'In modern PHP, what does the declare(strict_types=1); directive enforce?',
+                    'a' => 'Variables must use uppercase letters', 'b' => 'Strict scalar type checking for function parameters and return types within the file', 'c' => 'Disables all global variables', 'd' => 'Enforces database foreign keys',
+                    'ans' => 'B', 'exp' => 'strict_types=1 ensures PHP throws TypeError if passed argument types do not exactly match declared hints.'
+                ],
+                [
+                    'q' => 'What is the role of Laravel Seeders (php artisan db:seed)?',
+                    'a' => 'Creates backup SQL dumps', 'b' => 'Populates database tables with initial lookup data or fake testing records', 'c' => 'Upgrades PHP versions', 'd' => 'Generates sitemap files',
+                    'ans' => 'B', 'exp' => 'Seeders populate database tables with dummy or baseline records, often in tandem with Model Factories.'
+                ],
+                [
+                    'q' => 'In Laravel Eloquent, how is a custom formatted attribute accessor defined in modern Laravel versions?',
+                    'a' => 'function getCustomAttribute()', 'b' => 'Attribute::make(get: fn ($value) => strtoupper($value))', 'c' => 'protected $accessor = []', 'd' => 'Schema::accessor()',
+                    'ans' => 'B', 'exp' => 'Modern Laravel uses Attribute::make(get: fn(...) => ...) to define model accessors and mutators.'
+                ],
+                [
+                    'q' => 'What CLI tool in Laravel provides an interactive REPL environment to test code and query models in real time?',
+                    'a' => 'php artisan test', 'b' => 'php artisan tinker', 'c' => 'php artisan console', 'd' => 'php artisan repl',
+                    'ans' => 'B', 'exp' => 'Tinker (powered by PsySH) lets developers interact with Eloquent models, jobs, and services from the CLI.'
+                ],
+                [
+                    'q' => 'In Laravel, where are global environment variables such as database credentials and app keys configured?',
+                    'a' => 'config/app.php', 'b' => '.env file in the root directory', 'c' => 'composer.json', 'd' => 'database/schema.sql',
+                    'ans' => 'B', 'exp' => 'The .env file holds environment-specific keys and credentials, accessible via env() and config().'
+                ],
+                [
+                    'q' => 'What does the Eloquent method firstOrCreate() do?',
+                    'a' => 'Deletes existing rows before inserting', 'b' => 'Finds the first record matching given attributes, or instantiates and persists a new one if not found', 'c' => 'Throws an exception if duplicate exists', 'd' => 'Truncates the table',
+                    'ans' => 'B', 'exp' => 'firstOrCreate attempts to locate a record using given column criteria; if not found, it inserts a new record.'
+                ],
+                [
+                    'q' => 'In Laravel routing, which method is used to restrict a route parameter to numeric digits only?',
+                    'a' => '->whereNumber("id")', 'b' => '->isInteger("id")', 'c' => '->validate("id")', 'd' => '->type("number")',
+                    'ans' => 'A', 'exp' => 'Route::get("/users/{id}")->whereNumber("id") restricts the parameter using regex constraint [0-9]+.'
+                ],
+                [
+                    'q' => 'What is the primary role of Laravel Middleware?',
+                    'a' => 'Renders frontend HTML views', 'b' => 'Inspects, filters, and alters incoming HTTP requests before they reach the controller', 'c' => 'Manages database indexes', 'd' => 'Compiles Tailwind CSS',
+                    'ans' => 'B', 'exp' => 'Middleware acts as a pipeline filter around HTTP requests for authentication, logging, and CORS.'
+                ],
+                [
+                    'q' => 'How do you define a foreign key column with cascade deletion in a Laravel Migration?',
+                    'a' => '$table->foreignId("user_id")->constrained()->cascadeOnDelete();', 'b' => '$table->link("user_id");', 'c' => '$table->foreign("user_id")->delete();', 'd' => '$table->cascade("user_id");',
+                    'ans' => 'A', 'exp' => 'foreignId("user_id")->constrained()->cascadeOnDelete() sets up the foreign key and CASCADE on delete.'
+                ],
+                [
+                    'q' => 'Which Laravel facade provides a unified interface for storing and retrieving cached data in Redis or Memcached?',
+                    'a' => 'Storage', 'b' => 'Cache', 'c' => 'Session', 'd' => 'Config',
+                    'ans' => 'B', 'exp' => 'The Cache facade provides expressive caching methods like Cache::put(), Cache::get(), and Cache::remember().'
+                ],
+                [
+                    'q' => 'What does composer dump-autoload accomplish?',
+                    'a' => 'Deletes the vendor folder', 'b' => 'Scans the project and regenerates the class map autoload files in vendor/composer', 'c' => 'Updates all packages to latest versions', 'd' => 'Clears database migrations',
+                    'ans' => 'B', 'exp' => 'dump-autoload rebuilds class maps and PSR-4 file mappings without installing new packages.'
+                ],
+                [
+                    'q' => 'In Laravel, which HTTP status code is sent automatically when Form Request validation fails during an AJAX request?',
+                    'a' => '200 OK', 'b' => '422 Unprocessable Content', 'c' => '500 Internal Server Error', 'd' => '404 Not Found',
+                    'ans' => 'B', 'exp' => 'Laravel responds with a 422 HTTP status and a JSON payload of error messages when validation fails.'
+                ],
+            ],
+            'mern-stack' => [
+                [
+                    'q' => 'What is the primary architectural purpose of the Virtual DOM in React?',
+                    'a' => 'Directly renders 3D graphics on WebGL', 'b' => 'Minimizes expensive real browser DOM updates via in-memory tree diffing', 'c' => 'Replaces standard CSS styling', 'd' => 'Encrypts client JavaScript code',
+                    'ans' => 'B', 'exp' => 'Virtual DOM reconciles state changes in RAM and batches minimal surgical DOM manipulations.'
+                ],
+                [
+                    'q' => 'Which React hook is designed for managing side-effects like data fetching, subscriptions, and timers?',
+                    'a' => 'useState', 'b' => 'useEffect', 'c' => 'useMemo', 'd' => 'useReducer',
+                    'ans' => 'B', 'exp' => 'useEffect executes side-effect logic after component render passes.'
+                ],
+                [
+                    'q' => 'In MongoDB, what data format is used under the hood to store documents with support for rich data types?',
+                    'a' => 'Plain XML', 'b' => 'BSON (Binary JSON)', 'c' => 'CSV', 'd' => 'YAML',
+                    'ans' => 'B', 'exp' => 'BSON is a binary serialization of JSON supporting types like Date, ObjectId, and 64-bit integers.'
+                ],
+                [
+                    'q' => 'What signature must standard Express.js middleware functions adhere to?',
+                    'a' => '(req, res)', 'b' => '(req, res, next)', 'c' => '(data, callback)', 'd' => '(app, router)',
+                    'ans' => 'B', 'exp' => 'Express middleware accepts req, res, and the next() callback to pass execution to subsequent handlers.'
+                ],
+                [
+                    'q' => 'In Node.js, what handles non-blocking asynchronous I/O operations on a single thread?',
+                    'a' => 'Libuv Event Loop', 'b' => 'Apache Thread Pool', 'c' => 'V8 Garbage Collector only', 'd' => 'Browser Engine',
+                    'ans' => 'A', 'exp' => 'The Libuv C library powers Node event loop, delegating async I/O to system threads.'
+                ],
+                [
+                    'q' => 'Why are "key" props strictly required when rendering arrays of components in React?',
+                    'a' => 'To format CSS styles', 'b' => 'To help React identify which items have changed, been added, or removed during diffing', 'c' => 'To pass data to child components', 'd' => 'To sort items alphabetically',
+                    'ans' => 'B', 'exp' => 'Keys give list elements stable identities, avoiding unnecessary DOM re-creations.'
+                ],
+                [
+                    'q' => 'In MongoDB, which aggregation pipeline stage groups incoming documents by a specified key expression?',
+                    'a' => '$match', 'b' => '$group', 'c' => '$project', 'd' => '$sort',
+                    'ans' => 'B', 'exp' => '$group groups documents by an _id expression and computes accumulated metrics.'
+                ],
+                [
+                    'q' => 'What is the primary difference between React useMemo and useCallback hooks?',
+                    'a' => 'useMemo caches a computed value; useCallback caches a function instance', 'b' => 'useCallback is for Redux only', 'c' => 'useMemo executes before rendering; useCallback runs after', 'd' => 'They are interchangeable',
+                    'ans' => 'A', 'exp' => 'useMemo memoizes calculation results; useCallback memoizes callback function references.'
+                ],
+                [
+                    'q' => 'Which built-in Express middleware is used to parse incoming JSON request payloads into req.body?',
+                    'a' => 'express.urlencoded()', 'b' => 'express.json()', 'c' => 'express.static()', 'd' => 'express.router()',
+                    'ans' => 'B', 'exp' => 'express.json() parses incoming requests with Content-Type: application/json.'
+                ],
+                [
+                    'q' => 'What are the three dot-separated sections of a JSON Web Token (JWT)?',
+                    'a' => 'User.Role.Permission', 'b' => 'Header.Payload.Signature', 'c' => 'Public.Private.Secret', 'd' => 'Issuer.Subject.Token',
+                    'ans' => 'B', 'exp' => 'JWT consists of base64url-encoded Header, Payload, and cryptographic Signature.'
+                ],
+                [
+                    'q' => 'In Mongoose for Node.js, what does the .populate() method achieve?',
+                    'a' => 'Creates initial dummy documents', 'b' => 'Replaces specified referenced ObjectIds with actual documents from other collections', 'c' => 'Validates email regex', 'd' => 'Backs up MongoDB database',
+                    'ans' => 'B', 'exp' => '.populate() performs document population by replacing reference IDs with full linked documents.'
+                ],
+                [
+                    'q' => 'What is a "controlled component" in React form architecture?',
+                    'a' => 'A component whose DOM state is managed directly by jQuery', 'b' => 'An input whose displayed value is driven by React component state via value and onChange', 'c' => 'A component restricted by user login roles', 'd' => 'A component locked from re-rendering',
+                    'ans' => 'B', 'exp' => 'In controlled inputs, React state serves as the single source of truth for the input value.'
+                ],
+                [
+                    'q' => 'In Node.js, which core module provides asynchronous promise-based file system read and write APIs?',
+                    'a' => 'path', 'b' => 'fs/promises', 'c' => 'http', 'd' => 'stream',
+                    'ans' => 'B', 'exp' => 'fs/promises provides async/await friendly file system methods (readFile, writeFile).'
+                ],
+                [
+                    'q' => 'What does CORS (Cross-Origin Resource Sharing) enforce in browser-to-server communications?',
+                    'a' => 'Mandates password complexity', 'b' => 'HTTP header mechanism allowing servers to specify which remote origins may access resources', 'c' => 'Encrypts frontend JavaScript bundles', 'd' => 'Compresses network images',
+                    'ans' => 'B', 'exp' => 'CORS allows web applications on one domain to safely interact with APIs hosted on other domains.'
+                ],
+                [
+                    'q' => 'Which React hook returns a mutable ref object whose .current property persists across renders without causing re-renders?',
+                    'a' => 'useState', 'b' => 'useRef', 'c' => 'useId', 'd' => 'useEffect',
+                    'ans' => 'B', 'exp' => 'useRef stores mutable references without triggering component re-renders.'
+                ],
+                [
+                    'q' => 'In MongoDB, what unique index type ensures that no two documents contain the exact same email address?',
+                    'a' => 'SPATIAL INDEX', 'b' => 'UNIQUE INDEX ({ email: 1 }, { unique: true })', 'c' => 'TEXT INDEX', 'd' => 'HASHED INDEX',
+                    'ans' => 'B', 'exp' => 'A unique index enforces uniqueness by rejecting insertions with duplicate indexed values.'
+                ],
+                [
+                    'q' => 'What signature designates a global error-handling middleware function in Express.js?',
+                    'a' => '(req, res)', 'b' => '(err, req, res, next)', 'c' => '(req, res, error)', 'd' => '(next, err)',
+                    'ans' => 'B', 'exp' => 'Error-handling middleware takes four arguments: (err, req, res, next).'
+                ],
+                [
+                    'q' => 'Which React Context hook allows child components to consume context values without prop-drilling?',
+                    'a' => 'useReducer', 'b' => 'useContext', 'c' => 'useMemo', 'd' => 'useCallback',
+                    'ans' => 'B', 'exp' => 'useContext(MyContext) subscribes the component to context changes, reading shared global state.'
+                ],
+                [
+                    'q' => 'In Node.js streams, what is "backpressure"?',
+                    'a' => 'CPU overheating', 'b' => 'A buildup of data when the write destination cannot consume data as fast as the read source produces it', 'c' => 'A network timeout error', 'd' => 'Database transaction rollback',
+                    'ans' => 'B', 'exp' => 'Backpressure occurs when reading exceeds write capacity, handled by stream pausing and resume.'
+                ],
+                [
+                    'q' => 'What protocol provides full-duplex, persistent bidirectional communication between client and Node server?',
+                    'a' => 'HTTP/1.1', 'b' => 'WebSockets', 'c' => 'FTP', 'd' => 'SMTP',
+                    'ans' => 'B', 'exp' => 'WebSockets keep an open TCP socket for instant two-way message exchanges without repeated HTTP polling.'
+                ],
+                [
+                    'q' => 'In React 18, which hook marks a state update as a non-urgent transition so the UI remains responsive?',
+                    'a' => 'useDeferredValue / useTransition', 'b' => 'useMemo', 'c' => 'useState', 'd' => 'useLayoutEffect',
+                    'ans' => 'A', 'exp' => 'useTransition allows developers to mark updates as transitions, prioritizing critical user typing/clicks.'
+                ],
+                [
+                    'q' => 'What is the default primary key field automatically generated for every MongoDB document?',
+                    'a' => 'id', 'b' => '_id (ObjectId)', 'c' => 'uuid', 'd' => 'primary_key',
+                    'ans' => 'B', 'exp' => 'MongoDB assigns a 12-byte BSON ObjectId to the _id field if not explicitly supplied.'
+                ],
+                [
+                    'q' => 'Which npm package is standard for loading environment variables from a .env file into Node process.env?',
+                    'a' => 'axios', 'b' => 'dotenv', 'c' => 'nodemon', 'd' => 'bcrypt',
+                    'ans' => 'B', 'exp' => 'dotenv parses .env files and binds key-value pairs into Node.js process.env.'
+                ],
+                [
+                    'q' => 'What does the React React.lazy() function paired with Suspense accomplish?',
+                    'a' => 'Delays server requests by 5 seconds', 'b' => 'Dynamically imports components as separate code chunks, loading them on-demand', 'c' => 'Slows down animations', 'd' => 'Caches database responses',
+                    'ans' => 'B', 'exp' => 'React.lazy() enables code-splitting by rendering dynamic import components lazily with a fallback UI.'
+                ],
+                [
+                    'q' => 'In MongoDB, which atomic update operator sets the value of a field without replacing the entire document?',
+                    'a' => '$push', 'b' => '$set', 'c' => '$inc', 'd' => '$add',
+                    'ans' => 'B', 'exp' => '$set modifies only the specified document properties while leaving other attributes unchanged.'
+                ],
+                [
+                    'q' => 'What does the Node.js cluster module achieve?',
+                    'a' => 'Encrypts passwords', 'b' => 'Forks multiple child processes sharing the same server port to harness multi-core CPU capacity', 'c' => 'Compiles TypeScript files', 'd' => 'Manages browser local storage',
+                    'ans' => 'B', 'exp' => 'Node cluster module creates worker processes to distribute incoming network traffic across multiple cores.'
+                ],
+                [
+                    'q' => 'In React, what lifecycle equivalent does the return cleanup function inside useEffect() represent?',
+                    'a' => 'componentDidMount', 'b' => 'componentWillUnmount (cleanup before next execution or unmount)', 'c' => 'componentDidCatch', 'd' => 'shouldComponentUpdate',
+                    'ans' => 'B', 'exp' => 'Returning a function from useEffect executes cleanup logic prior to unmounting or re-running the effect.'
+                ],
+                [
+                    'q' => 'Which production process manager for Node.js offers process monitoring, cluster balancing, and automatic zero-downtime reloads?',
+                    'a' => 'nodemon', 'b' => 'PM2', 'c' => 'npm', 'd' => 'webpack',
+                    'ans' => 'B', 'exp' => 'PM2 is the production-grade daemon process manager for enterprise Node.js applications.'
+                ],
+                [
+                    'q' => 'In Mongoose, what are "pre" and "post" hooks used for?',
+                    'a' => 'Writing CSS animations', 'b' => 'Executing custom middleware logic before or after document events (e.g. pre("save") for hashing passwords)', 'c' => 'Generating HTML elements', 'd' => 'Connecting to Redis',
+                    'ans' => 'B', 'exp' => 'Mongoose middleware hooks run logic automatically before or after operations like save, validate, or remove.'
+                ],
+                [
+                    'q' => 'What does the Express method router.use() accomplish?',
+                    'a' => 'Sends an HTTP 200 response', 'b' => 'Mounts middleware or sub-routers to the specified path in the application routing pipeline', 'c' => 'Stops the Node server', 'd' => 'Deletes session cookies',
+                    'ans' => 'B', 'exp' => 'router.use() registers middleware functions for all or specific sub-paths.'
+                ],
+                [
+                    'q' => 'In Redux Toolkit or Zustand, what is the role of the global Store?',
+                    'a' => 'Stores HTML files on disk', 'b' => 'Maintains the single immutable centralized state tree of the frontend application', 'c' => 'Acts as an e-commerce shopping cart', 'd' => 'Executes database queries',
+                    'ans' => 'B', 'exp' => 'The Store holds application state centrally, dispatching actions to produce predictable state transitions.'
+                ],
+                [
+                    'q' => 'What is the difference between synchronous fs.readFileSync and asynchronous fs.readFile in Node.js?',
+                    'a' => 'readFileSync blocks the entire event loop until disk I/O completes; readFile handles it asynchronously without blocking', 'b' => 'readFile is only for binary files', 'c' => 'There is no difference', 'd' => 'readFileSync runs on a separate thread',
+                    'ans' => 'A', 'exp' => 'Synchronous file methods freeze thread execution, while asynchronous methods leverage Libuv callbacks.'
+                ],
+                [
+                    'q' => 'In MongoDB, what does the $match aggregation stage do?',
+                    'a' => 'Sorts documents ascending', 'b' => 'Filters documents to allow only those matching specified criteria to pass to the next stage', 'c' => 'Joins two collections together', 'd' => 'Calculates arithmetic averages',
+                    'ans' => 'B', 'exp' => '$match functions like a SQL WHERE clause, filtering documents in the aggregation pipeline.'
+                ],
+                [
+                    'q' => 'In React, what is the primary consequence of mutating state variables directly (e.g. state.count = 5) instead of using the setter?',
+                    'a' => 'Throws a syntax error', 'b' => 'React will not detect the change and will fail to trigger a re-render of the component', 'c' => 'The browser tab crashes', 'd' => 'Cookies are cleared',
+                    'ans' => 'B', 'exp' => 'React relies on object identity and setter notifications to schedule component re-renders.'
+                ],
+                [
+                    'q' => 'Which HTTP header is set by the Express server to prevent browsers from MIME-type sniffing?',
+                    'a' => 'X-Frame-Options', 'b' => 'X-Content-Type-Options: nosniff', 'c' => 'Content-Security-Policy', 'd' => 'Access-Control-Allow-Origin',
+                    'ans' => 'B', 'exp' => 'X-Content-Type-Options: nosniff instructs browsers to respect declared Content-Type headers.'
+                ],
+            ],
+            'core-programming' => [
+                [
+                    'q' => 'What fundamental Object-Oriented principle allows different classes to respond to the same method call with distinct behaviors?',
+                    'a' => 'Encapsulation', 'b' => 'Polymorphism', 'c' => 'Inheritance', 'd' => 'Abstraction',
+                    'ans' => 'B', 'exp' => 'Polymorphism enables an interface or base class to be implemented differently across derived types.'
+                ],
+                [
+                    'q' => 'What is the average and worst-case time complexity of Binary Search on a sorted array of size N?',
+                    'a' => 'O(N)', 'b' => 'O(log N)', 'c' => 'O(N log N)', 'd' => 'O(1)',
+                    'ans' => 'B', 'exp' => 'Binary Search halves the search space at each iteration, giving O(log N) time complexity.'
+                ],
+                [
+                    'q' => 'In Java, what process automatically reclaims heap memory allocated to objects that are no longer reachable?',
+                    'a' => 'Manual free()', 'b' => 'Garbage Collection (GC)', 'c' => 'Stack Deallocation', 'd' => 'Thread Termination',
+                    'ans' => 'B', 'exp' => 'Java Garbage Collector identifies and frees unreferenced objects from heap memory.'
+                ],
+                [
+                    'q' => 'In C++, what is the primary operational distinction between a Pointer and a Reference?',
+                    'a' => 'References can be null; pointers cannot', 'b' => 'Pointers can be reassigned and hold null; references must bind at declaration and cannot be null', 'c' => 'Pointers cannot access memory', 'd' => 'They are completely identical',
+                    'ans' => 'B', 'exp' => 'Pointers store memory addresses and can be null/reassigned; references act as immutable aliases.'
+                ],
+                [
+                    'q' => 'What is the average time complexity of inserting and retrieving a key in a balanced Hash Table?',
+                    'a' => 'O(N)', 'b' => 'O(1)', 'c' => 'O(log N)', 'd' => 'O(N^2)',
+                    'ans' => 'B', 'exp' => 'Hash tables achieve O(1) constant average time complexity for insertions and lookups.'
+                ],
+                [
+                    'q' => 'Which data structure operates on a Last-In, First-Out (LIFO) protocol via push and pop operations?',
+                    'a' => 'Queue', 'b' => 'Stack', 'c' => 'Binary Heap', 'd' => 'Linked List',
+                    'ans' => 'B', 'exp' => 'Stacks enforce LIFO ordering, where the most recently added item is the first to be removed.'
+                ],
+                [
+                    'q' => 'In Java, what effect does the "final" keyword have when applied to a class declaration?',
+                    'a' => 'Prevents instantiation', 'b' => 'Prevents the class from being extended (inherited) by any subclass', 'c' => 'Forces all methods to be static', 'd' => 'Makes all fields private',
+                    'ans' => 'B', 'exp' => 'A final class in Java cannot be subclassed (e.g. java.lang.String).'
+                ],
+                [
+                    'q' => 'In C++ Standard Template Library (STL), what container provides dynamically resizable contiguous memory storage?',
+                    'a' => 'std::list', 'b' => 'std::vector', 'c' => 'std::map', 'd' => 'std::set',
+                    'ans' => 'B', 'exp' => 'std::vector stores elements contiguously on the heap, resizing automatically when capacity is exceeded.'
+                ],
+                [
+                    'q' => 'What invariant must every Binary Search Tree (BST) satisfy?',
+                    'a' => 'Every node must have exactly two children', 'b' => 'Left subtree keys are less than root; right subtree keys are greater than root', 'c' => 'All leaves must be at the same depth', 'd' => 'Root is always negative',
+                    'ans' => 'B', 'exp' => 'BST ordering mandates left children < parent < right children for all nodes.'
+                ],
+                [
+                    'q' => 'What OOP concept hides internal object state and requires all interactions to occur through public methods?',
+                    'a' => 'Encapsulation', 'b' => 'Inheritance', 'c' => 'Polymorphism', 'd' => 'Compilation',
+                    'ans' => 'A', 'exp' => 'Encapsulation restricts direct field mutation, safeguarding internal class integrity via getters/setters.'
+                ],
+                [
+                    'q' => 'What is the guaranteed worst-case time complexity of Merge Sort?',
+                    'a' => 'O(N^2)', 'b' => 'O(N log N)', 'c' => 'O(N)', 'd' => 'O(log N)',
+                    'ans' => 'B', 'exp' => 'Merge Sort consistently divides arrays in half and merges them in linear time, guaranteeing O(N log N).'
+                ],
+                [
+                    'q' => 'In C++, what causes a "Memory Leak"?',
+                    'a' => 'Compiling with optimization flags', 'b' => 'Dynamically allocating heap memory with new/malloc without freeing it with delete/free', 'c' => 'Using too many global variables', 'd' => 'Accessing out-of-bounds array indices',
+                    'ans' => 'B', 'exp' => 'Failing to deallocate unused dynamically allocated memory leads to memory exhaustion leaks.'
+                ],
+                [
+                    'q' => 'In Java, why are String objects immutable once created in the String Constant Pool?',
+                    'a' => 'To conserve CPU clock speed', 'b' => 'For security, thread safety, and caching in the JVM String pool', 'c' => 'Because Java does not support characters', 'd' => 'To prevent string concatenation',
+                    'ans' => 'B', 'exp' => 'Immutability guarantees hash code caching, thread safety, and secure parameters for classloaders.'
+                ],
+                [
+                    'q' => 'Which graph traversal algorithm utilizes a Queue and explores vertices level by level from the source?',
+                    'a' => 'Depth-First Search (DFS)', 'b' => 'Breadth-First Search (BFS)', 'c' => 'Kruskal Algorithm', 'd' => 'Prim Algorithm',
+                    'ans' => 'B', 'exp' => 'BFS explores all immediate neighbors first using a FIFO Queue.'
+                ],
+                [
+                    'q' => 'What is the primary role of a Virtual Destructor in a C++ base class?',
+                    'a' => 'Speed up object construction', 'b' => 'Ensures the derived class destructor is invoked when deleting an object through a base pointer', 'c' => 'Prevents derived classes from being created', 'd' => 'Resets member variables to zero',
+                    'ans' => 'B', 'exp' => 'Without a virtual destructor, deleting a derived object via a base pointer leads to undefined behavior and leaks.'
+                ],
+                [
+                    'q' => 'Which algorithm finds the single-source shortest paths in a weighted graph with non-negative edge weights?',
+                    'a' => 'Dijkstra Algorithm', 'b' => 'Bellman-Ford', 'c' => 'Floyd-Warshall', 'd' => 'Binary Search',
+                    'ans' => 'A', 'exp' => 'Dijkstra greedy algorithm finds shortest paths from a source using a priority queue.'
+                ],
+                [
+                    'q' => 'In Java, what is the core structural difference between an Interface and an Abstract Class?',
+                    'a' => 'Interfaces cannot have public methods', 'b' => 'A class can implement multiple interfaces but extend only one abstract class', 'c' => 'Abstract classes cannot hold fields', 'd' => 'Interfaces require explicit constructors',
+                    'ans' => 'B', 'exp' => 'Java allows single class inheritance but multiple interface implementation.'
+                ],
+                [
+                    'q' => 'What is the worst-case time complexity of Quick Sort (e.g. when an unbalanced pivot is picked)?',
+                    'a' => 'O(N log N)', 'b' => 'O(N^2)', 'c' => 'O(N)', 'd' => 'O(log N)',
+                    'ans' => 'B', 'exp' => 'If the pivot repeatedly splits data into 0 and N-1 elements, Quick Sort degrades to O(N^2).'
+                ],
+                [
+                    'q' => 'In a Complete Max-Heap data structure, what condition must every parent node satisfy relative to its children?',
+                    'a' => 'Parent value is smaller than or equal to children', 'b' => 'Parent value is greater than or equal to its children', 'c' => 'Parent value is the sum of children', 'd' => 'Parent value is negative',
+                    'ans' => 'B', 'exp' => 'In a Max-Heap, the root/parent holds the maximum value in the subtree.'
+                ],
+                [
+                    'q' => 'What C++ design idiom (RAII) ties resource management (locks, memory, files) to object lifetime?',
+                    'a' => 'Model-View-Controller', 'b' => 'Resource Acquisition Is Initialization (RAII)', 'c' => 'Observer Pattern', 'd' => 'Dynamic Binding',
+                    'ans' => 'B', 'exp' => 'RAII releases resources automatically in destructors when objects go out of scope.'
+                ],
+                [
+                    'q' => 'In Java HashMap implementation, what occurs when multiple keys produce identical hash codes (hash collision)?',
+                    'a' => 'Throws a RuntimeException', 'b' => 'Entries are stored in a linked list or balanced red-black tree at that bucket index', 'c' => 'The previous entry is overwritten', 'd' => 'The hash table is cleared',
+                    'ans' => 'B', 'exp' => 'Java HashMap handles collisions using separate chaining with linked lists that convert to tree nodes.'
+                ],
+                [
+                    'q' => 'What distinguishes a Doubly Linked List from a Singly Linked List?',
+                    'a' => 'Each node has two data values', 'b' => 'Each node holds pointers to both the next and previous nodes, enabling bidirectional traversal', 'c' => 'It uses half the memory of a singly linked list', 'd' => 'It can only be traversed backward',
+                    'ans' => 'B', 'exp' => 'Doubly linked list nodes store pointers to both successor and predecessor elements.'
+                ],
+                [
+                    'q' => 'In Spring Boot, what architectural principle provides object dependencies automatically via annotations like @Autowired?',
+                    'a' => 'Object Inheritance', 'b' => 'Inversion of Control (IoC) / Dependency Injection', 'c' => 'Model Checking', 'd' => 'Static Linking',
+                    'ans' => 'B', 'exp' => 'IoC transfers control of object instantiation and dependency lifecycle to the Spring container.'
+                ],
+                [
+                    'q' => 'What algorithm design paradigm solves problems by breaking them into overlapping subproblems and memoizing results?',
+                    'a' => 'Greedy Method', 'b' => 'Dynamic Programming (DP)', 'c' => 'Divide and Conquer without storage', 'd' => 'Backtracking',
+                    'ans' => 'B', 'exp' => 'Dynamic programming avoids redundant computations by storing intermediate subproblem solutions.'
+                ],
+                [
+                    'q' => 'In C++, what feature enables functions and classes to operate with generic types without code duplication?',
+                    'a' => 'Macros', 'b' => 'Templates', 'c' => 'Pointers', 'd' => 'Namespaces',
+                    'ans' => 'B', 'exp' => 'C++ Templates provide compile-time polymorphism for type-agnostic algorithms and classes.'
+                ],
+                [
+                    'q' => 'In Java, what is the difference between comparing two objects with "==" versus ".equals()"?',
+                    'a' => '"==" checks reference memory identity; ".equals()" checks logical content equality', 'b' => 'They are strictly identical', 'c' => '".equals()" is only for numbers', 'd' => '"==" compares hash codes only',
+                    'ans' => 'A', 'exp' => '== evaluates whether references point to the same memory address, while .equals() evaluates value equivalence.'
+                ],
+                [
+                    'q' => 'Which data structure implements a First-In, First-Out (FIFO) access order?',
+                    'a' => 'Stack', 'b' => 'Queue', 'c' => 'Max-Heap', 'd' => 'B-Tree',
+                    'ans' => 'B', 'exp' => 'Queues process elements in FIFO sequence (enqueue at rear, dequeue from front).'
+                ],
+                [
+                    'q' => 'What algorithmic technique employs two pointer variables moving across a sorted array to find pairs in O(N) time?',
+                    'a' => 'Two-Pointer Technique', 'b' => 'Sliding Window without pointers', 'c' => 'Recursion', 'd' => 'Bitmasking',
+                    'ans' => 'A', 'exp' => 'Two pointers converging from ends or moving concurrently find matching criteria in linear time.'
+                ],
+                [
+                    'q' => 'In the Java Virtual Machine (JVM) memory architecture, where are local method variables and call frames stored?',
+                    'a' => 'Heap Memory', 'b' => 'JVM Stack', 'c' => 'Metaspace / Method Area', 'd' => 'Garbage Pool',
+                    'ans' => 'B', 'exp' => 'Each thread possesses a private JVM Stack containing stack frames for active method calls and primitives.'
+                ],
+                [
+                    'q' => 'In C++, what is a "Dangling Pointer"?',
+                    'a' => 'A pointer set to nullptr', 'b' => 'A pointer that continues pointing to a memory location that has already been deallocated', 'c' => 'A pointer stored in an array', 'd' => 'A void pointer',
+                    'ans' => 'B', 'exp' => 'Dangling pointers point to freed memory, causing crashes or security flaws if dereferenced.'
+                ],
+                [
+                    'q' => 'What is the auxiliary space complexity required by standard recursive Merge Sort?',
+                    'a' => 'O(1)', 'b' => 'O(N)', 'c' => 'O(N^2)', 'd' => 'O(log N)',
+                    'ans' => 'B', 'exp' => 'Merge Sort requires O(N) extra temporary memory to merge subarrays together.'
+                ],
+                [
+                    'q' => 'In graph theory, what data representation uses an array or vector of lists to efficiently store sparse graphs?',
+                    'a' => 'Adjacency Matrix', 'b' => 'Adjacency List', 'c' => 'Incidence Matrix', 'd' => 'Edge Table',
+                    'ans' => 'B', 'exp' => 'Adjacency lists use O(V + E) space, making them superior for sparse networks.'
+                ],
+                [
+                    'q' => 'In Java, what exception is thrown when an application attempts to use null where an object instance is required?',
+                    'a' => 'IllegalArgumentException', 'b' => 'NullPointerException (NPE)', 'c' => 'ClassNotFoundException', 'd' => 'IndexOutOfBoundsException',
+                    'ans' => 'B', 'exp' => 'Attempting to invoke methods or access fields on a null reference throws a NullPointerException.'
+                ],
+                [
+                    'q' => 'In C++, which keyword guarantees that an object or method cannot modify member variables?',
+                    'a' => 'static', 'b' => 'const', 'c' => 'volatile', 'd' => 'mutable',
+                    'ans' => 'B', 'exp' => 'const member functions guarantee they will not mutate the calling object state.'
+                ],
+                [
+                    'q' => 'What is the time complexity of finding an element in a balanced Red-Black Tree or AVL Tree of size N?',
+                    'a' => 'O(1)', 'b' => 'O(log N)', 'c' => 'O(N)', 'd' => 'O(N log N)',
+                    'ans' => 'B', 'exp' => 'Self-balancing binary search trees maintain logarithmic height, guaranteeing O(log N) operations.'
+                ],
+            ],
+            'web-development' => [
+                [
+                    'q' => 'Which HTML5 semantic tag is most appropriate for marking up the primary navigation bar of a website?',
+                    'a' => '<menu>', 'b' => '<nav>', 'c' => '<header>', 'd' => '<section>',
+                    'ans' => 'B', 'exp' => 'HTML5 semantic tags provide structure; <nav> is intended specifically for navigational link groups.'
+                ],
+                [
+                    'q' => 'In modern CSS Flexbox layout, which property aligns flex items along the cross-axis?',
                     'a' => 'justify-content', 'b' => 'align-items', 'c' => 'flex-direction', 'd' => 'align-content',
-                    'ans' => 'B', 'exp' => 'align-items controls item positioning along the cross axis (vertical in row layout).'
+                    'ans' => 'B', 'exp' => 'justify-content handles main axis, while align-items aligns items on the cross axis.'
                 ],
                 [
                     'q' => 'What is the primary difference between "let" and "var" declarations in modern JavaScript (ES6+)?',
-                    'a' => 'let is block-scoped while var is function-scoped', 'b' => 'var is block-scoped while let is global', 'c' => 'let variables can be re-declared in the same scope', 'd' => 'var cannot be hoisted',
-                    'ans' => 'A', 'exp' => 'let and const respect block scope ({...}), preventing variable leakage outside loops and blocks.'
+                    'a' => 'let is block-scoped, whereas var is function-scoped', 'b' => 'var is block-scoped, let is global', 'c' => 'let variables can be re-declared in the same scope', 'd' => 'var cannot be hoisted',
+                    'ans' => 'A', 'exp' => 'let and const respect block boundaries ({ ... }), avoiding accidental global leaks.'
                 ],
                 [
-                    'q' => 'In JavaScript, what will "typeof NaN" evaluate to?',
+                    'q' => 'In JavaScript, what does the expression "typeof NaN" evaluate to?',
                     'a' => '"nan"', 'b' => '"undefined"', 'c' => '"number"', 'd' => '"object"',
-                    'ans' => 'C', 'exp' => 'In JavaScript specification (IEEE 754), NaN stands for Not-a-Number but its type is "number".'
+                    'ans' => 'C', 'exp' => 'In IEEE 754 floating point standard and JavaScript specification, NaN is classified as numeric.'
                 ],
                 [
-                    'q' => 'What is the purpose of the Virtual DOM in libraries like React?',
-                    'a' => 'To directly manipulate hardware GPU buffers', 'b' => 'To minimize costly direct mutations to the real browser DOM via reconciliation', 'c' => 'To replace CSS stylesheets with JavaScript objects', 'd' => 'To store user session cookies securely',
-                    'ans' => 'B', 'exp' => 'Virtual DOM computes differences (diffing) in-memory and batch updates only changed DOM nodes.'
+                    'q' => 'What is the primary role of the Virtual DOM in modern UI libraries like React?',
+                    'a' => 'Directly manipulate hardware GPU display buffers', 'b' => 'Minimize costly real DOM mutations via in-memory tree diffing', 'c' => 'Eliminate the need for CSS stylesheets', 'd' => 'Persist session state to cookies',
+                    'ans' => 'B', 'exp' => 'Diffing virtual representation in RAM allows batching minimal surgical DOM updates.'
                 ],
                 [
-                    'q' => 'In React, which hook is used to handle side-effects like fetching data or setting up subscriptions?',
+                    'q' => 'Which React hook is designed for executing side-effects such as data fetching or subscriptions?',
                     'a' => 'useState', 'b' => 'useMemo', 'c' => 'useEffect', 'd' => 'useCallback',
-                    'ans' => 'C', 'exp' => 'useEffect runs side effects after component mounting, updating, and unmounting.'
+                    'ans' => 'C', 'exp' => 'useEffect fires after rendering to run side-effect operations asynchronously.'
                 ],
                 [
-                    'q' => 'Which HTTP status code signifies that a requested resource was created successfully on the server?',
+                    'q' => 'Which HTTP status code officially signifies that a new resource has been successfully created on the server?',
                     'a' => '200 OK', 'b' => '201 Created', 'c' => '204 No Content', 'd' => '301 Moved Permanently',
-                    'ans' => 'B', 'exp' => '201 Created indicates successful creation of a new resource (typically following POST).'
+                    'ans' => 'B', 'exp' => '201 Created is returned following successful POST entity creation.'
                 ],
                 [
-                    'q' => 'In REST API design, which HTTP method should be idempotent and used to replace an entire resource?',
+                    'q' => 'In RESTful API design, which HTTP method should be idempotent and replace an entire target resource?',
                     'a' => 'POST', 'b' => 'PUT', 'c' => 'PATCH', 'd' => 'DELETE',
-                    'ans' => 'B', 'exp' => 'PUT is idempotent and replaces the entire target resource with the uploaded payload.'
+                    'ans' => 'B', 'exp' => 'PUT completely replaces the resource state; PATCH performs partial delta updates.'
                 ],
                 [
-                    'q' => 'In PHP Laravel, which Artisan command is used to run pending database migrations?',
+                    'q' => 'In PHP Laravel, which Artisan CLI command executes all outstanding database migrations?',
                     'a' => 'php artisan db:sync', 'b' => 'php artisan schema:run', 'c' => 'php artisan migrate', 'd' => 'php artisan table:create',
-                    'ans' => 'C', 'exp' => 'php artisan migrate runs all unexecuted migration files against the configured database.'
+                    'ans' => 'C', 'exp' => 'The migrate command runs schema updates defined in database/migrations.'
                 ],
                 [
-                    'q' => 'What is the primary function of Eloquent ORM in Laravel?',
-                    'a' => 'Compiling JavaScript assets via Webpack', 'b' => 'Mapping database tables to Active Record PHP classes', 'c' => 'Managing WebSocket connections for real-time chat', 'd' => 'Encrypting SSL certificates on Apache/Nginx',
-                    'ans' => 'B', 'exp' => 'Eloquent provides an intuitive ActiveRecord implementation for interacting with databases.'
+                    'q' => 'What is the primary architectural purpose of the Eloquent ORM in Laravel?',
+                    'a' => 'Minifying client JavaScript bundles', 'b' => 'Mapping relational database records to object-oriented Active Record models', 'c' => 'Handling WebSocket connections', 'd' => 'Managing Linux server cron processes',
+                    'ans' => 'B', 'exp' => 'Eloquent provides an ActiveRecord implementation for intuitive database query modeling.'
                 ],
                 [
-                    'q' => 'In SQL, which clause is used to filter records resulting from an aggregate function like COUNT() or AVG()?',
+                    'q' => 'Which SQL clause filters groups produced by an aggregate function such as COUNT() or SUM()?',
                     'a' => 'WHERE', 'b' => 'ORDER BY', 'c' => 'HAVING', 'd' => 'GROUP BY',
-                    'ans' => 'C', 'exp' => 'HAVING filters aggregated groups, whereas WHERE filters individual table rows prior to aggregation.'
+                    'ans' => 'C', 'exp' => 'WHERE filters rows before aggregation; HAVING filters aggregated groups.'
                 ],
                 [
-                    'q' => 'Which SQL JOIN returns all rows from the left table and matched rows from the right table?',
+                    'q' => 'Which SQL JOIN returns all records from the left table alongside matching rows from the right table?',
                     'a' => 'INNER JOIN', 'b' => 'LEFT OUTER JOIN', 'c' => 'CROSS JOIN', 'd' => 'FULL OUTER JOIN',
-                    'ans' => 'B', 'exp' => 'LEFT JOIN keeps all left rows and fills NULL for unmatched right table columns.'
+                    'ans' => 'B', 'exp' => 'LEFT JOIN preserves every left row and fills NULLs if right match is absent.'
                 ],
                 [
-                    'q' => 'What does CORS stand for in web security?',
+                    'q' => 'What does the CORS security mechanism stand for in web architecture?',
                     'a' => 'Cross-Origin Resource Sharing', 'b' => 'Central Online Routing System', 'c' => 'Cryptographic Open Real-time Security', 'd' => 'Client-Oriented Remote Sockets',
-                    'ans' => 'A', 'exp' => 'CORS allows servers to declare which origins are permitted to access web assets via browsers.'
+                    'ans' => 'A', 'exp' => 'CORS HTTP headers allow servers to permit browsers to fetch restricted cross-domain assets.'
                 ],
                 [
-                    'q' => 'What are the three parts of a JSON Web Token (JWT) separated by dots?',
-                    'a' => 'User, Role, Permission', 'b' => 'Header, Payload, Signature', 'c' => 'Algorithm, Cipher, Hash', 'd' => 'Issuer, Subject, Audience',
-                    'ans' => 'B', 'exp' => 'JWTs consist of Base64Url-encoded Header, Payload, and cryptographic Signature.'
+                    'q' => 'What are the three dot-separated components of a JSON Web Token (JWT)?',
+                    'a' => 'User.Role.Permission', 'b' => 'Header.Payload.Signature', 'c' => 'Algorithm.Cipher.Hash', 'd' => 'Issuer.Subject.Audience',
+                    'ans' => 'B', 'exp' => 'A JWT consists of base64url-encoded Header, Payload, and cryptographic Signature.'
                 ],
                 [
-                    'q' => 'In Node.js, which built-in module is used to interact with the server file system?',
+                    'q' => 'In Node.js, which built-in module provides APIs for interacting with the host filesystem?',
                     'a' => 'path', 'b' => 'fs', 'c' => 'http', 'd' => 'stream',
-                    'ans' => 'B', 'exp' => 'The "fs" (File System) module provides synchronous and asynchronous file I/O operations.'
+                    'ans' => 'B', 'exp' => 'The "fs" module handles file reading, writing, and directory operations.'
                 ],
                 [
-                    'q' => 'Which Git command stages all modified and newly created files in the current directory?',
+                    'q' => 'Which Git command stages all new and modified files in the working directory?',
                     'a' => 'git push --all', 'b' => 'git commit -m "."', 'c' => 'git add .', 'd' => 'git stage --commit',
-                    'ans' => 'C', 'exp' => 'git add . stages current directory modifications into the git staging area.'
+                    'ans' => 'C', 'exp' => 'git add . indexes modified and newly created tracked files in the current tree.'
                 ],
                 [
-                    'q' => 'What does CSS "box-sizing: border-box" achieve?',
-                    'a' => 'Adds an outer neon border to all elements', 'b' => 'Includes padding and border within the declared width and height of an element', 'c' => 'Expands element width automatically to match viewport width', 'd' => 'Prevents margin collapse between parent and child elements',
-                    'ans' => 'B', 'exp' => 'border-box incorporates padding and border into the element width calculation.'
+                    'q' => 'What does the CSS rule "box-sizing: border-box" specify for element sizing?',
+                    'a' => 'Adds a 2px orange outline around the element', 'b' => 'Includes padding and border within the declared width and height', 'c' => 'Scales the element to 100vw', 'd' => 'Prevents vertical margin collapse',
+                    'ans' => 'B', 'exp' => 'border-box ensures padding does not expand calculated container dimensions.'
                 ],
                 [
-                    'q' => 'In asynchronous JavaScript, which construct allows writing asynchronous code with synchronous-like syntax?',
-                    'a' => 'setTimeout / setInterval', 'b' => 'async / await', 'c' => 'XMLHttpRequest', 'd' => 'Callbacks chaining',
-                    'ans' => 'B', 'exp' => 'async/await is syntactic sugar over Promises that enhances readability and exception handling.'
+                    'q' => 'In modern JavaScript, which syntax provides asynchronous code execution with synchronous readability?',
+                    'a' => 'setTimeout / setInterval', 'b' => 'async / await', 'c' => 'XMLHttpRequest callbacks', 'd' => 'Promise.race()',
+                    'ans' => 'B', 'exp' => 'async/await wraps Promises cleanly without nesting pyramid callbacks.'
                 ],
                 [
-                    'q' => 'Which relational database index type is typically created on primary keys for O(log n) lookups?',
+                    'q' => 'Which database indexing structure is typically used for primary keys to provide O(log n) searches?',
                     'a' => 'Full-Text Index', 'b' => 'B-Tree Index', 'c' => 'Spatial R-Tree Index', 'd' => 'Bit-Map Index',
-                    'ans' => 'B', 'exp' => 'B-Tree (Balanced Tree) indexes allow logarithmic search, insertion, and deletion for ordered keys.'
+                    'ans' => 'B', 'exp' => 'Balanced B-Trees keep keys sorted with logarithmic search, insert, and delete complexity.'
                 ],
                 [
-                    'q' => 'What is the main benefit of Server-Side Rendering (SSR) compared to Single Page Applications (SPA)?',
-                    'a' => 'Faster initial page paint and improved search engine indexing (SEO)', 'b' => 'Zero JavaScript needed on the client device', 'c' => 'Completely eliminates server load during traffic spikes', 'd' => 'Encrypts all HTML code from being viewed in browser inspect tools',
-                    'ans' => 'A', 'exp' => 'SSR pre-renders HTML on the server so crawlers and users receive fully formed HTML instantly.'
+                    'q' => 'What is the primary SEO and performance advantage of Server-Side Rendering (SSR)?',
+                    'a' => 'Faster initial page render and pre-rendered HTML for search engine crawlers', 'b' => 'Completely eliminates client-side JavaScript', 'c' => 'Removes server database queries', 'd' => 'Encrypts HTML DOM elements',
+                    'ans' => 'A', 'exp' => 'SSR serves complete HTML ready for indexing and immediate First Contentful Paint.'
                 ],
                 [
-                    'q' => 'In web security, what measure directly protects against Cross-Site Request Forgery (CSRF)?',
-                    'a' => 'HTTPS encryption', 'b' => 'Synchronizer CSRF tokens embedded in forms and verified on server', 'c' => 'SQL prepared statements', 'd' => 'Gzip compression',
-                    'ans' => 'B', 'exp' => 'Anti-CSRF tokens guarantee that incoming state-altering requests originated from an authentic form.'
+                    'q' => 'Which mechanism directly protects web applications against Cross-Site Request Forgery (CSRF)?',
+                    'a' => 'HTTPS / TLS certificate encryption', 'b' => 'Synchronizer Anti-CSRF tokens validated with user session', 'c' => 'Parameterized SQL queries', 'd' => 'Gzip content compression',
+                    'ans' => 'B', 'exp' => 'Unique unpredictable session tokens verify requests genuinely originated from the authenticated UI.'
                 ],
                 [
-                    'q' => 'What is the purpose of Docker in modern full-stack web applications?',
-                    'a' => 'To design vector logos and icons', 'b' => 'To package applications with their dependencies into isolated, reproducible containers', 'c' => 'To auto-generate responsive CSS breakpoints', 'd' => 'To replace SQL databases with text files',
-                    'ans' => 'B', 'exp' => 'Docker packages code, runtime, system tools, and libraries so it runs identically everywhere.'
+                    'q' => 'What is the core purpose of Docker containerization in software engineering?',
+                    'a' => 'Generating vector design assets', 'b' => 'Packaging applications and dependencies into isolated, reproducible runtime environments', 'c' => 'Converting CSS into WebAssembly', 'd' => 'Replacing SQL databases with flat text files',
+                    'ans' => 'B', 'exp' => 'Docker provides lightweight container isolation across dev, staging, and production.'
                 ],
                 [
-                    'q' => 'In database design, what does the "A" in ACID transactions represent?',
-                    'a' => 'Atomicity (all operations succeed or all rollback)', 'b' => 'Availability (system never goes down)', 'c' => 'Authentication (user must be signed in)', 'd' => 'Asynchronous (writes execute in background)',
-                    'ans' => 'A', 'exp' => 'Atomicity ensures that all statements within a transaction execute as an indivisible unit.'
+                    'q' => 'In Python, which built-in data type represents an immutable ordered sequence of elements?',
+                    'a' => 'list', 'b' => 'tuple', 'c' => 'set', 'd' => 'dict',
+                    'ans' => 'B', 'exp' => 'Tuples are immutable sequences created with parentheses, unlike mutable lists.'
                 ],
                 [
-                    'q' => 'Which CSS unit is relative to the root element (<html>) font-size?',
-                    'a' => 'em', 'b' => 'rem', 'c' => 'vh', 'd' => 'px',
-                    'ans' => 'B', 'exp' => 'rem (root em) calculates sizes relative to the root html element font-size (default 16px).'
+                    'q' => 'What is the function of the "robots.txt" file located in a website root directory?',
+                    'a' => 'Defines backend database schema', 'b' => 'Gives directives to search engine web crawlers regarding accessible URLs', 'c' => 'Stores user authentication cookies', 'd' => 'Configures reverse proxy caching',
+                    'ans' => 'B', 'exp' => 'robots.txt tells search bot user-agents which paths can or cannot be crawled.'
                 ],
                 [
-                    'q' => 'In Node.js, what is the Event Loop responsible for?',
-                    'a' => 'Running multi-threaded C++ graphics rendering', 'b' => 'Coordinating non-blocking asynchronous I/O callbacks on a single execution thread', 'c' => 'Monitoring hardware temperature', 'd' => 'Encrypting database passwords',
-                    'ans' => 'B', 'exp' => 'The Event Loop processes asynchronous callbacks and task queues without blocking thread execution.'
+                    'q' => 'In web application performance, what does TTL stand for in caching systems like Redis or CDNs?',
+                    'a' => 'Total Transmission Limit', 'b' => 'Time To Live', 'c' => 'Throughput Tracking Level', 'd' => 'Transaction Task Log',
+                    'ans' => 'B', 'exp' => 'TTL determines the expiration duration before cached data is refreshed.'
+                ],
+                [
+                    'q' => 'Which CSS layout specification is best suited for two-dimensional grid layouts with rows and columns?',
+                    'a' => 'CSS Grid', 'b' => 'Flexbox', 'c' => 'Inline-Block', 'd' => 'Position Relative',
+                    'ans' => 'A', 'exp' => 'CSS Grid is inherently two-dimensional (columns and rows), while Flexbox is one-dimensional.'
+                ],
+                [
+                    'q' => 'In relational database design, what is First Normal Form (1NF) requirement?',
+                    'a' => 'Every non-key attribute is dependent on the primary key', 'b' => 'All column values must be atomic with no repeating groups', 'c' => 'Foreign keys must have cascade delete', 'd' => 'Tables must have fewer than 10 columns',
+                    'ans' => 'B', 'exp' => '1NF mandates single atomic values per cell and no duplicate or composite column sets.'
+                ],
+                [
+                    'q' => 'What is the primary function of a reverse proxy like NGINX or Traefik?',
+                    'a' => 'Generating client SSL certs dynamically', 'b' => 'Routing incoming client traffic, SSL termination, and load balancing across upstream servers', 'c' => 'Compiling TypeScript to JavaScript', 'd' => 'Managing browser local storage',
+                    'ans' => 'B', 'exp' => 'Reverse proxies intercept public requests and efficiently distribute load to app servers.'
+                ],
+                [
+                    'q' => 'In Git version control, which command creates a new branch and immediately switches your workspace to it?',
+                    'a' => 'git branch -new', 'b' => 'git checkout -b <name>', 'c' => 'git switch --create-only', 'd' => 'git merge --branch',
+                    'ans' => 'B', 'exp' => 'git checkout -b combines creating and switching to the new branch in a single command.'
+                ],
+                [
+                    'q' => 'In database systems, what does the ACID acronym stand for regarding transactions?',
+                    'a' => 'Accuracy, Consistency, Integrity, Durability', 'b' => 'Atomicity, Consistency, Isolation, Durability', 'c' => 'Authorization, Control, Isolation, Distribution', 'd' => 'Asynchronous, Concurrent, Indexed, Distributed',
+                    'ans' => 'B', 'exp' => 'Atomicity ensures all-or-nothing execution, Consistency enforces constraints, Isolation separates concurrent ops, and Durability guarantees persistence.'
+                ],
+                [
+                    'q' => 'Which asynchronous JavaScript method executes multiple Promises in parallel and resolves when all have fulfilled?',
+                    'a' => 'Promise.all()', 'b' => 'Promise.race()', 'c' => 'Promise.any()', 'd' => 'Promise.pipe()',
+                    'ans' => 'A', 'exp' => 'Promise.all takes an array of Promises and returns a single Promise resolving to an array of results.'
+                ],
+                [
+                    'q' => 'In modern web performance optimization, what does lazy-loading images primarily accomplish?',
+                    'a' => 'Compresses images from PNG to WebP format', 'b' => 'Defers offscreen image network downloads until the user scrolls near them', 'c' => 'Prevents users from right-clicking to save images', 'd' => 'Increases screen DPI resolution',
+                    'ans' => 'B', 'exp' => 'loading="lazy" avoids loading images outside the initial viewport, slashing Initial Page Load payload.'
+                ],
+                [
+                    'q' => 'What is the primary role of a JWT (JSON Web Token) refresh token?',
+                    'a' => 'Encrypting the database connection string', 'b' => 'Obtaining a new short-lived access token without requiring re-authentication', 'c' => 'Deleting user sessions after 5 seconds', 'd' => 'Signing SSL handshake certificates',
+                    'ans' => 'B', 'exp' => 'Refresh tokens are stored securely to grant new access tokens when the original access token expires.'
+                ],
+                [
+                    'q' => 'In SQL, which index type is designed specifically to prevent duplicate values in a column?',
+                    'a' => 'COMPOSITE INDEX', 'b' => 'UNIQUE INDEX', 'c' => 'FULLTEXT INDEX', 'd' => 'SPATIAL INDEX',
+                    'ans' => 'B', 'exp' => 'A UNIQUE index strictly enforces data integrity by rejecting duplicate entries.'
+                ],
+                [
+                    'q' => 'In Tailwind CSS, which prefix class applies styles exclusively on screens of width 768px and wider?',
+                    'a' => 'mobile:', 'b' => 'md:', 'c' => 'lg:', 'd' => 'desktop:',
+                    'ans' => 'B', 'exp' => 'md: targets screens at the 768px medium breakpoint and above.'
                 ],
             ],
-
-            // 2. Python, Machine Learning & AI Track
-            'data-science-ai' => [
-                [
-                    'q' => 'In Python, what is the output of [x**2 for x in range(4)]?',
-                    'a' => '[1, 4, 9, 16]', 'b' => '[0, 1, 4, 9]', 'c' => '[0, 2, 4, 6]', 'd' => '[1, 2, 3, 4]',
-                    'ans' => 'B', 'exp' => 'range(4) produces 0, 1, 2, 3; their squares are 0, 1, 4, 9.'
-                ],
-                [
-                    'q' => 'Which Python library is the foundational standard for numerical array computations and linear algebra?',
-                    'a' => 'Flask', 'b' => 'NumPy', 'c' => 'Django', 'd' => 'Requests',
-                    'ans' => 'B', 'exp' => 'NumPy provides fast C-based multidimensional arrays and vector operations.'
-                ],
-                [
-                    'q' => 'In Pandas, which data structure represents a 2-dimensional tabular dataset with labelled axes?',
-                    'a' => 'Series', 'b' => 'DataFrame', 'c' => 'Panel', 'd' => 'Ndarray',
-                    'ans' => 'B', 'exp' => 'A DataFrame is a two-dimensional tabular data structure with labelled rows and columns.'
-                ],
-                [
-                    'q' => 'In Supervised Machine Learning, what type of problem predicts a continuous numerical value (e.g. house prices)?',
-                    'a' => 'Classification', 'b' => 'Regression', 'c' => 'Clustering', 'd' => 'Dimensionality Reduction',
-                    'ans' => 'B', 'exp' => 'Regression models predict continuous continuous quantities, while classification predicts discrete classes.'
-                ],
-                [
-                    'q' => 'When a Machine Learning model performs extraordinarily well on training data but poorly on unseen test data, it is called:',
-                    'a' => 'Underfitting', 'b' => 'Overfitting', 'c' => 'Convergence', 'd' => 'Optimal generalization',
-                    'ans' => 'B', 'exp' => 'Overfitting happens when a model learns noise and specifics of training data, harming generalization.'
-                ],
-                [
-                    'q' => 'Which optimization algorithm is standard for minimizing loss functions in neural network training?',
-                    'a' => 'Dijkstra Algorithm', 'b' => 'Gradient Descent / Adam', 'c' => 'Binary Search', 'd' => 'K-Means',
-                    'ans' => 'B', 'exp' => 'Gradient Descent and variants like Adam iteratively update weights in the direction of steepest descent.'
-                ],
-                [
-                    'q' => 'What is the primary role of an Activation Function (like ReLU) in a neural network?',
-                    'a' => 'To compress data for storage', 'b' => 'To introduce non-linearity, allowing the network to learn complex patterns', 'c' => 'To sort input weights alphabetically', 'd' => 'To restart GPU memory',
-                    'ans' => 'B', 'exp' => 'Without non-linear activations, multi-layer neural networks would collapse into simple linear combinations.'
-                ],
-                [
-                    'q' => 'In deep learning, which architecture is particularly dominant for Natural Language Processing (NLP) and Large Language Models (LLMs)?',
-                    'a' => 'Convolutional Neural Networks (CNN)', 'b' => 'Transformers (Self-Attention mechanism)', 'c' => 'Perceptrons', 'd' => 'Decision Trees',
-                    'ans' => 'B', 'exp' => 'The Transformer architecture (Vaswani et al.) uses self-attention to process sequential text in parallel.'
-                ],
-                [
-                    'q' => 'Which evaluation metric represents the ratio of True Positives to (True Positives + False Positives)?',
-                    'a' => 'Recall', 'b' => 'Precision', 'c' => 'ROC-AUC', 'd' => 'Mean Squared Error',
-                    'ans' => 'B', 'exp' => 'Precision measures what proportion of positive predictions were actually correct.'
-                ],
-                [
-                    'q' => 'In Python, what keyword is used to create a generator function that produces values on-the-fly?',
-                    'a' => 'return', 'b' => 'yield', 'c' => 'produce', 'd' => 'next',
-                    'ans' => 'B', 'exp' => 'yield pauses function execution and returns an intermediate value, keeping local state intact.'
-                ],
-                [
-                    'q' => 'What technique randomly drops neuron activations during neural network training to reduce overfitting?',
-                    'a' => 'Batch Normalization', 'b' => 'Dropout', 'c' => 'Weight Pruning', 'd' => 'Data Augmentation',
-                    'ans' => 'B', 'exp' => 'Dropout temporarily deactivates random neurons, preventing co-adaptation of feature weights.'
-                ],
-                [
-                    'q' => 'Which distance metric is most commonly used in K-Nearest Neighbors (KNN) algorithms?',
-                    'a' => 'Hamming Distance', 'b' => 'Euclidean Distance', 'c' => 'Jaccard Index', 'd' => 'Levenshtein Distance',
-                    'ans' => 'B', 'exp' => 'Euclidean distance (straight-line distance in Euclidean space) is the standard distance metric.'
-                ],
-                [
-                    'q' => 'In unsupervised learning, what algorithm partitions observations into K clusters based on nearest mean?',
-                    'a' => 'Linear Discriminant Analysis', 'b' => 'K-Means Clustering', 'c' => 'Support Vector Machine', 'd' => 'Logistic Regression',
-                    'ans' => 'B', 'exp' => 'K-Means iteratively partitions data points into K clusters by assigning points to the nearest centroid.'
-                ],
-                [
-                    'q' => 'What does "temperature" parameter regulate in Large Language Model (LLM) text generation?',
-                    'a' => 'GPU cooling fan speed', 'b' => 'Randomness and creativity of token probability sampling', 'c' => 'Maximum token length limit', 'd' => 'Context window memory',
-                    'ans' => 'B', 'exp' => 'Lower temperature makes outputs deterministic and factual; higher temperature increases creativity.'
-                ],
-                [
-                    'q' => 'In NLP, what is the process of converting raw words into sub-word tokens and numerical vector representations?',
-                    'a' => 'Stemming', 'b' => 'Tokenization and Embedding', 'c' => 'Serialization', 'd' => 'Polymorphism',
-                    'ans' => 'B', 'exp' => 'Tokenization breaks text into tokens; embeddings project tokens into dense continuous vector spaces.'
-                ],
-                [
-                    'q' => 'What Python module allows serialization and deserialization of Python object structures to disk?',
-                    'a' => 'math', 'b' => 'pickle', 'c' => 'sys', 'd' => 're',
-                    'ans' => 'B', 'exp' => 'pickle converts Python object hierarchies into byte streams and vice versa.'
-                ],
-                [
-                    'q' => 'Which loss function is standard for multi-class classification problems in Deep Learning?',
-                    'a' => 'Mean Squared Error (MSE)', 'b' => 'Categorical Cross-Entropy', 'c' => 'Hinge Loss', 'd' => 'Mean Absolute Error (MAE)',
-                    'ans' => 'B', 'exp' => 'Categorical Cross-Entropy penalizes divergences between predicted softmax probabilities and true class labels.'
-                ],
-                [
-                    'q' => 'What is the primary benefit of cross-validation (e.g. 5-Fold Cross Validation)?',
-                    'a' => 'Reduces dataset memory size', 'b' => 'Provides an unbiased estimate of model generalization performance across data splits', 'c' => 'Speeds up gradient descent training time by 5x', 'd' => 'Auto-tunes hardware clock speeds',
-                    'ans' => 'B', 'exp' => 'K-Fold evaluates model stability across multiple validation subsets, mitigating sample selection bias.'
-                ],
-                [
-                    'q' => 'Which Python library is known for building lightweight machine learning microservices and REST APIs?',
-                    'a' => 'PyTorch', 'b' => 'FastAPI', 'c' => 'Matplotlib', 'd' => 'Seaborn',
-                    'ans' => 'B', 'exp' => 'FastAPI offers high-performance, asynchronous REST API endpoints with automatic OpenAPI documentation.'
-                ],
-                [
-                    'q' => 'What is the vanishing gradient problem in deep neural networks?',
-                    'a' => 'Network parameters growing infinitely large', 'b' => 'Gradients becoming exponentially small during backpropagation, stopping earlier layers from learning', 'c' => 'Weights vanishing due to power cuts', 'd' => 'Loss function returning negative infinity',
-                    'ans' => 'B', 'exp' => 'In deep networks with saturating activations, chain-rule multiplications cause gradients to shrink toward zero.'
-                ],
-                [
-                    'q' => 'Which popular ensemble learning method constructs multiple decision trees and outputs the majority class?',
-                    'a' => 'Linear Regression', 'b' => 'Random Forest', 'c' => 'K-Means', 'd' => 'Perceptron',
-                    'ans' => 'B', 'exp' => 'Random Forest uses bagging and feature randomness to create an ensemble of uncorrelated decision trees.'
-                ],
-                [
-                    'q' => 'In deep learning frameworks like PyTorch or TensorFlow, what is a "Tensor"?',
-                    'a' => 'A user interface component', 'b' => 'A multi-dimensional array generalization that runs on both CPU and GPU', 'c' => 'An encryption algorithm', 'd' => 'A database table row',
-                    'ans' => 'B', 'exp' => 'Tensors are geometric objects mapping scalars, vectors, and matrices into N-dimensional mathematical arrays.'
-                ],
-                [
-                    'q' => 'What does RAG stand for in modern AI system design?',
-                    'a' => 'Random Attribute Generation', 'b' => 'Retrieval-Augmented Generation', 'c' => 'Real-time Audio Gateway', 'd' => 'Recursive Auto-Grading',
-                    'ans' => 'B', 'exp' => 'RAG combines external document vector search with LLMs to supply grounded, up-to-date context.'
-                ],
-                [
-                    'q' => 'What is the time complexity of searching for a key in a Python dictionary on average?',
-                    'a' => 'O(n)', 'b' => 'O(1)', 'c' => 'O(log n)', 'd' => 'O(n^2)',
-                    'ans' => 'B', 'exp' => 'Python dictionaries use hash tables, giving average-case O(1) constant time lookups and insertions.'
-                ],
-                [
-                    'q' => 'Which library is standard for creating static, animated, and interactive data visualizations in Python?',
-                    'a' => 'Scikit-Learn', 'b' => 'Matplotlib', 'c' => 'Keras', 'd' => 'SQLAlchemy',
-                    'ans' => 'B', 'exp' => 'Matplotlib (along with Seaborn) is the core plotting and visualization library in the Python data ecosystem.'
-                ],
-            ],
-
-            // 3. Cyber Security & Ethical Hacking Track
             'cyber-security' => [
                 [
-                    'q' => 'Which security principle ensures information is accessible only to authorized individuals?',
+                    'q' => 'Which security principle ensures sensitive information is accessible strictly to authorized entities?',
                     'a' => 'Integrity', 'b' => 'Confidentiality', 'c' => 'Availability', 'd' => 'Non-repudiation',
-                    'ans' => 'B', 'exp' => 'Confidentiality guarantees sensitive information remains shielded from unauthorized access.'
+                    'ans' => 'B', 'exp' => 'Confidentiality shields sensitive data from unauthorized disclosure.'
                 ],
                 [
-                    'q' => 'Which attack involves injecting malicious SQL queries into user input fields to manipulate database queries?',
-                    'a' => 'Cross-Site Scripting (XSS)', 'b' => 'SQL Injection (SQLi)', 'c' => 'Distributed Denial of Service (DDoS)', 'd' => 'Buffer Overflow',
+                    'q' => 'Which web attack involves injecting malicious SQL queries into inputs to manipulate the database?',
+                    'a' => 'Cross-Site Scripting (XSS)', 'b' => 'SQL Injection (SQLi)', 'c' => 'DDoS', 'd' => 'Buffer Overflow',
                     'ans' => 'B', 'exp' => 'SQL Injection occurs when untrusted user input is directly concatenated into database query strings.'
                 ],
                 [
-                    'q' => 'What is the most effective defense against SQL Injection in modern web applications?',
-                    'a' => 'Disabling database logging', 'b' => 'Using Parameterized Queries and Prepared Statements', 'c' => 'Changing the default database port', 'd' => 'Using client-side HTML maxlength attributes',
+                    'q' => 'What is the most effective defense against SQL Injection in web applications?',
+                    'a' => 'Disabling database logging', 'b' => 'Parameterized Queries and Prepared Statements', 'c' => 'Changing the default database port', 'd' => 'Client-side HTML maxlength attributes',
                     'ans' => 'B', 'exp' => 'Prepared statements treat user input strictly as parameters rather than executable SQL code.'
                 ],
                 [
-                    'q' => 'Which port is standard for encrypted web traffic using HTTPS (SSL/TLS)?',
+                    'q' => 'Which TCP port is standard for encrypted web traffic using HTTPS (TLS/SSL)?',
                     'a' => 'Port 80', 'b' => 'Port 443', 'c' => 'Port 22', 'd' => 'Port 21',
                     'ans' => 'B', 'exp' => 'Port 443 is assigned by IANA for secure HTTP over TLS/SSL traffic.'
                 ],
                 [
-                    'q' => 'In asymmetric cryptography, which key is kept private while the other is shared publicly?',
-                    'a' => 'Both are made public', 'b' => 'The Private Key is kept secret; Public Key is distributed', 'c' => 'Neither is needed with AES', 'd' => 'The Session Salt',
-                    'ans' => 'B', 'exp' => 'Asymmetric algorithms (e.g. RSA, ECC) use a public key for encryption and a private key for decryption.'
+                    'q' => 'In asymmetric cryptography, which key is kept secret while the other is shared publicly?',
+                    'a' => 'Both are public', 'b' => 'The Private Key is kept secret; Public Key is distributed', 'c' => 'Neither is needed with AES', 'd' => 'The Session Salt',
+                    'ans' => 'B', 'exp' => 'Asymmetric algorithms (RSA, ECC) use a public key for encryption and private key for decryption.'
                 ],
                 [
-                    'q' => 'What type of vulnerability allows an attacker to inject client-side JavaScript into web pages viewed by other users?',
-                    'a' => 'Cross-Site Scripting (XSS)', 'b' => 'SQL Injection', 'c' => 'Server-Side Request Forgery', 'd' => 'Path Traversal',
-                    'ans' => 'A', 'exp' => 'XSS occurs when malicious scripts are rendered in victims\' browsers due to inadequate input escaping.'
+                    'q' => 'What vulnerability allows an attacker to execute malicious client-side JavaScript in other users browsers?',
+                    'a' => 'Cross-Site Scripting (XSS)', 'b' => 'SQL Injection', 'c' => 'SSRF', 'd' => 'Directory Traversal',
+                    'ans' => 'A', 'exp' => 'XSS occurs when malicious scripts are rendered in victims browsers due to inadequate input escaping.'
                 ],
                 [
-                    'q' => 'What does the "CIA Triad" stand for in information security?',
+                    'q' => 'What does the CIA Triad stand for in information security?',
                     'a' => 'Control, Isolation, Authorization', 'b' => 'Confidentiality, Integrity, Availability', 'c' => 'Certificates, Inspection, Authentication', 'd' => 'Cryptographic Internet Architecture',
                     'ans' => 'B', 'exp' => 'Confidentiality, Integrity, and Availability constitute the foundational triad of cyber defense.'
                 ],
@@ -2331,12 +2959,12 @@ class LmsController extends Controller
                     'ans' => 'B', 'exp' => 'A zero-day is an undisclosed vulnerability with no vendor patch available at the time of discovery.'
                 ],
                 [
-                    'q' => 'What type of network attack floods a server with overwhelming traffic from multiple compromised sources to render it unavailable?',
+                    'q' => 'What type of network attack floods a server with overwhelming traffic from multiple compromised hosts?',
                     'a' => 'Man-in-the-Middle (MITM)', 'b' => 'Distributed Denial of Service (DDoS)', 'c' => 'Phishing', 'd' => 'ARP Spoofing',
                     'ans' => 'B', 'exp' => 'A DDoS attack utilizes botnets to exhaust bandwidth, CPU, or connections on target infrastructure.'
                 ],
                 [
-                    'q' => 'Which hashing algorithm is widely recommended for securely storing user passwords with salt and work-factor?',
+                    'q' => 'Which hashing algorithm is widely recommended for securely storing user passwords with salt and cost factor?',
                     'a' => 'MD5', 'b' => 'Bcrypt / Argon2', 'c' => 'SHA-1', 'd' => 'Base64',
                     'ans' => 'B', 'exp' => 'Bcrypt and Argon2 include configurable cost factors to withstand high-speed GPU brute-force attacks.'
                 ],
@@ -2346,9 +2974,9 @@ class LmsController extends Controller
                     'ans' => 'B', 'exp' => 'A WAF monitors Layer 7 web traffic against rulesets and known exploit signatures.'
                 ],
                 [
-                    'q' => 'What type of social engineering attack deceives individuals into revealing sensitive credentials via fraudulent emails or fake websites?',
+                    'q' => 'What type of social engineering attack deceives individuals into revealing credentials via fraudulent emails?',
                     'a' => 'Phishing', 'b' => 'Rootkit', 'c' => 'Trojan', 'd' => 'Worm',
-                    'ans' => 'A', 'exp' => 'Phishing crafts spoofed messages mimicking trusted institutions to extract login credentials or tokens.'
+                    'ans' => 'A', 'exp' => 'Phishing crafts spoofed messages mimicking trusted institutions to extract login credentials.'
                 ],
                 [
                     'q' => 'In penetration testing, what is the initial phase where an ethical hacker gathers intelligence about target systems?',
@@ -2391,7 +3019,7 @@ class LmsController extends Controller
                     'ans' => 'B', 'exp' => 'Digital certificates bind cryptographic public keys to organizations, validated by Certificate Authorities.'
                 ],
                 [
-                    'q' => 'What does "Least Privilege" principle mandate in security design?',
+                    'q' => 'What does the "Least Privilege" principle mandate in security design?',
                     'a' => 'Give all developers full administrator root access', 'b' => 'Grant users and processes only the bare minimum permissions necessary to perform their legitimate roles', 'c' => 'Lock down servers with physical padlocks only', 'd' => 'Remove all access rights every 24 hours',
                     'ans' => 'B', 'exp' => 'Least privilege restricts attack surfaces by minimizing user and process capabilities.'
                 ],
@@ -2410,13 +3038,596 @@ class LmsController extends Controller
                     'a' => 'Cross-Site Request Forgery', 'b' => 'Client Secure Routing Framework', 'c' => 'Centralized Session Redirection Feature', 'd' => 'Code Sandbox Reliability Function',
                     'ans' => 'A', 'exp' => 'CSRF tricks an authenticated browser into transmitting unauthorized state-altering commands.'
                 ],
+                [
+                    'q' => 'What is the purpose of a Honeypot in cyber security?',
+                    'a' => 'Store encrypted backup files', 'b' => 'A decoy system designed to lure cyberattackers and study their tactics', 'c' => 'A high-speed DNS server', 'd' => 'A browser password manager',
+                    'ans' => 'B', 'exp' => 'Honeypots act as traps to monitor attacker techniques without endangering production networks.'
+                ],
+                [
+                    'q' => 'Which encryption mode is widely considered the gold standard for symmetric block cipher encryption?',
+                    'a' => 'DES in ECB mode', 'b' => 'AES-GCM (Galois/Counter Mode)', 'c' => 'ROT13', 'd' => 'RC4',
+                    'ans' => 'B', 'exp' => 'AES-GCM provides both strong encryption and cryptographic message authentication (AEAD).'
+                ],
+                [
+                    'q' => 'What does an ARP Poisoning (ARP Spoofing) attack enable an attacker on a local network to do?',
+                    'a' => 'Brute force web logins', 'b' => 'Intercept and manipulate local subnet network traffic as a Man-in-the-Middle', 'c' => 'Delete remote database backups', 'd' => 'Crack Wi-Fi WPA2 passwords offline',
+                    'ans' => 'B', 'exp' => 'ARP spoofing associates the attacker MAC address with the gateway IP, routing subnet traffic through them.'
+                ],
+                [
+                    'q' => 'What does Burp Suite primarily serve as in web application security testing?',
+                    'a' => 'An IDE for writing Python code', 'b' => 'An intercepting HTTP/HTTPS proxy for analyzing and modifying browser requests in real time', 'c' => 'A database management GUI', 'd' => 'A DNS resolver',
+                    'ans' => 'B', 'exp' => 'Burp Suite intercepts traffic between browser and server, allowing deep security auditing and fuzzing.'
+                ],
+                [
+                    'q' => 'What does the "Same-Origin Policy" (SOP) in web browsers prevent?',
+                    'a' => 'Users from having multiple browser tabs open', 'b' => 'Scripts on one origin from accessing sensitive DOM or cookie data on a different origin', 'c' => 'Browsers from playing audio and video', 'd' => 'Websites from loading CSS fonts',
+                    'ans' => 'B', 'exp' => 'Same-Origin Policy isolates web documents loaded from different origins to protect user privacy.'
+                ],
+                [
+                    'q' => 'What is Salting in cryptographic password storage?',
+                    'a' => 'Adding random unique data to each password prior to hashing to defeat Rainbow Tables', 'b' => 'Encrypting passwords twice with AES', 'c' => 'Compressing password strings to 8 characters', 'd' => 'Converting passwords to uppercase',
+                    'ans' => 'A', 'exp' => 'Salt ensures identical passwords generate completely different hashes, neutralizing precomputed rainbow tables.'
+                ],
+                [
+                    'q' => 'What is a "Man-in-the-Middle" (MITM) attack?',
+                    'a' => 'A physical theft of computer hardware', 'b' => 'An attacker secretly intercepting and relaying communications between two parties who believe they communicate directly', 'c' => 'A website crash caused by heavy user traffic', 'd' => 'A syntax error in firewall rules',
+                    'ans' => 'B', 'exp' => 'MITM attacks eavesdrop or alter network packets passing between two legitimate nodes.'
+                ],
+                [
+                    'q' => 'What security protocol is currently standard for securing home and enterprise Wi-Fi networks against offline dictionary attacks?',
+                    'a' => 'WEP', 'b' => 'WPA3', 'c' => 'WPA1', 'd' => 'WPS PIN',
+                    'ans' => 'B', 'exp' => 'WPA3 introduces Simultaneous Authentication of Equals (SAE) to protect against offline dictionary attacks.'
+                ],
+                [
+                    'q' => 'In Linux permissions, what numerical value corresponds to read, write, and execute permissions for the owner (rwx)?',
+                    'a' => '7', 'b' => '6', 'c' => '5', 'd' => '4',
+                    'ans' => 'A', 'exp' => 'r (4) + w (2) + x (1) equals 7, granting complete owner rights.'
+                ],
+                [
+                    'q' => 'What is the purpose of an SQL injection blind boolean technique?',
+                    'a' => 'Asking database true/false questions and inferring data based on application response differences', 'b' => 'Printing database passwords directly on the screen', 'c' => 'Overheating the database server', 'd' => 'Bypassing firewall CAPTCHAs',
+                    'ans' => 'A', 'exp' => 'Blind SQLi extracts database information character-by-character by evaluating true/false application responses.'
+                ],
+            ],
+            'cloud-devops' => [
+                [
+                    'q' => 'In cloud computing, what model delivers on-demand virtual machines, storage, and networking (e.g. AWS EC2)?',
+                    'a' => 'SaaS', 'b' => 'IaaS (Infrastructure as a Service)', 'c' => 'PaaS', 'd' => 'FaaS',
+                    'ans' => 'B', 'exp' => 'IaaS provides raw compute, storage, and network virtualization managed by the cloud vendor.'
+                ],
+                [
+                    'q' => 'What is the foundational difference between Docker Containers and traditional Virtual Machines (VMs)?',
+                    'a' => 'Containers require their own full guest operating system; VMs do not', 'b' => 'Containers share the host OS kernel and run as isolated processes; VMs run a full guest OS on a hypervisor', 'c' => 'Containers can only run Python code', 'd' => 'VMs are much lighter and faster than containers',
+                    'ans' => 'B', 'exp' => 'Docker containers share the host Linux kernel, resulting in sub-second startup and low resource overhead.'
+                ],
+                [
+                    'q' => 'Which AWS service provides virtually unlimited object storage accessible via HTTP REST endpoints?',
+                    'a' => 'Amazon EBS', 'b' => 'Amazon S3 (Simple Storage Service)', 'c' => 'Amazon EFS', 'd' => 'Amazon DynamoDB',
+                    'ans' => 'B', 'exp' => 'Amazon S3 is a scalable cloud object storage service for backups, media, and data lakes.'
+                ],
+                [
+                    'q' => 'In Kubernetes, what is the smallest deployable computing unit that encapsulates one or more containers?',
+                    'a' => 'Node', 'b' => 'Pod', 'c' => 'Cluster', 'd' => 'Service',
+                    'ans' => 'B', 'exp' => 'A Pod represents a single instance of a running process in Kubernetes with shared storage and network IP.'
+                ],
+                [
+                    'q' => 'What does CI/CD stand for in modern DevOps automation pipelines?',
+                    'a' => 'Continuous Integration and Continuous Delivery / Deployment', 'b' => 'Centralized Infrastructure and Cloud Distribution', 'c' => 'Computer Interface and Code Debugging', 'd' => 'Control Inspection and Container Docker',
+                    'ans' => 'A', 'exp' => 'CI automates code building and testing; CD automates staging and production application deployments.'
+                ],
+                [
+                    'q' => 'Which Infrastructure as Code (IaC) tool uses declarative HCL files to provision resources across multi-cloud providers?',
+                    'a' => 'Docker', 'b' => 'Terraform (HashiCorp)', 'c' => 'Vim', 'd' => 'Postman',
+                    'ans' => 'B', 'exp' => 'Terraform provisions cloud infrastructure declaratively using provider plugins.'
+                ],
+                [
+                    'q' => 'In AWS, what service manages identity authentication, roles, and granular permission policies?',
+                    'a' => 'AWS CloudTrail', 'b' => 'AWS IAM (Identity and Access Management)', 'c' => 'AWS Shield', 'd' => 'AWS Route 53',
+                    'ans' => 'B', 'exp' => 'AWS IAM securely controls access to AWS services and resources via policies and roles.'
+                ],
+                [
+                    'q' => 'In a Dockerfile, what is the difference between RUN, CMD, and ENTRYPOINT?',
+                    'a' => 'RUN executes during image build time; CMD/ENTRYPOINT define the default executable when a container starts', 'b' => 'CMD is for deleting files', 'c' => 'RUN only works on Windows', 'd' => 'There is no difference',
+                    'ans' => 'A', 'exp' => 'RUN creates image layers during build; CMD/ENTRYPOINT specify the container entry command.'
+                ],
+                [
+                    'q' => 'What is the primary role of a Reverse Proxy like NGINX in production web deployment?',
+                    'a' => 'Writing application database queries', 'b' => 'SSL termination, HTTP request routing, static file caching, and load balancing across application nodes', 'c' => 'Compiling JavaScript code', 'd' => 'Managing Git branches',
+                    'ans' => 'B', 'exp' => 'NGINX efficiently handles TLS/SSL handshakes, reverse proxying, and load balancing to backend app servers.'
+                ],
+                [
+                    'q' => 'Which AWS serverless compute service executes code triggered by events without provisioning or managing servers?',
+                    'a' => 'Amazon EC2', 'b' => 'AWS Lambda', 'c' => 'Amazon Lightsail', 'd' => 'AWS Elastic Beanstalk',
+                    'ans' => 'B', 'exp' => 'AWS Lambda runs stateless function code on-demand in response to events, billing per millisecond.'
+                ],
+                [
+                    'q' => 'In Kubernetes, which controller ensures that a specified number of Pod replicas are running at all times?',
+                    'a' => 'Ingress', 'b' => 'ReplicaSet (managed by Deployment)', 'c' => 'Namespace', 'd' => 'ConfigMap',
+                    'ans' => 'B', 'exp' => 'Deployments manage ReplicaSets to ensure the desired number of Pod instances are always healthy.'
+                ],
+                [
+                    'q' => 'What is the purpose of GitOps in Kubernetes continuous delivery?',
+                    'a' => 'Using Git repositories as the single source of truth for declarative infrastructure and applications (e.g. ArgoCD)', 'b' => 'Writing Git commit messages with AI', 'c' => 'Replacing Docker with Git', 'd' => 'Deleting old Git branches',
+                    'ans' => 'A', 'exp' => 'GitOps uses Git commits to trigger automated synchronization of cluster state to match repository declarations.'
+                ],
+                [
+                    'q' => 'What is the purpose of Docker Multi-Stage builds in Dockerfiles?',
+                    'a' => 'Build images that take twice as long', 'b' => 'Separate build dependencies from the final minimal production runtime image, drastically reducing image size', 'c' => 'Run two containers simultaneously', 'd' => 'Encrypt Docker passwords',
+                    'ans' => 'B', 'exp' => 'Multi-stage builds leave compiler SDKs and build tools behind, creating lean production images.'
+                ],
+                [
+                    'q' => 'In Linux server administration, which command changes file permissions to read/write/execute for owner, and read/execute for others?',
+                    'a' => 'chmod 755 filename', 'b' => 'chown root filename', 'c' => 'chmod 644 filename', 'd' => 'rm -rf filename',
+                    'ans' => 'A', 'exp' => '755 gives rwx to user, rx to group, and rx to others.'
+                ],
+                [
+                    'q' => 'What is the function of Kubernetes Ingress?',
+                    'a' => 'Stores database passwords', 'b' => 'Manages external HTTP/HTTPS routing and SSL termination to services within the cluster', 'c' => 'Replaces Docker engine', 'd' => 'Builds container images',
+                    'ans' => 'B', 'exp' => 'Ingress exposes HTTP and HTTPS routes from outside the cluster to services within the cluster.'
+                ],
+                [
+                    'q' => 'Which Linux system utility is the standard service and daemon manager on modern distributions (systemctl)?',
+                    'a' => 'init.d', 'b' => 'systemd', 'c' => 'cron', 'd' => 'bash',
+                    'ans' => 'B', 'exp' => 'systemd is the init system providing service lifecycle control via systemctl commands.'
+                ],
+                [
+                    'q' => 'What does Blue-Green Deployment strategy achieve in production releases?',
+                    'a' => 'Color-codes terminal output', 'b' => 'Eliminates downtime by maintaining two identical production environments and instantly switching traffic router', 'c' => 'Deploys code only at midnight', 'd' => 'Halts database writes for 2 hours',
+                    'ans' => 'B', 'exp' => 'Blue-Green routing cuts deployment downtime to zero and allows immediate rollback if defects appear.'
+                ],
+                [
+                    'q' => 'In AWS VPC networking, what distinguishes a Public Subnet from a Private Subnet?',
+                    'a' => 'Public subnets have a direct route to an Internet Gateway (IGW); private subnets do not', 'b' => 'Private subnets have no IP addresses', 'c' => 'Public subnets are free of charge', 'd' => 'Private subnets cannot host databases',
+                    'ans' => 'A', 'exp' => 'Public subnets route traffic to the Internet Gateway, while private subnets access the internet via NAT Gateways.'
+                ],
+                [
+                    'q' => 'What is the primary role of Prometheus in cloud-native DevOps monitoring?',
+                    'a' => 'Deploying code to AWS', 'b' => 'Scraping and storing time-series metrics from microservices with powerful querying (PromQL)', 'c' => 'Writing Dockerfiles', 'd' => 'Compiling Java code',
+                    'ans' => 'B', 'exp' => 'Prometheus pulls real-time metric data and alerts on performance thresholds.'
+                ],
+                [
+                    'q' => 'What does Grafana provide in DevOps telemetry?',
+                    'a' => 'A relational database engine', 'b' => 'Interactive visual dashboards and observability panels for metrics from Prometheus, CloudWatch, and logs', 'c' => 'A firewall proxy', 'd' => 'A Git host',
+                    'ans' => 'B', 'exp' => 'Grafana turns time-series metric data into intuitive, real-time charts and operational dashboards.'
+                ],
+                [
+                    'q' => 'What is the purpose of Docker Volumes?',
+                    'a' => 'Make containers louder', 'b' => 'Persisting data generated by containers beyond the container lifecycle', 'c' => 'Compressing container source code', 'd' => 'Monitoring network packets',
+                    'ans' => 'B', 'exp' => 'Volumes mount host file directories into containers, preserving data when containers stop or restart.'
+                ],
+                [
+                    'q' => 'In Kubernetes, what is a ConfigMap used for?',
+                    'a' => 'Storing sensitive database passwords', 'b' => 'Decoupling non-confidential configuration artifacts and environment variables from container image content', 'c' => 'Mapping cluster IP addresses to hostnames', 'd' => 'Configuring CPU fan speed',
+                    'ans' => 'B', 'exp' => 'ConfigMaps store configuration key-value pairs, keeping images portable across environments.'
+                ],
+                [
+                    'q' => 'Which Kubernetes resource is specifically designated for securely storing sensitive data like API keys and passwords?',
+                    'a' => 'ConfigMap', 'b' => 'Secret', 'c' => 'ServiceAccount', 'd' => 'Pod',
+                    'ans' => 'B', 'exp' => 'Kubernetes Secrets store base64-encoded or encrypted sensitive parameters.'
+                ],
+                [
+                    'q' => 'What does AWS CloudFront provide?',
+                    'a' => 'A NoSQL database', 'b' => 'A global Content Delivery Network (CDN) caching static and dynamic content close to users at edge locations', 'c' => 'A serverless container engine', 'd' => 'A domain registration portal',
+                    'ans' => 'B', 'exp' => 'CloudFront speeds up asset delivery worldwide by caching content in hundreds of Edge Points of Presence.'
+                ],
+                [
+                    'q' => 'What does an Auto Scaling Group (ASG) in AWS achieve?',
+                    'a' => 'Automatically restarts crashed computers', 'b' => 'Dynamically adjusts the number of EC2 instances up or down based on incoming traffic demand and metric alarms', 'c' => 'Resizes images automatically', 'd' => 'Changes server IP addresses daily',
+                    'ans' => 'B', 'exp' => 'Auto Scaling adjusts fleet capacity to handle traffic spikes while minimizing idle resource costs.'
+                ],
+                [
+                    'q' => 'In Linux, what command displays real-time system process CPU, memory usage, and load averages?',
+                    'a' => 'top (or htop)', 'b' => 'ls', 'c' => 'pwd', 'd' => 'echo',
+                    'ans' => 'A', 'exp' => 'top/htop gives a live diagnostic overview of running processes and CPU/RAM consumption.'
+                ],
+                [
+                    'q' => 'What is the role of an Invalidation in a CDN like CloudFront?',
+                    'a' => 'Deletes user accounts', 'b' => 'Purges cached copies of files from edge locations so users fetch the newest version immediately', 'c' => 'Cancels AWS billing', 'd' => 'Blocks foreign IP addresses',
+                    'ans' => 'B', 'exp' => 'Invalidations remove outdated cached assets from edge servers before their normal TTL expires.'
+                ],
+                [
+                    'q' => 'What is Canary Deployment?',
+                    'a' => 'Testing code exclusively on animal research systems', 'b' => 'Rolling out new features to a small subset of users first to verify stability before releasing to everyone', 'c' => 'Shutting down servers for maintenance', 'd' => 'Encrypting code with yellow SSL certs',
+                    'ans' => 'B', 'exp' => 'Canary deployments expose updates to a 5-10% user cohort to spot defects before full rollout.'
+                ],
+                [
+                    'q' => 'In Git workflows, what does a Pull Request (or Merge Request) facilitate?',
+                    'a' => 'Pulls database backups', 'b' => 'Code review, discussion, automated CI test verification, and controlled merging of feature branches', 'c' => 'Deletes old Git repositories', 'd' => 'Creates Docker images automatically',
+                    'ans' => 'B', 'exp' => 'PRs provide a structured gate for code peer review and automated CI validation prior to merging.'
+                ],
+                [
+                    'q' => 'In AWS, what managed service provides automated relational databases (MySQL, PostgreSQL) with automated backups and read replicas?',
+                    'a' => 'Amazon S3', 'b' => 'Amazon RDS (Relational Database Service)', 'c' => 'Amazon Redshift', 'd' => 'Amazon DynamoDB',
+                    'ans' => 'B', 'exp' => 'RDS handles routine database administration, failover, patching, and backups in the cloud.'
+                ],
+                [
+                    'q' => 'What does Docker Compose primarily manage?',
+                    'a' => 'Single isolated Docker commands', 'b' => 'Defining and running multi-container Docker applications via a single YAML file (docker-compose.yml)', 'c' => 'Linux kernel updates', 'd' => 'Compiling C++ binaries',
+                    'ans' => 'B', 'exp' => 'Docker Compose provisions interconnected networks, services, and volumes for multi-container stacks.'
+                ],
+                [
+                    'q' => 'In Kubernetes, what is a DaemonSet?',
+                    'a' => 'A Pod that never terminates', 'b' => 'A controller ensuring that all (or some) Nodes run a single copy of a Pod (e.g. for log collection or monitoring)', 'c' => 'A background database job', 'd' => 'A cluster security breach',
+                    'ans' => 'B', 'exp' => 'DaemonSets deploy node-level agents (Fluentd, Prometheus node-exporter) onto every worker node.'
+                ],
+                [
+                    'q' => 'What does SSH key pair authentication replace for secure server access?',
+                    'a' => 'Firewalls', 'b' => 'Insecure password-based terminal logins', 'c' => 'DNS routing', 'd' => 'Domain certificates',
+                    'ans' => 'B', 'exp' => 'Public/private key pairs provide robust cryptographic authentication without transmitting passwords.'
+                ],
+                [
+                    'q' => 'What does Helm serve as in the Kubernetes ecosystem?',
+                    'a' => 'A container runtime', 'b' => 'A package manager and templating engine for defining, installing, and upgrading complex Kubernetes applications', 'c' => 'A network driver', 'd' => 'A terminal emulator',
+                    'ans' => 'B', 'exp' => 'Helm charts package Kubernetes manifests into reusable, version-controlled deployment packages.'
+                ],
+                [
+                    'q' => 'In DevOps, what does MTTR (Mean Time To Recovery) evaluate?',
+                    'a' => 'Maximum Traffic Transfer Rate', 'b' => 'The average time taken to restore service functionality following an outage or failure', 'c' => 'Monthly Total Technology Revenue', 'd' => 'Memory Task Thread Ratio',
+                    'ans' => 'B', 'exp' => 'MTTR is a core DORA metric quantifying system resilience and incident response agility.'
+                ],
+            ],
+            'ui-ux-design' => [
+                [
+                    'q' => 'What is the primary difference between UI (User Interface) and UX (User Experience) design?',
+                    'a' => 'UI focuses on visual elements, typography, and interactive controls; UX focuses on the overall user journey, flow, and usability', 'b' => 'UI is for print; UX is for mobile apps', 'c' => 'UX is code; UI is graphics', 'd' => 'There is no difference',
+                    'ans' => 'A', 'exp' => 'UI delivers the visual and interactive presentation; UX designs the holistic problem-solving user journey.'
+                ],
+                [
+                    'q' => 'In Figma, which feature allows components to dynamically adjust their sizing and spacing based on nested content and padding?',
+                    'a' => 'Vector Networks', 'b' => 'Auto Layout', 'c' => 'Smart Animate', 'd' => 'Masking',
+                    'ans' => 'B', 'exp' => 'Auto Layout creates responsive flex-like containers that stretch and reflow content dynamically.'
+                ],
+                [
+                    'q' => 'What are Design Tokens in modern design systems?',
+                    'a' => 'Cryptocurrency coins given to designers', 'b' => 'Centralized semantic key-value pairs (colors, spacing, typography) shared between Figma and production code', 'c' => 'Figma plugin licenses', 'd' => 'Vector icons only',
+                    'ans' => 'B', 'exp' => 'Design tokens store design choices (e.g. color-primary: #ff5532) in format-agnostic JSON for syncing design and code.'
+                ],
+                [
+                    'q' => 'According to Nielsen Norman usability heuristics, what is "Visibility of System Status"?',
+                    'a' => 'Showing server CPU temperature', 'b' => 'Keeping users informed about what is happening through timely and appropriate feedback (e.g. progress bars, loaders)', 'c' => 'Hiding errors from users', 'd' => 'Displaying all database rows',
+                    'ans' => 'B', 'exp' => 'Systems should always inform users of current state with clear, prompt feedback within reasonable time.'
+                ],
+                [
+                    'q' => 'What WCAG 2.1 Level AA minimum contrast ratio is required for normal body text against its background?',
+                    'a' => '2:1', 'b' => '4.5:1', 'c' => '7:1', 'd' => '3:1',
+                    'ans' => 'B', 'exp' => 'WCAG AA mandates a minimum contrast ratio of 4.5:1 for standard text (3:1 for large text).'
+                ],
+                [
+                    'q' => 'What is a "Wireframe" in product design?',
+                    'a' => 'A 3D mesh model', 'b' => 'A low-fidelity structural blueprint focusing on content layout and information hierarchy without color or styling', 'c' => 'A finished production application', 'd' => 'A graphic design vector poster',
+                    'ans' => 'B', 'exp' => 'Wireframes establish page structure, functional requirements, and content organization early in discovery.'
+                ],
+                [
+                    'q' => 'In color theory for digital product design, what does the 60-30-10 rule dictate?',
+                    'a' => '60% dominant neutral color, 30% secondary brand color, and 10% high-contrast accent/action color', 'b' => 'RGB color percentage', 'c' => 'Screen brightness levels', 'd' => 'Font sizing hierarchy',
+                    'ans' => 'A', 'exp' => 'The 60-30-10 rule creates visual balance, guiding user focus toward primary calls to action.'
+                ],
+                [
+                    'q' => 'What does "Information Architecture" (IA) organize in digital applications?',
+                    'a' => 'Server rack cabling', 'b' => 'Structuring, labeling, and organizing content and navigation to help users find information efficiently', 'c' => 'Database SQL migrations', 'd' => 'Writing CSS animations',
+                    'ans' => 'B', 'exp' => 'IA organizes complex content, menus, and user flows into logical, findable structures.'
+                ],
+                [
+                    'q' => 'In Figma, what are Component Variants used for?',
+                    'a' => 'Compressing PNG images', 'b' => 'Grouping related variations of a single component (e.g. button states: default, hover, active, disabled) together', 'c' => 'Translating text to French', 'd' => 'Creating Git repositories',
+                    'ans' => 'B', 'exp' => 'Variants combine different states and sizes of a component into a unified, configurable entity.'
+                ],
+                [
+                    'q' => 'What is Hick Law in UX design?',
+                    'a' => 'Users read top to bottom only', 'b' => 'The time it takes to make a decision increases logarithmically with the number and complexity of choices', 'c' => 'Apps must use less than 10MB of memory', 'd' => 'Websites must load in 1 second',
+                    'ans' => 'B', 'exp' => 'Hick Law states that offering too many choices overwhelms users and slows decision-making.'
+                ],
+                [
+                    'q' => 'What is Fitts Law in UI design and interactive button placement?',
+                    'a' => 'Buttons must be blue', 'b' => 'The time required to rapidly move to a target area is a function of the ratio between distance and width of the target', 'c' => 'Text must be centered', 'd' => 'Images must be square',
+                    'ans' => 'B', 'exp' => 'Fitts Law dictates that critical interactive buttons should be large and placed within easy thumb/cursor reach.'
+                ],
+                [
+                    'q' => 'What is the purpose of conducting "Usability Testing" with real target users?',
+                    'a' => 'Testing if server hardware overheats', 'b' => 'Observing real users interacting with prototypes to uncover friction, confusion, and validate design assumptions', 'c' => 'Grading users IQ', 'd' => 'Validating database SQL queries',
+                    'ans' => 'B', 'exp' => 'Usability testing validates whether user flows succeed in practice and highlights usability obstacles.'
+                ],
+                [
+                    'q' => 'In responsive web design typography, what is "Vertical Rhythm"?',
+                    'a' => 'Playing music while reading', 'b' => 'Maintaining consistent proportional line heights and vertical spacing across headers and text blocks', 'c' => 'Using all-caps text', 'd' => 'Rotating text 90 degrees',
+                    'ans' => 'B', 'exp' => 'Vertical rhythm creates visual harmony by anchoring text and spacing to a consistent baseline grid.'
+                ],
+                [
+                    'q' => 'What is a "Micro-Interaction" in product UX?',
+                    'a' => 'An interaction that takes zero seconds', 'b' => 'Subtle single-purpose animations or feedback moments (e.g. a toggle switch, like heart animation, pull-to-refresh)', 'c' => 'A small font size', 'd' => 'A miniature logo',
+                    'ans' => 'B', 'exp' => 'Micro-interactions deliver tactile delight and immediate feedback for discrete user actions.'
+                ],
+                [
+                    'q' => 'What does "Affordance" refer to in interaction design?',
+                    'a' => 'How much a design software subscription costs', 'b' => 'Visual cues that communicate how an object or interface element can be interacted with (e.g. raised appearance of a button)', 'c' => 'Color saturation', 'd' => 'Screen pixel density',
+                    'ans' => 'B', 'exp' => 'Affordances indicate potential actions, letting users know at a glance what is clickable, draggable, or scrollable.'
+                ],
+                [
+                    'q' => 'In design systems, what standard spacing scale base is universally favored for digital interfaces?',
+                    'a' => '3px scale', 'b' => '8pt / 8px Grid System (4, 8, 12, 16, 24, 32, 48, 64px)', 'c' => '7px scale', 'd' => '15px scale',
+                    'ans' => 'B', 'exp' => 'The 8pt grid aligns cleanly with standard display pixel densities (1x, 2x, 3x) and simplifies spacing consistency.'
+                ],
+                [
+                    'q' => 'What is the primary role of a "User Persona" in the product discovery phase?',
+                    'a' => 'An actor hired for video ads', 'b' => 'A semi-fictional archetype representing the core needs, goals, frustrations, and behaviors of a target user segment', 'c' => 'A security login avatar', 'd' => 'A legal privacy document',
+                    'ans' => 'B', 'exp' => 'Personas keep design teams centered on empathetic, evidence-based user requirements.'
+                ],
+                [
+                    'q' => 'What is the "Gestalt Principle of Proximity"?',
+                    'a' => 'Objects placed physically close to one another are perceived as belonging together in a related group', 'b' => 'Objects that move fast are scary', 'c' => 'Big objects are always more important', 'd' => 'Colors look brighter in dark mode',
+                    'ans' => 'A', 'exp' => 'Proximity groups related UI items (e.g. form label and its associated input) visually without needing heavy borders.'
+                ],
+                [
+                    'q' => 'In Figma, what feature preserves the smooth animated transition of matching layers between two prototype frames?',
+                    'a' => 'Instant Change', 'b' => 'Smart Animate', 'c' => 'Dissolve', 'd' => 'Move In',
+                    'ans' => 'B', 'exp' => 'Smart Animate interpolates position, scale, and opacity between identically named layers across frames.'
+                ],
+                [
+                    'q' => 'What does "Card Sorting" evaluate during UX research?',
+                    'a' => 'Poker gameplay algorithms', 'b' => 'How users naturally categorize and label information to inform menu navigation and sitemap architecture', 'c' => 'Credit card payment gateways', 'd' => 'Figma component speed',
+                    'ans' => 'B', 'exp' => 'Card sorting reveals mental models to ensure navigation structures match user expectations.'
+                ],
+                [
+                    'q' => 'What is the "F-Shaped Pattern" in web page scanning behavior (eye-tracking studies)?',
+                    'a' => 'Users only read words starting with F', 'b' => 'Users typically read across the top, scan down the left side, and make a shorter horizontal movement across lower content', 'c' => 'Users look at the center of the screen only', 'd' => 'Users read backwards',
+                    'ans' => 'B', 'exp' => 'Eye-tracking demonstrates web users scan text-heavy pages in an F-shaped pattern rather than reading every word.'
+                ],
+                [
+                    'q' => 'In UI design, what is "Negative Space" (or White Space)?',
+                    'a' => 'Dead pixels on a broken monitor', 'b' => 'The empty area around and between design elements that prevents clutter and improves readability', 'c' => 'Dark mode background color only', 'd' => 'A rejected design mockup',
+                    'ans' => 'B', 'exp' => 'White space creates breathing room, emphasizes focal points, and structures visual hierarchy.'
+                ],
+                [
+                    'q' => 'What is a "Customer Journey Map"?',
+                    'a' => 'A GPS navigation map for deliveries', 'b' => 'A visual diagram illustrating every touchpoint, action, emotion, and pain point a user experiences to achieve a goal', 'c' => 'A list of customer home addresses', 'd' => 'A Google Maps API plugin',
+                    'ans' => 'B', 'exp' => 'Journey maps visualize the end-to-end customer experience, revealing critical gaps and opportunities.'
+                ],
+                [
+                    'q' => 'In accessibility design, what is "Focus State"?',
+                    'a' => 'When a designer is concentrating deeply', 'b' => 'The visible styling ring or indicator highlighting an interactive element when navigated to via keyboard (Tab key)', 'c' => 'Screen zoom magnification', 'd' => 'Camera autofocus on smartphones',
+                    'ans' => 'B', 'exp' => 'Visible focus states are essential for keyboard-only and screen reader accessibility (WCAG requirement).'
+                ],
+                [
+                    'q' => 'In typography, what is "Kerning"?',
+                    'a' => 'The vertical space between lines of text', 'b' => 'The selective spacing adjustment between two specific character glyphs to achieve optical balance', 'c' => 'The font weight thickness', 'd' => 'The slant of italic characters',
+                    'ans' => 'B', 'exp' => 'Kerning adjusts spacing between character pairs (like AV or To) for optical harmony.'
+                ],
+                [
+                    'q' => 'What is the difference between "Kerning" and "Leading" in typography?',
+                    'a' => 'Kerning is letter-pair spacing; Leading is line height (vertical distance between baselines)', 'b' => 'Leading is font size; Kerning is color', 'c' => 'They are identical terms', 'd' => 'Leading is only for mobile screens',
+                    'ans' => 'A', 'exp' => 'Leading controls vertical line spacing, while kerning controls horizontal character spacing.'
+                ],
+                [
+                    'q' => 'What is "A/B Testing" (Split Testing) in product optimization?',
+                    'a' => 'Testing if keyboard keys A and B work', 'b' => 'Showing two variations of a page/feature to randomized user groups to measure which version drives higher conversions', 'c' => 'Translating text to grade school reading level', 'd' => 'Testing code on Android and Blackberry',
+                    'ans' => 'B', 'exp' => 'A/B testing provides empirical data on which design variant performs best against target metrics.'
+                ],
+                [
+                    'q' => 'In Figma, what are "Component Properties" (Boolean, Text, Instance Swap)?',
+                    'a' => 'CSS styles in code', 'b' => 'Controls allowing designers to toggle element visibility, replace text, and swap icons directly in the sidebar without detaching', 'c' => 'Pricing settings for Figma', 'd' => 'File export limits',
+                    'ans' => 'B', 'exp' => 'Component properties simplify design system maintenance by exposing configurable attributes.'
+                ],
+                [
+                    'q' => 'What is the "Peak-End Rule" in psychological UX design?',
+                    'a' => 'Users judge an experience primarily by how they felt at its peak (most intense point) and at its final end', 'b' => 'Websites should only work at peak hours', 'c' => 'The first sentence of a page is the only one remembered', 'd' => 'Buttons must be placed at the top peak of a screen',
+                    'ans' => 'A', 'exp' => 'Users remember the emotional highlight (peak) and the concluding resolution (end) of an interaction.'
+                ],
+                [
+                    'q' => 'What is "Responsive Design" Breakpoint?',
+                    'a' => 'When the computer crashes from too much CSS', 'b' => 'A viewport width threshold where the CSS layout adapts to fit the screen size (e.g. mobile 640px, tablet 768px, desktop 1024px)', 'c' => 'The time of day when designers take a break', 'd' => 'The maximum character limit of a form',
+                    'ans' => 'B', 'exp' => 'Breakpoints trigger responsive layout rearrangements using CSS media queries.'
+                ],
+                [
+                    'q' => 'In product design, what does MVP stand for?',
+                    'a' => 'Most Valuable Programmer', 'b' => 'Minimum Viable Product (the simplest version of a product that can be released to validate early market demand)', 'c' => 'Maximum Vector Precision', 'd' => 'Master Visual Prototype',
+                    'ans' => 'B', 'exp' => 'An MVP tests core value propositions with real users with minimal initial development expenditure.'
+                ],
+                [
+                    'q' => 'What does "Visual Hierarchy" guide in user interface design?',
+                    'a' => 'The order of CSS files in HTML', 'b' => 'The arrangement of elements to guide the human eye to notice items in order of importance (using scale, contrast, weight)', 'c' => 'Employee rank in a design agency', 'd' => 'The speed of CSS animations',
+                    'ans' => 'B', 'exp' => 'Visual hierarchy leads users through content sequentially using deliberate visual cues.'
+                ],
+                [
+                    'q' => 'What is a "Skeleton Screen" in modern app loading states?',
+                    'a' => 'A Halloween-themed dark mode UI', 'b' => 'A low-contrast animated placeholder wireframe that mimics the page structure while content loads asynchronously', 'c' => 'A wireframe printed on paper', 'd' => 'A crash error dialog',
+                    'ans' => 'B', 'exp' => 'Skeleton screens lower perceived wait times compared to traditional spinning indicators.'
+                ],
+                [
+                    'q' => 'What is the primary role of "Alt Text" on web images?',
+                    'a' => 'To make images look sharper', 'b' => 'To provide a descriptive text equivalent for screen readers and search engines when images fail to load', 'c' => 'To compress JPEG images', 'd' => 'To display a hover tooltip only',
+                    'ans' => 'B', 'exp' => 'Alt text ensures visually impaired users using screen readers understand image content (WCAG guideline).'
+                ],
+                [
+                    'q' => 'What is a "Sticky Navigation" bar?',
+                    'a' => 'A navigation bar covered with sticky notes', 'b' => 'A menu that remains anchored fixed to the top or side of the viewport as the user scrolls down the page', 'c' => 'A navigation bar that cannot be closed', 'd' => 'A mobile gesture slider',
+                    'ans' => 'B', 'exp' => 'Sticky headers provide permanent access to essential navigation without requiring users to scroll back to top.'
+                ],
+            ],
+            'digital-marketing' => [
+                [
+                    'q' => 'In search engine optimization (SEO), what does the "Canonical Tag" (rel="canonical") accomplish?',
+                    'a' => 'Compresses HTML code', 'b' => 'Specifies the master authoritative URL for search engines when duplicate or near-identical content exists across multiple URLs', 'c' => 'Directs Google to ignore the webpage', 'd' => 'Encrypts the website SSL certificate',
+                    'ans' => 'B', 'exp' => 'Canonical tags prevent duplicate content penalties by telling crawlers which URL is the original source.'
+                ],
+                [
+                    'q' => 'What is the recommended ideal pixel or character length limit for an SEO Meta Title Tag to prevent truncation in Google SERPs?',
+                    'a' => '200 to 300 characters', 'b' => '50 to 60 characters (approx. 580 pixels)', 'c' => '10 to 20 characters', 'd' => 'Unlimited',
+                    'ans' => 'B', 'exp' => 'Google typically displays the first 50-60 characters of a title before truncating with an ellipsis.'
+                ],
+                [
+                    'q' => 'In digital advertising, how is Click-Through Rate (CTR) calculated?',
+                    'a' => '(Total Clicks / Total Impressions) * 100', 'b' => 'Total Impressions / Total Conversions', 'c' => 'Cost / Total Clicks', 'd' => 'Revenue / Total Ad Spend',
+                    'ans' => 'A', 'exp' => 'CTR is the percentage of impressions that resulted in a user clicking the ad.'
+                ],
+                [
+                    'q' => 'What Google metric evaluates real-world web page performance including LCP (Largest Contentful Paint), INP, and CLS?',
+                    'a' => 'PageRank', 'b' => 'Core Web Vitals', 'c' => 'Domain Authority', 'd' => 'Quality Score',
+                    'ans' => 'B', 'exp' => 'Core Web Vitals measure loading speed (LCP), interactivity/responsiveness (INP), and visual stability (CLS).'
+                ],
+                [
+                    'q' => 'In Google Ads, what three factors primarily determine an ad Quality Score (1 to 10)?',
+                    'a' => 'Expected CTR, Ad Relevance, and Landing Page Experience', 'b' => 'Total budget spent, company age, and logo color', 'c' => 'Credit card balance, location, and language', 'd' => 'Number of competitors bidding',
+                    'ans' => 'A', 'exp' => 'Quality Score is evaluated by expected click-through rate, ad copy relevance, and landing page usability.'
+                ],
+                [
+                    'q' => 'What is the difference between On-Page SEO and Off-Page SEO?',
+                    'a' => 'On-Page optimizes internal site factors (content, meta tags, speed); Off-Page builds external authority (backlinks, brand mentions)', 'b' => 'On-Page is for desktop; Off-Page is for mobile', 'c' => 'On-Page is free; Off-Page is illegal', 'd' => 'There is no difference',
+                    'ans' => 'A', 'exp' => 'On-Page involves direct site modifications; Off-Page relates to external authority and backlinks.'
+                ],
+                [
+                    'q' => 'What does ROAS (Return On Ad Spend) measure in digital marketing?',
+                    'a' => 'Total website visitors per month', 'b' => 'Revenue generated divided by the total advertising spend incurred (e.g. $5 earned for every $1 spent = 5x ROAS)', 'c' => 'Number of customer support tickets', 'd' => 'Bounce rate percentage',
+                    'ans' => 'B', 'exp' => 'ROAS quantifies the gross revenue generated per dollar spent on advertising.'
+                ],
+                [
+                    'q' => 'What does Google Analytics 4 (GA4) use as its fundamental data measurement model (replacing Universal Analytics sessions)?',
+                    'a' => 'Hit types', 'b' => 'Event-based measurement model (every interaction is recorded as an event)', 'c' => 'Pageview counters only', 'd' => 'Cookie tracking only',
+                    'ans' => 'B', 'exp' => 'GA4 is built on an event-driven data model capturing clicks, scrolls, purchases, and video views as discrete events.'
+                ],
+                [
+                    'q' => 'What is the purpose of the XML Sitemap file (sitemap.xml)?',
+                    'a' => 'Designs the website color scheme', 'b' => 'Provides search engine web crawlers with an organized roadmap of all important canonical URLs on the site', 'c' => 'Stores customer passwords', 'd' => 'Runs database SQL backups',
+                    'ans' => 'B', 'exp' => 'An XML sitemap lists all discoverable site pages to assist search engines in crawling and indexing.'
+                ],
+                [
+                    'q' => 'In Google Search Console, what does the "Coverage / Page Indexing" report indicate?',
+                    'a' => 'Website monthly billing invoices', 'b' => 'Which URLs on your site have been indexed by Google and any errors preventing indexing', 'c' => 'The physical location of Google servers', 'd' => 'Competitor revenue data',
+                    'ans' => 'B', 'exp' => 'The Indexing report identifies validly indexed URLs and technical crawler errors (404s, redirect loops, noindex).'
+                ],
+                [
+                    'q' => 'In SEO, what is "Keyword Cannibalization"?',
+                    'a' => 'Deleting keywords from an article', 'b' => 'When multiple pages on the same website compete against each other for the same search query, diluting ranking power', 'c' => 'Using negative keywords in Google Ads', 'd' => 'Keyword stuffing in meta tags',
+                    'ans' => 'B', 'exp' => 'Cannibalization occurs when distinct pages target identical keywords, confusing search engines on which URL to rank.'
+                ],
+                [
+                    'q' => 'What is a "DoFollow" versus "NoFollow" backlink (rel="nofollow")?',
+                    'a' => 'DoFollow passes PageRank authority (link equity) to the target site; NoFollow instructs crawlers not to pass SEO equity', 'b' => 'NoFollow links are invisible to humans', 'c' => 'DoFollow links expire after 30 days', 'd' => 'NoFollow is only for social media',
+                    'ans' => 'A', 'exp' => 'rel="nofollow" signals to search engines that the publisher does not vouch for or transfer equity to the linked URL.'
+                ],
+                [
+                    'q' => 'What does Cost Per Acquisition (CPA) evaluate in growth marketing?',
+                    'a' => 'The total cost of purchasing a company', 'b' => 'The total marketing spend required to acquire one paying customer or lead conversion', 'c' => 'The price of an advertising billboard', 'd' => 'Website hosting fees',
+                    'ans' => 'B', 'exp' => 'CPA calculates advertising cost divided by the total count of conversions acquired.'
+                ],
+                [
+                    'q' => 'In conversion rate optimization (CRO), what is a "Call to Action" (CTA)?',
+                    'a' => 'A phone call from customer service', 'b' => 'A compelling prompt (usually a button or link) that instructs the user to take a specific action (e.g. "Apply Now", "Enroll Today")', 'c' => 'A pop-up cookie disclaimer', 'd' => 'An email unsubscribe link',
+                    'ans' => 'B', 'exp' => 'CTAs drive users directly toward the conversion goal of a marketing funnel.'
+                ],
+                [
+                    'q' => 'What does Google "noindex" meta robots tag instruct search engine spiders to do?',
+                    'a' => 'Index the page twice as fast', 'b' => 'Prevent the specified webpage from appearing in Google search results completely', 'c' => 'Translate the page to Spanish', 'd' => 'Remove all images from the page',
+                    'ans' => 'B', 'exp' => '<meta name="robots" content="noindex"> orders search engines not to index or display the page in search queries.'
+                ],
+                [
+                    'q' => 'In Meta (Facebook & Instagram) Advertising, what is the "Meta Pixel" (Conversion API)?',
+                    'a' => 'A graphic design vector tool', 'b' => 'A tracking snippet that measures user actions on your website to optimize ads, build custom audiences, and track conversions', 'c' => 'A digital camera feature', 'd' => 'A high-resolution display monitor',
+                    'ans' => 'B', 'exp' => 'The Meta Pixel tracks visitor events on websites to power retargeting campaigns and conversion tracking.'
+                ],
+                [
+                    'q' => 'What is the "Bounce Rate" in digital analytics?',
+                    'a' => 'The percentage of emails that failed delivery', 'b' => 'The percentage of visitors who leave a website after viewing only a single page without interacting', 'c' => 'The speed of user mouse movements', 'd' => 'The number of repeated visits',
+                    'ans' => 'B', 'exp' => 'Bounce rate reflects single-page sessions without engagement or progression through the site.'
+                ],
+                [
+                    'q' => 'In email marketing, what is a "Double Opt-In"?',
+                    'a' => 'Sending two promotional emails at once', 'b' => 'Requiring a user to confirm their subscription via an email verification link before adding them to an active list', 'c' => 'Charging double price for newsletter access', 'd' => 'Unsubscribing users automatically',
+                    'ans' => 'B', 'exp' => 'Double opt-in guarantees list quality, high deliverability, and compliance with anti-spam laws (CAN-SPAM, GDPR).'
+                ],
+                [
+                    'q' => 'What is Schema Markup (Structured Data / JSON-LD) used for in modern SEO?',
+                    'a' => 'Writing database SQL tables', 'b' => 'Providing explicit semantic metadata to search engines to qualify for rich snippets (stars, reviews, FAQs, courses)', 'c' => 'Designing CSS animations', 'd' => 'Accelerating WordPress database queries',
+                    'ans' => 'B', 'exp' => 'Schema.org JSON-LD gives crawlers structured knowledge about products, reviews, and events for rich SERP displays.'
+                ],
+                [
+                    'q' => 'In Google Ads, what is the function of "Negative Keywords"?',
+                    'a' => 'Insulting competitor brand names', 'b' => 'Preventing your ads from being triggered by specific search queries that are irrelevant to your business (saving budget)', 'c' => 'Keywords with negative profitability', 'd' => 'Banned words by Google',
+                    'ans' => 'B', 'exp' => 'Negative keywords filter out unqualified search traffic (e.g. adding "free" to avoid people seeking unpaid courses).'
+                ],
+                [
+                    'q' => 'What is the primary objective of "Retargeting" (Remarketing) campaigns?',
+                    'a' => 'Targeting only people who have never heard of your brand', 'b' => 'Re-engaging visitors who previously browsed your website or interacted with your brand without converting', 'c' => 'Changing your website domain name', 'd' => 'Sending bulk cold emails',
+                    'ans' => 'B', 'exp' => 'Remarketing targets warm prospects who showed initial interest, driving higher conversion rates.'
+                ],
+                [
+                    'q' => 'What does LTV (Customer Lifetime Value) represent in growth marketing?',
+                    'a' => 'The total duration of a YouTube video ad', 'b' => 'The total gross revenue a single customer is projected to spend with your business over the duration of your relationship', 'c' => 'The warranty period of hardware', 'd' => 'Average customer age',
+                    'ans' => 'B', 'exp' => 'LTV dictates how much a business can afford to spend on customer acquisition (CAC).'
+                ],
+                [
+                    'q' => 'What is an "Anchor Text" in hyperlinking for SEO?',
+                    'a' => 'A maritime shipping document', 'b' => 'The clickable, visible text inside a hyperlink that gives context to search engines about the destination page', 'c' => 'The URL string itself', 'd' => 'The website footer copyright notice',
+                    'ans' => 'B', 'exp' => 'Anchor text provides crucial semantic signals to search engines regarding the topic of the linked destination.'
+                ],
+                [
+                    'q' => 'What is the difference between Short-Tail and Long-Tail keywords?',
+                    'a' => 'Short-tail keywords are high-volume broad queries (e.g. "courses"); long-tail are specific, lower-volume, higher-intent queries (e.g. "best python training in dharamshala")', 'b' => 'Long-tail keywords are always hyphenated', 'c' => 'Short-tail keywords cost zero money', 'd' => 'There is no difference',
+                    'ans' => 'A', 'exp' => 'Long-tail keywords typically have lower competition and much higher commercial conversion intent.'
+                ],
+                [
+                    'q' => 'In digital marketing analytics, what does "Attribution Modeling" determine?',
+                    'a' => 'Who owns the copyright of images', 'b' => 'How credit for conversions is assigned to touchpoints across the customer conversion path (e.g. First-Click, Last-Click, Data-Driven)', 'c' => 'Calculating employee sales bonuses', 'd' => 'Tracking website server IP addresses',
+                    'ans' => 'B', 'exp' => 'Attribution models assign financial value to different marketing channels along the buyer journey.'
+                ],
+                [
+                    'q' => 'What is a "301 Redirect" in technical website migration?',
+                    'a' => 'A temporary page move', 'b' => 'A permanent redirect that passes approximately 90-99% of original link equity (PageRank) to the destination URL', 'c' => 'A page not found error', 'd' => 'A server maintenance error',
+                    'ans' => 'B', 'exp' => 'HTTP 301 permanently routes users and search bots to the new URL while preserving accumulated SEO authority.'
+                ],
+                [
+                    'q' => 'What is the primary danger of "Keyword Stuffing" on web pages?',
+                    'a' => 'Increases page file size by 50MB', 'b' => 'Violates Google Search Essentials spam policies, resulting in algorithmic or manual ranking penalties', 'c' => 'Breaks CSS styling in Safari', 'd' => 'Disconnects SSL certificates',
+                    'ans' => 'B', 'exp' => 'Artificially repeating keywords degrades readability and triggers Google spam detection algorithms.'
+                ],
+                [
+                    'q' => 'What does Google PageSpeed Insights assess?',
+                    'a' => 'Internet connection bandwidth in your home', 'b' => 'Mobile and desktop real-user performance, Core Web Vitals, and actionable technical speed recommendations', 'c' => 'The number of backlinks your website owns', 'd' => 'Your Google Ads budget balance',
+                    'ans' => 'B', 'exp' => 'PageSpeed Insights evaluates Lighthouse lab audits and Chrome User Experience Report (CrUX) field data.'
+                ],
+                [
+                    'q' => 'In performance marketing, what is "Ad Fatigue"?',
+                    'a' => 'When marketing managers get tired', 'b' => 'When your audience sees your ads so frequently that click-through rates decline and cost-per-click increases', 'c' => 'When Google pauses ads due to non-payment', 'd' => 'When a server slows down',
+                    'ans' => 'B', 'exp' => 'Ad fatigue happens when ad frequency is too high, necessitating regular creative and audience refreshing.'
+                ],
+                [
+                    'q' => 'What is the primary role of Google Search Console (GSC)?',
+                    'a' => 'Running paid search ads', 'b' => 'Monitoring, troubleshooting, and analyzing your websites organic search presence, queries, and technical indexing', 'c' => 'Editing website HTML code', 'd' => 'Managing business email accounts',
+                    'ans' => 'B', 'exp' => 'GSC is Google official webmaster portal for organic search performance and crawl diagnostics.'
+                ],
+                [
+                    'q' => 'What is a "Landing Page" in performance advertising campaigns?',
+                    'a' => 'The website home page only', 'b' => 'A standalone, distraction-free web page designed specifically for a focused campaign with a single conversion goal', 'c' => 'An airplane reservation page', 'd' => 'A 404 error page',
+                    'ans' => 'B', 'exp' => 'Dedicated landing pages strip out navigation leaks to funnel ad clicks directly toward conversion.'
+                ],
+                [
+                    'q' => 'What does "Lookalike Audience" in Meta Ads mean?',
+                    'a' => 'Targeting people who look like celebrities', 'b' => 'An audience created by algorithms that targets new people who share similar demographics and behaviors with your existing best customers', 'c' => 'Targeting competitors employees', 'd' => 'Targeting only local residents',
+                    'ans' => 'B', 'exp' => 'Lookalike modeling finds prospective customers matching characteristics of high-value custom audience lists.'
+                ],
+                [
+                    'q' => 'In SEO, what does "E-E-A-T" stand for in Google Search Quality Evaluator Guidelines?',
+                    'a' => 'Efficiency, Economy, Accuracy, Technology', 'b' => 'Experience, Expertise, Authoritativeness, and Trustworthiness', 'c' => 'Evaluation, Execution, Architecture, Tracking', 'd' => 'Enterprise, Encryption, Access, Traffic',
+                    'ans' => 'B', 'exp' => 'E-E-A-T guides how Google raters assess content quality, especially for YMYL (Your Money Your Life) topics.'
+                ],
+                [
+                    'q' => 'What is the function of UTM Parameters appended to campaign URLs (e.g. ?utm_source=facebook)?',
+                    'a' => 'Accelerates page loading speeds', 'b' => 'Allows analytics tools like Google Analytics to accurately track traffic source, medium, campaign name, and content', 'c' => 'Encrypts the webpage for safety', 'd' => 'Bypasses browser ad blockers',
+                    'ans' => 'B', 'exp' => 'UTM tags track campaign attribution across digital marketing channels in analytics platforms.'
+                ],
+                [
+                    'q' => 'What is "Organic Search Traffic"?',
+                    'a' => 'Traffic gained from paid pay-per-click advertisements', 'b' => 'Visitors who arrive at your website naturally through unpaid search engine results', 'c' => 'Visitors who enter your URL directly into the browser', 'd' => 'Traffic generated from automated bots',
+                    'ans' => 'B', 'exp' => 'Organic traffic represents unpaid visitors directed to your site via search engine indexing algorithms.'
+                ],
             ],
         ];
 
         // Default to web-development if track not explicitly mapped
         $selectedQuestions = $bank[$category] ?? $bank['web-development'];
 
-        // Map into full 25 question objects
+        // Randomly shuffle to ensure a unique, randomized 30-question assessment every time
+        shuffle($selectedQuestions);
+
         $output = [];
         $totalAvailable = count($selectedQuestions);
         for ($i = 0; $i < $count; $i++) {
@@ -2434,7 +3645,7 @@ class LmsController extends Controller
                 ],
                 'correct_option' => $item['ans'],
                 'difficulty' => 'intermediate',
-                'explanation' => $item['exp'],
+                'explanation' => $item['exp'] ?? 'Carefully evaluate standard programming principles and system architecture.',
             ];
         }
 
