@@ -5,8 +5,8 @@
 <div class="netcoder-reward-coupon-card-wrap {{ $isForPdf ? 'is-for-pdf' : '' }}" id="{{ $cardId }}">
   <div class="coupon-ticket-stage">
     {{-- Dynamic Student Name --}}
-    <div class="coupon-ticket-student-name coupon-student-name-val" style="font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', sans-serif !important; font-weight: 900 !important; -webkit-text-stroke: 0.5px currentColor;">
-      <strong style="font-weight: 900 !important;">NITIN KAPOOR</strong>
+    <div class="coupon-ticket-student-name coupon-student-name-val" style="font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 600 !important;">
+      NITIN KAPOOR
     </div>
 
     {{-- Dynamic Discount Percentage inside Gift Box (e.g. 25% OFF, 30% OFF) --}}
@@ -16,8 +16,8 @@
     </div>
 
     {{-- Dynamic Coupon Code inside Dashed Box --}}
-    <div class="coupon-ticket-code-val coupon-code-display-val" style="font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', 'Roboto Mono', sans-serif !important; font-weight: 900 !important; -webkit-text-stroke: 0.5px #ffffff;">
-      <strong style="font-weight: 900 !important;">NT-IDT-84920</strong>
+    <div class="coupon-ticket-code-val coupon-code-display-val" style="font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important; font-weight: 600 !important;">
+      NT-IDT-84920
     </div>
   </div>
 </div>
@@ -43,20 +43,20 @@
   .coupon-student-name-val,
   .coupon-ticket-code-val,
   .coupon-code-display-val {
-    font-weight: 900 !important;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-weight: 600 !important;
   }
   .coupon-ticket-student-name {
     position: absolute;
     left: 4.51%;
     top: 84.58%;
     width: 41%;
-    font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', -apple-system, sans-serif !important;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     font-size: clamp(10.5px, 3.1vw, 17px) !important;
-    font-weight: 900 !important;
-    -webkit-text-stroke: 0.55px currentColor;
+    font-weight: 600 !important;
     color: #0f172a !important;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
     line-height: 1;
     white-space: nowrap;
     overflow: hidden;
@@ -73,13 +73,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', 'Roboto Mono', sans-serif !important;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     font-size: clamp(10.5px, 3.2vw, 18px) !important;
-    font-weight: 900 !important;
-    -webkit-text-stroke: 0.55px #ffffff;
-    letter-spacing: clamp(0.8px, 0.3vw, 1.8px);
+    font-weight: 600 !important;
+    letter-spacing: clamp(0.5px, 0.25vw, 1.4px);
     color: #ffffff !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     line-height: 1;
     text-align: center;
     white-space: nowrap;

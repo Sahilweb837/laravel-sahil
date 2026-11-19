@@ -116,31 +116,29 @@
       overflow: hidden;
     }
     .coupon-ticket-student-name,
-    .coupon-student-name-val {
-      font-weight: 900 !important;
+    .coupon-student-name-val,
+    .coupon-ticket-code-val,
+    .coupon-code-display-val {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+      font-weight: 600 !important;
     }
     .coupon-ticket-student-name {
       position: absolute;
       left: 4.51%;
       top: 84.58%;
       width: 41%;
-      font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', -apple-system, sans-serif !important;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
       font-size: clamp(10.5px, 3.1vw, 17px) !important;
-      font-weight: 900 !important;
-      -webkit-text-stroke: 0.55px currentColor;
+      font-weight: 600 !important;
       color: #0f172a !important;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       line-height: 1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-    }
-    .coupon-ticket-code-val,
-    .coupon-code-display-val {
-      font-weight: 900 !important;
     }
     .coupon-ticket-code-val {
       position: absolute;
@@ -151,13 +149,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Arial Black', Impact, 'Segoe UI Black', 'Inter', 'Roboto Mono', sans-serif !important;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
       font-size: clamp(10.5px, 3.2vw, 18px) !important;
-      font-weight: 900 !important;
-      -webkit-text-stroke: 0.55px #ffffff;
-      letter-spacing: clamp(0.8px, 0.3vw, 1.8px);
+      font-weight: 600 !important;
+      letter-spacing: clamp(0.5px, 0.25vw, 1.4px);
       color: #ffffff !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
       line-height: 1;
       text-align: center;
       white-space: nowrap;
@@ -1693,46 +1690,7 @@
             <span id="resCouponDisplay" class="hidden">NT-IDT-84920</span>
           </div>
 
-          {{-- 4. OFFICIAL SCHOLARSHIP AWARD LETTER PDF DOWNLOAD CENTER --}}
-          <div class="mb-7 bg-gradient-to-br from-white via-orange-50/40 to-amber-50/50 rounded-3xl p-5 sm:p-7 border-2 border-orange-200/90 shadow-md">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div class="space-y-2 text-center md:text-left">
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-black uppercase tracking-wider">
-                  <i class="fa-solid fa-file-shield text-emerald-600"></i>
-                  <span>ISO 9001:2015 Verified Grant Document</span>
-                </div>
-                <h3 class="text-xl sm:text-2xl font-black text-gray-950 tracking-tight">
-                  Official Scholarship Award Letter (PDF)
-                </h3>
-                <p class="text-xs sm:text-sm text-gray-600 font-medium max-w-xl">
-                  Contains your verified candidate profile, cryptographic Grant Reference No., single-redemption 30% scholarship coupon code, fee concession schedule, and director's signature.
-                </p>
-                <div class="flex items-center justify-center md:justify-start gap-3 pt-1 text-[11px] text-gray-500 font-semibold flex-wrap">
-                  <span class="flex items-center gap-1 text-emerald-700">
-                    <i class="fa-solid fa-circle-check text-emerald-600"></i> Authenticated Grant Ref
-                  </span>
-                  <span class="text-gray-300">•</span>
-                  <span class="flex items-center gap-1 text-orange-700">
-                    <i class="fa-solid fa-shield-halved text-[#ff5532]"></i> Single-Use Locked
-                  </span>
-                  <span class="text-gray-300">•</span>
-                  <span class="flex items-center gap-1 text-indigo-700">
-                    <i class="fa-solid fa-building-columns text-indigo-600"></i> Valid for 30 Days
-                  </span>
-                </div>
-              </div>
 
-              <div class="shrink-0 w-full md:w-auto text-center space-y-2">
-                <button type="button" id="manualPdfDownloadBtn" onclick="downloadScholarshipCertificatePDF()" class="w-full md:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-[#ff5532] to-[#ea580c] hover:from-[#e64522] hover:to-[#c2410c] text-white font-black text-sm sm:text-base flex items-center justify-center gap-3 shadow-lg shadow-orange-500/30 transition hover:scale-[1.02] active:scale-95 cursor-pointer">
-                  <i class="fa-solid fa-file-pdf text-xl text-white"></i>
-                  <span>Download Official Award Letter (PDF) &rarr;</span>
-                </button>
-                <div class="text-[11px] text-gray-500 font-medium">
-                  Auto-download initiates shortly &bull; Print-ready A4 vector PDF
-                </div>
-              </div>
-            </div>
-          </div>
 
           {{-- 5. REACH US TO CLAIM YOUR SCHOLARSHIP (Dedicated Admissions Desk & Batch Confirmation Hub) --}}
           <div class="mb-7 bg-white rounded-3xl p-5 sm:p-7 border border-orange-200/80 shadow-xs">
@@ -1817,7 +1775,7 @@
                   </div>
                   <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Visit Dharamshala Campus</h4>
                   <p class="text-xs text-gray-600 font-medium mt-1 leading-relaxed">
-                    Visit our state-of-the-art software lab in person. Present your Award Letter to complete classroom enrollment.
+                    Visit our state-of-the-art software lab in person. Present your Scholarship Coupon Code to complete classroom enrollment.
                   </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-gray-200 text-xs text-gray-700 font-semibold space-y-1">
@@ -3353,16 +3311,16 @@
       // Update All Dynamic Coupon Ticket Name, Code, and Discount Overlay Nodes
       const upperName = (name || 'Candidate Student').toUpperCase();
       document.querySelectorAll('.coupon-student-name-val').forEach(el => {
-        el.innerHTML = '<strong style="font-weight:900 !important; font-family:\'Arial Black\', Impact, \'Segoe UI Black\', \'Inter\', sans-serif;">' + upperName + '</strong>';
-        el.style.fontWeight = '900';
-        el.style.fontFamily = "'Arial Black', Impact, 'Segoe UI Black', 'Inter', sans-serif";
-        el.style.webkitTextStroke = '0.55px currentColor';
+        el.textContent = upperName;
+        el.style.fontWeight = '600';
+        el.style.fontFamily = "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        el.style.webkitTextStroke = '0px transparent';
       });
       document.querySelectorAll('.coupon-code-display-val').forEach(el => {
-        el.innerHTML = '<strong style="font-weight:900 !important; font-family:\'Arial Black\', Impact, \'Segoe UI Black\', \'Inter\', sans-serif;">' + couponVal + '</strong>';
-        el.style.fontWeight = '900';
-        el.style.fontFamily = "'Arial Black', Impact, 'Segoe UI Black', 'Inter', sans-serif";
-        el.style.webkitTextStroke = '0.55px #ffffff';
+        el.textContent = couponVal;
+        el.style.fontWeight = '600';
+        el.style.fontFamily = "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        el.style.webkitTextStroke = '0px transparent';
       });
       document.querySelectorAll('.coupon-discount-display-val').forEach(el => {
         if (discountPct !== 30) {
@@ -3595,35 +3553,27 @@
 
           // 3. Draw Candidate Student Name at (X: 52, Y: 423)
           ctx.fillStyle = '#0f172a';
-          let nameFontSize = 34;
-          ctx.font = `900 ${nameFontSize}px "Arial Black", Impact, "Segoe UI Black", "Inter", Arial, sans-serif`;
+          let nameFontSize = 33;
+          ctx.font = `600 ${nameFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
           const upperName = studentName.toUpperCase();
           while (ctx.measureText(upperName).width > 420 && nameFontSize > 18) {
             nameFontSize -= 2;
-            ctx.font = `900 ${nameFontSize}px "Arial Black", Impact, "Segoe UI Black", "Inter", Arial, sans-serif`;
+            ctx.font = `600 ${nameFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
           }
-          // Extra stroke outline ensures physical heavy bold weight in canvas & PDF
-          ctx.lineWidth = 1.4;
-          ctx.strokeStyle = '#0f172a';
-          ctx.strokeText(upperName, 52, 423);
           ctx.fillText(upperName, 52, 423);
 
           // 4. Draw Coupon Code centered inside dashed box at (X: 941, Y: 395)
           ctx.fillStyle = '#ffffff';
-          let codeFontSize = 34;
-          ctx.font = `900 ${codeFontSize}px "Arial Black", Impact, "Segoe UI Black", "Roboto Mono", "Courier New", monospace, sans-serif`;
+          let codeFontSize = 33;
+          ctx.font = `600 ${codeFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           while (ctx.measureText(couponCode).width > 280 && codeFontSize > 18) {
             codeFontSize -= 2;
-            ctx.font = `900 ${codeFontSize}px "Arial Black", Impact, "Segoe UI Black", "Roboto Mono", "Courier New", monospace, sans-serif`;
+            ctx.font = `600 ${codeFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
           }
-          // Extra stroke outline ensures physical heavy bold weight in canvas & PDF
-          ctx.lineWidth = 1.4;
-          ctx.strokeStyle = '#ffffff';
-          ctx.strokeText(couponCode, 941, 395);
           ctx.fillText(couponCode, 941, 395);
 
           const imgData = canvas.toDataURL('image/png', 1.0);
