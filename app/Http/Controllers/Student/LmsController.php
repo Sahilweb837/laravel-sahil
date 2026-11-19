@@ -3628,22 +3628,48 @@ class LmsController extends Controller
         // Randomly shuffle to ensure a unique, randomized 30-question assessment every time
         shuffle($selectedQuestions);
 
+        // Ensure we have at least $count distinct questions by borrowing from core-programming if needed
+        $pool = $selectedQuestions;
+        if (count($pool) < $count) {
+            $backupBank = $bank['core-programming'] ?? $bank['web-development'] ?? [];
+            shuffle($backupBank);
+            $pool = array_merge($pool, $backupBank);
+        }
+        $chosen = array_slice($pool, 0, $count);
+
         $output = [];
-        $totalAvailable = count($selectedQuestions);
-        for ($i = 0; $i < $count; $i++) {
-            $item = $selectedQuestions[$i % $totalAvailable];
+        $letters = ['A', 'B', 'C', 'D'];
+
+        foreach ($chosen as $i => $item) {
+            $rawOptions = [
+                'A' => $item['a'],
+                'B' => $item['b'],
+                'C' => $item['c'],
+                'D' => $item['d'],
+            ];
+            $origAns = strtoupper(trim((string)($item['ans'] ?? 'B')));
+            $correctText = $rawOptions[$origAns] ?? $item['b'];
+
+            // Shuffle the 4 choices so correct answer position is evenly randomized across A, B, C, D
+            $shuffledChoices = [$rawOptions['A'], $rawOptions['B'], $rawOptions['C'], $rawOptions['D']];
+            shuffle($shuffledChoices);
+
+            $shuffledOptions = [];
+            $newAns = 'A';
+            foreach ($letters as $idx => $letter) {
+                $shuffledOptions[$letter] = $shuffledChoices[$idx];
+                if ($shuffledChoices[$idx] === $correctText) {
+                    $newAns = $letter;
+                }
+            }
+
             $output[] = [
                 'id' => 9000 + $i + 1,
                 'num' => $i + 1,
                 'category' => $category,
                 'question' => $item['q'],
-                'options' => [
-                    'A' => $item['a'],
-                    'B' => $item['b'],
-                    'C' => $item['c'],
-                    'D' => $item['d'],
-                ],
-                'correct_option' => $item['ans'],
+                'options' => $shuffledOptions,
+                'correct_option' => $newAns,
                 'difficulty' => 'intermediate',
                 'explanation' => $item['exp'] ?? 'Carefully evaluate standard programming principles and system architecture.',
             ];
@@ -3688,6 +3714,10 @@ class LmsController extends Controller
                 $technicalQuestions = ScholarshipQuestion::forTrack($queryTrack)
                     ->where('category', '!=', 'aptitude')
                     ->where('is_active', true)
+                    ->whereColumn('option_a', '!=', 'option_b')
+                    ->whereColumn('option_a', '!=', 'option_c')
+                    ->where('option_a', 'not like', '%state encapsulation%')
+                    ->where('option_a', 'not like', '%optimal execution%')
                     ->inRandomOrder()
                     ->limit(30)
                     ->get();
@@ -3698,6 +3728,10 @@ class LmsController extends Controller
                     $extra = ScholarshipQuestion::where('category', '!=', 'aptitude')
                         ->whereNotIn('id', $existingIds)
                         ->where('is_active', true)
+                        ->whereColumn('option_a', '!=', 'option_b')
+                        ->whereColumn('option_a', '!=', 'option_c')
+                        ->where('option_a', 'not like', '%state encapsulation%')
+                        ->where('option_a', 'not like', '%optimal execution%')
                         ->inRandomOrder()
                         ->limit($needed)
                         ->get();
@@ -3714,8 +3748,31 @@ class LmsController extends Controller
         }
 
         // 2. Map 30 Technical Domain Questions (1% Scholarship per question)
-        $finalQuestions = $technicalQuestions->take(30)->values()->map(function ($q, $idx) use ($track) {
+        $letters = ['A', 'B', 'C', 'D'];
+        $finalQuestions = $technicalQuestions->take(30)->values()->map(function ($q, $idx) use ($track, $letters) {
             $isObj = is_object($q);
+            $rawOptions = [
+                'A' => $isObj ? $q->option_a : ($q['options']['A'] ?? $q['option_a'] ?? ''),
+                'B' => $isObj ? $q->option_b : ($q['options']['B'] ?? $q['option_b'] ?? ''),
+                'C' => $isObj ? $q->option_c : ($q['options']['C'] ?? $q['option_c'] ?? ''),
+                'D' => $isObj ? $q->option_d : ($q['options']['D'] ?? $q['option_d'] ?? ''),
+            ];
+            $rawCorrect = strtoupper(trim((string)($isObj ? $q->correct_option : ($q['correct_option'] ?? 'A'))));
+            $correctText = $rawOptions[$rawCorrect] ?? $rawOptions['A'];
+
+            // Dynamically shuffle options so answers are evenly distributed across A, B, C, D
+            $optsList = [$rawOptions['A'], $rawOptions['B'], $rawOptions['C'], $rawOptions['D']];
+            shuffle($optsList);
+
+            $shuffledOptions = [];
+            $newCorrectOption = 'A';
+            foreach ($letters as $i => $letter) {
+                $shuffledOptions[$letter] = $optsList[$i];
+                if ($optsList[$i] === $correctText) {
+                    $newCorrectOption = $letter;
+                }
+            }
+
             return [
                 'id' => $isObj ? $q->id : ($q['id'] ?? (2000 + $idx + 1)),
                 'num' => $idx + 1,
@@ -3724,39 +3781,44 @@ class LmsController extends Controller
                 'section_name' => 'Technical Domain',
                 'category' => $isObj ? ($q->category ?? 'Technical Core') : ($q['category'] ?? 'Technical Core'),
                 'question' => $isObj ? $q->question : $q['question'],
-                'options' => [
-                    'A' => $isObj ? $q->option_a : ($q['options']['A'] ?? $q['option_a'] ?? ''),
-                    'B' => $isObj ? $q->option_b : ($q['options']['B'] ?? $q['option_b'] ?? ''),
-                    'C' => $isObj ? $q->option_c : ($q['options']['C'] ?? $q['option_c'] ?? ''),
-                    'D' => $isObj ? $q->option_d : ($q['options']['D'] ?? $q['option_d'] ?? ''),
-                ],
+                'options' => $shuffledOptions,
+                'correct_option' => $newCorrectOption,
                 'hint' => $isObj ? ($q->hint ?? 'Carefully evaluate standard programming principles and system architecture.') : ($q['hint'] ?? 'Carefully evaluate standard programming principles and system architecture.'),
+                'explanation' => $isObj ? ($q->explanation ?? '') : ($q['explanation'] ?? ''),
                 'difficulty' => 'intermediate',
             ];
         });
 
-        // Store active test session
+        // Store active test session with exact randomized questions and options
         try {
             session([
                 'scholarship_test_session' => [
                     'course_slug' => $course?->slug ?? 'full-stack-web-development',
                     'course_title' => $course?->title ?? $track,
                     'question_ids' => $finalQuestions->pluck('id')->toArray(),
+                    'session_questions' => $finalQuestions->keyBy('id')->toArray(),
                     'started_at' => now()->timestamp,
                     'duration_seconds' => 1800, // 30 minutes for 30 Technical Questions
                 ]
             ]);
         } catch (\Throwable $e) {}
 
+        // Strip correct_option from client payload to prevent client inspection/cheating
+        $clientQuestions = $finalQuestions->map(function ($q) {
+            $item = $q;
+            unset($item['correct_option']);
+            return $item;
+        });
+
         return response()->json([
             'success' => true,
             'course_slug' => $course?->slug ?? 'full-stack-web-development',
             'course_title' => $course?->title ?? $track,
-            'total' => $finalQuestions->count(),
-            'section_1_count' => $finalQuestions->count(),
+            'total' => $clientQuestions->count(),
+            'section_1_count' => $clientQuestions->count(),
             'section_2_count' => 0,
             'duration_seconds' => 1800,
-            'questions' => $finalQuestions,
+            'questions' => $clientQuestions,
         ]);
     }
 
@@ -4007,16 +4069,23 @@ class LmsController extends Controller
             : array_keys($submittedAnswers);
 
         // Fetch the actual questions to verify correct answers securely
+        // Check if active session holds the session-specific randomized questions with exact options
+        $sessionQuestions = collect($testSession['session_questions'] ?? []);
         $questions = collect();
-        try {
-            if (Schema::hasTable('scholarship_questions')) {
-                $questions = ScholarshipQuestion::whereIn('id', $questionIds)->get()->keyBy('id');
-            }
-        } catch (\Throwable $e) {}
 
-        if ($questions->isEmpty()) {
-            $fallbackList = self::getFallbackQuestions($validated['tech_track'] ?? 'Full Stack Web Development', 30);
-            $questions = collect($fallbackList)->keyBy('id');
+        if ($sessionQuestions->isNotEmpty()) {
+            $questions = $sessionQuestions;
+        } else {
+            try {
+                if (Schema::hasTable('scholarship_questions')) {
+                    $questions = ScholarshipQuestion::whereIn('id', $questionIds)->get()->keyBy('id');
+                }
+            } catch (\Throwable $e) {}
+
+            if ($questions->isEmpty()) {
+                $fallbackList = self::getFallbackQuestions($validated['tech_track'] ?? 'Full Stack Web Development', 30);
+                $questions = collect($fallbackList)->keyBy('id');
+            }
         }
 
         $totalQuestions = count($questionIds) > 0 ? count($questionIds) : 30;
