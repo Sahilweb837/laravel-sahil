@@ -293,52 +293,69 @@
     measurementId: "G-BWFCRTJWQG"
   };
 
-  let scholarshipAuthApp = null;
+  let scholarshipApp = null;
   let scholarshipConfirmationResult = null;
   let scholarshipOtpTimerInterval = null;
   let currentTargetPhone = "";
   let isSendingOtp = false;
 
   function initScholarshipFirebase(useFallback) {
-    if (!window.firebase) return null;
+    if (!window.firebase || !firebase.auth) return null;
     const cfg = useFallback ? FALLBACK_FIREBASE_CONFIG : SCHOLARSHIP_FIREBASE_CONFIG;
     const appName = useFallback ? "schOtpFallbackApp" : "schOtpMainApp";
     try {
-      scholarshipAuthApp = firebase.app(appName);
+      scholarshipApp = firebase.app(appName);
     } catch (e) {
       try {
-        scholarshipAuthApp = firebase.initializeApp(cfg, appName);
+        scholarshipApp = firebase.initializeApp(cfg, appName);
       } catch (e2) {
-        scholarshipAuthApp = (firebase.apps && firebase.apps.length) ? firebase.app() : null;
+        if (!firebase.apps.length) {
+          scholarshipApp = firebase.initializeApp(cfg);
+        } else {
+          scholarshipApp = firebase.app();
+        }
       }
     }
-    return scholarshipAuthApp ? scholarshipAuthApp.auth() : (window.firebase && firebase.auth ? firebase.auth() : null);
+    return scholarshipApp;
   }
 
-  function getRecaptchaVerifier(authInstance) {
+  function getRecaptchaVerifier(appInstance) {
     if (window.scholarshipRecaptchaVerifier) {
       try { window.scholarshipRecaptchaVerifier.clear(); } catch (e) {}
       window.scholarshipRecaptchaVerifier = null;
     }
-    window.scholarshipRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-      'scholarship-recaptcha-container',
-      {
-        size: 'invisible',
-        callback: function() {},
-        'expired-callback': function() {}
-      },
-      authInstance
-    );
+    const opts = {
+      size: 'invisible',
+      callback: function() {},
+      'expired-callback': function() {
+        if (window.scholarshipRecaptchaVerifier) {
+          try { window.scholarshipRecaptchaVerifier.clear(); } catch (e) {}
+          window.scholarshipRecaptchaVerifier = null;
+        }
+      }
+    };
+    if (appInstance && appInstance.name && appInstance.name !== '[DEFAULT]') {
+      window.scholarshipRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+        'scholarship-recaptcha-container',
+        opts,
+        appInstance
+      );
+    } else {
+      window.scholarshipRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+        'scholarship-recaptcha-container',
+        opts
+      );
+    }
     return window.scholarshipRecaptchaVerifier;
   }
 
   // Pre-initialize reCAPTCHA in background for instant dispatch
   function prewarmScholarshipFirebase() {
     if (window.firebase && firebase.auth) {
-      const auth = initScholarshipFirebase(false);
-      if (auth && window.grecaptcha) {
+      const app = initScholarshipFirebase(false);
+      if (app && window.grecaptcha) {
         try {
-          getRecaptchaVerifier(auth);
+          getRecaptchaVerifier(app);
         } catch (e) {}
       }
     }
@@ -502,20 +519,24 @@
     const statusEl = document.getElementById('schOtpStatus');
     const errEl = document.getElementById('schOtpError');
     const btn = document.getElementById('schVerifyOtpBtn');
+    const btnText = document.getElementById('schVerifyBtnText');
     if (errEl) errEl.style.display = 'none';
     if (statusEl) {
       statusEl.style.display = 'block';
       statusEl.innerHTML = '<span class="sch-otp-spinner" style="border-top-color:#000; border-color:rgba(0,0,0,0.2);"></span> Sending real SMS OTP to +91 ' + phone + '...';
     }
     if (btn) btn.disabled = true;
+    if (btnText) btnText.textContent = 'Sending SMS OTP...';
 
-    const fullPhone = '+91' + phone.replace(/[^0-9]/g, '');
+    const cleanPhone = phone.replace(/[^0-9]/g, '');
+    const fullPhone = '+91' + cleanPhone;
 
     const tryAuth = (useFallback) => {
-      const auth = initScholarshipFirebase(useFallback);
-      if (!auth) {
+      const app = initScholarshipFirebase(useFallback);
+      if (!app) {
         isSendingOtp = false;
         if (btn) btn.disabled = false;
+        if (btnText) btnText.innerHTML = 'Verify &amp; Start Assessment &rarr;';
         if (statusEl) statusEl.style.display = 'none';
         if (errEl) {
           errEl.style.display = 'block';
@@ -524,9 +545,10 @@
         return;
       }
 
+      const auth = app.auth();
       let verifier;
       try {
-        verifier = getRecaptchaVerifier(auth);
+        verifier = getRecaptchaVerifier(app);
       } catch (ve) {
         console.warn('Recaptcha verifier notice:', ve);
       }
@@ -536,22 +558,28 @@
           scholarshipConfirmationResult = confirmation;
           isSendingOtp = false;
           if (btn) btn.disabled = false;
+          if (btnText) btnText.innerHTML = 'Verify &amp; Start Assessment &rarr;';
           if (statusEl) {
             statusEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i> SMS OTP dispatched successfully!';
           }
           startResendTimer();
           startWebOTPListener();
           const firstInput = document.querySelector('.sch-otp-digit[data-index="0"]');
-          if (firstInput) firstInput.focus();
+          if (firstInput) {
+            firstInput.focus();
+            firstInput.select();
+          }
         })
         .catch(err => {
           console.error('Firebase signInWithPhoneNumber error:', err);
           if (!useFallback) {
+            console.log('Retrying with fallback Firebase project...');
             tryAuth(true);
             return;
           }
           isSendingOtp = false;
           if (btn) btn.disabled = false;
+          if (btnText) btnText.innerHTML = 'Verify &amp; Start Assessment &rarr;';
           if (statusEl) statusEl.style.display = 'none';
           if (errEl) {
             errEl.style.display = 'block';
@@ -584,7 +612,7 @@
     if (otp.length !== 6) {
       if (errEl) {
         errEl.style.display = 'block';
-        errEl.textContent = 'Please enter the complete 6-digit OTP code.';
+        errEl.textContent = 'Please enter the complete 6-digit OTP code received on SMS.';
       }
       return;
     }
@@ -592,7 +620,7 @@
     if (!scholarshipConfirmationResult) {
       if (errEl) {
         errEl.style.display = 'block';
-        errEl.textContent = 'Please wait for the SMS OTP to be sent.';
+        errEl.textContent = 'Sending SMS OTP. Please wait for the SMS code to arrive.';
       }
       return;
     }
@@ -612,7 +640,8 @@
         if (statusEl) {
           statusEl.innerHTML = '<span style="color:#16a34a; font-weight:700;"><i class="fa-solid fa-circle-check"></i> Mobile Verified Successfully!</span>';
         }
-        if (btnText) btnText.textContent = 'Verified!';
+        if (spinner) spinner.style.display = 'none';
+        if (btnText) btnText.textContent = 'Verified ✓';
 
         window.scholarshipPhoneVerified = true;
         window.scholarshipVerifiedOtp = otp;
@@ -628,11 +657,13 @@
         console.error('Firebase OTP confirm error:', err);
         if (btn) btn.disabled = false;
         if (spinner) spinner.style.display = 'none';
-        if (btnText) btnText.textContent = 'Verify & Start Assessment →';
+        if (btnText) btnText.innerHTML = 'Verify &amp; Start Assessment &rarr;';
         if (statusEl) statusEl.style.display = 'none';
         if (errEl) {
           errEl.style.display = 'block';
-          errEl.textContent = err.message || 'Incorrect OTP code. Please enter the valid 6-digit code received via SMS.';
+          errEl.textContent = (err.code === 'auth/invalid-verification-code')
+            ? 'Incorrect OTP code. Please enter the valid 6-digit code received via SMS.'
+            : (err.message || 'Incorrect OTP code. Please enter the valid 6-digit code received via SMS.');
         }
       });
   };

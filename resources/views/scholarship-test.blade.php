@@ -284,30 +284,57 @@
         window.updateScholarFees();
       }
 
-      // Record candidate lead in database
-      try {
-        fetch('{{ route("api.scholarship.register-lead") }}', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
-          },
-          body: JSON.stringify({
-            name: name,
-            phone: phone,
-            email: email,
-            city: city,
-            education_level: education,
-            track: window.selectedTrackName || 'Full-Stack Web Development',
-            duration: window.selectedDurationKey || '45_days',
-            mode: window.selectedCampusMode || 'online'
-          })
-        }).then(r => r.json()).catch(() => {});
-      } catch (e) {}
+      const proceedToNextStep = () => {
+        // Record candidate lead in database
+        try {
+          fetch('{{ route("api.scholarship.register-lead") }}', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+            },
+            body: JSON.stringify({
+              name: name,
+              phone: phone,
+              email: email,
+              city: city,
+              education_level: education,
+              track: window.selectedTrackName || 'Full-Stack Web Development',
+              duration: window.selectedDurationKey || '45_days',
+              mode: window.selectedCampusMode || 'online',
+              otp: window.scholarshipVerifiedOtp || '',
+              otp_verified: true
+            })
+          }).then(r => r.json()).catch(() => {});
+        } catch (e) {}
 
-      window.goToScholarStep(2);
-    };
+        window.goToScholarStep(2);
+      };
+
+      // Real Firebase Phone OTP Verification Gateway (Fast White & Black Theme)
+      if (!window.scholarshipPhoneVerified) {
+        window.onScholarshipPhoneVerifiedSuccess = function() {
+          proceedToNextStep();
+        };
+
+        if (typeof window.openScholarshipOtpModal === 'function') {
+          window.openScholarshipOtpModal(cleanPhone);
+        } else {
+          setTimeout(() => {
+            if (typeof window.openScholarshipOtpModal === 'function') {
+              window.openScholarshipOtpModal(cleanPhone);
+            } else {
+              proceedToNextStep();
+            }
+          }, 250);
+        }
+        return;
+      }
+
+      proceedToNextStep();
+    }
+    window.validateStep1AndProceed = validateStep1AndProceed;;
 
     window.initiateScholarshipTest = function() {
       if (typeof window.executeScholarshipTest === 'function') {
@@ -2350,6 +2377,7 @@
 
       proceedToNextStep();
     }
+    window.validateStep1AndProceed = validateStep1AndProceed;
 
     function showStep1Error(msg) {
       const errEl = document.getElementById('step1Error');

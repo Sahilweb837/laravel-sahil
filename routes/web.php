@@ -250,6 +250,9 @@ Route::group(['prefix' => $adminPrefix], function () use ($adminPrefix) {
 
         // Admin Scholarship Test & Fee Settings Route
         Route::post('/scholarship/settings/update', [AdminBlogController::class, 'updateScholarshipSettings'])->name('admin.scholarship.settings.update');
+
+        // Admin Scholarship Candidate Attempt Delete Route (Allows Student to Retake Test)
+        Route::match(['get', 'post', 'delete'], '/scholarship/attempt/delete/{id}', [AdminBlogController::class, 'destroyScholarshipAttempt'])->name('admin.scholarship.attempt.destroy');
     });
 });
 

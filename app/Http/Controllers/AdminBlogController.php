@@ -572,6 +572,61 @@ class AdminBlogController extends Controller
         }
     }
 
+    /**
+     * Delete a scholarship candidate attempt from the admin panel so the student can retake the test.
+     */
+    public function destroyScholarshipAttempt(Request $request, $id): JsonResponse
+    {
+        try {
+            $deleted = false;
+            $candidateName = 'Candidate #' . $id;
+
+            if (Schema::hasTable('scholarship_test_attempts')) {
+                $attempt = \App\Models\ScholarshipTestAttempt::find($id);
+                if ($attempt) {
+                    $candidateName = $attempt->student_name ?: 'Candidate #' . $id;
+                    $phone = $attempt->student_phone;
+                    $email = $attempt->student_email;
+
+                    // Delete the specific attempt record
+                    $attempt->delete();
+                    $deleted = true;
+
+                    // Also remove any secondary duplicate attempt records matching same phone/email if requested
+                    if ($request->input('delete_all_for_student', true)) {
+                        \App\Models\ScholarshipTestAttempt::where(function ($q) use ($phone, $email) {
+                            if (!empty($phone)) $q->orWhere('student_phone', $phone);
+                            if (!empty($email)) $q->orWhere('student_email', $email);
+                        })->delete();
+                    }
+                }
+            }
+
+            // Also check legacy/sync table scholarship_attempts if present
+            if (Schema::hasTable('scholarship_attempts')) {
+                \App\Models\ScholarshipAttempt::where('id', $id)->delete();
+            }
+
+            if (!$deleted) {
+                // Direct DB delete fallback
+                if (Schema::hasTable('scholarship_test_attempts')) {
+                    $deleted = DB::table('scholarship_test_attempts')->where('id', $id)->delete() > 0;
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => "Scholarship test record for {$candidateName} has been deleted successfully! The student can now retake the scholarship assessment.",
+                'attempt_id' => $id,
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to delete scholarship attempt: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
 
     public function store(Request $request)
     {

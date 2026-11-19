@@ -402,40 +402,49 @@
                             </td>
 
                             {{-- 8. Interactive Actions --}}
-                            <td style="text-align: center;">
-                                <button type="button" 
-                                        class="btn-action-top btn-scholar-detail-trigger" 
-                                        data-details="{{ json_encode([
-                                            'id' => $attempt->id,
-                                            'name' => $attempt->student_name,
-                                            'phone' => $attempt->student_phone,
-                                            'email' => $attempt->student_email,
-                                            'college' => $college,
-                                            'city' => $city,
-                                            'education' => $edu,
-                                            'track' => $attempt->tech_track,
-                                            'duration' => $durLabel,
-                                            'mode' => $modeLabel,
-                                            'score' => $attempt->score,
-                                            'total' => $attempt->total_questions ?: 28,
-                                            'percentage' => $attempt->percentage,
-                                            'aptitude_score' => $aptScore,
-                                            'technical_score' => $techScore,
-                                            'time_spent' => $timeSpent,
-                                            'tier' => $attempt->tier_label ?: ($attempt->discount_percent . '% Scholarship Awarded'),
-                                            'discount_percent' => $attempt->discount_percent,
-                                            'coupon' => $attempt->coupon_code,
-                                            'unique_id' => $attempt->coupon_unique_id,
-                                            'base_fee' => $attempt->base_fee ?: 9500,
-                                            'discounted_fee' => $attempt->discounted_fee ?: 6650,
-                                            'is_used' => $isUsed,
-                                            'payment_status' => $attempt->payment_status ?? ($isPaid ? 'paid' : 'unpaid'),
-                                            'created_at' => $attempt->created_at ? $attempt->created_at->format('d M Y, h:i A') : 'Recent'
-                                        ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) }}"
-                                        onclick="triggerScholarDetailModal(this)"
-                                        style="background: #fff7ed; border-color: #ffedd5; color: #ea580c; font-size: 0.76rem; padding: 4px 10px;">
-                                    <i class="fa-solid fa-eye"></i> Details
-                                </button>
+                            <td style="text-align: center; white-space: nowrap;">
+                                <div style="display: inline-flex; align-items: center; gap: 6px;">
+                                    <button type="button" 
+                                            class="btn-action-top btn-scholar-detail-trigger" 
+                                            data-details="{{ json_encode([
+                                                'id' => $attempt->id,
+                                                'name' => $attempt->student_name,
+                                                'phone' => $attempt->student_phone,
+                                                'email' => $attempt->student_email,
+                                                'college' => $college,
+                                                'city' => $city,
+                                                'education' => $edu,
+                                                'track' => $attempt->tech_track,
+                                                'duration' => $durLabel,
+                                                'mode' => $modeLabel,
+                                                'score' => $attempt->score,
+                                                'total' => $attempt->total_questions ?: 28,
+                                                'percentage' => $attempt->percentage,
+                                                'aptitude_score' => $aptScore,
+                                                'technical_score' => $techScore,
+                                                'time_spent' => $timeSpent,
+                                                'tier' => $attempt->tier_label ?: ($attempt->discount_percent . '% Scholarship Awarded'),
+                                                'discount_percent' => $attempt->discount_percent,
+                                                'coupon' => $attempt->coupon_code,
+                                                'unique_id' => $attempt->coupon_unique_id,
+                                                'base_fee' => $attempt->base_fee ?: 9500,
+                                                'discounted_fee' => $attempt->discounted_fee ?: 6650,
+                                                'is_used' => $isUsed,
+                                                'payment_status' => $attempt->payment_status ?? ($isPaid ? 'paid' : 'unpaid'),
+                                                'created_at' => $attempt->created_at ? $attempt->created_at->format('d M Y, h:i A') : 'Recent'
+                                            ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) }}"
+                                            onclick="triggerScholarDetailModal(this)"
+                                            title="View Candidate Dossier"
+                                            style="background: #fff7ed; border: 1.5px solid #fed7aa; color: #ea580c; font-size: 0.76rem; padding: 5px 11px; border-radius: 8px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s ease;">
+                                        <i class="fa-solid fa-eye"></i> Details
+                                    </button>
+                                    <button type="button" 
+                                            onclick="deleteScholarshipAttempt({{ $attempt->id }}, '{{ addslashes($attempt->student_name ?: 'Candidate #' . $attempt->id) }}')"
+                                            title="Delete Candidate Record &amp; Allow Retake Test"
+                                            style="background: #fef2f2; border: 1.5px solid #fecaca; color: #dc2626; font-size: 0.76rem; padding: 5px 11px; border-radius: 8px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s ease;">
+                                        <i class="fa-solid fa-trash-can"></i> Delete
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -1165,7 +1174,13 @@
             <span style="font-size: 0.76rem; color: #64748b; font-weight: 600;">
                 <i class="fa-solid fa-shield-halved" style="color: #059669;"></i> Netcoder Verified CBT Exam Assessment
             </span>
-            <div style="display: flex; gap: 10px;">
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button type="button" 
+                        id="mScholarDeleteBtn" 
+                        onclick="deleteCurrentModalScholarshipAttempt()" 
+                        style="background: #fef2f2; border: 1.5px solid #fecaca; color: #dc2626; padding: 8px 18px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;">
+                    <i class="fa-solid fa-trash-can"></i> Delete &amp; Allow Retake
+                </button>
                 <button type="button" onclick="closeScholarAttemptDetailModal()" style="background: #ffffff; border: 1.5px solid #cbd5e1; color: #475569; padding: 8px 18px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer;">
                     Close Dossier
                 </button>
@@ -1305,6 +1320,8 @@
     function openScholarAttemptDetailModal(data) {
         if (!data) return;
 
+        window.currentViewingScholarAttemptId = data.id;
+        window.currentViewingScholarCandidateName = data.name || 'Candidate';
         currentModalCouponCode = data.coupon || '';
 
         // Personal Form Profile
@@ -1418,6 +1435,81 @@
         const modal = document.getElementById('adminScholarDetailModal');
         if (modal) modal.style.display = 'none';
         document.body.style.overflow = '';
+    }
+
+    // Delete Scholarship Attempt (Allows Student to Retake Test)
+    async function deleteScholarshipAttempt(attemptId, studentName) {
+        if (!confirm(`Are you sure you want to delete the scholarship test attempt for "${studentName}" (ID #${attemptId})?\n\nThis will permanently delete their test result, score, and unlocked coupon, allowing this candidate to immediately retake the scholarship test.`)) {
+            return;
+        }
+
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') 
+                   || document.querySelector('input[name="_token"]')?.value;
+
+        if (typeof showToast === 'function') {
+            showToast('info', 'Deleting Attempt...', 'Removing candidate test record from database...');
+        }
+
+        try {
+            const url = `{{ admin_url('scholarship/attempt/delete') }}/${attemptId}`;
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': token,
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ delete_all_for_student: true })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                if (typeof showToast === 'function') {
+                    showToast('success', 'Candidate Deleted', data.message || 'Test record deleted. Candidate can now retake the scholarship assessment!');
+                } else {
+                    alert(data.message || 'Record deleted successfully!');
+                }
+
+                // Remove row from DOM with nice animation
+                const rows = document.querySelectorAll('.admin-scholar-row');
+                rows.forEach(r => {
+                    if (r.innerHTML.includes(`ID #${attemptId}`) || (r.dataset.name && r.dataset.name === (studentName || '').toLowerCase())) {
+                        r.style.transition = 'all 0.3s ease';
+                        r.style.opacity = '0';
+                        r.style.transform = 'scale(0.95)';
+                        setTimeout(() => r.remove(), 300);
+                    }
+                });
+
+                // Update badge counter
+                const tabBtn = document.getElementById('tabBtnScholarship');
+                if (tabBtn) {
+                    const remaining = Math.max(0, document.querySelectorAll('.admin-scholar-row').length - 1);
+                    tabBtn.innerHTML = `<i class="fa-solid fa-award mr-1"></i> Scholarship Test Attempts (${remaining})`;
+                }
+            } else {
+                if (typeof showToast === 'function') {
+                    showToast('error', 'Delete Failed', data.message || 'Could not delete attempt.');
+                } else {
+                    alert(data.message || 'Could not delete attempt.');
+                }
+            }
+        } catch (e) {
+            console.error('Delete scholarship attempt error:', e);
+            if (typeof showToast === 'function') {
+                showToast('error', 'Error', 'Failed to connect to server.');
+            } else {
+                alert('Failed to connect to server.');
+            }
+        }
+    }
+
+    function deleteCurrentModalScholarshipAttempt() {
+        if (!window.currentViewingScholarAttemptId) return;
+        const id = window.currentViewingScholarAttemptId;
+        const name = window.currentViewingScholarCandidateName || 'Candidate';
+        closeScholarAttemptDetailModal();
+        deleteScholarshipAttempt(id, name);
     }
 
     // Copy Coupon Code from Modal
