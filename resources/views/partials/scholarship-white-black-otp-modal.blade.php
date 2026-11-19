@@ -697,7 +697,7 @@
       if (spinner) spinner.style.display = "none";
       if (btnText) btnText.innerHTML = "Verify &amp; Start Assessment &rarr;";
 
-      setStatus('<i class="fa-solid fa-circle-check" style="color: #16a34a; font-size: 14px;"></i><span style="color: #16a34a; font-weight: 600;">OTP sent to +91 ' + cleanPhone + '. Enter the 6-digit code.</span>');
+      setStatus('<i class="fa-solid fa-circle-check" style="color: #22c55e; font-size: 14px;"></i><span style="color: #4ade80; font-weight: 600;">OTP sent to +91 ' + cleanPhone + '. Enter the 6-digit code.</span>');
 
       startWebOTPListener();
       const firstInput = document.querySelector('.sch-otp-digit[data-index="0"]');
@@ -893,7 +893,7 @@
     const btnText = document.getElementById("schVerifyBtnText");
 
     getDigits().forEach(function(i) { i.classList.add("is-verified"); });
-    setStatus('<i class="fa-solid fa-circle-check" style="color: #16a34a; font-size: 15px;"></i><span style="color: #16a34a; font-weight: 700;">Mobile Verified Successfully!</span>');
+    setStatus('<i class="fa-solid fa-circle-check" style="color: #22c55e; font-size: 15px;"></i><span style="color: #4ade80; font-weight: 700;">Mobile Verified Successfully!</span>');
     if (spinner) spinner.style.display = "none";
     if (btnText) btnText.textContent = "Verified ✓";
 
