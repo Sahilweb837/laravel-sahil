@@ -2017,8 +2017,8 @@ class LmsController extends Controller
         $category = match (true) {
             str_contains($normalized, 'php') || str_contains($normalized, 'laravel') => 'php-laravel',
             str_contains($normalized, 'mern') || str_contains($normalized, 'react') || str_contains($normalized, 'node') || str_contains($normalized, 'express') || str_contains($normalized, 'mongo') => 'mern-stack',
-            str_contains($normalized, 'data') || str_contains($normalized, 'python') || str_contains($normalized, 'ai') || str_contains($normalized, 'machine') || str_contains($normalized, 'ml') || str_contains($normalized, 'analytics') => 'data-science-ai',
-            str_contains($normalized, 'c++') || str_contains($normalized, 'java') || str_contains($normalized, 'dsa') || str_contains($normalized, 'algorithm') || str_contains($normalized, 'spring') || str_contains($normalized, 'oop') => 'core-programming',
+            str_contains($normalized, 'c++') || str_contains($normalized, 'java') || str_contains($normalized, 'dsa') || str_contains($normalized, 'algorithm') || str_contains($normalized, 'structures') || str_contains($normalized, 'spring') || str_contains($normalized, 'oop') => 'core-programming',
+            str_contains($normalized, 'python') || str_contains($normalized, 'ai') || str_contains($normalized, 'machine') || str_contains($normalized, 'ml') || str_contains($normalized, 'analytics') || str_contains($normalized, 'data') => 'data-science-ai',
             str_contains($normalized, 'cyber') || str_contains($normalized, 'hack') || str_contains($normalized, 'security') => 'cyber-security',
             str_contains($normalized, 'cloud') || str_contains($normalized, 'devops') || str_contains($normalized, 'aws') || str_contains($normalized, 'docker') => 'cloud-devops',
             str_contains($normalized, 'ui') || str_contains($normalized, 'ux') || str_contains($normalized, 'design') || str_contains($normalized, 'figma') => 'ui-ux-design',
