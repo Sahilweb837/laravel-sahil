@@ -556,14 +556,23 @@
     .cbt-opt-card {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 13px 18px;
+      gap: 12px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1.5px solid #e5e7eb;
       background: #ffffff;
       cursor: pointer;
       transition: all 0.16s ease;
       position: relative;
+      min-height: 48px;
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+    @media (min-width: 640px) {
+      .cbt-opt-card {
+        gap: 14px;
+        padding: 13px 18px;
+      }
     }
     .cbt-opt-card:hover {
       border-color: #ff8c72;
@@ -581,8 +590,8 @@
       opacity: 0.42;
     }
     .cbt-radio-ring {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       border: 1.5px solid #d1d5db;
       display: flex;
@@ -592,32 +601,60 @@
       transition: all 0.16s ease;
       background: #ffffff;
     }
+    @media (min-width: 640px) {
+      .cbt-radio-ring {
+        width: 22px;
+        height: 22px;
+      }
+    }
     .cbt-radio-ring.selected {
       border: 2px solid #ff5532;
     }
     .cbt-radio-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: #ff5532;
     }
+    @media (min-width: 640px) {
+      .cbt-radio-dot {
+        width: 10px;
+        height: 10px;
+      }
+    }
     .cbt-opt-letter {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #64748b;
-      min-width: 22px;
+      min-width: 18px;
+      flex-shrink: 0;
       transition: all 0.16s ease;
+    }
+    @media (min-width: 640px) {
+      .cbt-opt-letter {
+        font-size: 13.5px;
+        min-width: 22px;
+      }
     }
     .cbt-opt-card.selected .cbt-opt-letter {
       color: #ff5532 !important;
     }
     .cbt-opt-title {
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 500;
       color: #1f2937;
-      line-height: 1.5;
+      line-height: 1.45;
       flex: 1;
+      word-break: break-word;
+      overflow-wrap: anywhere;
       transition: all 0.15s ease;
+    }
+    @media (min-width: 640px) {
+      .cbt-opt-title {
+        font-size: 14px;
+        line-height: 1.5;
+        font-weight: 600;
+      }
     }
     .cbt-opt-card.crossed-out .cbt-opt-title {
       text-decoration: line-through;
@@ -831,14 +868,6 @@
           <a href="{{ url('/') }}" class="hover:text-[#ff5532] transition flex items-center gap-1.5 text-gray-600">
             <i class="fa-solid fa-house text-gray-400 text-xs"></i>
             <span>Home</span>
-          </a>
-          <a href="{{ url('/courses') }}" class="hover:text-[#ff5532] transition flex items-center gap-1.5 text-gray-600">
-            <i class="fa-solid fa-graduation-cap text-gray-400 text-xs"></i>
-            <span>Courses</span>
-          </a>
-          <a href="{{ route('scholarship.test') }}" class="text-[#ff5532] hover:text-[#e64522] transition flex items-center gap-1.5 font-bold border-b-2 border-[#ff5532] pb-0.5">
-            <i class="fa-solid fa-trophy text-[#ff5532] text-xs"></i>
-            <span>Scholarship</span>
           </a>
         </nav>
 
@@ -1402,14 +1431,17 @@
       </div>
 
       {{-- STAGE 3: STANDARDIZED CBT EXAM SUITE (Exact Aesthetic Match to media_1794554208536_57c204b0.jpg) --}}
-      <div id="scholarStage3" class="scholar-stage -m-4 sm:-m-8 lg:-m-10">
+      <div id="scholarStage3" class="scholar-stage -m-2 sm:-m-5 lg:-m-7">
         <div class="cbt-exam-card bg-white rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col border border-gray-200 shadow-sm">
 
           {{-- 1. TOP BAR HEADER --}}
-          <div class="px-3.5 sm:px-8 py-2.5 sm:py-4 border-b border-gray-100 flex items-center justify-between gap-2 bg-white flex-wrap">
+          <div class="px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 border-b border-gray-100 flex items-center justify-between gap-2 bg-white">
             {{-- Left: Section Title & Info Icon --}}
-            <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0 max-w-[50%] sm:max-w-none">
-              <h2 id="cbtSectionTitle" class="text-xs sm:text-base md:text-lg font-bold text-gray-900 tracking-tight truncate">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-md bg-[#ff5532]/10 text-[#ff5532] flex items-center justify-center text-xs font-bold shrink-0">
+                <i class="fa-solid fa-code text-[11px]"></i>
+              </span>
+              <h2 id="cbtSectionTitle" class="text-xs sm:text-base md:text-lg font-bold text-gray-900 tracking-tight truncate max-w-[130px] sm:max-w-none">
                 Technical Assessment Core
               </h2>
               <button type="button" onclick="openSectionInfoModal()" class="w-5 h-5 rounded-full border border-gray-300 text-gray-400 hover:text-gray-700 hover:border-gray-500 flex items-center justify-center text-[10px] sm:text-[11px] font-serif italic transition shrink-0 cursor-pointer" title="Section Blueprint & Details">
@@ -1418,29 +1450,25 @@
             </div>
 
             {{-- Center: Capsule Timer with Eye Toggle (Matches screenshot [ 30:00 👁️ ]) --}}
-            <div class="flex items-center justify-center order-3 sm:order-2 w-full sm:w-auto mt-1 sm:mt-0">
-              <div id="cbtTimerCapsule" class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-gray-100/90 border border-gray-200/80 text-xs sm:text-sm font-mono font-bold text-gray-800 shadow-2xs">
+            <div class="flex items-center justify-center">
+              <div id="cbtTimerCapsule" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-gray-100/90 border border-gray-200/80 text-xs sm:text-sm font-mono font-bold text-gray-800 shadow-2xs shrink-0">
+                <i class="fa-regular fa-clock text-orange-500 text-[11px]"></i>
                 <span id="testTimerDisplay">30:00</span>
-                <button type="button" onclick="toggleTimerVisibility()" id="btnToggleTimerEye" class="text-gray-400 hover:text-gray-700 transition cursor-pointer text-xs" title="Toggle timer visibility">
+                <button type="button" onclick="toggleTimerVisibility()" id="btnToggleTimerEye" class="text-gray-400 hover:text-gray-700 transition cursor-pointer text-xs ml-0.5" title="Toggle timer visibility">
                   <i class="fa-regular fa-eye" id="timerEyeIcon"></i>
                 </button>
               </div>
             </div>
 
-            {{-- Right: 5 Utility Action Icons (Matches screenshot top-right utility row) --}}
-            <div class="flex items-center gap-1 sm:gap-2 text-gray-500 order-2 sm:order-3">
+            {{-- Right: Utility Action Icons --}}
+            <div class="flex items-center gap-1 sm:gap-1.5 text-gray-500 shrink-0">
               {{-- Calculator --}}
               <button type="button" onclick="openCalculatorModal()" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-xs sm:text-sm transition text-gray-600 hover:text-gray-900 cursor-pointer" title="On-screen Standard Calculator">
                 <i class="fa-solid fa-calculator"></i>
               </button>
 
-              {{-- Formulas / Syllabus Reference --}}
-              <button type="button" onclick="openFormulaModal()" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-xs sm:text-sm transition text-gray-600 hover:text-gray-900 cursor-pointer" title="Reference Sheet & Formulas">
-                <i class="fa-solid fa-chart-simple"></i>
-              </button>
-
-              {{-- Scratchpad --}}
-              <button type="button" onclick="openScratchpadModal()" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-xs sm:text-sm transition text-gray-600 hover:text-gray-900 cursor-pointer" title="Scratchpad Notes">
+              {{-- Scratchpad Notes (desktop/tablet) --}}
+              <button type="button" onclick="openScratchpadModal()" class="hidden sm:inline-flex w-7 h-7 sm:w-8 sm:h-8 rounded-lg hover:bg-gray-100 items-center justify-center text-xs sm:text-sm transition text-gray-600 hover:text-gray-900 cursor-pointer" title="Scratchpad Notes">
                 <i class="fa-solid fa-shapes"></i>
               </button>
 
@@ -1467,17 +1495,23 @@
             {{-- LEFT COLUMN: PASSAGE / QUESTION STATEMENT --}}
             <div class="lg:col-span-6 p-4 sm:p-6 lg:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-gray-200/80 relative bg-white">
               <div>
-                <div class="mb-5">
-                  <h3 class="text-base sm:text-lg font-bold text-gray-900 tracking-tight mb-1" id="cbtPassageHeading">
-                    Passage
-                  </h3>
-                  <p class="text-xs text-gray-400 italic font-normal">
-                    Read the questions below and choose the correct answer
+                <div class="mb-4 sm:mb-5">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#ff5532] uppercase tracking-wider">
+                      <i class="fa-solid fa-circle-question text-xs"></i>
+                      <span id="cbtPassageHeading">Technical Problem Statement</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-gray-500 bg-gray-50 border border-gray-200/80 px-2 py-0.5 rounded-md" id="testQuestionMarkValue">
+                      +1 Mark &bull; No negative
+                    </span>
+                  </div>
+                  <p class="text-xs text-gray-400 font-normal">
+                    Read the question carefully and select the single correct option.
                   </p>
                 </div>
 
                 {{-- Question Statement Body --}}
-                <div class="text-sm sm:text-[15px] text-gray-800 leading-relaxed font-normal mb-5 space-y-3" id="testQuestionText">
+                <div class="text-[15px] sm:text-base text-gray-900 leading-relaxed font-medium mb-5 space-y-3 break-words overflow-x-auto" id="testQuestionText">
                   Loading assessment question...
                 </div>
 
@@ -1487,14 +1521,14 @@
                     <i class="fa-solid fa-lightbulb text-amber-500"></i>
                     <span>Hint &amp; Conceptual Blueprint</span>
                   </div>
-                  <div id="cbtHintText" class="text-amber-800 leading-relaxed font-medium">
-                    Analyze the intersection and total employee probabilities using union formula.
+                  <div id="cbtHintText" class="text-amber-800 leading-relaxed font-medium break-words">
+                    Analyze the standard programming principles, algorithm complexity, and best practices.
                   </div>
                 </div>
               </div>
 
               {{-- Left Footer Metadata Pill --}}
-              <div class="pt-6 mt-6 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400 flex-wrap gap-2">
+              <div class="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400 flex-wrap gap-2">
                 <div class="flex items-center gap-2">
                   <span id="activeWindowBadge" class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-wider bg-orange-50 text-[#ff5532] border border-orange-200">
                     Technical Core Assessment
@@ -1503,9 +1537,6 @@
                     Technical Domain
                   </span>
                 </div>
-                <span class="text-[11px] font-medium text-gray-400" id="testQuestionMarkValue">
-                  +1 Mark &bull; No negative marking
-                </span>
               </div>
 
               {{-- 6-Dot Gripper Handle in Center of Divider (Desktop Only) --}}
@@ -1522,15 +1553,15 @@
             <div class="lg:col-span-6 p-4 sm:p-6 lg:p-8 flex flex-col justify-between bg-white">
               <div>
                 {{-- Top Action Bar in Right Pane (Matches screenshot) --}}
-                <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-gray-100 text-xs flex-wrap">
-                  {{-- Toggle: Show correct answer --}}
+                <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-gray-100 text-xs flex-wrap">
+                  {{-- Toggle: Show hint --}}
                   <label class="inline-flex items-center gap-2 cursor-pointer select-none">
                     <input type="checkbox" id="cbtToggleHint" onchange="toggleHintDisplay(this.checked)" class="sr-only peer">
                     <div class="relative w-8 h-4.5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-[#ff5532]"></div>
-                    <span class="text-xs font-medium text-gray-600">Show correct answer</span>
+                    <span class="text-xs font-medium text-gray-600">Show hint</span>
                   </label>
 
-                  <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-2.5 sm:gap-3">
                     {{-- Mark for review --}}
                     <button type="button" id="btnMarkForReview" onclick="toggleFlagCurrentQuestion()" class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 hover:text-purple-700 transition cursor-pointer">
                       <i class="fa-regular fa-bookmark text-red-500" id="markReviewIcon"></i>
@@ -1540,28 +1571,28 @@
                     {{-- Enable cross-out --}}
                     <button type="button" id="btnCrossOutToggle" onclick="toggleCrossOutMode()" class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 hover:text-orange-600 transition cursor-pointer" title="Strike through options to eliminate wrong choices">
                       <i class="fa-solid fa-ban text-amber-500" id="crossOutIcon"></i>
-                      <span id="crossOutLabel">Enable cross-out</span>
+                      <span id="crossOutLabel">Cross-out</span>
                     </button>
                   </div>
                 </div>
 
-                {{-- Heading: Select the right option --}}
-                <h4 class="text-sm sm:text-base font-bold text-gray-900 mb-4 tracking-tight">
-                  Select the right option
+                {{-- Heading: Choose Answer --}}
+                <h4 class="text-xs sm:text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">
+                  Choose Answer
                 </h4>
 
                 {{-- Option Cards Container --}}
-                <div id="testOptionsList" class="space-y-3">
+                <div id="testOptionsList" class="space-y-2.5 sm:space-y-3">
                   <!-- Dynamically populated options cards with orange ring radio -->
                 </div>
               </div>
 
               {{-- Section & Clear Shortcuts --}}
               <div class="pt-4 mt-4 flex items-center justify-between text-xs">
-                <div class="text-xs text-gray-500 font-medium">
-                  <i class="fa-solid fa-code text-[#ff5532] mr-1"></i> 100% Technical Core Assessment
+                <div class="text-xs text-gray-500 font-medium truncate">
+                  <i class="fa-solid fa-code text-[#ff5532] mr-1"></i> Technical Assessment (1% / Q)
                 </div>
-                <button type="button" onclick="clearCurrentAnswer()" class="text-xs text-gray-400 hover:text-red-500 transition font-medium flex items-center gap-1 cursor-pointer">
+                <button type="button" onclick="clearCurrentAnswer()" class="text-xs text-gray-400 hover:text-red-500 transition font-medium flex items-center gap-1 cursor-pointer shrink-0">
                   <i class="fa-solid fa-eraser"></i>
                   <span>Clear choice</span>
                 </button>
@@ -1570,15 +1601,15 @@
           </div>
 
           {{-- 3. BOTTOM BAR FOOTER --}}
-          <div class="px-3.5 sm:px-8 py-2.5 sm:py-3.5 border-t border-gray-200/80 flex items-center justify-between gap-2 bg-white relative flex-wrap sticky bottom-0 z-30 shadow-xs">
+          <div class="px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 border-t border-gray-200/80 flex items-center justify-between gap-1.5 sm:gap-2 bg-white relative sticky bottom-0 z-30 shadow-xs">
             {{-- Left: Help Button --}}
-            <button type="button" onclick="openHelpModal()" class="w-8 h-8 rounded-full border border-gray-300 text-gray-600 hover:text-gray-900 hover:bg-gray-100 flex items-center justify-center text-xs font-bold transition cursor-pointer" title="Test Instructions & Shortcuts">
+            <button type="button" onclick="openHelpModal()" class="w-8 h-8 rounded-full border border-gray-300 text-gray-600 hover:text-gray-900 hover:bg-gray-100 flex items-center justify-center text-xs font-bold transition shrink-0 cursor-pointer" title="Test Instructions & Shortcuts">
               <i class="fa-regular fa-circle-question text-sm"></i>
             </button>
 
             {{-- Center: Question X of 30 ▾ Dropdown Navigator Capsule --}}
-            <div class="relative">
-              <button type="button" onclick="toggleQuestionJumpDropdown()" id="btnQuestionJumpNav" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 border border-gray-200 text-xs font-bold text-gray-800 transition cursor-pointer shadow-2xs">
+            <div class="relative shrink-0">
+              <button type="button" onclick="toggleQuestionJumpDropdown()" id="btnQuestionJumpNav" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 border border-gray-200 text-xs font-bold text-gray-800 transition cursor-pointer shadow-2xs">
                 <span id="cbtFooterQuestionTracker">Question 1 of 30</span>
                 <i class="fa-solid fa-chevron-up text-[10px] text-gray-500 transition-transform duration-200" id="jumpNavChevron"></i>
               </button>
@@ -1606,11 +1637,11 @@
             </div>
 
             {{-- Right: Back & Next Buttons (Matches screenshot with black #18181b Next capsule) --}}
-            <div class="flex items-center gap-2">
-              <button type="button" id="testBtnPrev" onclick="navTestQuestion(-1)" class="px-4 sm:px-6 py-1.5 sm:py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button type="button" id="testBtnPrev" onclick="navTestQuestion(-1)" class="px-3 sm:px-5 py-1.5 sm:py-2 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 font-bold text-xs sm:text-sm transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                 Back
               </button>
-              <button type="button" id="testBtnNext" onclick="navTestQuestion(1)" class="px-5 sm:px-7 py-1.5 sm:py-2 rounded-xl bg-[#18181b] hover:bg-black text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 sm:gap-2 cursor-pointer">
+              <button type="button" id="testBtnNext" onclick="navTestQuestion(1)" class="px-4 sm:px-6 py-1.5 sm:py-2 rounded-xl bg-[#18181b] hover:bg-black text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 sm:gap-2 cursor-pointer">
                 <span id="cbtBtnNextText">Next</span>
               </button>
             </div>
@@ -2131,7 +2162,7 @@
     });
 
     function handleOneTimeAttemptNotice() {
-      alert("One-Time Attempt Policy:\n\nTo ensure academic integrity and merit fairness, each student is allowed only one official scholarship test attempt.\n\nYour awarded scholarship discount is active and ready for immediate enrollment via the Pay Now button.");
+      alert("One-Time Attempt Policy:\n\nTo ensure academic integrity and merit fairness, each student is allowed only one official scholarship test attempt.\n\nYour awarded scholarship discount is active and ready for immediate enrollment.");
     }
 
     // ---------- Smooth Navigation Between Stages ----------
@@ -2219,7 +2250,7 @@
 
         if (c3) c3.classList.add('completed');
         if (ic3) ic3.innerHTML = '<i class="fa-solid fa-trophy text-xs"></i>';
-        if (lbl3) { lbl3.classList.add('active'); lbl3.innerHTML = 'Awarded &amp; Pay<span class="hidden sm:inline"> (₹1)</span>'; }
+        if (lbl3) { lbl3.classList.add('active'); lbl3.innerHTML = '<span class="hidden sm:inline">Scholarship </span>Awarded'; }
       }
     }
 
@@ -2784,11 +2815,13 @@
       // Helper function to format code backticks inside question/options text
       const formatCodeSnippet = (txt) => {
         if (!txt) return '';
-        const escaped = String(txt)
+        let str = String(txt)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;');
-        return escaped.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-orange-50 text-[#ff5532] font-mono text-xs sm:text-[13px] border border-orange-200/60 font-bold">$1</code>');
+        str = str.replace(/```(?:[a-zA-Z]*)\n?([\s\S]*?)```/g, '<div class="my-2.5 rounded-xl bg-slate-900 text-slate-100 p-3 font-mono text-xs overflow-x-auto border border-slate-800 shadow-inner"><pre class="whitespace-pre"><code>$1</code></pre></div>');
+        str = str.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-orange-50 text-[#ff5532] font-mono text-xs sm:text-[13px] border border-orange-200/60 font-bold break-all">$1</code>');
+        return str;
       };
 
       // Question body text
@@ -2895,7 +2928,7 @@
 
       if (nextBtnText) {
         if (currentTestIndex === total - 1) {
-          nextBtnText.textContent = 'Review & Final Submit →';
+          nextBtnText.innerHTML = '<span class="hidden sm:inline">Review &amp; </span>Submit →';
         } else {
           nextBtnText.textContent = 'Next';
         }
