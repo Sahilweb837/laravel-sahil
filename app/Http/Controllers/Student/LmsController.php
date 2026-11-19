@@ -3807,6 +3807,7 @@ class LmsController extends Controller
 
                     return response()->json([
                         'has_attempted' => true,
+                        'has_attempt'   => true,  // alias for JS compatibility
                         'message' => $isUsed
                             ? 'You have completed your one-time scholarship assessment and your coupon has already been redeemed.'
                             : 'You have already completed the scholarship assessment once. Each candidate is allowed only one attempt.',
@@ -3851,7 +3852,7 @@ class LmsController extends Controller
             Log::warning('Check user attempt notice: ' . $e->getMessage());
         }
 
-        return response()->json(['has_attempted' => false]);
+        return response()->json(['has_attempted' => false, 'has_attempt' => false]);
     }
 
     /**

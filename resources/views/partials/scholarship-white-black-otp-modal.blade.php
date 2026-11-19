@@ -1,691 +1,551 @@
-<!-- =====================================================================
-     NETCODER SCHOLARSHIP ASSESSMENT - REAL FIREBASE PHONE OTP VERIFICATION
-     Ultra-Fast White & Black Minimalist Modern Theme
-===================================================================== -->
-<div id="scholarshipOtpModal" class="sch-otp-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="schOtpHeading">
-  <div class="sch-otp-backdrop" onclick="closeScholarshipOtpModal()"></div>
+{{--
+  ═══════════════════════════════════════════════════════════════════════════════
+  NETCODER SCHOLARSHIP — FIREBASE PHONE OTP MODAL  (Black & White Theme)
+  Real SMS via Firebase Phone Auth · Invisible reCAPTCHA (auto-fallback)
+  ═══════════════════════════════════════════════════════════════════════════════
+--}}
 
-  <div class="sch-otp-card animate-in fade-in zoom-in-95 duration-200">
-    <!-- Close Button -->
-    <button type="button" class="sch-otp-close" onclick="closeScholarshipOtpModal()" aria-label="Close modal">&times;</button>
+{{-- ── Invisible reCAPTCHA anchor – must exist in DOM before modal opens ─────── --}}
+<div id="scholarship-recaptcha-container" style="position:fixed;bottom:4px;left:4px;z-index:999999;"></div>
 
-    <!-- Top Badge -->
-    <div class="sch-otp-badge">
+{{-- ── Modal overlay ──────────────────────────────────────────────────────────── --}}
+<div id="scholarshipOtpModal" role="dialog" aria-modal="true" aria-labelledby="schOtpHeading"
+     style="display:none;position:fixed;inset:0;z-index:9999999;align-items:center;justify-content:center;padding:16px;">
+
+  {{-- Backdrop --}}
+  <div onclick="window.closeScholarshipOtpModal()"
+       style="position:absolute;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);"></div>
+
+  {{-- Card --}}
+  <div style="position:relative;width:100%;max-width:440px;background:#fff;border:1.5px solid #000;border-radius:24px;
+              padding:34px 28px 28px;box-shadow:0 30px 70px -15px rgba(0,0,0,0.5);text-align:center;z-index:10;
+              box-sizing:border-box;font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+
+    {{-- Close --}}
+    <button type="button" onclick="window.closeScholarshipOtpModal()" aria-label="Close"
+            style="position:absolute;top:14px;right:16px;width:32px;height:32px;background:#f1f5f9;border:1px solid #e2e8f0;
+                   border-radius:50%;font-size:20px;line-height:1;color:#000;cursor:pointer;display:flex;align-items:center;
+                   justify-content:center;transition:all .2s;"
+            onmouseover="this.style.background='#000';this.style.color='#fff';"
+            onmouseout="this.style.background='#f1f5f9';this.style.color='#000';">&times;</button>
+
+    {{-- Badge --}}
+    <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:#000;color:#fff;
+                font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;border-radius:9999px;margin-bottom:14px;">
       <i class="fa-solid fa-shield-halved"></i>
       <span>Candidate Phone Verification</span>
     </div>
 
-    <!-- Header -->
-    <h3 id="schOtpHeading" class="sch-otp-title">Verify Mobile Number</h3>
-    <p class="sch-otp-subtitle">
-      Enter the 6-digit verification code sent to <strong id="schOtpPhoneDisplay">+91 ----------</strong>
-      <button type="button" onclick="editScholarshipPhone()" class="sch-otp-edit-btn">
+    {{-- Heading --}}
+    <h3 id="schOtpHeading"
+        style="font-size:22px;font-weight:700;color:#000;letter-spacing:-.02em;margin:0 0 6px;">
+      Verify Mobile Number
+    </h3>
+    <p style="font-size:13px;color:#4b5563;max-width:360px;margin:0 auto 20px;line-height:1.5;">
+      A 6-digit OTP has been sent via SMS to
+      <strong id="schOtpPhoneDisplay">+91 ----------</strong>
+      <button type="button" onclick="window.editScholarshipPhone()"
+              style="background:transparent;border:none;color:#000;font-weight:600;font-size:12px;
+                     cursor:pointer;text-decoration:underline;margin-left:4px;">
         <i class="fa-solid fa-pen-to-square"></i> Change
       </button>
     </p>
 
-    <!-- 6-Digit Segmented OTP Input Grid -->
-    <div class="sch-otp-inputs-grid" id="schOtpInputsContainer">
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="sch-otp-digit" data-index="0" autocomplete="one-time-code" autofocus>
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="sch-otp-digit" data-index="1">
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="sch-otp-digit" data-index="2">
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="sch-otp-digit" data-index="3">
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="sch-otp-digit" data-index="4">
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="sch-otp-digit" data-index="5">
+    {{-- Status / success strip --}}
+    <div id="schOtpStatus"
+         style="display:none;font-size:12px;color:#374151;font-weight:500;
+                background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;
+                padding:9px 12px;margin-bottom:14px;text-align:left;line-height:1.5;"></div>
+
+    {{-- Error strip --}}
+    <div id="schOtpError"
+         style="display:none;font-size:12px;color:#dc2626;background:#fef2f2;border:1px solid #fee2e2;
+                padding:9px 12px;border-radius:10px;margin-bottom:14px;font-weight:500;text-align:left;line-height:1.5;"></div>
+
+    {{-- 6-digit segmented input --}}
+    <div id="schOtpInputsContainer"
+         style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:18px;">
+      @for ($i = 0; $i < 6; $i++)
+      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*"
+             class="sch-otp-digit" data-index="{{ $i }}"
+             {{ $i === 0 ? 'autocomplete=one-time-code' : '' }}
+             style="width:100%;height:54px;border:1.5px solid #d1d5db;background:#f9fafb;border-radius:12px;
+                    font-size:24px;font-weight:600;color:#000;text-align:center;font-family:'Poppins',monospace;
+                    transition:all .15s;outline:none;padding:0;box-sizing:border-box;">
+      @endfor
     </div>
 
-    <!-- Feedback & Error Message -->
-    <div id="schOtpStatus" class="sch-otp-status" style="display: none;"></div>
-    <div id="schOtpError" class="sch-otp-error" style="display: none;"></div>
-
-    <!-- Invisible reCAPTCHA container for Firebase Phone Auth -->
-    <div id="scholarship-recaptcha-container"></div>
-
-    <!-- Action Button (Deep Black with White Text) -->
-    <button type="button" id="schVerifyOtpBtn" class="sch-otp-submit-btn" onclick="submitScholarshipOtp()">
-      <span id="schVerifyBtnSpinner" class="sch-otp-spinner" style="display: none;"></span>
+    {{-- Verify button --}}
+    <button type="button" id="schVerifyOtpBtn" onclick="window.submitScholarshipOtp()"
+            style="width:100%;background:#000;color:#fff;border:none;border-radius:14px;padding:14px 20px;
+                   font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;
+                   justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.2);font-family:inherit;">
+      <span id="schVerifyBtnSpinner" style="display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);
+            border-top-color:#fff;border-radius:50%;animation:schSpin .7s linear infinite;flex-shrink:0;"></span>
       <span id="schVerifyBtnText">Verify &amp; Start Assessment &rarr;</span>
     </button>
 
-    <!-- Footer: Resend Countdown Timer -->
-    <div class="sch-otp-footer">
-      <div id="schResendWrap" style="display: none;">
-        Didn't receive the SMS? 
-        <a href="javascript:void(0)" onclick="resendScholarshipOtp()" class="sch-otp-resend-link">Resend OTP</a>
+    {{-- Footer / resend --}}
+    <div style="margin-top:18px;font-size:12px;color:#6b7280;">
+      <div id="schTimerWrap" style="display:block;">
+        Resend code in <strong id="schOtpTimer" style="color:#000;">30</strong>s
       </div>
-      <div id="schTimerWrap">
-        Resend code in <strong id="schOtpTimer">30</strong>s
+      <div id="schResendWrap" style="display:none;">
+        Didn't receive the SMS?
+        <a href="javascript:void(0)" onclick="window.resendScholarshipOtp()"
+           style="color:#000;font-weight:700;text-decoration:underline;">Resend OTP</a>
       </div>
     </div>
-  </div>
-</div>
+
+  </div>{{-- /card --}}
+</div>{{-- /modal --}}
 
 <style>
-  .sch-otp-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    animation: schOtpFadeIn 0.2s ease-out;
-  }
-  .sch-otp-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-  .sch-otp-card {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    background: #ffffff;
-    border: 1.5px solid #000000;
-    border-radius: 24px;
-    padding: 34px 28px 28px 28px;
-    box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.45);
-    text-align: center;
-    z-index: 10;
-    box-sizing: border-box;
-    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
-  .sch-otp-close {
-    position: absolute;
-    top: 14px;
-    right: 16px;
-    width: 32px;
-    height: 32px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    border-radius: 50%;
-    font-size: 20px;
-    line-height: 1;
-    color: #000000;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-  }
-  .sch-otp-close:hover {
-    background: #000000;
-    color: #ffffff;
-    border-color: #000000;
-  }
-  .sch-otp-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 14px;
-    background: #000000;
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    border-radius: 9999px;
-    margin-bottom: 12px;
-  }
-  .sch-otp-title {
-    font-size: 22px;
-    font-weight: 700;
-    color: #000000;
-    letter-spacing: -0.02em;
-    margin: 0 0 6px 0;
-  }
-  .sch-otp-subtitle {
-    font-size: 13px;
-    color: #4b5563;
-    max-width: 360px;
-    margin: 0 auto 22px auto;
-    line-height: 1.5;
-  }
-  .sch-otp-edit-btn {
-    background: transparent;
-    border: none;
-    color: #000000;
-    font-weight: 600;
-    font-size: 12px;
-    cursor: pointer;
-    text-decoration: underline;
-    margin-left: 4px;
-  }
-  .sch-otp-inputs-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-  .sch-otp-digit {
-    width: 100%;
-    height: 54px;
-    border: 1.5px solid #d1d5db;
-    background: #f9fafb;
-    border-radius: 12px;
-    font-size: 24px;
-    font-weight: 600;
-    color: #000000;
-    text-align: center;
-    font-family: 'Poppins', monospace;
-    transition: all 0.15s ease-in-out;
-    outline: none;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  .sch-otp-digit:focus {
-    border-color: #000000;
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
-  }
-  .sch-otp-digit.filled {
-    border-color: #000000;
-    background: #ffffff;
-  }
-  .sch-otp-digit.is-verified {
-    border-color: #16a34a !important;
-    background: #f0fdf4 !important;
-    color: #16a34a !important;
-  }
-  .sch-otp-status {
-    font-size: 12px;
-    color: #000000;
-    margin-bottom: 12px;
-    font-weight: 500;
-  }
-  .sch-otp-error {
-    font-size: 12px;
-    color: #dc2626;
-    background: #fef2f2;
-    border: 1px solid #fee2e2;
-    padding: 8px 12px;
-    border-radius: 8px;
-    margin-bottom: 14px;
-    font-weight: 500;
-  }
-  .sch-otp-submit-btn {
-    width: 100%;
-    background: #000000;
-    color: #ffffff;
-    border: none;
-    border-radius: 14px;
-    padding: 14px 20px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-  }
-  .sch-otp-submit-btn:hover:not(:disabled) {
-    background: #1f2937;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-  }
-  .sch-otp-submit-btn:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-    transform: none;
-  }
-  .sch-otp-footer {
-    margin-top: 18px;
-    font-size: 12px;
-    color: #6b7280;
-  }
-  .sch-otp-footer strong {
-    color: #000000;
-  }
-  .sch-otp-resend-link {
-    color: #000000;
-    font-weight: 700;
-    text-decoration: underline;
-  }
-  .sch-otp-resend-link:hover {
-    color: #374151;
-  }
-  .sch-otp-spinner {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    border-top-color: #ffffff;
-    animation: schSpin 0.7s linear infinite;
-  }
-  @keyframes schSpin {
-    to { transform: rotate(360deg); }
-  }
-  @keyframes schOtpFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @media (max-width: 440px) {
-    .sch-otp-card { padding: 26px 18px; }
-    .sch-otp-digit { height: 46px; font-size: 20px; border-radius: 8px; }
+  @keyframes schSpin  { to { transform: rotate(360deg); } }
+  @keyframes schFadeIn{ from { opacity:0; } to { opacity:1; } }
+  .sch-otp-digit:focus       { border-color:#000 !important; background:#fff !important; box-shadow:0 0 0 3px rgba(0,0,0,.12); }
+  .sch-otp-digit.filled      { border-color:#000; background:#fff; }
+  .sch-otp-digit.is-verified { border-color:#16a34a !important; background:#f0fdf4 !important; color:#16a34a !important; }
+  .sch-otp-digit.is-error    { border-color:#dc2626 !important; background:#fef2f2 !important; }
+  #scholarshipOtpModal[style*="flex"] { animation: schFadeIn .2s ease-out; }
+  @media(max-width:440px){
+    #scholarshipOtpModal > div:last-child { padding:26px 16px; }
+    .sch-otp-digit { height:44px !important; font-size:20px !important; border-radius:8px !important; }
   }
 </style>
 
 <script>
-(function() {
-  // ================= FIREBASE CONFIGURATIONS =================
-  // Primary project: contactform-netcoder-website
-  const contactFirebaseConfig = {
-    apiKey: "AIzaSyDhOFNMp-SpfKo28_Dse2mNpSYigxyTwxU",
-    authDomain: "contactform-netcoder-website.firebaseapp.com",
-    projectId: "contactform-netcoder-website",
-    storageBucket: "contactform-netcoder-website.firebasestorage.app",
+(function () {
+  'use strict';
+
+  // ── Firebase project configs ─────────────────────────────────────────────────
+  var CFG_PRIMARY = {
+    apiKey:            "AIzaSyDhOFNMp-SpfKo28_Dse2mNpSYigxyTwxU",
+    authDomain:        "contactform-netcoder-website.firebaseapp.com",
+    projectId:         "contactform-netcoder-website",
+    storageBucket:     "contactform-netcoder-website.firebasestorage.app",
     messagingSenderId: "121917397761",
-    appId: "1:121917397761:web:2d75b1a46fd02f4d211900",
-    measurementId: "G-7HQZTWRZJ4"
+    appId:             "1:121917397761:web:2d75b1a46fd02f4d211900"
   };
-
-  // Fallback project: demoform-netcoder-website (default app in layout)
-  const fallbackFirebaseConfig = {
-    apiKey: "AIzaSyBGHd5l5nLwqsK3tqZwZrfFkrsvQyxW6rk",
-    authDomain: "demoform-netcoder-website.firebaseapp.com",
-    projectId: "demoform-netcoder-website",
-    storageBucket: "demoform-netcoder-website.firebasestorage.app",
+  var CFG_FALLBACK = {
+    apiKey:            "AIzaSyBGHd5l5nLwqsK3tqZwZrfFkrsvQyxW6rk",
+    authDomain:        "demoform-netcoder-website.firebaseapp.com",
+    projectId:         "demoform-netcoder-website",
+    storageBucket:     "demoform-netcoder-website.firebasestorage.app",
     messagingSenderId: "755574278305",
-    appId: "1:755574278305:web:d44565fdf35cc62202c8e0",
-    measurementId: "G-BWFCRTJWQG"
+    appId:             "1:755574278305:web:d44565fdf35cc62202c8e0"
   };
 
-  let scholarshipContactAuthApp = null;
-  let scholarshipFallbackAuthApp = null;
-  let scholarshipConfirmationResult = null;
-  let scholarshipOtpTimerInterval = null;
-  let currentTargetPhone = "";
-  let isSendingOtp = false;
+  // ── Module state ─────────────────────────────────────────────────────────────
+  var _primaryApp    = null;   // firebase App instance – primary
+  var _fallbackApp   = null;   // firebase App instance – fallback
+  var _confirmation  = null;   // ConfirmationResult from signInWithPhoneNumber
+  var _recaptcha     = null;   // RecaptchaVerifier
+  var _timerInterval = null;
+  var _currentPhone  = '';
+  var _sending       = false;
 
-  function getScholarshipAuth(useFallback) {
-    if (typeof firebase === "undefined") return null;
-
-    if (useFallback) {
-      if (!scholarshipFallbackAuthApp) {
-        try {
-          scholarshipFallbackAuthApp = (firebase.apps && firebase.apps.find(function(a) { return a.name === "schFallbackAuthApp"; })) || firebase.initializeApp(fallbackFirebaseConfig, "schFallbackAuthApp");
-        } catch (e) {
-          try {
-            scholarshipFallbackAuthApp = firebase.initializeApp(fallbackFirebaseConfig, "schFallbackAuthApp");
-          } catch (e2) {
-            scholarshipFallbackAuthApp = (firebase.apps && firebase.apps.length) ? firebase.app() : null;
-          }
-        }
-      }
-      return scholarshipFallbackAuthApp ? scholarshipFallbackAuthApp.auth() : (firebase.auth ? firebase.auth() : null);
-    }
-
-    if (!scholarshipContactAuthApp) {
-      try {
-        scholarshipContactAuthApp = (firebase.apps && firebase.apps.find(function(a) { return a.name === "schContactAuthApp"; })) || firebase.initializeApp(contactFirebaseConfig, "schContactAuthApp");
-      } catch (e) {
-        try {
-          scholarshipContactAuthApp = firebase.initializeApp(contactFirebaseConfig, "schContactAuthApp");
-        } catch (e2) {
-          scholarshipContactAuthApp = (firebase.apps && firebase.apps.length) ? firebase.app() : null;
-        }
-      }
-    }
-    return scholarshipContactAuthApp ? scholarshipContactAuthApp.auth() : (firebase.auth ? firebase.auth() : null);
+  // ── Helper: get / lazily-create a named firebase App ────────────────────────
+  function _getApp(cfg, name) {
+    if (typeof firebase === 'undefined') return null;
+    var existing = firebase.apps && firebase.apps.find(function (a) { return a.name === name; });
+    if (existing) return existing;
+    try { return firebase.initializeApp(cfg, name); } catch (e) { return null; }
   }
 
-  function createRecaptchaVerifier(auth) {
-    const container = document.getElementById("scholarship-recaptcha-container");
-    if (!container) return Promise.reject(new Error("reCAPTCHA container missing"));
-
-    if (window.scholarshipRecaptchaVerifier) {
-      try { window.scholarshipRecaptchaVerifier.clear(); } catch (e) {}
-      window.scholarshipRecaptchaVerifier = null;
+  function _auth(useFallback) {
+    if (typeof firebase === 'undefined' || !firebase.auth) return null;
+    var app = useFallback
+      ? (_fallbackApp  || (_fallbackApp  = _getApp(CFG_FALLBACK, 'schFallbackApp')))
+      : (_primaryApp   || (_primaryApp   = _getApp(CFG_PRIMARY,  'schPrimaryApp')));
+    if (!app) {
+      // last-resort: use whatever app is already initialised
+      app = (firebase.apps && firebase.apps.length) ? firebase.app() : null;
     }
-    container.innerHTML = "";
+    return app ? app.auth() : null;
+  }
 
-    const targetApp = (auth && auth.app) ? auth.app : (scholarshipContactAuthApp || (window.firebase && firebase.apps.length ? firebase.app() : null));
+  // ── Build + render an invisible reCAPTCHA ────────────────────────────────────
+  function _buildRecaptcha(auth) {
+    return new Promise(function (resolve, reject) {
+      var container = document.getElementById('scholarship-recaptcha-container');
+      if (!container) { reject(new Error('reCAPTCHA container not found')); return; }
 
-    try {
-      window.scholarshipRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-        "scholarship-recaptcha-container",
-        {
-          size: "invisible",
+      // Destroy any stale verifier first
+      if (_recaptcha) {
+        try { _recaptcha.clear(); } catch (e) {}
+        _recaptcha = null;
+        container.innerHTML = '';
+      }
+
+      var targetApp = (auth && auth.app) ? auth.app : null;
+      if (!targetApp && firebase.apps && firebase.apps.length) {
+        targetApp = firebase.app(_primaryApp ? 'schPrimaryApp' : firebase.apps[0].name);
+      }
+
+      try {
+        _recaptcha = new firebase.auth.RecaptchaVerifier('scholarship-recaptcha-container', {
+          size: 'invisible',
           callback: function () {},
-          "expired-callback": function () {
-            if (window.scholarshipRecaptchaVerifier) {
-              try { window.scholarshipRecaptchaVerifier.clear(); } catch (e) {}
-              window.scholarshipRecaptchaVerifier = null;
-            }
+          'expired-callback': function () {
+            if (_recaptcha) { try { _recaptcha.clear(); } catch (e) {} _recaptcha = null; }
+            container.innerHTML = '';
           }
-        },
-        targetApp
-      );
-      return window.scholarshipRecaptchaVerifier.render().then(function () {
-        return window.scholarshipRecaptchaVerifier;
-      });
-    } catch (e) {
-      console.warn("Invisible reCAPTCHA fallback to normal:", e);
-      try {
-        window.scholarshipRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-          "scholarship-recaptcha-container",
-          { size: "normal" },
-          targetApp
-        );
-        return window.scholarshipRecaptchaVerifier.render().then(function () {
-          return window.scholarshipRecaptchaVerifier;
-        });
-      } catch (err2) {
-        return Promise.reject(err2);
+        }, targetApp);
+
+        _recaptcha.render().then(function () { resolve(_recaptcha); }).catch(reject);
+
+      } catch (e) {
+        // Invisible reCAPTCHA failed → try normal (visible) as last resort
+        container.innerHTML = '';
+        try {
+          _recaptcha = new firebase.auth.RecaptchaVerifier('scholarship-recaptcha-container', {
+            size: 'normal'
+          }, targetApp);
+          _recaptcha.render().then(function () { resolve(_recaptcha); }).catch(reject);
+        } catch (e2) { reject(e2); }
       }
-    }
+    });
   }
 
-  function dispatchFirebasePhoneAuth(fullPhone, preferFallback) {
-    const auth = getScholarshipAuth(preferFallback);
+  // ── Send OTP via Firebase Phone Auth (primary → fallback) ───────────────────
+  function _sendOtp(fullPhone, useFallback) {
+    var auth = _auth(useFallback);
     if (!auth) {
-      return Promise.reject(new Error("Firebase authentication service is initializing. Please try again."));
+      return Promise.reject(new Error(
+        useFallback
+          ? 'Firebase Auth is not available. Ensure firebase-app.js and firebase-auth.js are loaded.'
+          : 'primary_unavailable'
+      ));
     }
 
-    return createRecaptchaVerifier(auth).then(function(verifier) {
+    return _buildRecaptcha(auth).then(function (verifier) {
       return auth.signInWithPhoneNumber(fullPhone, verifier);
-    }).catch(function(err) {
-      if (!preferFallback) {
-        console.warn("Primary Firebase project error (" + (err.code || err.message) + "). Attempting fallback project...");
-        return dispatchFirebasePhoneAuth(fullPhone, true);
+    }).catch(function (err) {
+      // Auto-retry on fallback project once
+      if (!useFallback) {
+        console.warn('[SchOTP] Primary Firebase error (' + (err.code || err.message) + '). Trying fallback project…');
+        // Clear the reCAPTCHA so it can be rebuilt for the fallback app
+        if (_recaptcha) { try { _recaptcha.clear(); } catch (_) {} _recaptcha = null; }
+        var c = document.getElementById('scholarship-recaptcha-container');
+        if (c) c.innerHTML = '';
+        return _sendOtp(fullPhone, true);
       }
       throw err;
     });
   }
 
-  // Pre-initialize reCAPTCHA in background for instant dispatch
-  function prewarmScholarshipFirebase() {
-    if (window.firebase && firebase.auth) {
-      const auth = getScholarshipAuth(false);
-      if (auth && window.grecaptcha) {
-        try {
-          createRecaptchaVerifier(auth);
-        } catch (e) {}
-      }
-    }
+  // ── UI helpers ────────────────────────────────────────────────────────────────
+  function _status(html) {
+    var el = document.getElementById('schOtpStatus');
+    if (!el) return;
+    el.style.display = html ? 'block' : 'none';
+    el.innerHTML = html || '';
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(prewarmScholarshipFirebase, 1200));
-  } else {
-    setTimeout(prewarmScholarshipFirebase, 1200);
+  function _error(text) {
+    var el = document.getElementById('schOtpError');
+    if (!el) return;
+    el.style.display = text ? 'block' : 'none';
+    el.textContent = text || '';
+  }
+  function _setBtn(disabled, label) {
+    var btn     = document.getElementById('schVerifyOtpBtn');
+    var spinner = document.getElementById('schVerifyBtnSpinner');
+    var txt     = document.getElementById('schVerifyBtnText');
+    if (btn)     btn.disabled = disabled;
+    if (spinner) spinner.style.display = disabled ? 'inline-block' : 'none';
+    if (txt)     txt.innerHTML = label || 'Verify &amp; Start Assessment &rarr;';
+  }
+  function _digitInputs() {
+    return Array.from(document.querySelectorAll('.sch-otp-digit'));
+  }
+  function _collectOtp() {
+    return _digitInputs().map(function (i) { return i.value.trim(); }).join('');
+  }
+  function _resetDigits() {
+    _digitInputs().forEach(function (i) {
+      i.value = '';
+      i.classList.remove('filled', 'is-verified', 'is-error');
+    });
+  }
+  function _markDigitsError() {
+    _digitInputs().forEach(function (i) { i.classList.add('is-error'); });
+    setTimeout(function () {
+      _digitInputs().forEach(function (i) { i.classList.remove('is-error'); });
+    }, 600);
   }
 
-  // Segmented digit inputs handler
-  function setupDigitInputs() {
-    const inputs = document.querySelectorAll('.sch-otp-digit');
-    inputs.forEach((input, idx) => {
-      input.oninput = function() {
-        const val = this.value.replace(/[^0-9]/g, '');
-        this.value = val ? val.charAt(val.length - 1) : '';
+  // ── Resend countdown timer ───────────────────────────────────────────────────
+  function _startTimer(seconds) {
+    clearInterval(_timerInterval);
+    var timerEl   = document.getElementById('schOtpTimer');
+    var timerWrap = document.getElementById('schTimerWrap');
+    var resendWrap= document.getElementById('schResendWrap');
+    var left = seconds || 30;
+    if (timerWrap)  timerWrap.style.display  = 'block';
+    if (resendWrap) resendWrap.style.display  = 'none';
+    if (timerEl)    timerEl.textContent = left;
+
+    _timerInterval = setInterval(function () {
+      left--;
+      if (timerEl) timerEl.textContent = left;
+      if (left <= 0) {
+        clearInterval(_timerInterval);
+        if (timerWrap)  timerWrap.style.display  = 'none';
+        if (resendWrap) resendWrap.style.display  = 'block';
+      }
+    }, 1000);
+  }
+
+  // ── WebOTP: auto-read SMS code on Android Chrome ─────────────────────────────
+  function _startWebOTP() {
+    if (!('OTPCredential' in window)) return;
+    try {
+      var ac = new AbortController();
+      navigator.credentials.get({ otp: { transport: ['sms'] }, signal: ac.signal })
+        .then(function (otp) {
+          if (!otp || !otp.code) return;
+          var digits = otp.code.slice(0, 6).split('');
+          var inputs = _digitInputs();
+          digits.forEach(function (d, i) {
+            if (inputs[i]) { inputs[i].value = d; inputs[i].classList.add('filled'); }
+          });
+          if (digits.length === 6) window.submitScholarshipOtp();
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
+  // ── Digit input wiring ────────────────────────────────────────────────────────
+  function _wireDigitInputs() {
+    var inputs = _digitInputs();
+    inputs.forEach(function (inp, idx) {
+
+      inp.oninput = function () {
+        var v = this.value.replace(/[^0-9]/g, '');
+        this.value = v ? v.charAt(v.length - 1) : '';
         if (this.value) {
           this.classList.add('filled');
+          this.classList.remove('is-error');
           if (idx < inputs.length - 1) {
             inputs[idx + 1].focus();
-          } else {
-            const allVal = Array.from(inputs).map(i => i.value.trim()).join('');
-            if (allVal.length === 6) {
-              submitScholarshipOtp();
-            }
+          } else if (_collectOtp().length === 6) {
+            window.submitScholarshipOtp();
           }
         } else {
           this.classList.remove('filled');
         }
       };
 
-      input.onkeydown = function(e) {
+      inp.onkeydown = function (e) {
         if (e.key === 'Backspace' && !this.value && idx > 0) {
+          inputs[idx - 1].value = '';
+          inputs[idx - 1].classList.remove('filled');
           inputs[idx - 1].focus();
-        } else if (e.key === 'ArrowLeft' && idx > 0) {
-          inputs[idx - 1].focus();
-        } else if (e.key === 'ArrowRight' && idx < inputs.length - 1) {
-          inputs[idx + 1].focus();
-        }
+        } else if (e.key === 'ArrowLeft'  && idx > 0)                inputs[idx - 1].focus();
+        else if (e.key === 'ArrowRight' && idx < inputs.length - 1) inputs[idx + 1].focus();
       };
 
-      input.onpaste = function(e) {
+      inp.onpaste = function (e) {
         e.preventDefault();
-        const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
-        if (!pasted) return;
-        const digits = pasted.slice(0, 6).split('');
-        digits.forEach((d, i) => {
-          if (inputs[i]) {
-            inputs[i].value = d;
-            inputs[i].classList.add('filled');
-          }
+        var raw = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
+        if (!raw) return;
+        var digits = raw.slice(0, 6).split('');
+        digits.forEach(function (d, i) {
+          if (inputs[i]) { inputs[i].value = d; inputs[i].classList.add('filled'); }
         });
-        if (digits.length === 6) {
-          inputs[5].focus();
-          submitScholarshipOtp();
-        } else if (digits.length < 6 && inputs[digits.length]) {
-          inputs[digits.length].focus();
-        }
+        var focusIdx = Math.min(digits.length, inputs.length - 1);
+        inputs[focusIdx].focus();
+        if (digits.length === 6) window.submitScholarshipOtp();
       };
     });
   }
 
-  // WebOTP API listener (auto-reads SMS on mobile Android)
-  function startWebOTPListener() {
-    if ('OTPCredential' in window) {
-      try {
-        const ac = new AbortController();
-        navigator.credentials.get({
-          otp: { transport: ['sms'] },
-          signal: ac.signal
-        }).then(otp => {
-          if (otp && otp.code) {
-            const codeDigits = otp.code.slice(0, 6).split('');
-            const inputs = document.querySelectorAll('.sch-otp-digit');
-            codeDigits.forEach((d, i) => {
-              if (inputs[i]) {
-                inputs[i].value = d;
-                inputs[i].classList.add('filled');
-              }
-            });
-            if (codeDigits.length === 6) {
-              submitScholarshipOtp();
-            }
-          }
-        }).catch(() => {});
-      } catch (e) {}
-    }
-  }
+  // ── Core: dispatch Firebase SMS ───────────────────────────────────────────────
+  function _doSendSms(phone) {
+    if (_sending) return;
+    _sending = true;
 
-  function startResendTimer() {
-    clearInterval(scholarshipOtpTimerInterval);
-    let timeLeft = 30;
-    const timerEl = document.getElementById('schOtpTimer');
-    const timerWrap = document.getElementById('schTimerWrap');
-    const resendWrap = document.getElementById('schResendWrap');
-    if (timerWrap) timerWrap.style.display = 'block';
-    if (resendWrap) resendWrap.style.display = 'none';
-    if (timerEl) timerEl.textContent = timeLeft;
+    _error('');
+    _setBtn(true, '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:schSpin .7s linear infinite;vertical-align:middle;margin-right:6px;"></span>Sending SMS OTP…');
+    _status('<span style="display:inline-flex;align-items:center;gap:6px;"><span style="display:inline-block;width:12px;height:12px;border:2px solid rgba(0,0,0,.2);border-top-color:#000;border-radius:50%;animation:schSpin .7s linear infinite;"></span>Sending real SMS to +91&nbsp;' + phone + '…</span>');
 
-    scholarshipOtpTimerInterval = setInterval(() => {
-      timeLeft--;
-      if (timerEl) timerEl.textContent = timeLeft;
-      if (timeLeft <= 0) {
-        clearInterval(scholarshipOtpTimerInterval);
-        if (timerWrap) timerWrap.style.display = 'none';
-        if (resendWrap) resendWrap.style.display = 'block';
-      }
-    }, 1000);
-  }
+    var fullPhone = '+91' + phone.replace(/[^0-9]/g, '');
 
-  window.openScholarshipOtpModal = function(phone) {
-    currentTargetPhone = phone;
-    const modal = document.getElementById('scholarshipOtpModal');
-    const phoneDisp = document.getElementById('schOtpPhoneDisplay');
-    const errEl = document.getElementById('schOtpError');
-    const statusEl = document.getElementById('schOtpStatus');
-
-    if (errEl) errEl.style.display = 'none';
-    if (statusEl) {
-      statusEl.style.display = 'block';
-      statusEl.textContent = 'Sending OTP via Firebase SMS...';
-    }
-
-    if (phoneDisp) {
-      const formatted = phone.length === 10 ? `+91 ${phone.substring(0, 5)} ${phone.substring(5)}` : `+91 ${phone}`;
-      phoneDisp.textContent = formatted;
-    }
-
-    // Reset inputs
-    document.querySelectorAll('.sch-otp-digit').forEach(i => {
-      i.value = '';
-      i.classList.remove('filled', 'is-verified');
-    });
-
-    if (modal) modal.style.display = 'flex';
-    setupDigitInputs();
-
-    // Trigger phone SMS
-    sendFirebasePhoneOtp(phone);
-  };
-
-  window.closeScholarshipOtpModal = function() {
-    const modal = document.getElementById('scholarshipOtpModal');
-    if (modal) modal.style.display = 'none';
-    clearInterval(scholarshipOtpTimerInterval);
-  };
-
-  window.editScholarshipPhone = function() {
-    closeScholarshipOtpModal();
-    const phoneInput = document.getElementById('stuPhone');
-    if (phoneInput) {
-      phoneInput.focus();
-      phoneInput.select();
-    }
-  };
-
-  function sendFirebasePhoneOtp(phone) {
-    if (isSendingOtp) return;
-    isSendingOtp = true;
-
-    const statusEl = document.getElementById('schOtpStatus');
-    const errEl = document.getElementById('schOtpError');
-    const btn = document.getElementById('schVerifyOtpBtn');
-    const btnText = document.getElementById('schVerifyBtnText');
-    if (errEl) errEl.style.display = 'none';
-    if (statusEl) {
-      statusEl.style.display = 'block';
-      statusEl.innerHTML = '<span class="sch-otp-spinner" style="border-top-color:#000; border-color:rgba(0,0,0,0.2);"></span> Sending real SMS OTP to +91 ' + phone + '...';
-    }
-    if (btn) btn.disabled = true;
-    if (btnText) btnText.textContent = 'Sending SMS OTP...';
-
-    const cleanPhone = phone.replace(/[^0-9]/g, '');
-    const fullPhone = '+91' + cleanPhone;
-
-    dispatchFirebasePhoneAuth(fullPhone, false)
-      .then(function(confirmation) {
-        scholarshipConfirmationResult = confirmation;
-        isSendingOtp = false;
-        if (btn) btn.disabled = false;
-        if (btnText) btnText.innerHTML = 'Verify &amp; Start Assessment &rarr;';
-        if (statusEl) {
-          statusEl.innerHTML = '<span style="color:#16a34a; font-weight:600;"><i class="fa-solid fa-circle-check"></i> SMS OTP dispatched successfully!</span>';
-        }
-        startResendTimer();
-        startWebOTPListener();
-        const firstInput = document.querySelector('.sch-otp-digit[data-index="0"]');
-        if (firstInput) {
-          firstInput.focus();
-          firstInput.select();
-        }
+    _sendOtp(fullPhone, false)
+      .then(function (confirmResult) {
+        _confirmation = confirmResult;
+        _sending = false;
+        _setBtn(false, 'Verify &amp; Start Assessment &rarr;');
+        _status('<span style="color:#16a34a;font-weight:600;"><i class="fa-solid fa-circle-check"></i>&nbsp;SMS sent! Enter the 6-digit code below.</span>');
+        _startTimer(30);
+        _startWebOTP();
+        var first = document.querySelector('.sch-otp-digit[data-index="0"]');
+        if (first) { first.focus(); }
       })
-      .catch(function(err) {
-        console.error('Firebase signInWithPhoneNumber error:', err);
-        isSendingOtp = false;
-        if (btn) btn.disabled = false;
-        if (btnText) btnText.innerHTML = 'Verify &amp; Start Assessment &rarr;';
-        if (statusEl) statusEl.style.display = 'none';
-        if (errEl) {
-          errEl.style.display = 'block';
-          errEl.textContent = err.message || 'Failed to send SMS OTP. Please check your mobile number.';
-        }
-        if (window.scholarshipRecaptchaVerifier) {
-          try { window.scholarshipRecaptchaVerifier.clear(); } catch(e) {}
-          window.scholarshipRecaptchaVerifier = null;
-        }
+      .catch(function (err) {
+        console.error('[SchOTP] SMS dispatch failed:', err);
+        _sending = false;
+        _setBtn(false, 'Verify &amp; Start Assessment &rarr;');
+        _status('');
+
+        // Clear broken reCAPTCHA so next attempt can rebuild it
+        if (_recaptcha) { try { _recaptcha.clear(); } catch (_) {} _recaptcha = null; }
+        var c = document.getElementById('scholarship-recaptcha-container');
+        if (c) c.innerHTML = '';
+
+        var msg = err.message || 'Failed to send SMS OTP.';
+        // User-friendly mapping
+        if (err.code === 'auth/invalid-phone-number')   msg = 'Invalid phone number. Please enter a valid 10-digit Indian mobile number.';
+        if (err.code === 'auth/too-many-requests')      msg = 'Too many OTP requests for this number. Please wait a few minutes and try again.';
+        if (err.code === 'auth/quota-exceeded')         msg = 'SMS quota exceeded. Please try again later.';
+        if (err.code === 'auth/captcha-check-failed')   msg = 'reCAPTCHA verification failed. Please refresh the page and try again.';
+        if (err.code === 'auth/network-request-failed') msg = 'Network error. Check your internet connection and try again.';
+
+        _error(msg);
+        // Show resend immediately on error so user can retry
+        var timerWrap  = document.getElementById('schTimerWrap');
+        var resendWrap = document.getElementById('schResendWrap');
+        if (timerWrap)  timerWrap.style.display  = 'none';
+        if (resendWrap) resendWrap.style.display  = 'block';
       });
   }
 
-  window.resendScholarshipOtp = function() {
-    if (!currentTargetPhone) return;
-    sendFirebasePhoneOtp(currentTargetPhone);
+  // ════════════════════════════════════════════════════════════════════════════
+  //  PUBLIC API
+  // ════════════════════════════════════════════════════════════════════════════
+
+  /** Open the OTP modal and immediately dispatch Firebase SMS */
+  window.openScholarshipOtpModal = function (phone) {
+    _currentPhone = (phone || '').replace(/[^0-9]/g, '');
+    if (_currentPhone.length < 10) {
+      alert('Invalid phone number. Please go back and enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    var modal   = document.getElementById('scholarshipOtpModal');
+    var dispEl  = document.getElementById('schOtpPhoneDisplay');
+
+    // Reset all state
+    _confirmation = null;
+    _error('');
+    _status('');
+    _resetDigits();
+    _setBtn(false, 'Verify &amp; Start Assessment &rarr;');
+    var timerWrap  = document.getElementById('schTimerWrap');
+    var resendWrap = document.getElementById('schResendWrap');
+    if (timerWrap)  timerWrap.style.display  = 'block';
+    if (resendWrap) resendWrap.style.display  = 'none';
+    clearInterval(_timerInterval);
+
+    // Update phone display
+    if (dispEl) {
+      var p = _currentPhone;
+      dispEl.textContent = '+91 ' + p.substring(0, 5) + ' ' + p.substring(5);
+    }
+
+    // Show modal (flex)
+    if (modal) modal.style.display = 'flex';
+
+    _wireDigitInputs();
+    _doSendSms(_currentPhone);
   };
 
-  window.submitScholarshipOtp = function() {
-    const inputs = document.querySelectorAll('.sch-otp-digit');
-    const otp = Array.from(inputs).map(i => i.value.trim()).join('');
-    const errEl = document.getElementById('schOtpError');
-    const statusEl = document.getElementById('schOtpStatus');
-    const btn = document.getElementById('schVerifyOtpBtn');
-    const spinner = document.getElementById('schVerifyBtnSpinner');
-    const btnText = document.getElementById('schVerifyBtnText');
+  /** Close modal */
+  window.closeScholarshipOtpModal = function () {
+    var modal = document.getElementById('scholarshipOtpModal');
+    if (modal) modal.style.display = 'none';
+    clearInterval(_timerInterval);
+    _sending = false;
+  };
+
+  /** Edit phone – close modal and re-focus the phone input */
+  window.editScholarshipPhone = function () {
+    window.closeScholarshipOtpModal();
+    // Reset verification state so button re-triggers OTP
+    window.scholarshipPhoneVerified = false;
+    window.scholarshipVerifiedOtp   = '';
+    var inp = document.getElementById('stuPhone');
+    if (inp) { inp.focus(); inp.select(); }
+  };
+
+  /** Resend OTP (clears old confirmation + reCAPTCHA) */
+  window.resendScholarshipOtp = function () {
+    if (!_currentPhone) return;
+    _confirmation = null;
+    _sending = false;
+    // Destroy stale reCAPTCHA so it rebuilds cleanly
+    if (_recaptcha) { try { _recaptcha.clear(); } catch (_) {} _recaptcha = null; }
+    var c = document.getElementById('scholarship-recaptcha-container');
+    if (c) c.innerHTML = '';
+    _resetDigits();
+    _doSendSms(_currentPhone);
+  };
+
+  /** Verify the entered OTP against Firebase confirmationResult */
+  window.submitScholarshipOtp = function () {
+    var otp = _collectOtp();
 
     if (otp.length !== 6) {
-      if (errEl) {
-        errEl.style.display = 'block';
-        errEl.textContent = 'Please enter the complete 6-digit OTP code received on SMS.';
-      }
+      _error('Please enter all 6 digits of the OTP code.');
+      _markDigitsError();
       return;
     }
 
-    if (!scholarshipConfirmationResult) {
-      if (errEl) {
-        errEl.style.display = 'block';
-        errEl.textContent = 'Sending SMS OTP. Please wait for the SMS code to arrive.';
-      }
+    if (!_confirmation) {
+      _error('OTP is still being sent — please wait for the SMS to arrive, then enter the code.');
       return;
     }
 
-    if (btn) btn.disabled = true;
-    if (spinner) spinner.style.display = 'inline-block';
-    if (btnText) btnText.textContent = 'Verifying Code...';
-    if (errEl) errEl.style.display = 'none';
-    if (statusEl) {
-      statusEl.style.display = 'block';
-      statusEl.textContent = 'Verifying authentication code...';
-    }
+    _error('');
+    _setBtn(true, '<span id="schVerifyBtnSpinner" style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:schSpin .7s linear infinite;vertical-align:middle;margin-right:6px;"></span>Verifying…');
+    _status('<span style="color:#374151;">Verifying authentication code…</span>');
 
-    scholarshipConfirmationResult.confirm(otp)
-      .then(result => {
-        inputs.forEach(i => i.classList.add('is-verified'));
-        if (statusEl) {
-          statusEl.innerHTML = '<span style="color:#16a34a; font-weight:700;"><i class="fa-solid fa-circle-check"></i> Mobile Verified Successfully!</span>';
-        }
-        if (spinner) spinner.style.display = 'none';
-        if (btnText) btnText.textContent = 'Verified ✓';
+    _confirmation.confirm(otp)
+      .then(function () {
+        // ── SUCCESS ──────────────────────────────────────────────────────────
+        _digitInputs().forEach(function (i) { i.classList.add('is-verified'); });
+        _status('<span style="color:#16a34a;font-weight:700;"><i class="fa-solid fa-circle-check"></i>&nbsp;Mobile Verified Successfully!</span>');
+        _setBtn(true, 'Verified ✓');
 
         window.scholarshipPhoneVerified = true;
-        window.scholarshipVerifiedOtp = otp;
+        window.scholarshipVerifiedOtp   = otp;
 
-        setTimeout(() => {
-          closeScholarshipOtpModal();
+        setTimeout(function () {
+          window.closeScholarshipOtpModal();
           if (typeof window.onScholarshipPhoneVerifiedSuccess === 'function') {
             window.onScholarshipPhoneVerifiedSuccess();
           }
-        }, 500);
+        }, 600);
       })
-      .catch(err => {
-        console.error('Firebase OTP confirm error:', err);
-        if (btn) btn.disabled = false;
-        if (spinner) spinner.style.display = 'none';
-        if (btnText) btnText.innerHTML = 'Verify &amp; Start Assessment &rarr;';
-        if (statusEl) statusEl.style.display = 'none';
-        if (errEl) {
-          errEl.style.display = 'block';
-          errEl.textContent = (err.code === 'auth/invalid-verification-code')
-            ? 'Incorrect OTP code. Please enter the valid 6-digit code received via SMS.'
-            : (err.message || 'Incorrect OTP code. Please enter the valid 6-digit code received via SMS.');
-        }
+      .catch(function (err) {
+        // ── FAILURE ──────────────────────────────────────────────────────────
+        console.error('[SchOTP] Confirm error:', err);
+        _setBtn(false, 'Verify &amp; Start Assessment &rarr;');
+        _status('');
+        _markDigitsError();
+
+        var msg = err.message || 'Incorrect OTP. Please try again.';
+        if (err.code === 'auth/invalid-verification-code') msg = 'Incorrect OTP code. Please re-check the SMS and try again.';
+        if (err.code === 'auth/code-expired')              msg = 'OTP has expired. Please click "Resend OTP" to get a new code.';
+        if (err.code === 'auth/session-expired')           msg = 'Session expired. Please click "Resend OTP" to restart.';
+        _error(msg);
       });
   };
+
+  // ── Pre-warm Firebase + reCAPTCHA so first send is instant ──────────────────
+  function _prewarm() {
+    if (typeof firebase === 'undefined' || !firebase.auth) return;
+    // Lazy-init the primary app early
+    if (!_primaryApp) _primaryApp = _getApp(CFG_PRIMARY, 'schPrimaryApp');
+    // Don't build reCAPTCHA here — it must only be built after user interaction
+    // (Chrome/Firefox block invisible reCAPTCHA before a gesture)
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(_prewarm, 800); });
+  } else {
+    setTimeout(_prewarm, 800);
+  }
+
 })();
 </script>

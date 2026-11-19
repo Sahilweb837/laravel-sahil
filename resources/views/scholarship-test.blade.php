@@ -223,20 +223,22 @@
       window.scrollTo({ top: 120, behavior: 'smooth' });
     };
 
+    // ── MASTER validateStep1AndProceed (single authoritative copy) ──────────────
     window.validateStep1AndProceed = async function() {
-      const name = document.getElementById('stuFullName')?.value.trim();
-      const phone = document.getElementById('stuPhone')?.value.trim();
-      const email = document.getElementById('stuEmail')?.value.trim();
-      const city = document.getElementById('stuCity')?.value.trim() || 'Dharamshala, HP';
-      const education = document.getElementById('stuEducation')?.value.trim() || 'B.Tech / BCA';
-      const errEl = document.getElementById('step1Error');
+      const name     = (document.getElementById('stuFullName')?.value  || '').trim();
+      const phone    = (document.getElementById('stuPhone')?.value     || '').trim();
+      const email    = (document.getElementById('stuEmail')?.value     || '').trim();
+      const college  = (document.getElementById('stuCollege')?.value   || '').trim();
+      const city     = (document.getElementById('stuCity')?.value      || 'Dharamshala, HP').trim();
+      const education= (document.getElementById('stuEducation')?.value || 'B.Tech / BCA').trim();
 
-      if (!name) {
-        window.showStep1Error('Please enter your full name.');
+      // ── Validation ────────────────────────────────────────────────────────────
+      if (!name || name.length < 2) {
+        window.showStep1Error('Please enter your full name (min 2 characters).');
         return;
       }
-      const cleanPhone = (phone || '').replace(/[^0-9]/g, '');
-      if (!phone || cleanPhone.length < 10) {
+      const cleanPhone = phone.replace(/[^0-9]/g, '');
+      if (cleanPhone.length < 10) {
         window.showStep1Error('Please enter a valid 10-digit mobile number.');
         return;
       }
@@ -245,66 +247,70 @@
         return;
       }
 
+      const errEl = document.getElementById('step1Error');
       if (errEl) errEl.classList.add('hidden');
 
-      // Update header profile pill to match candidate name
-      if (name) {
-        const firstName = name.split(' ')[0] || 'Candidate';
-        const avatarEl = document.getElementById('headerUserAvatar');
-        const nameEl = document.getElementById('headerUserName');
-        if (nameEl) nameEl.textContent = firstName;
-        if (avatarEl) avatarEl.textContent = firstName.charAt(0).toUpperCase();
-      }
+      // ── Update header profile pill ────────────────────────────────────────────
+      const firstName = name.split(' ')[0] || 'Candidate';
+      const avatarEl  = document.getElementById('headerUserAvatar');
+      const nameEl    = document.getElementById('headerUserName');
+      if (nameEl)   nameEl.textContent   = firstName;
+      if (avatarEl) avatarEl.textContent = firstName.charAt(0).toUpperCase();
 
-      // Check one-time test status
+      // ── One-time test check (relative URL avoids port-mismatch CORS) ──────────
       try {
-        const checkUrl = '{{ route("api.scholarship.check-attempt") }}';
-        const checkRes = await fetch(checkUrl, {
+        const checkRes  = await fetch('/api/scholarship/check-attempt', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Accept': 'application/json',
+            'Accept':       'application/json',
             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
           },
           body: JSON.stringify({ phone: cleanPhone, email: email })
         });
-        const checkData = await checkRes.json();
-        if (checkData.has_attempt && checkData.attempt) {
-          alert('Notice: You have already completed your one-time scholarship assessment. Loading your verified 30% scholarship grant and award letter.');
-          if (typeof window.renderCelebrationStage === 'function') {
-            window.renderCelebrationStage(checkData.attempt);
+        if (checkRes.ok) {
+          const checkData = await checkRes.json();
+          // backend returns has_attempted (older) or has_attempt (newer) – handle both
+          const alreadyDone = checkData.has_attempted || checkData.has_attempt;
+          const prevAttempt = checkData.attempt;
+          if (alreadyDone && prevAttempt) {
+            alert('Notice: You have already completed your one-time scholarship assessment.\nLoading your verified 30% scholarship grant and award letter.');
+            if (typeof window.renderCelebrationStage === 'function') {
+              window.renderCelebrationStage(prevAttempt);
+            }
+            return;
           }
-          return;
         }
       } catch (e) {
-        console.warn('Check attempt check notice:', e);
+        console.warn('Check attempt notice (non-fatal):', e);
       }
 
       if (typeof window.updateScholarFees === 'function') {
         window.updateScholarFees();
       }
 
+      // ── proceedToNextStep: register lead then advance to Step 2 ───────────────
       const proceedToNextStep = () => {
-        // Record candidate lead in database
         try {
-          fetch('{{ route("api.scholarship.register-lead") }}', {
+          fetch('/api/scholarship/register-lead', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'Accept': 'application/json',
+              'Accept':       'application/json',
               'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
             },
             body: JSON.stringify({
-              name: name,
-              phone: phone,
-              email: email,
-              city: city,
+              name:            name,
+              phone:           cleanPhone,
+              email:           email,
+              college:         college,
+              city:            city,
               education_level: education,
-              track: window.selectedTrackName || 'Full-Stack Web Development',
-              duration: window.selectedDurationKey || '45_days',
-              mode: window.selectedCampusMode || 'online',
-              otp: window.scholarshipVerifiedOtp || '',
-              otp_verified: true
+              track:           window.selectedTrackName  || 'Full-Stack Web Development',
+              duration:        window.selectedDurationKey || '45_days',
+              mode:            window.selectedCampusMode  || 'online',
+              otp:             window.scholarshipVerifiedOtp || '',
+              otp_verified:    true
             })
           }).then(r => r.json()).catch(() => {});
         } catch (e) {}
@@ -312,7 +318,7 @@
         window.goToScholarStep(2);
       };
 
-      // Real Firebase Phone OTP Verification Gateway (Fast White & Black Theme)
+      // ── Firebase Phone OTP Gateway ────────────────────────────────────────────
       if (!window.scholarshipPhoneVerified) {
         window.onScholarshipPhoneVerifiedSuccess = function() {
           proceedToNextStep();
@@ -321,20 +327,21 @@
         if (typeof window.openScholarshipOtpModal === 'function') {
           window.openScholarshipOtpModal(cleanPhone);
         } else {
+          // OTP modal may still be loading – retry once after short delay
           setTimeout(() => {
             if (typeof window.openScholarshipOtpModal === 'function') {
               window.openScholarshipOtpModal(cleanPhone);
             } else {
+              // Firebase unavailable – proceed without OTP (graceful fallback)
               proceedToNextStep();
             }
-          }, 250);
+          }, 300);
         }
         return;
       }
 
       proceedToNextStep();
-    }
-    window.validateStep1AndProceed = validateStep1AndProceed;;
+    };
 
     window.initiateScholarshipTest = function() {
       if (typeof window.executeScholarshipTest === 'function') {
@@ -2274,112 +2281,6 @@
         if (c3) c3.classList.add('completed');
         if (ic3) ic3.innerHTML = '<i class="fa-solid fa-trophy text-xs"></i>';
         if (lbl3) { lbl3.classList.add('active'); lbl3.innerHTML = '<span class="hidden sm:inline">Scholarship </span>Awarded'; }
-      }
-    }
-
-    // ---------- Step 1 Validation & Immediate One-Time Test Verification ----------
-    async function validateStep1AndProceed() {
-      const name = document.getElementById('stuFullName')?.value.trim();
-      const phone = document.getElementById('stuPhone')?.value.trim();
-      const email = document.getElementById('stuEmail')?.value.trim();
-      const college = document.getElementById('stuCollege')?.value.trim() || '';
-      const city = document.getElementById('stuCity')?.value.trim() || 'Dharamshala, HP';
-      const education = document.getElementById('stuEducation')?.value.trim() || 'B.Tech / BCA';
-      const errEl = document.getElementById('step1Error');
-
-      if (!name) {
-        showStep1Error('Please enter your full name.');
-        return;
-      }
-      const cleanPhone = phone.replace(/[^0-9]/g, '');
-      if (!phone || cleanPhone.length < 10) {
-        showStep1Error('Please enter a valid 10-digit mobile number.');
-        return;
-      }
-      if (!email || !email.includes('@') || !email.includes('.')) {
-        showStep1Error('Please enter a valid email address.');
-        return;
-      }
-
-      if (errEl) errEl.classList.add('hidden');
-
-      // Dynamically update header profile pill to match candidate name
-      if (name) {
-        const firstName = name.split(' ')[0] || 'Candidate';
-        const avatarEl = document.getElementById('headerUserAvatar');
-        const nameEl = document.getElementById('headerUserName');
-        if (nameEl) nameEl.textContent = firstName;
-        if (avatarEl) avatarEl.textContent = firstName.charAt(0).toUpperCase();
-      }
-
-      // Enforce One-Time Test Per User: Verify whether this candidate already submitted
-      try {
-        const checkUrl = '{{ route("api.scholarship.check-user") }}?phone=' + encodeURIComponent(cleanPhone) + '&email=' + encodeURIComponent(email);
-        const checkRes = await fetch(checkUrl, { headers: { 'Accept': 'application/json' } });
-        const checkData = await checkRes.json();
-        if (checkData.has_attempted && checkData.attempt) {
-          alert('Notice: You have already completed your one-time scholarship assessment. Loading your verified scholarship grant and reward coupon.');
-          renderCelebrationStage(checkData.attempt);
-          return;
-        }
-      } catch (e) {
-        console.warn('Check user attempt notice:', e);
-      }
-
-      updateScholarFees();
-
-      const proceedToNextStep = () => {
-        // Register candidate lead in database
-        try {
-          fetch('{{ route("api.scholarship.register-lead") }}', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
-            },
-            body: JSON.stringify({
-              name: name,
-              phone: phone,
-              email: email,
-              college: college,
-              city: city,
-              education_level: education,
-              track: selectedTrackName,
-              duration: selectedDurationKey,
-              mode: selectedCampusMode,
-              otp: window.scholarshipVerifiedOtp || '',
-              otp_verified: true
-            })
-          }).then(r => r.json()).catch(() => {});
-        } catch (e) {}
-
-        goToScholarStep(2);
-      };
-
-      // Real Firebase Phone OTP Verification Gateway (Fast White & Black Theme)
-      if (!window.scholarshipPhoneVerified) {
-        window.onScholarshipPhoneVerifiedSuccess = function() {
-          proceedToNextStep();
-        };
-
-        if (typeof window.openScholarshipOtpModal === 'function') {
-          window.openScholarshipOtpModal(cleanPhone);
-        } else {
-          proceedToNextStep();
-        }
-        return;
-      }
-
-      proceedToNextStep();
-    }
-    window.validateStep1AndProceed = validateStep1AndProceed;
-
-    function showStep1Error(msg) {
-      const errEl = document.getElementById('step1Error');
-      if (errEl) {
-        errEl.textContent = msg;
-        errEl.classList.remove('hidden');
       }
     }
 
