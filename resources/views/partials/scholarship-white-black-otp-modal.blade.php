@@ -76,108 +76,119 @@
   .sch-otp-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
   .sch-otp-card {
     position: relative;
     width: 100%;
     max-width: 440px;
-    background: #ffffff;
-    border: 1.5px solid #000000;
-    border-radius: 24px;
-    padding: 32px 26px 26px 26px;
-    box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.45);
+    background: #090d16;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 26px;
+    padding: 34px 28px 28px 28px;
+    box-shadow: 0 30px 80px -10px rgba(0, 0, 0, 0.95), 0 0 50px rgba(255, 85, 50, 0.12);
     text-align: center;
     z-index: 10;
     box-sizing: border-box;
     font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #ffffff;
   }
   .sch-otp-close {
     position: absolute;
-    top: 14px;
-    right: 16px;
-    width: 32px;
-    height: 32px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
+    top: 16px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 50%;
     font-size: 20px;
     line-height: 1;
-    color: #000000;
+    color: #94a3b8;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
   }
   .sch-otp-close:hover {
-    background: #000000;
+    background: #ff5532;
     color: #ffffff;
-    border-color: #000000;
+    border-color: #ff5532;
+    transform: rotate(90deg);
   }
   .sch-otp-badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 14px;
-    background: #000000;
-    color: #ffffff;
+    gap: 7px;
+    padding: 6px 14px;
+    background: rgba(255, 85, 50, 0.14);
+    border: 1px solid rgba(255, 85, 50, 0.35);
+    color: #ff5532;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
     border-radius: 9999px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
   .sch-otp-title {
-    font-size: 22px;
-    font-weight: 700;
-    color: #000000;
+    font-size: 23px;
+    font-weight: 800;
+    color: #ffffff;
     letter-spacing: -0.02em;
     margin: 0 0 6px 0;
   }
   .sch-otp-subtitle {
     font-size: 13px;
-    color: #4b5563;
+    color: #94a3b8;
     max-width: 360px;
-    margin: 0 auto 18px auto;
-    line-height: 1.5;
+    margin: 0 auto 20px auto;
+    line-height: 1.55;
+  }
+  .sch-otp-subtitle strong {
+    color: #f8fafc;
+    font-weight: 700;
   }
   .sch-otp-edit-btn {
     background: transparent;
     border: none;
-    color: #000000;
-    font-weight: 600;
+    color: #ff5532;
+    font-weight: 700;
     font-size: 12px;
     cursor: pointer;
     text-decoration: underline;
-    margin-left: 4px;
+    margin-left: 5px;
+    transition: color 0.15s;
+  }
+  .sch-otp-edit-btn:hover {
+    color: #ff785a;
   }
   .sch-otp-status {
     font-size: 12.5px;
-    color: #1f2937;
-    margin-bottom: 14px;
+    color: #e2e8f0;
+    margin-bottom: 16px;
     font-weight: 500;
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    padding: 9px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 10px 14px;
     text-align: left;
     line-height: 1.5;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
   .sch-otp-error {
     font-size: 12px;
-    color: #dc2626;
-    background: #fef2f2;
-    border: 1px solid #fee2e2;
-    padding: 9px 12px;
-    border-radius: 10px;
-    margin-bottom: 14px;
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
     font-weight: 500;
     text-align: left;
     line-height: 1.5;
@@ -185,18 +196,18 @@
   .sch-otp-inputs-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-    margin-bottom: 16px;
+    gap: 10px;
+    margin-bottom: 18px;
   }
   .sch-otp-digit {
     width: 100%;
-    height: 54px;
-    border: 1.5px solid #d1d5db;
-    background: #f9fafb;
-    border-radius: 12px;
+    height: 56px;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
     font-size: 24px;
-    font-weight: 600;
-    color: #000000;
+    font-weight: 700;
+    color: #ffffff;
     text-align: center;
     font-family: 'Poppins', monospace;
     transition: all 0.15s ease-in-out;
@@ -205,22 +216,23 @@
     box-sizing: border-box;
   }
   .sch-otp-digit:focus {
-    border-color: #000000;
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
+    border-color: #ff5532;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(255, 85, 50, 0.25);
   }
   .sch-otp-digit.filled {
-    border-color: #000000;
-    background: #ffffff;
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.09);
   }
   .sch-otp-digit.is-verified {
-    border-color: #16a34a !important;
-    background: #f0fdf4 !important;
-    color: #16a34a !important;
+    border-color: #22c55e !important;
+    background: rgba(34, 197, 94, 0.18) !important;
+    color: #4ade80 !important;
   }
   .sch-otp-digit.is-error {
-    border-color: #dc2626 !important;
-    background: #fef2f2 !important;
+    border-color: #ef4444 !important;
+    background: rgba(239, 68, 68, 0.2) !important;
+    color: #fca5a5 !important;
     animation: schOtpShake 0.35s ease;
   }
   @keyframes schOtpShake {
@@ -228,73 +240,69 @@
     20% { transform: translateX(-4px); }
     60% { transform: translateX(4px); }
   }
+  /* Invisible reCAPTCHA mount - strictly hidden with zero dimensions to prevent white boxes */
   .sch-recaptcha-mount {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 8px;
-    min-height: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    clip: rect(0, 0, 0, 0);
   }
   .sch-otp-submit-btn {
     width: 100%;
-    background: #000000;
+    background: linear-gradient(135deg, #ff5532 0%, #ea580c 100%);
     color: #ffffff;
     border: none;
     border-radius: 14px;
     padding: 14px 20px;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 25px -5px rgba(255, 85, 50, 0.45);
     font-family: inherit;
   }
   .sch-otp-submit-btn:hover:not(:disabled) {
-    background: #1f2937;
+    background: linear-gradient(135deg, #ff6b4a 0%, #f97316 100%);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 12px 28px -5px rgba(255, 85, 50, 0.55);
   }
   .sch-otp-submit-btn:disabled {
-    opacity: 0.65;
+    opacity: 0.6;
     cursor: not-allowed;
     transform: none;
   }
   .sch-otp-footer {
-    margin-top: 16px;
-    font-size: 12px;
-    color: #6b7280;
+    margin-top: 18px;
+    font-size: 12.5px;
+    color: #94a3b8;
   }
   .sch-otp-footer strong {
-    color: #000000;
+    color: #ff5532;
   }
   .sch-otp-resend-link {
-    color: #000000;
+    color: #ff5532;
     font-weight: 700;
     text-decoration: underline;
+    transition: color 0.15s;
   }
   .sch-otp-resend-link:hover {
-    color: #374151;
+    color: #ff785a;
   }
-  .sch-otp-spinner {
+  .sch-otp-spinner,
+  .sch-otp-spinner-dark {
     display: inline-block;
     width: 15px;
     height: 15px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.25);
     border-radius: 50%;
-    border-top-color: #ffffff;
-    animation: schOtpSpin 0.7s linear infinite;
-    flex-shrink: 0;
-  }
-  .sch-otp-spinner-dark {
-    display: inline-block;
-    width: 14px;
-    height: 14px;
-    border: 2px solid rgba(0, 0, 0, 0.2);
-    border-radius: 50%;
-    border-top-color: #000000;
+    border-top-color: #ff5532;
     animation: schOtpSpin 0.7s linear infinite;
     flex-shrink: 0;
   }
@@ -307,7 +315,7 @@
   }
   @media (max-width: 440px) {
     .sch-otp-card { padding: 26px 18px; }
-    .sch-otp-digit { height: 46px; font-size: 20px; border-radius: 8px; }
+    .sch-otp-digit { height: 48px; font-size: 20px; border-radius: 10px; }
   }
 </style>
 
@@ -444,6 +452,7 @@
         containerEl.id,
         {
           size: "invisible",
+          theme: "dark",
           callback: function () {},
           "expired-callback": function () {
             cleanupRecaptcha();
@@ -456,13 +465,13 @@
       window.scholarshipRecaptchaVerifier = verifier;
       return verifier;
     } catch (e) {
-      console.warn("Invisible reCAPTCHA failed, trying normal fallback:", e);
+      console.warn("Invisible reCAPTCHA failed, retrying clean verifier:", e);
       cleanupRecaptcha();
       const fallbackContainer = getFreshRecaptchaContainer();
       try {
         const fallbackVerifier = new firebase.auth.RecaptchaVerifier(
           fallbackContainer.id,
-          { size: "normal" },
+          { size: "invisible", theme: "dark" },
           targetApp
         );
         await fallbackVerifier.render();
