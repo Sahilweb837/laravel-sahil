@@ -4028,6 +4028,11 @@ class LmsController extends Controller
             } catch (\Throwable $e) {}
         }
 
+        // 4. Auto-sync lead to permanent scholarship archive
+        try {
+            \App\Services\ScholarshipArchiveService::syncArchive();
+        } catch (\Throwable $e) {}
+
         return response()->json([
             'success' => true,
             'user_id' => $user?->id,
@@ -4406,6 +4411,12 @@ class LmsController extends Controller
                 );
             } catch (\Throwable $e) {}
         }
+
+        // Auto-sync completed attempt to permanent archive
+        try {
+            \App\Services\ScholarshipArchiveService::syncArchive();
+        } catch (\Throwable $e) {}
+
         $discountedFee = max(0, $baseFee - $discountAmount);
 
         // Update session

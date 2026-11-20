@@ -92,6 +92,12 @@
             <a href="https://wa.me/919816732055" target="_blank" class="btn-action-top" style="background: #ecfdf5; border-color: #a7f3d0; color: #059669;">
                 <i class="fa-brands fa-whatsapp"></i> Academic Desk
             </a>
+            <a href="{{ admin_url('scholarship/backup/sync') }}" class="btn-action-top" style="background: #ecfdf5; border-color: #a7f3d0; color: #059669;" title="Create permanent JSON snapshot of all scholarship attempts and candidate applications">
+                <i class="fa-solid fa-cloud-arrow-down"></i> Backup Scholarship
+            </a>
+            <a href="{{ admin_url('scholarship/backup/restore') }}" onclick="return confirm('Restore all scholarship attempts and candidate applications from permanent archive?')" class="btn-action-top" style="background: #f1f5f9; border-color: #cbd5e1; color: #334155;" title="Restore all scholarship attempts and candidate applications from snapshot">
+                <i class="fa-solid fa-rotate-left"></i> Restore Archive
+            </a>
         </div>
     </div>
 

@@ -836,22 +836,8 @@
       return;
     }
 
-    // Support instant test/development code '123456'
-    if (otp === "123456") {
-      isVerifyingOtp = true;
-      if (btn) btn.disabled = true;
-      if (spinner) spinner.style.display = "inline-block";
-      if (btnText) btnText.textContent = "Verifying Code...";
-      setStatus('<span class="sch-otp-spinner-dark"></span><span>Verifying test code...</span>');
-
-      setTimeout(function() {
-        onOtpVerifiedSuccess(otp);
-      }, 350);
-      return;
-    }
-
     if (!scholarshipConfirmationResult) {
-      setError("Sending SMS OTP. Please wait for the SMS code to arrive.");
+      setError("SMS OTP request is in progress. Please wait for the SMS code to arrive on your phone.");
       return;
     }
 

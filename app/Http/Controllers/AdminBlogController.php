@@ -615,6 +615,11 @@ class AdminBlogController extends Controller
                 }
             }
 
+            // Sync archive after deletion
+            try {
+                \App\Services\ScholarshipArchiveService::syncArchive();
+            } catch (\Throwable $e) {}
+
             return response()->json([
                 'success' => true,
                 'message' => "Scholarship test record for {$candidateName} has been deleted successfully! The student can now retake the scholarship assessment.",
@@ -625,6 +630,38 @@ class AdminBlogController extends Controller
                 'success' => false,
                 'message' => 'Failed to delete scholarship attempt: ' . $e->getMessage(),
             ], 500);
+        }
+    }
+
+    /**
+     * Admin: Manual Scholarship Attempts Backup Sync
+     */
+    public function backupScholarship()
+    {
+        try {
+            $res = \App\Services\ScholarshipArchiveService::syncArchive();
+            if ($res['success']) {
+                return redirect(admin_url('dashboard#trainingTab'))->with('success', $res['message']);
+            }
+            return redirect(admin_url('dashboard#trainingTab'))->with('error', $res['message']);
+        } catch (\Throwable $e) {
+            return redirect(admin_url('dashboard#trainingTab'))->with('error', 'Backup sync failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Admin: Manual Scholarship Attempts Restore from Archive
+     */
+    public function restoreScholarship()
+    {
+        try {
+            $res = \App\Services\ScholarshipArchiveService::restoreArchive();
+            if ($res['success']) {
+                return redirect(admin_url('dashboard#trainingTab'))->with('success', $res['message']);
+            }
+            return redirect(admin_url('dashboard#trainingTab'))->with('error', $res['message']);
+        } catch (\Throwable $e) {
+            return redirect(admin_url('dashboard#trainingTab'))->with('error', 'Restore failed: ' . $e->getMessage());
         }
     }
 
