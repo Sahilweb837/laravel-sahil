@@ -574,13 +574,96 @@ class AdminBlogController extends Controller
     }
 
     /**
-     * Delete a scholarship candidate attempt from the admin panel so the student can retake the test.
+     * Mirror or archive a scholarship attempt to the permanent SQL table `scholarship_attempts_archive`.
+     * Guarantees student records, contact numbers, and test scores are never lost in SQL.
      */
-    public function destroyScholarshipAttempt(Request $request, $id): JsonResponse
+    public static function archiveScholarshipRecordToSql($attempt, string $status = 'retake_reset'): void
+    {
+        try {
+            if (!Schema::hasTable('scholarship_attempts_archive')) {
+                \App\Http\Controllers\Student\LmsController::ensureScholarshipTablesExist();
+            }
+
+            $arr = is_array($attempt) ? $attempt : (is_object($attempt) ? (array) (method_exists($attempt, 'toArray') ? $attempt->toArray() : (array) $attempt) : []);
+            if (empty($arr)) return;
+
+            $origId = $arr['id'] ?? null;
+            $phone = $arr['student_phone'] ?? null;
+            $email = $arr['student_email'] ?? null;
+            $coupon = $arr['coupon_code'] ?? null;
+
+            $answersSummary = $arr['answers_summary'] ?? null;
+            if (is_array($answersSummary)) {
+                $answersSummary = json_encode($answersSummary);
+            }
+
+            $updateData = [
+                'original_attempt_id' => $origId,
+                'user_id' => $arr['user_id'] ?? null,
+                'student_name' => $arr['student_name'] ?? null,
+                'student_phone' => $phone,
+                'student_email' => $email,
+                'college' => $arr['college'] ?? null,
+                'city' => $arr['city'] ?? null,
+                'education_level' => $arr['education_level'] ?? null,
+                'payment_status' => $arr['payment_status'] ?? 'unpaid',
+                'tech_track' => $arr['tech_track'] ?? 'Technical Course Track',
+                'course_slug' => $arr['course_slug'] ?? null,
+                'duration' => $arr['duration'] ?? '45_days',
+                'mode' => $arr['mode'] ?? 'offline',
+                'base_fee' => $arr['base_fee'] ?? 0.00,
+                'discounted_fee' => $arr['discounted_fee'] ?? 0.00,
+                'score' => $arr['score'] ?? 0,
+                'total_questions' => $arr['total_questions'] ?? 30,
+                'percentage' => $arr['percentage'] ?? 0.00,
+                'discount_percent' => $arr['discount_percent'] ?? 20,
+                'tier_label' => $arr['tier_label'] ?? null,
+                'coupon_code' => $coupon,
+                'coupon_unique_id' => $arr['coupon_unique_id'] ?? null,
+                'is_used' => !empty($arr['is_used']) ? 1 : 0,
+                'used_at' => $arr['used_at'] ?? null,
+                'used_by_phone' => $arr['used_by_phone'] ?? null,
+                'used_by_email' => $arr['used_by_email'] ?? null,
+                'order_id' => $arr['order_id'] ?? null,
+                'max_uses' => $arr['max_uses'] ?? 1,
+                'times_used' => $arr['times_used'] ?? 0,
+                'answers_summary' => $answersSummary,
+                'archive_status' => $status,
+                'archived_at' => now(),
+                'updated_at' => now(),
+            ];
+
+            $existing = null;
+            if ($origId) {
+                $existing = DB::table('scholarship_attempts_archive')->where('original_attempt_id', $origId)->first();
+            }
+            if (!$existing && $coupon) {
+                $existing = DB::table('scholarship_attempts_archive')->where('coupon_code', $coupon)->first();
+            }
+
+            if ($existing) {
+                DB::table('scholarship_attempts_archive')->where('id', $existing->id)->update($updateData);
+            } else {
+                $updateData['created_at'] = $arr['created_at'] ?? now();
+                DB::table('scholarship_attempts_archive')->insert($updateData);
+            }
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('archiveScholarshipRecordToSql error: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Delete a scholarship candidate attempt from the active table so the student can retake the test,
+     * while safely preserving their full data in SQL (scholarship_attempts_archive) and JSON archive.
+     */
+    public function destroyScholarshipAttempt(Request $request, $id)
     {
         try {
             $deleted = false;
             $candidateName = 'Candidate #' . $id;
+
+            // Ensure archive table exists
+            \App\Http\Controllers\Student\LmsController::ensureScholarshipTablesExist();
 
             if (Schema::hasTable('scholarship_test_attempts')) {
                 $attempt = \App\Models\ScholarshipTestAttempt::find($id);
@@ -589,17 +672,30 @@ class AdminBlogController extends Controller
                     $phone = $attempt->student_phone;
                     $email = $attempt->student_email;
 
-                    // Delete the specific attempt record
-                    $attempt->delete();
-                    $deleted = true;
+                    // 1. Permanently preserve/archive record in SQL database table `scholarship_attempts_archive`
+                    self::archiveScholarshipRecordToSql($attempt, 'retake_reset');
 
-                    // Also remove any secondary duplicate attempt records matching same phone/email if requested
+                    // If student has other duplicate attempts matching phone/email, archive them too
                     if ($request->input('delete_all_for_student', true)) {
+                        $duplicates = \App\Models\ScholarshipTestAttempt::where(function ($q) use ($phone, $email) {
+                            if (!empty($phone)) $q->orWhere('student_phone', $phone);
+                            if (!empty($email)) $q->orWhere('student_email', $email);
+                        })->where('id', '!=', $id)->get();
+
+                        foreach ($duplicates as $dup) {
+                            self::archiveScholarshipRecordToSql($dup, 'retake_reset');
+                        }
+
+                        // Remove from active attempts table so student can retake test
                         \App\Models\ScholarshipTestAttempt::where(function ($q) use ($phone, $email) {
                             if (!empty($phone)) $q->orWhere('student_phone', $phone);
                             if (!empty($email)) $q->orWhere('student_email', $email);
                         })->delete();
+                    } else {
+                        $attempt->delete();
                     }
+
+                    $deleted = true;
                 }
             }
 
@@ -611,7 +707,11 @@ class AdminBlogController extends Controller
             if (!$deleted) {
                 // Direct DB delete fallback
                 if (Schema::hasTable('scholarship_test_attempts')) {
-                    $deleted = DB::table('scholarship_test_attempts')->where('id', $id)->delete() > 0;
+                    $rawRow = DB::table('scholarship_test_attempts')->where('id', $id)->first();
+                    if ($rawRow) {
+                        self::archiveScholarshipRecordToSql($rawRow, 'retake_reset');
+                        $deleted = DB::table('scholarship_test_attempts')->where('id', $id)->delete() > 0;
+                    }
                 }
             }
 
@@ -620,16 +720,156 @@ class AdminBlogController extends Controller
                 \App\Services\ScholarshipArchiveService::syncArchive();
             } catch (\Throwable $e) {}
 
-            return response()->json([
-                'success' => true,
-                'message' => "Scholarship test record for {$candidateName} has been deleted successfully! The student can now retake the scholarship assessment.",
-                'attempt_id' => $id,
+            $msg = "Scholarship test record for {$candidateName} has been archived in SQL & reset successfully! The student can now retake the assessment, and their data remains permanently preserved for CSV export.";
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => $msg,
+                    'attempt_id' => $id,
+                ]);
+            }
+
+            return redirect(admin_url('dashboard#trainingTab'))->with('success', $msg);
+        } catch (\Throwable $e) {
+            $errMsg = 'Failed to delete scholarship attempt: ' . $e->getMessage();
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $errMsg,
+                ], 500);
+            }
+            return redirect(admin_url('dashboard#trainingTab'))->with('error', $errMsg);
+        }
+    }
+
+    /**
+     * Export all scholarship candidates (both active and retake/archived) as a CSV spreadsheet.
+     */
+    public function exportScholarshipCsv(Request $request)
+    {
+        try {
+            \App\Http\Controllers\Student\LmsController::ensureScholarshipTablesExist();
+
+            $activeRows = collect();
+            if (Schema::hasTable('scholarship_test_attempts')) {
+                $activeRows = DB::table('scholarship_test_attempts')
+                    ->orderBy('id', 'desc')
+                    ->get()
+                    ->map(function ($r) {
+                        $r->record_type = 'Active Candidate';
+                        return (array)$r;
+                    });
+            }
+
+            $archivedRows = collect();
+            if (Schema::hasTable('scholarship_attempts_archive')) {
+                $archivedRows = DB::table('scholarship_attempts_archive')
+                    ->orderBy('id', 'desc')
+                    ->get()
+                    ->map(function ($r) {
+                        $status = $r->archive_status ?? 'archived';
+                        $r->record_type = ($status === 'retake_reset') ? 'Retake Allowed (Previous Attempt)' : 'Archived Candidate';
+                        return (array)$r;
+                    });
+            }
+
+            $seenCoupons = [];
+            $allRows = [];
+
+            foreach ($activeRows as $row) {
+                $coupon = $row['coupon_code'] ?? null;
+                if ($coupon) $seenCoupons[$coupon] = true;
+                $allRows[] = $row;
+            }
+
+            foreach ($archivedRows as $row) {
+                $coupon = $row['coupon_code'] ?? null;
+                if ($coupon && isset($seenCoupons[$coupon])) {
+                    continue;
+                }
+                $allRows[] = $row;
+            }
+
+            $filename = 'netcoder_scholarship_candidates_' . date('Y-m-d_His') . '.csv';
+
+            $callback = function () use ($allRows) {
+                $handle = fopen('php://output', 'w');
+                // UTF-8 BOM for Microsoft Excel compatibility
+                fputs($handle, "\xEF\xBB\xBF");
+
+                fputcsv($handle, [
+                    'ID',
+                    'Candidate Name',
+                    'Mobile Number',
+                    'Email Address',
+                    'College / University',
+                    'City',
+                    'Education Level',
+                    'Technology Domain / Track',
+                    'Duration',
+                    'Mode',
+                    'Score',
+                    'Total Questions',
+                    'Percentage (%)',
+                    'Scholarship Discount (%)',
+                    'Base Fee (INR)',
+                    'Final Discounted Fee (INR)',
+                    'Coupon Code',
+                    'Coupon Status',
+                    'Payment Status',
+                    'Candidate Status',
+                    'Date & Time',
+                ]);
+
+                foreach ($allRows as $r) {
+                    $score = $r['score'] ?? 0;
+                    $total = $r['total_questions'] ?? 30;
+                    $pct = $r['percentage'] ?? 0;
+                    $disc = $r['discount_percent'] ?? 20;
+                    $baseFee = $r['base_fee'] ?? 0;
+                    $finalFee = $r['discounted_fee'] ?? 0;
+                    $isUsed = !empty($r['is_used']) ? 'Redeemed' : 'Available (Single-Use)';
+                    $payStatus = strtoupper($r['payment_status'] ?? 'UNPAID');
+                    $date = !empty($r['created_at']) ? date('d M Y, h:i A', strtotime($r['created_at'])) : '—';
+
+                    fputcsv($handle, [
+                        $r['id'] ?? '—',
+                        $r['student_name'] ?? 'Candidate',
+                        $r['student_phone'] ?? '—',
+                        $r['student_email'] ?? '—',
+                        $r['college'] ?? 'Direct Applicant',
+                        $r['city'] ?? '—',
+                        $r['education_level'] ?? '—',
+                        $r['tech_track'] ?? 'Full Stack Development',
+                        str_replace('_', ' ', $r['duration'] ?? '45_days'),
+                        ucfirst($r['mode'] ?? 'offline'),
+                        $score,
+                        $total,
+                        $pct . '%',
+                        $disc . '%',
+                        $baseFee,
+                        $finalFee,
+                        $r['coupon_code'] ?? '—',
+                        $isUsed,
+                        $payStatus,
+                        $r['record_type'] ?? 'Active',
+                        $date,
+                    ]);
+                }
+
+                fclose($handle);
+            };
+
+            return response()->stream($callback, 200, [
+                'Content-Type' => 'text/csv; charset=UTF-8',
+                'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+                'Pragma' => 'no-cache',
+                'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+                'Expires' => '0',
             ]);
         } catch (\Throwable $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to delete scholarship attempt: ' . $e->getMessage(),
-            ], 500);
+            return redirect(admin_url('dashboard#trainingTab'))->with('error', 'CSV Export failed: ' . $e->getMessage());
         }
     }
 

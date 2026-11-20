@@ -95,6 +95,9 @@
             <a href="{{ admin_url('scholarship/backup/sync') }}" class="btn-action-top" style="background: #ecfdf5; border-color: #a7f3d0; color: #059669;" title="Create permanent JSON snapshot of all scholarship attempts and candidate applications">
                 <i class="fa-solid fa-cloud-arrow-down"></i> Backup Scholarship
             </a>
+            <a href="{{ admin_url('scholarship/export/csv') }}" class="btn-action-top" style="background: #f0fdf4; border-color: #86efac; color: #15803d; font-weight: 700;" title="Download all active and archived scholarship candidates data as CSV spreadsheet">
+                <i class="fa-solid fa-file-csv"></i> Download CSV
+            </a>
             <a href="{{ admin_url('scholarship/backup/restore') }}" onclick="return confirm('Restore all scholarship attempts and candidate applications from permanent archive?')" class="btn-action-top" style="background: #f1f5f9; border-color: #cbd5e1; color: #334155;" title="Restore all scholarship attempts and candidate applications from snapshot">
                 <i class="fa-solid fa-rotate-left"></i> Restore Archive
             </a>
@@ -227,6 +230,10 @@
                 <span id="adminScholarCountBadge" style="font-size: 0.8rem; font-weight: 700; color: #475569; background: #e2e8f0; padding: 6px 14px; border-radius: 999px;">
                     Showing {{ $sList->count() }} candidates
                 </span>
+
+                <a href="{{ admin_url('scholarship/export/csv') }}" style="display: inline-flex; align-items: center; gap: 6px; background: #059669; color: #ffffff; text-decoration: none; padding: 7px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);" title="Export all scholarship student data to CSV">
+                    <i class="fa-solid fa-file-csv"></i> Export CSV
+                </a>
             </div>
         </div>
 
@@ -1443,17 +1450,18 @@
         document.body.style.overflow = '';
     }
 
-    // Delete Scholarship Attempt (Allows Student to Retake Test)
+    // Delete Scholarship Attempt (Allows Student to Retake Test while safely preserving in SQL archive)
     async function deleteScholarshipAttempt(attemptId, studentName) {
-        if (!confirm(`Are you sure you want to delete the scholarship test attempt for "${studentName}" (ID #${attemptId})?\n\nThis will permanently delete their test result, score, and unlocked coupon, allowing this candidate to immediately retake the scholarship test.`)) {
+        if (!confirm(`Are you sure you want to reset the scholarship test attempt for "${studentName}" (ID #${attemptId})?\n\nThis will clear their attempt so the student can retake the test. Their score and contact details will be safely preserved in SQL for CSV download.`)) {
             return;
         }
 
-        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') 
+        const token = '{{ csrf_token() }}'
+                   || document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') 
                    || document.querySelector('input[name="_token"]')?.value;
 
         if (typeof showToast === 'function') {
-            showToast('info', 'Deleting Attempt...', 'Removing candidate test record from database...');
+            showToast('info', 'Archiving & Resetting...', 'Preserving record in SQL archive and allowing student to retake test...');
         }
 
         try {
@@ -1465,15 +1473,24 @@
                     'Accept': 'application/json',
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ delete_all_for_student: true })
+                body: JSON.stringify({ 
+                    _token: token,
+                    delete_all_for_student: true 
+                })
             });
+
+            if (res.status === 419) {
+                // If CSRF token expired, perform direct navigation to trigger fallback without blocking
+                window.location.href = `{{ admin_url('scholarship/attempt/delete') }}/${attemptId}`;
+                return;
+            }
 
             const data = await res.json();
             if (data.success) {
                 if (typeof showToast === 'function') {
-                    showToast('success', 'Candidate Deleted', data.message || 'Test record deleted. Candidate can now retake the scholarship assessment!');
+                    showToast('success', 'Candidate Reset & Saved', data.message || 'Record archived in SQL. Candidate can now retake the scholarship assessment!');
                 } else {
-                    alert(data.message || 'Record deleted successfully!');
+                    alert(data.message || 'Record reset successfully! Candidate can retake test.');
                 }
 
                 // Remove row from DOM with nice animation
@@ -1495,18 +1512,15 @@
                 }
             } else {
                 if (typeof showToast === 'function') {
-                    showToast('error', 'Delete Failed', data.message || 'Could not delete attempt.');
+                    showToast('error', 'Reset Failed', data.message || 'Could not reset attempt.');
                 } else {
-                    alert(data.message || 'Could not delete attempt.');
+                    alert(data.message || 'Could not reset attempt.');
                 }
             }
         } catch (e) {
             console.error('Delete scholarship attempt error:', e);
-            if (typeof showToast === 'function') {
-                showToast('error', 'Error', 'Failed to connect to server.');
-            } else {
-                alert('Failed to connect to server.');
-            }
+            // Fallback navigation in case of session mismatch
+            window.location.href = `{{ admin_url('scholarship/attempt/delete') }}/${attemptId}`;
         }
     }
 

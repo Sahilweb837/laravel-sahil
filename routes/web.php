@@ -254,6 +254,9 @@ Route::group(['prefix' => $adminPrefix], function () use ($adminPrefix) {
         // Admin Scholarship Candidate Attempt Delete Route (Allows Student to Retake Test)
         Route::match(['get', 'post', 'delete'], '/scholarship/attempt/delete/{id}', [AdminBlogController::class, 'destroyScholarshipAttempt'])->name('admin.scholarship.attempt.destroy');
 
+        // Admin Scholarship CSV Export Route (All Candidates Data Download)
+        Route::match(['get', 'post'], '/scholarship/export/csv', [AdminBlogController::class, 'exportScholarshipCsv'])->name('admin.scholarship.export.csv');
+
         // Admin Scholarship Backup & Restore Routes
         Route::match(['get', 'post'], '/scholarship/backup/sync', [AdminBlogController::class, 'backupScholarship'])->name('admin.scholarship.backup.sync');
         Route::match(['get', 'post'], '/scholarship/backup/restore', [AdminBlogController::class, 'restoreScholarship'])->name('admin.scholarship.backup.restore');

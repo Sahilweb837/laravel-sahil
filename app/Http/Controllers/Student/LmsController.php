@@ -1939,6 +1939,45 @@ class LmsController extends Controller
                 });
             }
 
+            if (!Schema::hasTable('scholarship_attempts_archive')) {
+                Schema::create('scholarship_attempts_archive', function (Blueprint $table) {
+                    $table->id();
+                    $table->unsignedBigInteger('original_attempt_id')->nullable()->index();
+                    $table->unsignedBigInteger('user_id')->nullable()->index();
+                    $table->string('student_name', 255)->nullable();
+                    $table->string('student_phone', 50)->nullable()->index();
+                    $table->string('student_email', 255)->nullable()->index();
+                    $table->string('college', 255)->nullable();
+                    $table->string('city', 100)->nullable();
+                    $table->string('education_level', 150)->nullable();
+                    $table->string('payment_status', 50)->default('unpaid');
+                    $table->string('tech_track', 255)->nullable();
+                    $table->string('course_slug', 255)->nullable();
+                    $table->string('duration', 50)->default('45_days');
+                    $table->string('mode', 50)->default('offline');
+                    $table->decimal('base_fee', 10, 2)->default(0.00);
+                    $table->decimal('discounted_fee', 10, 2)->default(0.00);
+                    $table->integer('score')->default(0);
+                    $table->integer('total_questions')->default(30);
+                    $table->decimal('percentage', 5, 2)->default(0.00);
+                    $table->integer('discount_percent')->default(20);
+                    $table->string('tier_label', 100)->nullable();
+                    $table->string('coupon_code', 100)->nullable()->index();
+                    $table->string('coupon_unique_id', 64)->nullable()->index();
+                    $table->boolean('is_used')->default(false)->index();
+                    $table->timestamp('used_at')->nullable();
+                    $table->string('used_by_phone', 50)->nullable();
+                    $table->string('used_by_email', 255)->nullable();
+                    $table->string('order_id', 100)->nullable();
+                    $table->integer('max_uses')->default(1);
+                    $table->integer('times_used')->default(0);
+                    $table->longText('answers_summary')->nullable();
+                    $table->string('archive_status', 50)->default('active')->index();
+                    $table->timestamp('archived_at')->nullable();
+                    $table->timestamps();
+                });
+            }
+
             // If questions table exists but has 0 rows, attempt to run seeder
             if (Schema::hasTable('scholarship_questions') && ScholarshipQuestion::count() === 0) {
                 if (class_exists(\Database\Seeders\ScholarshipQuestionSeeder::class)) {
@@ -4414,6 +4453,9 @@ class LmsController extends Controller
 
         // Auto-sync completed attempt to permanent archive
         try {
+            if ($attempt && class_exists(\App\Http\Controllers\AdminBlogController::class)) {
+                \App\Http\Controllers\AdminBlogController::archiveScholarshipRecordToSql($attempt, 'active');
+            }
             \App\Services\ScholarshipArchiveService::syncArchive();
         } catch (\Throwable $e) {}
 

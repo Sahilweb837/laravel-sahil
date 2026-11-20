@@ -44,10 +44,19 @@ class ScholarshipArchiveService
     {
         try {
             $attempts = [];
+            $attemptsArchive = [];
             $applications = [];
 
             if (Schema::hasTable('scholarship_test_attempts')) {
                 $attempts = DB::table('scholarship_test_attempts')
+                    ->orderBy('id', 'asc')
+                    ->get()
+                    ->map(fn($r) => (array)$r)
+                    ->toArray();
+            }
+
+            if (Schema::hasTable('scholarship_attempts_archive')) {
+                $attemptsArchive = DB::table('scholarship_attempts_archive')
                     ->orderBy('id', 'asc')
                     ->get()
                     ->map(fn($r) => (array)$r)
@@ -63,10 +72,11 @@ class ScholarshipArchiveService
             }
 
             $attemptCount = count($attempts);
+            $archiveCount = count($attemptsArchive);
             $appCount = count($applications);
 
             // Safety check: if DB has 0 attempts and 0 applications, do not overwrite archive file; try restoring instead
-            if ($attemptCount === 0 && $appCount === 0) {
+            if ($attemptCount === 0 && $archiveCount === 0 && $appCount === 0) {
                 return self::restoreArchive();
             }
 
@@ -74,8 +84,10 @@ class ScholarshipArchiveService
                 '_comment' => 'Permanent Netcoder Scholarship Test & Training Applications Archive. Automatically managed. Do NOT delete.',
                 'last_synced' => now()->toIso8601String(),
                 'total_attempts' => $attemptCount,
+                'total_archived' => $archiveCount,
                 'total_applications' => $appCount,
                 'scholarship_test_attempts' => $attempts,
+                'scholarship_attempts_archive' => $attemptsArchive,
                 'training_applications' => $applications,
             ];
 
@@ -139,6 +151,17 @@ class ScholarshipArchiveService
                         unset($rowArr['id']);
                         DB::table('scholarship_test_attempts')->updateOrInsert(['id' => $id], $rowArr);
                         $restoredAttempts++;
+                    }
+                }
+            }
+
+            if (Schema::hasTable('scholarship_attempts_archive') && !empty($payload['scholarship_attempts_archive'])) {
+                foreach ($payload['scholarship_attempts_archive'] as $row) {
+                    $rowArr = (array)$row;
+                    $id = $rowArr['id'] ?? null;
+                    if ($id) {
+                        unset($rowArr['id']);
+                        DB::table('scholarship_attempts_archive')->updateOrInsert(['id' => $id], $rowArr);
                     }
                 }
             }
