@@ -3750,16 +3750,35 @@ class LmsController extends Controller
         try {
             if (Schema::hasTable('scholarship_questions')) {
                 $queryTrack = $track ?: ($course?->title ?? 'web');
-                $technicalQuestions = ScholarshipQuestion::forTrack($queryTrack)
+                $candidates = ScholarshipQuestion::forTrack($queryTrack)
                     ->where('category', '!=', 'aptitude')
                     ->where('is_active', true)
                     ->whereColumn('option_a', '!=', 'option_b')
                     ->whereColumn('option_a', '!=', 'option_c')
-                    ->where('option_a', 'not like', '%state encapsulation%')
-                    ->where('option_a', 'not like', '%optimal execution%')
                     ->inRandomOrder()
-                    ->limit(30)
+                    ->limit(60)
                     ->get();
+
+                // Guarantee 100% distinct questions with unique option signatures
+                $seenSignatures = [];
+                $uniqueCollection = collect();
+
+                foreach ($candidates as $q) {
+                    $opts = [$q->option_a, $q->option_b, $q->option_c, $q->option_d];
+                    sort($opts);
+                    $sig = implode('|||', $opts);
+
+                    if (!isset($seenSignatures[$sig])) {
+                        $seenSignatures[$sig] = true;
+                        $uniqueCollection->push($q);
+                    }
+
+                    if ($uniqueCollection->count() >= 30) {
+                        break;
+                    }
+                }
+
+                $technicalQuestions = $uniqueCollection;
 
                 if ($technicalQuestions->count() < 30) {
                     $needed = 30 - $technicalQuestions->count();
@@ -3769,12 +3788,24 @@ class LmsController extends Controller
                         ->where('is_active', true)
                         ->whereColumn('option_a', '!=', 'option_b')
                         ->whereColumn('option_a', '!=', 'option_c')
-                        ->where('option_a', 'not like', '%state encapsulation%')
-                        ->where('option_a', 'not like', '%optimal execution%')
                         ->inRandomOrder()
-                        ->limit($needed)
+                        ->limit(40)
                         ->get();
-                    $technicalQuestions = $technicalQuestions->merge($extra);
+
+                    foreach ($extra as $eq) {
+                        $opts = [$eq->option_a, $eq->option_b, $eq->option_c, $eq->option_d];
+                        sort($opts);
+                        $sig = implode('|||', $opts);
+
+                        if (!isset($seenSignatures[$sig])) {
+                            $seenSignatures[$sig] = true;
+                            $technicalQuestions->push($eq);
+                        }
+
+                        if ($technicalQuestions->count() >= 30) {
+                            break;
+                        }
+                    }
                 }
             }
         } catch (\Throwable $e) {

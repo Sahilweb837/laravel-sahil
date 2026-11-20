@@ -260,6 +260,10 @@ Route::group(['prefix' => $adminPrefix], function () use ($adminPrefix) {
         // Admin Scholarship Backup & Restore Routes
         Route::match(['get', 'post'], '/scholarship/backup/sync', [AdminBlogController::class, 'backupScholarship'])->name('admin.scholarship.backup.sync');
         Route::match(['get', 'post'], '/scholarship/backup/restore', [AdminBlogController::class, 'restoreScholarship'])->name('admin.scholarship.backup.restore');
+
+        // Admin Scholarship Master Question & Answer Sheet Routes
+        Route::get('/scholarship/questions/api', [AdminBlogController::class, 'apiGetScholarshipQuestions'])->name('admin.scholarship.questions.api');
+        Route::post('/scholarship/questions/reseed', [AdminBlogController::class, 'reseedScholarshipQuestions'])->name('admin.scholarship.questions.reseed');
     });
 });
 

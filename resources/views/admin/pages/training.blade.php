@@ -152,7 +152,7 @@
     {{-- Early Global Sub-Tab Switcher Definition --}}
     <script>
         window.switchTrainingSubTab = function(tabKey) {
-            const subTabs = ['scholarship', 'training', 'payments', 'scholarConfig'];
+            const subTabs = ['scholarship', 'training', 'payments', 'scholarConfig', 'answerSheet'];
             subTabs.forEach(function(k) {
                 const content = document.getElementById('subTab' + k.charAt(0).toUpperCase() + k.slice(1) + 'Content');
                 const btn = document.getElementById('tabBtn' + k.charAt(0).toUpperCase() + k.slice(1));
@@ -192,6 +192,9 @@
         </button>
         <button type="button" id="tabBtnScholarConfig" onclick="switchTrainingSubTab('scholarConfig')" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1.5px solid #cbd5e1; background: #fff; color: #475569; transition: all 0.2s ease;">
             <i class="fa-solid fa-sliders mr-1"></i> Course Tracks &amp; Fee Config
+        </button>
+        <button type="button" id="tabBtnAnswerSheet" onclick="switchTrainingSubTab('answerSheet')" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1.5px solid #cbd5e1; background: #fff; color: #475569; transition: all 0.2s ease;">
+            <i class="fa-solid fa-file-circle-check mr-1" style="color: #10b981;"></i> Question Answer Sheet ({{ isset($allScholarshipQuestions) ? $allScholarshipQuestions->count() : 690 }})
         </button>
     </div>
 
@@ -1009,7 +1012,339 @@
             </div>
         </form>
     </div>
+
+    {{-- ============================================================== --}}
+    {{-- SUB-TAB 5: OFFICIAL CBT EXAM QUESTION & ANSWER SHEET (MASTER)  --}}
+    {{-- ============================================================== --}}
+    <div id="subTabAnswerSheetContent" style="display: none;">
+        @php
+            $masterQuestions = isset($allScholarshipQuestions) && $allScholarshipQuestions->isNotEmpty()
+                ? $allScholarshipQuestions
+                : \App\Models\ScholarshipQuestion::orderBy('id', 'asc')->get();
+            $masterTotal = $masterQuestions->count();
+            $catGroups = $masterQuestions->groupBy('category');
+        @endphp
+
+        {{-- Top Hero Ribbon --}}
+        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1.5px solid #bbf7d0; border-radius: 16px; padding: 20px 24px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <div style="display: inline-flex; align-items: center; gap: 6px; background: #15803d; color: #ffffff; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
+                    <i class="fa-solid fa-file-circle-check"></i> Official Question Bank &amp; Answer Key
+                </div>
+                <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 800; color: #0f172a; margin: 0 0 6px; display: flex; align-items: center; gap: 8px;">
+                    Official Scholarship CBT Exam Question Answer Sheet
+                </h3>
+                <p style="font-size: 0.84rem; color: #334155; margin: 0; max-width: 800px; line-height: 1.45;">
+                    Complete question-by-question answer sheet containing all <strong>{{ $masterTotal }} authentic questions</strong>, option permutations (A, B, C, D), verified correct answers, and conceptual blueprints across all 10 specialized training domains.
+                </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" onclick="reseedMasterQuestionsBank()" id="btnReseedMasterBank" style="background: #ffffff; border: 1.5px solid #86efac; color: #166534; font-weight: 700; padding: 9px 18px; font-size: 0.85rem; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
+                    <i class="fa-solid fa-arrows-rotate" id="reseedSpinnerIcon"></i>
+                    <span>Re-Sync Verified Question Bank</span>
+                </button>
+                <button type="button" onclick="printMasterAnswerSheet()" style="background: #16a34a; border: 1.5px solid #16a34a; color: #ffffff; font-weight: 800; padding: 9px 18px; font-size: 0.85rem; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Print Answer Sheet</span>
+                </button>
+            </div>
+        </div>
+
+        {{-- Metrics & Domain Quick Filter Pills --}}
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 22px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+            {{-- Filter Pills Navigation --}}
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                <span style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b;">
+                    <i class="fa-solid fa-filter mr-1"></i> Filter By Examination Domain
+                </span>
+                <span id="answerSheetFilteredCount" style="font-size: 0.8rem; font-weight: 700; color: #15803d; background: #dcfce7; padding: 3px 12px; border-radius: 999px;">
+                    Showing all {{ $masterTotal }} questions
+                </span>
+            </div>
+
+            <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; flex-wrap: wrap;" id="ansDomainPillsContainer">
+                <button type="button" class="ans-domain-pill active" data-category="all" onclick="selectAnswerDomainFilter('all', this)" style="padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; border: 1.5px solid #16a34a; background: #16a34a; color: #ffffff; cursor: pointer; transition: all 0.15s ease;">
+                    All Domains ({{ $masterTotal }})
+                </button>
+                @php
+                    $domainLabels = [
+                        'web-development' => ['Full-Stack Web Dev', 'fa-globe', '#ea580c'],
+                        'php-laravel' => ['PHP & Laravel', 'fa-cubes', '#dc2626'],
+                        'mern-stack' => ['MERN Stack', 'fa-layer-group', '#0284c7'],
+                        'core-programming' => ['Core Programming & DSA', 'fa-code', '#7c3aed'],
+                        'data-science-ai' => ['Python AI & Data Science', 'fa-robot', '#2563eb'],
+                        'cyber-security' => ['Cyber Security & Hacking', 'fa-shield-halved', '#b91c1c'],
+                        'cloud-devops' => ['Cloud DevOps & AWS/Docker', 'fa-cloud', '#0891b2'],
+                        'ui-ux-design' => ['UI/UX Figma Design', 'fa-palette', '#d97706'],
+                        'digital-marketing' => ['Digital Marketing & SEO', 'fa-bullhorn', '#059669'],
+                        'aptitude' => ['General Quantitative Aptitude', 'fa-brain', '#4f46e5'],
+                    ];
+                @endphp
+                @foreach($domainLabels as $cSlug => $cMeta)
+                    @php $cCount = isset($catGroups[$cSlug]) ? $catGroups[$cSlug]->count() : 0; @endphp
+                    <button type="button" class="ans-domain-pill" data-category="{{ $cSlug }}" onclick="selectAnswerDomainFilter('{{ $cSlug }}', this)" style="padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s ease;">
+                        <i class="fa-solid {{ $cMeta[1] }} mr-1" style="color: {{ $cMeta[2] }};"></i> {{ $cMeta[0] }} ({{ $cCount }})
+                    </button>
+                @endforeach
+            </div>
+
+            {{-- Live Search & Filter Bar --}}
+            <div style="display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; align-items: center; padding-top: 14px; border-top: 1px solid #f1f5f9;">
+                <div style="flex: 1; min-width: 260px; display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 14px;">
+                    <i class="fa-solid fa-magnifying-glass" style="color: #94a3b8; font-size: 0.9rem;"></i>
+                    <input type="text" id="ansSheetSearchInput" oninput="debounceAnswerSheetSearch()" placeholder="Search by question text, option choices, keyword, or explanation..." style="width: 100%; border: none; background: transparent; outline: none; font-size: 0.86rem; color: #0f172a; font-weight: 600;">
+                    <button type="button" onclick="clearAnswerSheetSearch()" style="background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 0.8rem;" title="Clear search">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                {{-- Filter by Correct Answer Key --}}
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <label style="font-size: 0.78rem; font-weight: 700; color: #64748b; white-space: nowrap;">Answer Key:</label>
+                    <select id="ansSheetKeyFilter" onchange="filterAnswerSheetList()" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.82rem; font-weight: 700; color: #0f172a; background: #ffffff; outline: none; cursor: pointer;">
+                        <option value="all">All Keys (A, B, C, D)</option>
+                        <option value="A">Option A Only</option>
+                        <option value="B">Option B Only</option>
+                        <option value="C">Option C Only</option>
+                        <option value="D">Option D Only</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        {{-- Master Questions List Container --}}
+        <div id="masterQuestionsListWrap" style="display: flex; flex-direction: column; gap: 16px;">
+            @foreach($masterQuestions as $idx => $mq)
+                @php
+                    $catMeta = $domainLabels[$mq->category] ?? ['General Technical', 'fa-code', '#475569'];
+                    $correctAns = strtoupper(trim($mq->correct_option));
+                @endphp
+                <div class="master-q-card" 
+                     data-id="{{ $mq->id }}" 
+                     data-category="{{ $mq->category }}" 
+                     data-correct="{{ $correctAns }}" 
+                     data-search-text="{{ strtolower($mq->question . ' ' . $mq->option_a . ' ' . $mq->option_b . ' ' . $mq->option_c . ' ' . $mq->option_d . ' ' . $mq->explanation) }}"
+                     style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); transition: all 0.2s ease;">
+                    
+                    {{-- Card Header: Meta Badges & Correct Answer Highlight --}}
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <span style="font-weight: 800; font-size: 0.88rem; color: #0f172a; font-family: monospace; background: #f8fafc; border: 1px solid #e2e8f0; padding: 2px 8px; border-radius: 6px;">
+                                #Q-{{ sprintf('%03d', $mq->id) }}
+                            </span>
+                            <span style="display: inline-flex; align-items: center; gap: 5px; background: rgba(0,0,0,0.04); color: {{ $catMeta[2] }}; font-weight: 700; font-size: 0.76rem; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.06);">
+                                <i class="fa-solid {{ $catMeta[1] }}"></i> {{ $catMeta[0] }}
+                            </span>
+                            <span style="background: #f1f5f9; color: #64748b; font-weight: 600; font-size: 0.72rem; padding: 2px 8px; border-radius: 6px; text-transform: uppercase;">
+                                {{ $mq->difficulty ?? 'Intermediate' }}
+                            </span>
+                        </div>
+
+                        {{-- Verified Answer Key Highlight Pill --}}
+                        <div style="display: inline-flex; align-items: center; gap: 6px; background: #ecfdf5; border: 1.5px solid #10b981; color: #047857; font-weight: 800; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.15);">
+                            <i class="fa-solid fa-circle-check" style="color: #10b981;"></i>
+                            <span>Correct Answer: Option {{ $correctAns }}</span>
+                        </div>
+                    </div>
+
+                    {{-- Question Text Statement --}}
+                    <div style="font-size: 0.96rem; font-weight: 700; color: #0f172a; line-height: 1.5; margin-bottom: 14px;">
+                        {{ $mq->question }}
+                    </div>
+
+                    {{-- 4 Option Choices (2x2 Grid with Correct Option Highlighted) --}}
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-bottom: 14px;">
+                        {{-- Option A --}}
+                        <div style="padding: 10px 14px; border-radius: 10px; font-size: 0.84rem; display: flex; align-items: flex-start; gap: 8px; transition: all 0.15s ease; {{ $correctAns === 'A' ? 'border: 2px solid #10b981; background: #f0fdf4; color: #166534; font-weight: 700;' : 'border: 1px solid #e2e8f0; background: #ffffff; color: #334155;' }}">
+                            <span style="width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; shrink-0; {{ $correctAns === 'A' ? 'background: #10b981; color: #fff;' : 'background: #f1f5f9; color: #64748b;' }}">A</span>
+                            <div style="flex: 1; word-break: break-word;">
+                                {{ $mq->option_a }}
+                                @if($correctAns === 'A')
+                                    <span style="display: inline-block; margin-left: 6px; font-size: 0.72rem; color: #15803d; font-weight: 800;">✓ Correct</span>
+                                @endif
+                            </div>
+                        </div>
+
+                        {{-- Option B --}}
+                        <div style="padding: 10px 14px; border-radius: 10px; font-size: 0.84rem; display: flex; align-items: flex-start; gap: 8px; transition: all 0.15s ease; {{ $correctAns === 'B' ? 'border: 2px solid #10b981; background: #f0fdf4; color: #166534; font-weight: 700;' : 'border: 1px solid #e2e8f0; background: #ffffff; color: #334155;' }}">
+                            <span style="width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; shrink-0; {{ $correctAns === 'B' ? 'background: #10b981; color: #fff;' : 'background: #f1f5f9; color: #64748b;' }}">B</span>
+                            <div style="flex: 1; word-break: break-word;">
+                                {{ $mq->option_b }}
+                                @if($correctAns === 'B')
+                                    <span style="display: inline-block; margin-left: 6px; font-size: 0.72rem; color: #15803d; font-weight: 800;">✓ Correct</span>
+                                @endif
+                            </div>
+                        </div>
+
+                        {{-- Option C --}}
+                        <div style="padding: 10px 14px; border-radius: 10px; font-size: 0.84rem; display: flex; align-items: flex-start; gap: 8px; transition: all 0.15s ease; {{ $correctAns === 'C' ? 'border: 2px solid #10b981; background: #f0fdf4; color: #166534; font-weight: 700;' : 'border: 1px solid #e2e8f0; background: #ffffff; color: #334155;' }}">
+                            <span style="width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; shrink-0; {{ $correctAns === 'C' ? 'background: #10b981; color: #fff;' : 'background: #f1f5f9; color: #64748b;' }}">C</span>
+                            <div style="flex: 1; word-break: break-word;">
+                                {{ $mq->option_c }}
+                                @if($correctAns === 'C')
+                                    <span style="display: inline-block; margin-left: 6px; font-size: 0.72rem; color: #15803d; font-weight: 800;">✓ Correct</span>
+                                @endif
+                            </div>
+                        </div>
+
+                        {{-- Option D --}}
+                        <div style="padding: 10px 14px; border-radius: 10px; font-size: 0.84rem; display: flex; align-items: flex-start; gap: 8px; transition: all 0.15s ease; {{ $correctAns === 'D' ? 'border: 2px solid #10b981; background: #f0fdf4; color: #166534; font-weight: 700;' : 'border: 1px solid #e2e8f0; background: #ffffff; color: #334155;' }}">
+                            <span style="width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; shrink-0; {{ $correctAns === 'D' ? 'background: #10b981; color: #fff;' : 'background: #f1f5f9; color: #64748b;' }}">D</span>
+                            <div style="flex: 1; word-break: break-word;">
+                                {{ $mq->option_d }}
+                                @if($correctAns === 'D')
+                                    <span style="display: inline-block; margin-left: 6px; font-size: 0.72rem; color: #15803d; font-weight: 800;">✓ Correct</span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Conceptual Explanation / Solution Blueprint --}}
+                    @if(!empty($mq->explanation))
+                        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 0.8rem; color: #475569; display: flex; align-items: flex-start; gap: 8px;">
+                            <i class="fa-solid fa-lightbulb" style="color: #eab308; margin-top: 2px;"></i>
+                            <div>
+                                <strong style="color: #0f172a;">Conceptual Blueprint:</strong> {{ $mq->explanation }}
+                            </div>
+                        </div>
+                    @endif
+
+                </div>
+            @endforeach
+        </div>
+
+        {{-- No Results Found Fallback --}}
+        <div id="ansSheetNoResults" style="display: none; background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 16px; padding: 40px; text-align: center; color: #64748b;">
+            <i class="fa-solid fa-circle-question" style="font-size: 2.2rem; color: #94a3b8; margin-bottom: 12px;"></i>
+            <h4 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin: 0 0 6px;">No Matching Questions Found</h4>
+            <p style="font-size: 0.85rem; margin: 0;">Try adjusting your keyword search or domain filter.</p>
+        </div>
+
+    </div>
 </div>
+
+<script>
+    // Answer Sheet Domain and Keyword Filter Logic
+    let currentAnsCategory = 'all';
+    let ansSearchDebounceTimer = null;
+
+    function selectAnswerDomainFilter(category, buttonEl) {
+        currentAnsCategory = category;
+        const allPills = document.querySelectorAll('#ansDomainPillsContainer .ans-domain-pill');
+        allPills.forEach(p => {
+            p.style.background = '#ffffff';
+            p.style.color = '#475569';
+            p.style.borderColor = '#cbd5e1';
+            p.classList.remove('active');
+        });
+
+        if (buttonEl) {
+            buttonEl.style.background = '#16a34a';
+            buttonEl.style.color = '#ffffff';
+            buttonEl.style.borderColor = '#16a34a';
+            buttonEl.classList.add('active');
+        }
+
+        filterAnswerSheetList();
+    }
+
+    function debounceAnswerSheetSearch() {
+        clearTimeout(ansSearchDebounceTimer);
+        ansSearchDebounceTimer = setTimeout(filterAnswerSheetList, 200);
+    }
+
+    function clearAnswerSheetSearch() {
+        const inp = document.getElementById('ansSheetSearchInput');
+        if (inp) {
+            inp.value = '';
+            filterAnswerSheetList();
+        }
+    }
+
+    function filterAnswerSheetList() {
+        const searchInput = document.getElementById('ansSheetSearchInput');
+        const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        const keyFilter = document.getElementById('ansSheetKeyFilter');
+        const selectedKey = keyFilter ? keyFilter.value : 'all';
+
+        const cards = document.querySelectorAll('#masterQuestionsListWrap .master-q-card');
+        const noResults = document.getElementById('ansSheetNoResults');
+        const countDisplay = document.getElementById('answerSheetFilteredCount');
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            const correctKey = card.getAttribute('data-correct');
+            const searchText = card.getAttribute('data-search-text') || '';
+
+            const matchCategory = (currentAnsCategory === 'all' || cat === currentAnsCategory);
+            const matchKey = (selectedKey === 'all' || correctKey === selectedKey);
+            const matchSearch = (!query || searchText.includes(query));
+
+            if (matchCategory && matchKey && matchSearch) {
+                card.style.display = 'block';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        if (countDisplay) {
+            countDisplay.textContent = `Showing ${visibleCount} of ${cards.length} questions`;
+        }
+
+        if (noResults) {
+            noResults.style.display = (visibleCount === 0) ? 'block' : 'none';
+        }
+    }
+
+    // AJAX Re-seed Master Questions Bank
+    async function reseedMasterQuestionsBank() {
+        if (!confirm('Are you sure you want to re-sync the Master Question Bank with all 690 verified questions? This will ensure 100% genuine questions and distinct options across all domains.')) {
+            return;
+        }
+
+        const btn = document.getElementById('btnReseedMasterBank');
+        const spinner = document.getElementById('reseedSpinnerIcon');
+        const origHTML = btn ? btn.innerHTML : '';
+
+        if (btn) btn.disabled = true;
+        if (spinner) spinner.className = 'fa-solid fa-spinner fa-spin';
+
+        try {
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+            const res = await fetch("{{ route('admin.scholarship.questions.reseed') }}", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': token,
+                    'Accept': 'application/json'
+                }
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                alert('✓ ' + data.message);
+                window.location.reload();
+            } else {
+                alert('Notice: ' + (data.message || 'Sync failed.'));
+            }
+        } catch (e) {
+            alert('Error triggering re-sync: ' + e.message);
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = origHTML;
+            }
+        }
+    }
+
+    // Print Answer Sheet Function
+    function printMasterAnswerSheet() {
+        window.print();
+    }
+</script>
 
 {{-- ============================================================== --}}
 {{-- MODAL: CANDIDATE SCHOLARSHIP DOSSIER & MARKS BREAKDOWN        --}}
@@ -1205,7 +1540,7 @@
 <script>
     // Sub-Tab Switcher inside Training Panel
     function switchTrainingSubTab(tabKey) {
-        const subTabs = ['scholarship', 'training', 'payments', 'scholarConfig'];
+        const subTabs = ['scholarship', 'training', 'payments', 'scholarConfig', 'answerSheet'];
         subTabs.forEach(k => {
             const content = document.getElementById('subTab' + k.charAt(0).toUpperCase() + k.slice(1) + 'Content');
             const btn = document.getElementById('tabBtn' + k.charAt(0).toUpperCase() + k.slice(1));

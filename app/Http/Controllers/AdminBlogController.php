@@ -491,6 +491,13 @@ class AdminBlogController extends Controller
             }
         } catch (\Throwable $e) {}
 
+        $allScholarshipQuestions = collect();
+        try {
+            if (Schema::hasTable('scholarship_questions')) {
+                $allScholarshipQuestions = \App\Models\ScholarshipQuestion::orderBy('id', 'asc')->get();
+            }
+        } catch (\Throwable $e) {}
+
         return view('admin.dashboard', compact(
             'blogs', 'edit_blog', 'totalBlogs', 'totalSections', 'totalViews', 'topBlogs',
             'uniqueAuthors', 'totalTags', 'dbStats', 'courses', 'courseCategories', 'categoriesList',
@@ -499,7 +506,7 @@ class AdminBlogController extends Controller
             'feedbackJsonData', 'feedbackRatings', 'feedbackCourses',
             'trainingApplications', 'scholarshipAttempts', 'totalTrainingApplicants', 'totalScholarshipAttempts',
             'totalEnrolledOrPaid', 'totalPaymentsCount', 'totalPaymentsAmount', 'ordersList',
-            'scholarshipSettings', 'scholarshipQuestionStats'
+            'scholarshipSettings', 'scholarshipQuestionStats', 'allScholarshipQuestions'
         ));
     }
 
@@ -905,6 +912,65 @@ class AdminBlogController extends Controller
         }
     }
 
+
+    /**
+     * Admin: API to fetch questions for Question Answer Sheet view
+     */
+    public function apiGetScholarshipQuestions(Request $request): JsonResponse
+    {
+        try {
+            $query = \App\Models\ScholarshipQuestion::query();
+            if ($request->filled('category') && $request->category !== 'all') {
+                $query->where('category', $request->category);
+            }
+            if ($request->filled('search')) {
+                $s = trim($request->search);
+                $query->where(function ($q) use ($s) {
+                    $q->where('question', 'like', "%{$s}%")
+                      ->orWhere('option_a', 'like', "%{$s}%")
+                      ->orWhere('option_b', 'like', "%{$s}%")
+                      ->orWhere('option_c', 'like', "%{$s}%")
+                      ->orWhere('option_d', 'like', "%{$s}%")
+                      ->orWhere('explanation', 'like', "%{$s}%");
+                });
+            }
+            $questions = $query->orderBy('id', 'asc')->get();
+            $categoryCounts = \App\Models\ScholarshipQuestion::select('category', \DB::raw('count(*) as count'))
+                ->groupBy('category')
+                ->pluck('count', 'category')
+                ->toArray();
+
+            return response()->json([
+                'success' => true,
+                'total' => $questions->count(),
+                'categories' => $categoryCounts,
+                'questions' => $questions,
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Admin: Re-seed / Sync Verified Master Question Bank
+     */
+    public function reseedScholarshipQuestions(Request $request): JsonResponse
+    {
+        try {
+            if (class_exists(\Database\Seeders\ScholarshipQuestionSeeder::class)) {
+                (new \Database\Seeders\ScholarshipQuestionSeeder())->run();
+                $count = \App\Models\ScholarshipQuestion::count();
+                return response()->json([
+                    'success' => true,
+                    'message' => "Successfully re-seeded and verified {$count} genuine questions across all domains!",
+                    'total' => $count,
+                ]);
+            }
+            return response()->json(['success' => false, 'message' => 'Seeder class not found'], 500);
+        } catch (\Throwable $e) {
+            return response()->json(['success' => false, 'message' => 'Reseed failed: ' . $e->getMessage()], 500);
+        }
+    }
 
     public function store(Request $request)
     {

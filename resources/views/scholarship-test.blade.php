@@ -102,6 +102,13 @@
   </script>
 
   <style>
+    /* Hide floating reCAPTCHA white badge */
+    .grecaptcha-badge {
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
     /* NETCODER REWARD COUPON TICKET (100% SAME-TO-SAME AS REFERENCE DESIGN) */
     .netcoder-reward-coupon-card-wrap {
       width: 100%;
@@ -1908,14 +1915,6 @@
               <span id="reachSummaryNetPayable"></span>
             </div>
 
-          </div>
-
-          {{-- 6. BOTTOM ACTION BUTTON: NETCODER MAIN WEBSITE --}}
-          <div class="pt-1 mb-8 max-w-sm mx-auto">
-            <a href="{{ url('/') }}" class="w-full py-3.5 px-5 rounded-2xl bg-white border border-gray-200 hover:border-[#ff5532] text-gray-700 hover:text-[#ff5532] font-black text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-2xs group">
-              <i class="fa-solid fa-house text-gray-400 group-hover:text-[#ff5532] text-sm transition"></i>
-              <span>Visit Netcoder Main Website</span>
-            </a>
           </div>
 
         </div>

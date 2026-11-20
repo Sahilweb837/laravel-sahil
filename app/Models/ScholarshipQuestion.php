@@ -39,22 +39,22 @@ class ScholarshipQuestion extends Model
 
         $track = strtolower(trim($track));
         $category = match (true) {
-            str_contains($track, 'web') || str_contains($track, 'full') || str_contains($track, 'front') || str_contains($track, 'php') || str_contains($track, 'node') || str_contains($track, 'react') => 'web-development',
-            str_contains($track, 'data') || str_contains($track, 'python') || str_contains($track, 'ai') || str_contains($track, 'machine') || str_contains($track, 'ml') => 'data-science-ai',
+            str_contains($track, 'php') || str_contains($track, 'laravel') => 'php-laravel',
+            str_contains($track, 'mern') || str_contains($track, 'react') || str_contains($track, 'node') || str_contains($track, 'express') || str_contains($track, 'mongo') => 'mern-stack',
+            str_contains($track, 'c++') || str_contains($track, 'java') || str_contains($track, 'dsa') || str_contains($track, 'algorithm') || str_contains($track, 'structures') || str_contains($track, 'spring') || str_contains($track, 'oop') => 'core-programming',
+            str_contains($track, 'python') || str_contains($track, 'ai') || str_contains($track, 'machine') || str_contains($track, 'ml') || str_contains($track, 'analytics') || str_contains($track, 'data') => 'data-science-ai',
             str_contains($track, 'cyber') || str_contains($track, 'hack') || str_contains($track, 'security') => 'cyber-security',
-            str_contains($track, 'ui') || str_contains($track, 'ux') || str_contains($track, 'design') || str_contains($track, 'graphic') => 'ui-ux-design',
             str_contains($track, 'cloud') || str_contains($track, 'devops') || str_contains($track, 'aws') || str_contains($track, 'docker') => 'cloud-devops',
-            str_contains($track, 'market') || str_contains($track, 'seo') || str_contains($track, 'digital') => 'digital-marketing',
-            default => 'core-programming',
+            str_contains($track, 'ui') || str_contains($track, 'ux') || str_contains($track, 'design') || str_contains($track, 'figma') => 'ui-ux-design',
+            str_contains($track, 'market') || str_contains($track, 'seo') || str_contains($track, 'digital') || str_contains($track, 'ads') => 'digital-marketing',
+            default => 'web-development',
         };
 
         return $query->where('is_active', true)
             ->where(function ($q) use ($category) {
                 $q->where('category', $category);
                 if ($category === 'web-development') {
-                    $q->orWhereIn('category', ['php-laravel', 'mern-stack', 'core-programming']);
-                } else {
-                    $q->orWhere('category', 'core-programming');
+                    $q->orWhereIn('category', ['php-laravel', 'mern-stack']);
                 }
             });
     }
