@@ -223,6 +223,37 @@
       window.scrollTo({ top: 120, behavior: 'smooth' });
     };
 
+    window.onTrackDropdownChange = function(el) {
+      if (typeof window._onTrackDropdownChangeImpl === 'function') {
+        return window._onTrackDropdownChangeImpl(el);
+      }
+    };
+    window.onTenureDropdownChange = function(el) {
+      if (typeof window._onTenureDropdownChangeImpl === 'function') {
+        return window._onTenureDropdownChangeImpl(el);
+      }
+    };
+    window.selectScholarModeDirect = function(mode) {
+      if (typeof window._selectScholarModeDirectImpl === 'function') {
+        return window._selectScholarModeDirectImpl(mode);
+      }
+    };
+    window.selectScholarTrack = function(track, slug, btn) {
+      if (typeof window._selectScholarTrackImpl === 'function') {
+        return window._selectScholarTrackImpl(track, slug, btn);
+      }
+    };
+    window.selectScholarTenure = function(key, btn) {
+      if (typeof window._selectScholarTenureImpl === 'function') {
+        return window._selectScholarTenureImpl(key, btn);
+      }
+    };
+    window.selectScholarMode = function(mode, btn) {
+      if (typeof window._selectScholarModeImpl === 'function') {
+        return window._selectScholarModeImpl(mode, btn);
+      }
+    };
+
     // ── MASTER validateStep1AndProceed (single authoritative copy) ──────────────
     window.validateStep1AndProceed = async function() {
       const name     = (document.getElementById('stuFullName')?.value  || '').trim();
@@ -972,7 +1003,7 @@
     </div>
 
     {{-- Main Studio Card --}}
-    <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-orange-100 p-2 sm:p-5 lg:p-7 min-h-[500px] relative overflow-hidden">
+    <div class="w-full relative">
 
       {{-- STAGE 1: SCHOLARSHIP REGISTRATION FORM (Exact Match to media_1795067604765_8d194552.jpg) --}}
       <div id="scholarStage1" class="scholar-stage active">
@@ -1029,7 +1060,7 @@
                   <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-950 tracking-tight leading-tight">
                     Qualify for Up to
                     <span class="block text-5xl sm:text-6xl font-black text-[#ff5532] tracking-tight leading-none my-1">
-                      100%
+                      30%
                     </span>
                     <span class="block text-2xl sm:text-3xl font-black text-gray-950 tracking-tight">
                       Scholarship
@@ -2409,6 +2440,13 @@
     function selectScholarMode(mode, btn) {
       selectScholarModeDirect(mode);
     }
+
+    window.onTrackDropdownChange = window._onTrackDropdownChangeImpl = onTrackDropdownChange;
+    window.onTenureDropdownChange = window._onTenureDropdownChangeImpl = onTenureDropdownChange;
+    window.selectScholarModeDirect = window._selectScholarModeDirectImpl = selectScholarModeDirect;
+    window.selectScholarTrack = window._selectScholarTrackImpl = selectScholarTrack;
+    window.selectScholarTenure = window._selectScholarTenureImpl = selectScholarTenure;
+    window.selectScholarMode = window._selectScholarModeImpl = selectScholarMode;
 
     function updateSelectedSummaryBanner() {
       const summaryTrack = document.getElementById('summarySelectedTrack');
@@ -3918,5 +3956,1127 @@
         bubble.onclick = () => {
           currentTestIndex = idx;
           renderTestQuestion();
-          const menu = document.getElementById('cbtJumpDropdownMenu');
-... [truncated for diff preview]
+﻿          const menu = document.getElementById('cbtJumpDropdownMenu');
+          if (menu) menu.classList.add('hidden');
+          const chevron = document.getElementById('jumpNavChevron');
+          if (chevron) chevron.classList.remove('rotate-180');
+        };
+
+        if (targetGrid) {
+          targetGrid.appendChild(bubble);
+        }
+      });
+    }
+
+    // Update palette bubbles and sync Question Counters
+    function updatePaletteBubbles() {
+      let answeredCount = 0;
+
+      scholarQuestions.forEach((q, idx) => {
+        const bubble = document.getElementById('pBubble_' + idx);
+        const isAnswered = Boolean(testAnswers[q.id]);
+        const isFlagged = flaggedQuestions.has(idx);
+        const isCurrent = (idx === currentTestIndex);
+
+        if (isAnswered) answeredCount++;
+
+        if (bubble) {
+          bubble.className = 'scholar-bubble';
+          if (isCurrent) bubble.classList.add('active');
+          if (isAnswered) bubble.classList.add('answered');
+          if (isFlagged) bubble.classList.add('flagged');
+        }
+      });
+
+      const total = scholarQuestions.length || 30;
+      const s1El = document.getElementById('sec1AnsweredCount');
+      if (s1El) s1El.textContent = answeredCount + '/' + total;
+
+      const palSummary = document.getElementById('paletteAttemptSummary');
+      if (palSummary) palSummary.textContent = answeredCount + '/' + total;
+
+      updateFlagButtonUI();
+    }
+
+    // CBT On-Screen Standard Calculator Functions
+    function openCalculatorModal() {
+      const modal = document.getElementById('cbtCalculatorModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+    function closeCalculatorModal() {
+      const modal = document.getElementById('cbtCalculatorModal');
+      if (modal) modal.classList.add('hidden');
+    }
+    function cbtCalcInput(val) {
+      if (cbtCalcCurrentInput === '0' && val !== '.') cbtCalcCurrentInput = '';
+      cbtCalcCurrentInput += val;
+      const screen = document.getElementById('cbtCalcScreen');
+      if (screen) screen.value = cbtCalcCurrentInput;
+    }
+    function cbtCalcClear() {
+      cbtCalcCurrentInput = '';
+      const screen = document.getElementById('cbtCalcScreen');
+      if (screen) screen.value = '0';
+    }
+    function cbtCalcBack() {
+      cbtCalcCurrentInput = cbtCalcCurrentInput.slice(0, -1);
+      const screen = document.getElementById('cbtCalcScreen');
+      if (screen) screen.value = cbtCalcCurrentInput || '0';
+    }
+    function cbtCalcEval() {
+      try {
+        const sanitized = cbtCalcCurrentInput.replace(/[^0-9+\-*/().]/g, '');
+        if (!sanitized) return;
+        const result = Function('"use strict"; return (' + sanitized + ')')();
+        cbtCalcCurrentInput = String(Number(result.toFixed(6)));
+        const screen = document.getElementById('cbtCalcScreen');
+        if (screen) screen.value = cbtCalcCurrentInput;
+      } catch (e) {
+        const screen = document.getElementById('cbtCalcScreen');
+        if (screen) screen.value = 'Error';
+        cbtCalcCurrentInput = '';
+      }
+    }
+
+    // CBT Formula Sheet Functions
+    function openFormulaModal() {
+      const modal = document.getElementById('cbtFormulaModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+    function closeFormulaModal() {
+      const modal = document.getElementById('cbtFormulaModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // CBT Scratchpad Notes Functions
+    function openScratchpadModal() {
+      const modal = document.getElementById('cbtScratchpadModal');
+      const textarea = document.getElementById('cbtScratchpadTextarea');
+      if (textarea) textarea.value = cbtScratchpadNotes;
+      if (modal) modal.classList.remove('hidden');
+    }
+    function closeScratchpadModal() {
+      const modal = document.getElementById('cbtScratchpadModal');
+      const textarea = document.getElementById('cbtScratchpadTextarea');
+      if (textarea) cbtScratchpadNotes = textarea.value;
+      if (modal) modal.classList.add('hidden');
+    }
+    function clearScratchpad() {
+      cbtScratchpadNotes = '';
+      const textarea = document.getElementById('cbtScratchpadTextarea');
+      if (textarea) textarea.value = '';
+    }
+
+    // CBT Section Info Blueprint Modal Functions
+    function openSectionInfoModal() {
+      const modal = document.getElementById('cbtSectionInfoModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+    function closeSectionInfoModal() {
+      const modal = document.getElementById('cbtSectionInfoModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // CBT Help Modal Functions
+    function openHelpModal() {
+      const modal = document.getElementById('cbtHelpModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+    function closeHelpModal() {
+      const modal = document.getElementById('cbtHelpModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // Modal helpers for submitting assessment
+    function openSubmitReviewModal() {
+      const modal = document.getElementById('submitReviewModal');
+      if (!modal) return;
+
+      let sec1Count = 0;
+      const total = scholarQuestions.length || 30;
+
+      scholarQuestions.forEach((q) => {
+        if (testAnswers[q.id]) {
+          sec1Count++;
+        }
+      });
+
+      const totalAttempted = sec1Count;
+      const unanswered = total - totalAttempted;
+      const flaggedCount = flaggedQuestions.size;
+
+      const mSec1 = document.getElementById('modalSec1Attempted');
+      const mTotal = document.getElementById('modalTotalAttempted');
+      const mUnanswered = document.getElementById('modalUnansweredCount');
+      const mFlagged = document.getElementById('modalFlaggedCount');
+      const mSec1Bar = document.getElementById('modalSec1Bar');
+
+      if (mSec1) mSec1.textContent = sec1Count;
+      if (mTotal) mTotal.textContent = totalAttempted;
+      if (mUnanswered) mUnanswered.textContent = unanswered;
+      if (mFlagged) mFlagged.textContent = flaggedCount;
+
+      if (mSec1Bar) mSec1Bar.style.width = Math.round((sec1Count / total) * 100) + '%';
+
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeSubmitReviewModal() {
+      const modal = document.getElementById('submitReviewModal');
+      if (modal) modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function confirmFinalSubmission() {
+      closeSubmitReviewModal();
+      submitScholarshipTest();
+    }
+
+    function confirmSubmitTest() {
+      openSubmitReviewModal();
+    }
+
+    // Submit test to API & Auto-Login Candidate
+    async function submitScholarshipTest() {
+      if (testSubmitted) return;
+      testSubmitted = true;
+      if (testTimerInterval) clearInterval(testTimerInterval);
+
+      const nextBtn = document.getElementById('testBtnNext');
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Submitting Assessment &amp; Generating Grant...</span>';
+      }
+
+      const payload = {
+        course_slug: selectedTrackSlug,
+        tech_track: selectedTrackName,
+        tenure: selectedDurationKey,
+        mode: selectedCampusMode,
+        answers: testAnswers,
+        student_name: document.getElementById('stuFullName')?.value.trim() || 'Student Applicant',
+        student_phone: document.getElementById('stuPhone')?.value.trim() || '',
+        student_email: document.getElementById('stuEmail')?.value.trim() || '',
+        college: document.getElementById('stuCollege')?.value.trim() || '',
+        city: document.getElementById('stuCity')?.value.trim() || '',
+        education_level: document.getElementById('stuEducation')?.value.trim() || '',
+        time_spent_seconds: 2400 - testTimeRemaining,
+      };
+
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+      try {
+        const res = await fetch('/api/scholarship/submit-assessment', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken,
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          renderCelebrationStage(data);
+        } else {
+          // Fallback calculation display for 30 technical questions (1% per correct question)
+          const fallbackScore = 25;
+          const fallbackDisc = Math.min(30, Math.max(1, fallbackScore * 1));
+          const fallbackBase = (selectedCampusMode === 'online' ? 3500 : 4500);
+          const fallbackDiscAmt = Math.round((fallbackBase * fallbackDisc) / 100);
+          const fallbackNet = fallbackBase - fallbackDiscAmt;
+          renderCelebrationStage({
+            discount_percent: fallbackDisc,
+            coupon_code: 'NT-IDT-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
+            score: fallbackScore,
+            technical_score: fallbackScore,
+            total_questions: 30,
+            percentage: Math.round((fallbackScore / 30) * 100),
+            base_fee: fallbackBase,
+            discount_amount: fallbackDiscAmt,
+            discounted_fee: fallbackNet,
+            checkout_url: '/lms/checkout/' + selectedTrackSlug + '?coupon=NT-IDT-SCHOLAR&tenure=' + selectedDurationKey + '&mode=' + selectedCampusMode,
+            dashboard_url: '{{ route("lms.dashboard") }}',
+          });
+        }
+      } catch (e) {
+        console.error(e);
+        const fallbackScore = 25;
+        const fallbackDisc = Math.min(30, Math.max(1, fallbackScore * 1));
+        const fallbackBase = (selectedCampusMode === 'online' ? 3500 : 4500);
+        const fallbackDiscAmt = Math.round((fallbackBase * fallbackDisc) / 100);
+        const fallbackNet = fallbackBase - fallbackDiscAmt;
+        renderCelebrationStage({
+          discount_percent: fallbackDisc,
+          coupon_code: 'NT-IDT-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
+          score: fallbackScore,
+          technical_score: fallbackScore,
+          total_questions: 30,
+          percentage: Math.round((fallbackScore / 30) * 100),
+          base_fee: fallbackBase,
+          discount_amount: fallbackDiscAmt,
+          discounted_fee: fallbackNet,
+          checkout_url: '/lms/checkout/' + selectedTrackSlug + '?coupon=NT-IDT-SCHOLAR&tenure=' + selectedDurationKey + '&mode=' + selectedCampusMode,
+          dashboard_url: '{{ route("lms.dashboard") }}',
+        });
+      }
+    }
+
+    // Render Stage 4 "Thanks for Taking the Test! Our Team Will Reach Out & Award Letter Download"
+    function renderCelebrationStage(data) {
+      data = data || {};
+      const name = (document.getElementById('stuFullName')?.value || '').trim() || data.student_name || 'Candidate Student';
+      const phone = (document.getElementById('stuPhone')?.value || '').trim() || data.student_phone || '9816732055';
+      const email = (document.getElementById('stuEmail')?.value || '').trim() || data.student_email || 'student@netcoder.in';
+      const firstName = (name.split(' ')[0] || 'Candidate').trim();
+
+      const nameDisp = document.getElementById('resStudentNameDisplay');
+      if (nameDisp) nameDisp.textContent = firstName + '!';
+
+      const userAvatarEl = document.getElementById('headerUserAvatar');
+      const userNameEl = document.getElementById('headerUserName');
+      if (userAvatarEl && firstName) userAvatarEl.textContent = firstName.charAt(0).toUpperCase();
+      if (userNameEl && firstName) userNameEl.textContent = firstName;
+
+      const reachPhone = document.getElementById('resReachPhone');
+      if (reachPhone) reachPhone.textContent = '+91 ' + phone.replace(/[^0-9]/g, '').slice(-10);
+
+      const reachEmail = document.getElementById('resReachEmail');
+      if (reachEmail) reachEmail.textContent = email;
+
+      // Score and discount handling (30 questions technical core • 1% per question)
+      const discountPct = Number(data.discount_percent || 30);
+      window.currentScholarshipDiscount = discountPct;
+      const scoreVal = data.score !== undefined ? data.score : (data.technical_score !== undefined ? data.technical_score : discountPct);
+
+      const scoreRatio = document.getElementById('resScoreRatio');
+      if (scoreRatio) scoreRatio.textContent = scoreVal + ' / 30 Correct';
+      const pctSub = document.getElementById('resPercentageSub');
+      if (pctSub) pctSub.textContent = discountPct + '% Tuition Waiver (1% per question)';
+      const aptDisp = document.getElementById('resAptitudeScore');
+      if (aptDisp) aptDisp.textContent = scoreVal + ' / 30';
+      const techDisp = document.getElementById('resTechnicalScore');
+      if (techDisp) techDisp.textContent = selectedTrackName || 'Web Development';
+
+      const tierBadge = document.getElementById('resBadgeTier');
+      if (tierBadge) tierBadge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i><span>' + discountPct + '% Scholarship Awarded! (' + scoreVal + '/30 Questions &bull; 1% per Question)</span>';
+
+      const couponVal = data.coupon_code || ('NT-IDT-' + Math.random().toString(36).substring(2, 7).toUpperCase());
+      const uniqueIdVal = data.coupon_unique_id || ('NET-SCH-' + Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase());
+      const grantRefVal = data.grant_ref_no || ('NET-SCH-' + new Date().getFullYear() + '-' + (data.id ? String(data.id).padStart(4, '0') : Math.random().toString(36).substring(2, 6).toUpperCase()));
+
+      const couponDisp = document.getElementById('resCouponDisplay');
+      if (couponDisp) couponDisp.textContent = couponVal;
+
+      const uniqueDisp = document.getElementById('resCouponUniqueIdDisplay');
+      if (uniqueDisp) uniqueDisp.textContent = uniqueIdVal;
+
+      // Update All Dynamic Coupon Ticket Name, Code, and Discount Overlay Nodes
+      const upperName = (name || 'Candidate Student').toUpperCase();
+      document.querySelectorAll('.coupon-student-name-val').forEach(el => {
+        el.textContent = upperName;
+        el.style.fontWeight = '500';
+        el.style.fontFamily = "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        el.style.webkitTextStroke = '0px transparent';
+      });
+      document.querySelectorAll('.coupon-code-display-val').forEach(el => {
+        el.textContent = couponVal;
+        el.style.fontWeight = '500';
+        el.style.fontFamily = "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        el.style.webkitTextStroke = '0px transparent';
+      });
+      document.querySelectorAll('.coupon-discount-display-val').forEach(el => {
+        if (discountPct !== 30) {
+          el.style.display = 'flex';
+          const numEl = el.querySelector('.disc-num');
+          if (numEl) numEl.textContent = discountPct + '%';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      const statusBadge = document.getElementById('resCouponStatusBadge');
+      if (statusBadge) {
+        if (data.is_used) {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold text-red-700 bg-red-50 border border-red-200';
+          statusBadge.innerHTML = '<i class="fa-solid fa-lock text-red-600"></i><span>Redeemed &bull; One-Time Use Complete</span>';
+        } else {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold';
+          statusBadge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i><span>Strictly 1-Time Use Only</span>';
+        }
+      }
+
+      // Calculate dynamic scholarship fees based on user-selected tenure & mode
+      const matrix = (typeof SCHOLAR_FEE_MATRIX !== 'undefined') ? SCHOLAR_FEE_MATRIX : {
+        '28_days': { offline: 2500, online: 1500, label: '28 Days Fast-Track Boot Camp' },
+        '45_days': { offline: 4500, online: 3500, label: '45 Days Major Project & Industrial Training' },
+        '3_months': { offline: 12500, online: 9500, label: '3 Months Tech Immersion Program' },
+        '6_months': { offline: 20500, online: 15500, label: '6 Months Career Placement Diploma' }
+      };
+
+      const durationKey = data.duration || window.selectedDurationKey || '45_days';
+      const modeKey = data.mode || window.selectedCampusMode || 'offline';
+      const isOnline = (modeKey === 'online' || String(modeKey).includes('online'));
+      const tenureConfig = matrix[durationKey] || matrix['45_days'];
+      const baseFee = (data.base_fee && Number(data.base_fee) > 1) ? Number(data.base_fee) : (isOnline ? tenureConfig.online : tenureConfig.offline);
+      const discountAmount = data.discount_amount !== undefined ? Number(data.discount_amount) : Math.round((baseFee * discountPct) / 100);
+      const netFee = data.discounted_fee !== undefined ? Number(data.discounted_fee) : Math.max(0, baseFee - discountAmount);
+      const trackTitle = data.tech_track || window.selectedTrackName || 'Full-Stack Web Development';
+      const modeTitle = isOnline ? 'Live Interactive Online' : 'Classroom Dharamshala Campus';
+
+      // Update Reach Us Tuition Summary Box
+      const summaryTrack = document.getElementById('reachSummaryTrack');
+      if (summaryTrack) summaryTrack.textContent = trackTitle + ' • ' + tenureConfig.label;
+
+      const summaryTenureMode = document.getElementById('reachSummaryTenureMode');
+      if (summaryTenureMode) summaryTenureMode.textContent = `${tenureConfig.label} • ${modeTitle}`;
+
+      const summaryStd = document.getElementById('reachSummaryStandardFee');
+      if (summaryStd) summaryStd.textContent = '₹' + baseFee.toLocaleString('en-IN');
+
+      const summaryDisc = document.getElementById('reachSummaryDiscountAmount');
+      if (summaryDisc) summaryDisc.textContent = '- ₹' + discountAmount.toLocaleString('en-IN') + ' (' + discountPct + '% Waiver)';
+
+      const summaryNet = document.getElementById('reachSummaryNetPayable');
+      if (summaryNet) summaryNet.textContent = '₹' + netFee.toLocaleString('en-IN');
+
+      // Update WhatsApp Pre-Filled Message Button
+      const waBtn = document.getElementById('reachWhatsappBtn');
+      if (waBtn) {
+        const encName = encodeURIComponent(name);
+        const encPhone = encodeURIComponent(phone);
+        const encTrack = encodeURIComponent(trackTitle);
+        const encDur = encodeURIComponent(tenureConfig.label);
+        const encMode = encodeURIComponent(modeTitle);
+        const encCoupon = encodeURIComponent(couponVal);
+        const encSecId = encodeURIComponent(uniqueIdVal);
+        const encNetFee = encodeURIComponent('₹' + netFee.toLocaleString('en-IN'));
+
+        const waText = `Hello%20Netcoder%20Admissions%20Desk%2C%0A%0AI%20have%20successfully%20completed%20the%20All-India%20Scholarship%20Assessment%20with%20a%20${discountPct}%25%20Tuition%20Grant!%0A%0A*Scholarship%20Details%3A*%0A%E2%80%A2%20Candidate%20Name%3A%20${encName}%0A%E2%80%A2%20Mobile%20%2F%20WhatsApp%3A%20${encPhone}%0A%E2%80%A2%20Technology%20Track%3A%20${encTrack}%0A%E2%80%A2%20Duration%3A%20${encDur}%0A%E2%80%A2%20Training%20Mode%3A%20${encMode}%0A%E2%80%A2%20Verified%20Coupon%3A%20${encCoupon}%0A%E2%80%A2%20Security%20ID%3A%20${encSecId}%0A%E2%80%A2%20Net%20Discounted%20Tuition%3A%20${encNetFee}%0A%0APlease%20confirm%20my%20batch%20seat%20reservation%20and%20project%20orientation%20schedule.`;
+
+        waBtn.href = `https://wa.me/919816732055?text=${waText}`;
+      }
+
+      // Populate Certificate Doc For Seamless PDF Generation
+      if (document.getElementById('pdfStudentName')) document.getElementById('pdfStudentName').textContent = name;
+      if (document.getElementById('pdfStudentPhone')) document.getElementById('pdfStudentPhone').textContent = phone;
+      if (document.getElementById('pdfTechTrack')) document.getElementById('pdfTechTrack').textContent = trackTitle;
+      if (document.getElementById('pdfDurationMode')) document.getElementById('pdfDurationMode').textContent = `${tenureConfig.label} (${modeTitle})`;
+      if (document.getElementById('pdfDiscountPercent')) document.getElementById('pdfDiscountPercent').textContent = discountPct + '%';
+      if (document.getElementById('pdfCouponCode')) document.getElementById('pdfCouponCode').textContent = couponVal;
+      if (document.getElementById('pdfCouponSecurityId')) document.getElementById('pdfCouponSecurityId').textContent = uniqueIdVal;
+      if (document.getElementById('pdfTableTenure')) document.getElementById('pdfTableTenure').textContent = tenureConfig.label;
+      if (document.getElementById('pdfTableBaseFee')) document.getElementById('pdfTableBaseFee').textContent = '₹' + baseFee.toLocaleString('en-IN');
+      if (document.getElementById('pdfTableDiscountPct')) document.getElementById('pdfTableDiscountPct').textContent = discountPct + '%';
+      if (document.getElementById('pdfTableDiscountAmount')) document.getElementById('pdfTableDiscountAmount').textContent = '- ₹' + discountAmount.toLocaleString('en-IN');
+      if (document.getElementById('pdfTableFinalFee')) document.getElementById('pdfTableFinalFee').textContent = '₹' + netFee.toLocaleString('en-IN');
+      if (document.getElementById('pdfGrantRefNo')) document.getElementById('pdfGrantRefNo').textContent = grantRefVal;
+      if (document.getElementById('pdfSecurityHash')) document.getElementById('pdfSecurityHash').textContent = 'NC-' + uniqueIdVal.replace(/[^A-Z0-9]/g, '').slice(-6);
+
+      const dashBtn = document.getElementById('resLmsDashboardBtn');
+      if (dashBtn && data.dashboard_url) {
+        dashBtn.href = data.dashboard_url;
+      }
+
+      goToScholarStep(4);
+      openRewardCouponPopup(data);
+      triggerAutoRewardCouponDownload(data);
+    }
+
+    window.renderCelebrationStage = renderCelebrationStage;
+
+    // Confetti celebration helper
+    window.fireCelebrationConfetti = function() {
+      if (typeof confetti === 'function') {
+        try {
+          confetti({
+            particleCount: 90,
+            spread: 75,
+            origin: { y: 0.6 }
+          });
+          setTimeout(() => {
+            confetti({
+              particleCount: 60,
+              angle: 60,
+              spread: 55,
+              origin: { x: 0 }
+            });
+            confetti({
+              particleCount: 60,
+              angle: 120,
+              spread: 55,
+              origin: { x: 1 }
+            });
+          }, 250);
+        } catch (e) {}
+      }
+    };
+
+    // Open Reward Coupon Popup
+    window.openRewardCouponPopup = function(data) {
+      data = data || {};
+      const discountPct = Number(data.discount_percent || window.currentScholarshipDiscount || 30);
+      const badge = document.getElementById('popupCouponDiscountBadge');
+      if (badge) badge.textContent = discountPct + '% SCHOLARSHIP REWARD UNLOCKED';
+      const text = document.getElementById('popupCouponDiscountText');
+      if (text) text.textContent = discountPct + '% Tuition Grant';
+
+      const modal = document.getElementById('rewardCouponPopupModal');
+      if (modal) {
+        modal.style.display = 'flex';
+      }
+      window.fireCelebrationConfetti();
+    };
+
+    // Close Reward Coupon Popup
+    window.closeRewardCouponPopup = function() {
+      const modal = document.getElementById('rewardCouponPopupModal');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    };
+
+    // Auto-trigger coupon PDF download with delay
+    function triggerAutoRewardCouponDownload(data) {
+      setTimeout(() => {
+        try {
+          window.downloadRewardCouponPDF();
+        } catch (e) {
+          console.warn('Auto coupon PDF download notice:', e);
+        }
+      }, 1400);
+    }
+
+    // Download Reward Coupon in Exact Frame Layout as PDF
+    window.downloadRewardCouponPDF = function() {
+      const codeEl = document.getElementById('resCouponDisplay') || document.querySelector('.coupon-code-display-val');
+      const couponCode = (codeEl ? codeEl.textContent.trim() : 'NT-IDT-84920') || 'NT-IDT-84920';
+
+      const nameEl = document.getElementById('pdfStudentName') ||
+                     document.querySelector('.coupon-student-name-val') ||
+                     document.getElementById('stuFullName');
+      const studentName = (nameEl ? (nameEl.value || nameEl.textContent).trim() : 'Candidate') || 'Candidate';
+
+      const safeCode = couponCode.replace(/[^a-zA-Z0-9-]/g, '_');
+      const safeName = studentName.replace(/[^a-zA-Z0-9]/g, '_');
+      const filename = `Netcoder_Scholarship_Coupon_${safeCode}_${safeName}.pdf`;
+
+      const btns = document.querySelectorAll('.coupon-pdf-download-btn');
+      btns.forEach(btn => {
+        btn.disabled = true;
+        btn.dataset.origHtml = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Generating PDF...</span>';
+      });
+
+      const handleDone = (success) => {
+        btns.forEach(btn => {
+          btn.disabled = false;
+          if (success) {
+            btn.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i> <span>Downloaded Successfully!</span>';
+            setTimeout(() => {
+              if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+            }, 3500);
+          } else {
+            if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+          }
+        });
+      };
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1152;
+      canvas.height = 480;
+      const ctx = canvas.getContext('2d');
+
+      const img = new Image();
+      const imgSrc = window.REWARD_COUPON_BASE64 || window.REWARD_COUPON_BASE_IMAGE;
+      if (!imgSrc.startsWith('data:')) {
+        img.crossOrigin = 'anonymous';
+      }
+
+      img.onload = function() {
+        try {
+          // 1. Draw base coupon template
+          ctx.drawImage(img, 0, 0, 1152, 480);
+
+          // 2. Dynamic Discount inside Gift Box (matches awarded 1% per question, e.g. 25% OFF, 30% OFF)
+          const discNum = Math.min(30, Math.max(1, Number(window.currentScholarshipDiscount || 30)));
+          if (discNum !== 30) {
+            ctx.fillStyle = '#ff5532';
+            ctx.fillRect(880, 212, 135, 98);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '900 46px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+            ctx.fillText(discNum + '%', 947, 244);
+
+            ctx.font = '900 30px "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+            ctx.fillText('OFF', 947, 288);
+          }
+
+          // 3. Draw Candidate Student Name at (X: 52, Y: 423)
+          ctx.fillStyle = '#0f172a';
+          let nameFontSize = 33;
+          ctx.font = `500 ${nameFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          const upperName = studentName.toUpperCase();
+          while (ctx.measureText(upperName).width > 420 && nameFontSize > 18) {
+            nameFontSize -= 2;
+            ctx.font = `500 ${nameFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+          }
+          ctx.fillText(upperName, 52, 423);
+
+          // 4. Draw Coupon Code centered inside dashed box at (X: 941, Y: 395)
+          ctx.fillStyle = '#ffffff';
+          let codeFontSize = 33;
+          ctx.font = `500 ${codeFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          while (ctx.measureText(couponCode).width > 280 && codeFontSize > 18) {
+            codeFontSize -= 2;
+            ctx.font = `500 ${codeFontSize}px "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif`;
+          }
+          ctx.fillText(couponCode, 941, 395);
+
+          const imgData = canvas.toDataURL('image/png', 1.0);
+
+          // Helper to trigger save via jsPDF
+          const savePdfWithJsPdf = (JsPdfClass) => {
+            const pdf = new JsPdfClass({
+              orientation: 'landscape',
+              unit: 'pt',
+              format: [576, 240]
+            });
+            pdf.addImage(imgData, 'PNG', 0, 0, 576, 240, undefined, 'FAST');
+            pdf.save(filename);
+            handleDone(true);
+          };
+
+          const jspdfModule = window.jspdf || window;
+          const JsPdfConstructor = jspdfModule.jsPDF || window.jsPDF;
+
+          if (typeof JsPdfConstructor !== 'undefined') {
+            savePdfWithJsPdf(JsPdfConstructor);
+          } else {
+            // Dynamically load jspdf if not yet ready
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+            script.onload = () => {
+              const loadedClass = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+              if (loadedClass) {
+                savePdfWithJsPdf(loadedClass);
+              } else {
+                // Direct PNG image download fallback
+                const link = document.createElement('a');
+                link.download = filename.replace(/\.pdf$/i, '.png');
+                link.href = imgData;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                handleDone(true);
+              }
+            };
+            script.onerror = () => {
+              // Direct PNG image download fallback
+              const link = document.createElement('a');
+              link.download = filename.replace(/\.pdf$/i, '.png');
+              link.href = imgData;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              handleDone(true);
+            };
+            document.head.appendChild(script);
+          }
+        } catch (err) {
+          console.error('Coupon PDF canvas generation error:', err);
+          handleDone(false);
+          window.printCouponFallback();
+        }
+      };
+
+      img.onerror = function(err) {
+        console.error('Failed to load clean base image for coupon PDF:', err);
+        handleDone(false);
+        window.printCouponFallback();
+      };
+
+      img.src = imgSrc;
+    };
+
+    window.printCouponFallback = function() {
+      const element = document.getElementById('rewardCouponTicketVisible') || document.getElementById('rewardCouponTicketPopup');
+      if (!element) { window.print(); return; }
+      const printWindow = window.open('', '_blank');
+      if (printWindow) {
+        printWindow.document.write('<!DOCTYPE html><html><head><title>Netcoder Technology - 30% Reward Coupon</title>');
+        printWindow.document.write('<style>@page { size: 576pt 240pt landscape; margin: 0; } body { margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }</style>');
+        printWindow.document.write('</head><body>');
+        printWindow.document.write(element.outerHTML);
+        printWindow.document.write('</body></html>');
+        printWindow.document.close();
+        printWindow.focus();
+        setTimeout(() => { printWindow.print(); }, 400);
+      } else {
+        window.print();
+      }
+    };
+
+    // Copy Coupon Code with Multielement Feedback
+    window.copyScholarCoupon = function() {
+      const codeEl = document.getElementById('resCouponDisplay') || document.querySelector('.coupon-code-display-val');
+      const code = codeEl ? codeEl.textContent.trim() : 'NT-IDT-84920';
+
+      const showCopied = () => {
+        document.querySelectorAll('.copy-coupon-btn-text').forEach(t => t.textContent = 'Copied!');
+        document.querySelectorAll('.copy-coupon-btn-icon').forEach(i => i.className = 'fa-solid fa-check text-emerald-600');
+        setTimeout(() => {
+          document.querySelectorAll('.copy-coupon-btn-text').forEach(t => t.textContent = 'Copy Code');
+          document.querySelectorAll('.copy-coupon-btn-icon').forEach(i => i.className = 'fa-regular fa-copy');
+        }, 3000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(showCopied).catch(() => {
+          fallbackClipboardCopy(code);
+          showCopied();
+        });
+      } else {
+        fallbackClipboardCopy(code);
+        showCopied();
+      }
+    };
+
+    function fallbackClipboardCopy(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+
+    // PDF Certificate & Award Letter Downloader (Global Window Method)
+    window.downloadScholarshipCertificatePDF = function() {
+      const element = document.getElementById('scholarshipAwardCertificateDoc');
+      if (!element) {
+        window.print();
+        return;
+      }
+
+      const studentName = document.getElementById('pdfStudentName')?.textContent?.trim() ||
+                          document.getElementById('stuFullName')?.value?.trim() || 'Candidate';
+      const cleanName = studentName.replace(/[^a-zA-Z0-9]/g, '_');
+      const filename = `Netcoder_Scholarship_Award_Letter_${cleanName}.pdf`;
+
+      const btn = document.getElementById('manualPdfDownloadBtn');
+      const originalBtnHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Generating Official PDF...</span>';
+      }
+
+      const generateWithHtml2Pdf = () => {
+        const opt = {
+          margin: [6, 6, 6, 6],
+          filename: filename,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, logging: false },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        return html2pdf().set(opt).from(element).save();
+      };
+
+      if (typeof html2pdf !== 'undefined') {
+        generateWithHtml2Pdf().then(() => {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-300"></i> <span>Downloaded Successfully!</span>';
+            setTimeout(() => { if (btn) btn.innerHTML = originalBtnHtml; }, 3500);
+          }
+        }).catch(err => {
+          console.warn('html2pdf generation error, using fallback:', err);
+          if (btn) { btn.disabled = false; btn.innerHTML = originalBtnHtml; }
+          window.printCertificateFallback();
+        });
+      } else {
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+        script.onload = function() {
+          generateWithHtml2Pdf().then(() => {
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-300"></i> <span>Downloaded Successfully!</span>';
+              setTimeout(() => { if (btn) btn.innerHTML = originalBtnHtml; }, 3500);
+            }
+          }).catch(err => {
+            if (btn) { btn.disabled = false; btn.innerHTML = originalBtnHtml; }
+            window.printCertificateFallback();
+          });
+        };
+        script.onerror = function() {
+          if (btn) { btn.disabled = false; btn.innerHTML = originalBtnHtml; }
+          window.printCertificateFallback();
+        };
+        document.body.appendChild(script);
+      }
+    };
+
+    function downloadScholarshipCertificatePDF() {
+      if (typeof window.downloadScholarshipCertificatePDF === 'function') {
+        window.downloadScholarshipCertificatePDF();
+      }
+    }
+
+    window.printCertificateFallback = function() {
+      const element = document.getElementById('scholarshipAwardCertificateDoc');
+      if (!element) {
+        window.print();
+        return;
+      }
+      const printWindow = window.open('', '_blank');
+      if (printWindow) {
+        printWindow.document.write('<!DOCTYPE html><html><head><title>Netcoder Technology - Scholarship Award Letter</title>');
+        printWindow.document.write('<style>body{font-family: Arial, sans-serif; margin: 20px;} @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }</style>');
+        printWindow.document.write('</head><body>');
+        printWindow.document.write(element.outerHTML);
+        printWindow.document.write('</body></html>');
+        printWindow.document.close();
+        printWindow.focus();
+        setTimeout(() => {
+          printWindow.print();
+        }, 400);
+      } else {
+        window.print();
+      }
+    };
+
+    function triggerAutoAwardLetterDownload(data) {
+      setTimeout(() => {
+        try {
+          window.downloadScholarshipCertificatePDF();
+        } catch (e) {
+          console.warn('Auto PDF download notice:', e);
+        }
+      }, 1600);
+    }
+
+    window.initiateScholarshipTest = initiateScholarshipTest;
+
+    function selectScholarPaymentOption(plan) {
+      // Safe stub for legacy listeners
+    }
+  </script>
+
+    {{-- SUBMIT ASSESSMENT REVIEW MODAL (CBT GATE/TCS STYLE) --}}
+  <div id="submitReviewModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-950/70 backdrop-blur-sm hidden" style="z-index: 9999;">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-gray-100 overflow-hidden transform transition-all animate-scaleIn">
+      <div class="p-6 border-b border-gray-100 flex items-start justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-orange-50 text-[#ff5532] flex items-center justify-center text-xl shrink-0 border border-orange-100">
+            <i class="fa-solid fa-clipboard-check"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-black text-gray-900 leading-tight">Assessment Review</h3>
+            <p class="text-xs text-gray-500 font-semibold mt-0.5">Summary of attempted questions in 30-Question Technical Domain Assessment</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeSubmitReviewModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-400 hover:text-gray-700 hover:bg-gray-200 flex items-center justify-center text-sm transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        {{-- Technical Domain Assessment Card --}}
+        <div class="p-3.5 rounded-2xl bg-orange-50/70 border border-orange-100">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-extrabold text-[#ff5532] flex items-center gap-1.5">
+              <i class="fa-solid fa-code"></i> Technical Domain Core (30 Questions)
+            </span>
+            <span class="font-black text-gray-900"><span id="modalSec1Attempted">0</span> / 30 Attempted</span>
+          </div>
+          <div class="w-full h-2 bg-orange-200/50 rounded-full overflow-hidden">
+            <div id="modalSec1Bar" class="h-full bg-[#ff5532] rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <div class="mt-2 text-[11px] text-gray-500 font-medium flex items-center justify-between">
+            <span>Scheme: 1% Scholarship Discount per Correct Question</span>
+            <span class="font-bold text-[#ff5532]">Max 30% Waiver</span>
+          </div>
+        </div>
+
+        {{-- 3-Box Stat Summary --}}
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+            <div class="text-[10px] uppercase font-bold text-gray-500">Total Answered</div>
+            <div class="text-lg font-black text-emerald-600 mt-0.5"><span id="modalTotalAttempted">0</span><span class="text-xs text-gray-400 font-semibold">/30</span></div>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+            <div class="text-[10px] uppercase font-bold text-gray-500">Unanswered</div>
+            <div class="text-lg font-black text-red-500 mt-0.5" id="modalUnansweredCount">30</div>
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
+            <div class="text-[10px] uppercase font-bold text-gray-500">Review Flagged</div>
+            <div class="text-lg font-black text-purple-600 mt-0.5" id="modalFlaggedCount">0</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold flex items-start gap-2">
+          <i class="fa-solid fa-triangle-exclamation text-amber-500 text-sm mt-0.5 shrink-0"></i>
+          <span>Submitting will calculate your final marks and instantly unlock your official scholarship coupon. You cannot re-enter or edit once submitted.</span>
+        </div>
+      </div>
+
+      <div class="p-6 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-3">
+        <button type="button" onclick="closeSubmitReviewModal()" class="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 text-xs font-bold transition cursor-pointer">
+          Return to Test
+        </button>
+        <button type="button" onclick="confirmFinalSubmission()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#ff5532] to-[#ea580c] hover:from-[#e64522] hover:to-[#c2410c] text-white text-xs font-extrabold shadow-md transition flex items-center gap-2 cursor-pointer">
+          <span>Yes, Final Submit</span>
+          <i class="fa-solid fa-check"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+    {{-- 1. CBT ON-SCREEN CALCULATOR MODAL --}}
+    <div id="cbtCalculatorModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-950/60 backdrop-blur-xs hidden" style="z-index: 99998;">
+      <div class="bg-white rounded-3xl max-w-xs w-full shadow-2xl border border-gray-200 overflow-hidden transform transition-all animate-scaleIn">
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/80">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-calculator text-[#ff5532]"></i>
+            <span class="font-black text-xs text-gray-800 uppercase tracking-wider">CBT Calculator</span>
+          </div>
+          <button type="button" onclick="closeCalculatorModal()" class="w-7 h-7 rounded-full bg-gray-200/70 hover:bg-gray-300 text-gray-500 hover:text-gray-900 flex items-center justify-center text-xs transition cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="p-5">
+          <input type="text" id="cbtCalcScreen" readonly value="0" class="w-full text-right bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-2xl font-mono font-bold text-gray-900 mb-4 select-none focus:outline-none">
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="cbtCalcClear()" class="cbt-calc-btn text-red-500 font-extrabold bg-red-50 hover:bg-red-100 border-red-100">C</button>
+            <button type="button" onclick="cbtCalcBack()" class="cbt-calc-btn font-extrabold"><i class="fa-solid fa-delete-left text-xs"></i></button>
+            <button type="button" onclick="cbtCalcInput('(')" class="cbt-calc-btn font-bold">(</button>
+            <button type="button" onclick="cbtCalcInput(')')" class="cbt-calc-btn font-bold">)</button>
+
+            <button type="button" onclick="cbtCalcInput('7')" class="cbt-calc-btn">7</button>
+            <button type="button" onclick="cbtCalcInput('8')" class="cbt-calc-btn">8</button>
+            <button type="button" onclick="cbtCalcInput('9')" class="cbt-calc-btn">9</button>
+            <button type="button" onclick="cbtCalcInput('/')" class="cbt-calc-btn op">÷</button>
+
+            <button type="button" onclick="cbtCalcInput('4')" class="cbt-calc-btn">4</button>
+            <button type="button" onclick="cbtCalcInput('5')" class="cbt-calc-btn">5</button>
+            <button type="button" onclick="cbtCalcInput('6')" class="cbt-calc-btn">6</button>
+            <button type="button" onclick="cbtCalcInput('*')" class="cbt-calc-btn op">×</button>
+
+            <button type="button" onclick="cbtCalcInput('1')" class="cbt-calc-btn">1</button>
+            <button type="button" onclick="cbtCalcInput('2')" class="cbt-calc-btn">2</button>
+            <button type="button" onclick="cbtCalcInput('3')" class="cbt-calc-btn">3</button>
+            <button type="button" onclick="cbtCalcInput('-')" class="cbt-calc-btn op">−</button>
+
+            <button type="button" onclick="cbtCalcInput('0')" class="cbt-calc-btn">0</button>
+            <button type="button" onclick="cbtCalcInput('.')" class="cbt-calc-btn font-bold">.</button>
+            <button type="button" onclick="cbtCalcEval()" class="cbt-calc-btn eval font-black">=</button>
+            <button type="button" onclick="cbtCalcInput('+')" class="cbt-calc-btn op">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {{-- 2. CBT FORMULA SHEET & CHEAT REFERENCE MODAL --}}
+    <div id="cbtFormulaModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-950/65 backdrop-blur-xs hidden" style="z-index: 99998;">
+      <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-gray-200 overflow-hidden transform transition-all animate-scaleIn max-h-[85vh] flex flex-col">
+        <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-orange-50 text-[#ff5532] flex items-center justify-center text-sm font-bold">
+              <i class="fa-solid fa-chart-simple"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm text-gray-900">Reference Sheet &amp; Formulas</h3>
+              <p class="text-[11px] text-gray-400">Standardized quantitative and technical reference cheat-sheet</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeFormulaModal()" class="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-900 flex items-center justify-center text-xs transition cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="p-6 overflow-y-auto space-y-4 text-xs">
+          {{-- Technical Architecture & Data Structures --}}
+          <div class="p-4 rounded-2xl bg-orange-50/60 border border-orange-100">
+            <div class="font-extrabold text-[#ff5532] uppercase tracking-wide text-[11px] mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-shapes"></i> Data Structures &amp; Algorithm Complexity (Big-O)
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-700">
+              <div class="bg-white p-2.5 rounded-xl border border-orange-100 font-mono text-[11px]">
+                <strong>Array / List Access:</strong> O(1) &bull; Search: O(n)
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-orange-100 font-mono text-[11px]">
+                <strong>Hash Map / Object Lookup:</strong> Avg O(1) &bull; Worst O(n)
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-orange-100 font-mono text-[11px]">
+                <strong>Binary Search (Sorted Array):</strong> O(log n)
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-orange-100 font-mono text-[11px]">
+                <strong>Merge / Quick Sort:</strong> Avg O(n log n)
+              </div>
+            </div>
+          </div>
+
+          {{-- Database & SQL Essentials --}}
+          <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-100">
+            <div class="font-extrabold text-blue-700 uppercase tracking-wide text-[11px] mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-database"></i> Database Architecture &amp; ACID Properties
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-700">
+              <div class="bg-white p-2.5 rounded-xl border border-blue-100 font-mono text-[11px]">
+                <strong>Atomicity:</strong> All-or-nothing execution
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-blue-100 font-mono text-[11px]">
+                <strong>Consistency:</strong> Valid state transitions &amp; constraints
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-blue-100 font-mono text-[11px]">
+                <strong>Isolation:</strong> Concurrent transactions independent
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-blue-100 font-mono text-[11px]">
+                <strong>Durability:</strong> Committed data saved permanently
+              </div>
+            </div>
+          </div>
+
+          {{-- Technical Architecture --}}
+          <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100">
+            <div class="font-extrabold text-indigo-700 uppercase tracking-wide text-[11px] mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-code"></i> Technical Domain &amp; HTTP Status Codes
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-700">
+              <div class="bg-white p-2.5 rounded-xl border border-indigo-100 text-[11px]">
+                <strong>HTTP 200:</strong> OK &bull; <strong>201:</strong> Created<br>
+                <strong>HTTP 400:</strong> Bad Request &bull; <strong>401:</strong> Unauthorized
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-indigo-100 text-[11px]">
+                <strong>HTTP 403:</strong> Forbidden &bull; <strong>404:</strong> Not Found<br>
+                <strong>HTTP 500:</strong> Internal Server Error
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {{-- 3. CBT DIGITAL SCRATCHPAD MODAL --}}
+    <div id="cbtScratchpadModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-950/65 backdrop-blur-xs hidden" style="z-index: 99998;">
+      <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-gray-200 overflow-hidden transform transition-all animate-scaleIn">
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/80">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-shapes text-[#ff5532]"></i>
+            <span class="font-black text-xs text-gray-800 uppercase tracking-wider">Digital Scratchpad</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="clearScratchpad()" class="text-[11px] text-gray-400 hover:text-red-500 font-bold px-2 py-1 transition cursor-pointer">
+              Clear Notes
+            </button>
+            <button type="button" onclick="closeScratchpadModal()" class="w-7 h-7 rounded-full bg-gray-200/70 hover:bg-gray-300 text-gray-500 hover:text-gray-900 flex items-center justify-center text-xs transition cursor-pointer">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+        <div class="p-5">
+          <textarea id="cbtScratchpadTextarea" rows="10" placeholder="Use this scratchpad to jot down rough calculations, variable values, or equations during your assessment. Your notes stay saved across questions..." class="w-full p-4 rounded-2xl border border-gray-200 bg-gray-50/60 font-mono text-xs text-gray-800 focus:outline-none focus:border-[#ff5532] focus:bg-white resize-none"></textarea>
+        </div>
+      </div>
+    </div>
+
+    {{-- 4. CBT SECTION INFO BLUEPRINT MODAL --}}
+    <div id="cbtSectionInfoModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-950/65 backdrop-blur-xs hidden" style="z-index: 99998;">
+      <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-gray-200 overflow-hidden transform transition-all animate-scaleIn p-6 sm:p-7">
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-orange-50 text-[#ff5532] flex items-center justify-center text-sm font-bold">
+              i
+            </div>
+            <h3 class="font-extrabold text-base text-gray-900">Assessment Blueprint</h3>
+          </div>
+          <button type="button" onclick="closeSectionInfoModal()" class="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-900 flex items-center justify-center text-xs transition cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="space-y-3 text-xs text-gray-600">
+          <div class="p-3 rounded-xl bg-orange-50 border border-orange-100">
+            <strong class="text-[#ff5532] font-black block mb-0.5">Technical Assessment Structure:</strong>
+            Total: 30 Questions (Core Coding, Web Dev, Databases, APIs, Cyber Security &amp; System Architecture)<br>
+            100% pure technical domain evaluation. Each correct answer awards 1% scholarship discount (up to 30% max).
+          </div>
+          <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+            <strong class="text-gray-900 font-bold block mb-0.5">Scoring &amp; Marking Scheme:</strong>
+            &bull; +1 Correct Question = 1% Scholarship Discount<br>
+            &bull; 30 Correct Questions = 30% Full Scholarship Grant<br>
+            &bull; No negative marking
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800">
+            <strong class="font-bold block mb-0.5">Duration &amp; Policy:</strong>
+            30 Minutes total test time. One single validated attempt per candidate.
+          </div>
+        </div>
+        <button type="button" onclick="closeSectionInfoModal()" class="w-full mt-5 py-2.5 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition cursor-pointer">
+          Got it
+        </button>
+      </div>
+    </div>
+
+    {{-- 5. CBT HELP & SHORTCUTS MODAL --}}
+    <div id="cbtHelpModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-950/65 backdrop-blur-xs hidden" style="z-index: 99998;">
+      <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-gray-200 overflow-hidden transform transition-all animate-scaleIn p-6 sm:p-7">
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-gray-100 text-gray-700 flex items-center justify-center text-sm font-bold">
+              ?
+            </div>
+            <h3 class="font-extrabold text-base text-gray-900">Test Guide &amp; Controls</h3>
+          </div>
+          <button type="button" onclick="closeHelpModal()" class="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-900 flex items-center justify-center text-xs transition cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="space-y-3 text-xs text-gray-600">
+          <div class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-gray-50">
+            <i class="fa-regular fa-eye text-[#ff5532] text-sm mt-0.5"></i>
+            <div>
+              <strong class="text-gray-900 font-bold">Timer Eye Toggle:</strong> Click the eye icon next to the timer in the header to hide or reveal the remaining minutes.
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-gray-50">
+            <i class="fa-solid fa-ban text-amber-500 text-sm mt-0.5"></i>
+            <div>
+              <strong class="text-gray-900 font-bold">Enable Cross-out:</strong> Turn this on to strike through choices you wish to eliminate before selecting the right answer.
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-gray-50">
+            <i class="fa-regular fa-bookmark text-purple-600 text-sm mt-0.5"></i>
+            <div>
+              <strong class="text-gray-900 font-bold">Mark for Review:</strong> Flag any tricky questions so you can revisit them via the question palette before submitting.
+            </div>
+          </div>
+          <div class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-gray-50">
+            <i class="fa-solid fa-table-cells-large text-gray-700 text-sm mt-0.5"></i>
+            <div>
+              <strong class="text-gray-900 font-bold">Question Palette:</strong> Click the bottom capsule button "Question X of 40 ▾" to jump straight to any question.
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="closeHelpModal()" class="w-full mt-5 py-2.5 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition cursor-pointer">
+          Close Guide
+        </button>
+      </div>
+    </div>
+
+  @include('partials.scholarship-reward-coupon-popup-modal')
+  @include('partials.payment-receipt-slip-modal')
+  @include('partials.scholarship-white-black-otp-modal')
+</body>
+</html>
+
