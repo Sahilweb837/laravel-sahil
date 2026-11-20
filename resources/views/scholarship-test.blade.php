@@ -210,15 +210,43 @@
 
   {{-- Early Resilient Controller to Prevent validateStep1AndProceed ReferenceErrors --}}
   <script>
-    window.showStep1Error = function(msg) {
+    window.showStep1Error = function(msg, fieldId) {
       const errEl = document.getElementById('step1Error');
       if (errEl) {
-        errEl.textContent = msg;
+        errEl.innerHTML = `
+          <div class="flex items-center gap-2.5 p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 font-semibold text-xs shadow-sm">
+            <i class="fa-solid fa-circle-exclamation text-red-500 text-sm flex-shrink-0"></i>
+            <span>${msg}</span>
+          </div>
+        `;
         errEl.classList.remove('hidden');
+        errEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      if (fieldId) {
+        const inputEl = document.getElementById(fieldId);
+        if (inputEl) {
+          inputEl.classList.add('!border-red-500', '!ring-2', '!ring-red-100', '!bg-red-50/20');
+          inputEl.focus();
+        }
       }
     };
 
     window.goToScholarStep = function(stepIndex) {
+      if (stepIndex === 2) {
+        const name     = (document.getElementById('stuFullName')?.value  || '').trim();
+        const phone    = (document.getElementById('stuPhone')?.value     || '').trim();
+        const email    = (document.getElementById('stuEmail')?.value     || '').trim();
+        const college  = (document.getElementById('stuCollege')?.value   || '').trim();
+        const cleanPhone = phone.replace(/[^0-9]/g, '');
+
+        if (!name || name.length < 2 || cleanPhone.length < 10 || !email || !email.includes('@') || !college || college.length < 2) {
+          if (typeof window.validateStep1AndProceed === 'function') {
+            window.validateStep1AndProceed();
+          }
+          return;
+        }
+      }
+
       document.querySelectorAll('.scholar-stage').forEach(el => el.classList.remove('active'));
       const target = document.getElementById('scholarStage' + stepIndex);
       if (target) {
@@ -270,18 +298,36 @@
       const city     = (document.getElementById('stuCity')?.value      || 'Dharamshala, HP').trim();
       const education= (document.getElementById('stuEducation')?.value || 'B.Tech / BCA').trim();
 
+      // ── Reset any active error styling ─────────────────────────────────────────
+      ['stuFullName', 'stuPhone', 'stuEmail', 'stuCollege', 'stuCity', 'stuEducation'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('!border-red-500', '!ring-2', '!ring-red-100', '!bg-red-50/20');
+      });
+
       // ── Validation ────────────────────────────────────────────────────────────
       if (!name || name.length < 2) {
-        window.showStep1Error('Please enter your full name (min 2 characters).');
+        window.showStep1Error('Please enter your full name (min 2 characters).', 'stuFullName');
         return;
       }
       const cleanPhone = phone.replace(/[^0-9]/g, '');
       if (cleanPhone.length < 10) {
-        window.showStep1Error('Please enter a valid 10-digit mobile number.');
+        window.showStep1Error('Please enter a valid 10-digit mobile number.', 'stuPhone');
         return;
       }
       if (!email || !email.includes('@') || !email.includes('.')) {
-        window.showStep1Error('Please enter a valid email address.');
+        window.showStep1Error('Please enter a valid email address.', 'stuEmail');
+        return;
+      }
+      if (!college || college.length < 2) {
+        window.showStep1Error('Please enter your College / University / Institute name (min 2 characters).', 'stuCollege');
+        return;
+      }
+      if (!city) {
+        window.showStep1Error('Please select your current city.', 'stuCity');
+        return;
+      }
+      if (!education) {
+        window.showStep1Error('Please select your highest qualification.', 'stuEducation');
         return;
       }
 
@@ -985,7 +1031,7 @@
         <div class="stepper-line min-w-[8px]" id="stepLine1"></div>
 
         <!-- Step 2: Specialization & Tenure -->
-        <div class="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer shrink-0" onclick="goToScholarStep(2)" id="stepIndicator2">
+        <div class="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer shrink-0" onclick="validateStep1AndProceed()" id="stepIndicator2">
           <div class="stepper-circle !w-6 !h-6 sm:!w-8 sm:!h-8 text-[11px] sm:text-xs" id="stepCircle2">
             <span id="stepIcon2">2</span>
           </div>
@@ -1199,10 +1245,12 @@
 
                   {{-- Field 4: College / Institute --}}
                   <div>
-                    <label class="block text-xs font-bold text-gray-800 mb-1">College / University / Institute *</label>
+                    <label for="stuCollege" class="block text-xs font-bold text-gray-800 mb-1">
+                      College / University / Institute <span class="text-[#ff5532]">*</span>
+                    </label>
                     <div class="relative">
                       <i class="fa-solid fa-building-columns absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none"></i>
-                      <input type="text" id="stuCollege" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100/80 text-sm font-semibold transition outline-none" placeholder="Enter your college or institute name">
+                      <input type="text" id="stuCollege" required class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff5532] focus:ring-2 focus:ring-orange-100/80 text-sm font-semibold transition outline-none" placeholder="Enter your college or institute name (e.g. Govt College, NIT, HPTU)">
                     </div>
                   </div>
 
@@ -2109,10 +2157,31 @@
         if (document.getElementById('stuFullName')) document.getElementById('stuFullName').value = a.student_name || '';
         if (document.getElementById('stuPhone')) document.getElementById('stuPhone').value = a.student_phone || '';
         if (document.getElementById('stuEmail')) document.getElementById('stuEmail').value = a.student_email || '';
+        if (document.getElementById('stuCollege')) document.getElementById('stuCollege').value = a.college || '';
         if (a.tech_track) selectedTrackName = a.tech_track;
         if (a.course_slug) selectedTrackSlug = a.course_slug;
         renderCelebrationStage(a);
       }
+
+      // Real-time error remover on typing / change & enter submit
+      ['stuFullName', 'stuPhone', 'stuEmail', 'stuCollege', 'stuCity', 'stuEducation'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const clearErr = () => {
+            el.classList.remove('!border-red-500', '!ring-2', '!ring-red-100', '!bg-red-50/20');
+            const errEl = document.getElementById('step1Error');
+            if (errEl) errEl.classList.add('hidden');
+          };
+          el.addEventListener('input', clearErr);
+          el.addEventListener('change', clearErr);
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              window.validateStep1AndProceed();
+            }
+          });
+        }
+      });
     });
 
     function handleOneTimeAttemptNotice() {
@@ -2121,6 +2190,21 @@
 
     // ---------- Smooth Navigation Between Stages ----------
     function goToScholarStep(stepIndex) {
+      if (stepIndex === 2) {
+        const name     = (document.getElementById('stuFullName')?.value  || '').trim();
+        const phone    = (document.getElementById('stuPhone')?.value     || '').trim();
+        const email    = (document.getElementById('stuEmail')?.value     || '').trim();
+        const college  = (document.getElementById('stuCollege')?.value   || '').trim();
+        const cleanPhone = phone.replace(/[^0-9]/g, '');
+
+        if (!name || name.length < 2 || cleanPhone.length < 10 || !email || !email.includes('@') || !college || college.length < 2) {
+          if (typeof window.validateStep1AndProceed === 'function') {
+            window.validateStep1AndProceed();
+          }
+          return;
+        }
+      }
+
       document.querySelectorAll('.scholar-stage').forEach(el => el.classList.remove('active'));
       const target = document.getElementById('scholarStage' + stepIndex);
       if (target) {

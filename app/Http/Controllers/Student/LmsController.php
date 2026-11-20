@@ -4501,6 +4501,7 @@ class LmsController extends Controller
         if ($user) {
             try {
                 $appNo = session('selected_tenure.application_no');
+                $collegeVal = trim((string)($validated['college'] ?? ''));
                 $cityVal = trim((string)($validated['city'] ?? ''));
                 $eduVal = trim((string)($validated['education_level'] ?? ''));
                 TrainingApplication::updateOrCreate(
@@ -4510,12 +4511,12 @@ class LmsController extends Controller
                         'name' => $user->name,
                         'email' => $user->email,
                         'phone' => $user->phone ?? $cleanPhone,
-                        'college' => $cityVal ?: ($eduVal ?: null),
+                        'college' => $collegeVal ?: ($cityVal ?: null),
                         'qualification' => $eduVal ?: null,
                         'duration' => $normTenure,
                         'mode' => $isOnline ? 'online' : 'offline',
                         'status' => 'enrolled',
-                        'notes' => trim(($cityVal ? "City: {$cityVal}. " : '') . ($eduVal ? "Education: {$eduVal}. " : '') . "Completed 25-Q Scholarship Test: {$score}/{$totalQuestions} ({$percentage}%). Coupon {$couponCode} ({$discountPercent}%)."),
+                        'notes' => trim(($collegeVal ? "College: {$collegeVal}. " : '') . ($cityVal ? "City: {$cityVal}. " : '') . ($eduVal ? "Education: {$eduVal}. " : '') . "Completed 15-Q Scholarship Test: {$score}/{$totalQuestions} ({$percentage}%). Coupon {$couponCode} ({$discountPercent}%)."),
                         'ip_address' => $request->ip(),
                     ]
                 );
