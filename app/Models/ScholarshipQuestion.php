@@ -50,8 +50,12 @@ class ScholarshipQuestion extends Model
 
         return $query->where('is_active', true)
             ->where(function ($q) use ($category) {
-                $q->where('category', $category)
-                  ->orWhere('category', 'core-programming');
+                $q->where('category', $category);
+                if ($category === 'web-development') {
+                    $q->orWhereIn('category', ['php-laravel', 'mern-stack', 'core-programming']);
+                } else {
+                    $q->orWhere('category', 'core-programming');
+                }
             });
     }
 }

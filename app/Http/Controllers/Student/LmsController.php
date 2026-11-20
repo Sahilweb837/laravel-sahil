@@ -4286,11 +4286,11 @@ class LmsController extends Controller
             $mode = strtolower(trim((string)($existingAttempt->mode ?: ($validated['mode'] ?? 'offline'))));
             $isOnline = str_contains($mode, 'online');
             $existingBaseFee = (float)($existingAttempt->base_fee ?: match ($normTenure) {
-                '28_days' => $isOnline ? 1500.0 : 2500.0,
-                '45_days' => $isOnline ? 3500.0 : 4500.0,
-                '3_months' => $isOnline ? 9500.0 : 12500.0,
-                '6_months' => $isOnline ? 15500.0 : 20500.0,
-                default => $isOnline ? 3500.0 : 4500.0,
+                '28_days' => $isOnline ? 2500.0 : 3500.0,
+                '45_days' => $isOnline ? 4500.0 : 5500.0,
+                '3_months' => $isOnline ? 10500.0 : 13500.0,
+                '6_months' => $isOnline ? 16500.0 : 21500.0,
+                default => $isOnline ? 4500.0 : 5500.0,
             });
             $existingDiscPct = (int)($existingAttempt->discount_percent ?: 30);
             $existingDiscAmount = (int)round(($existingBaseFee * $existingDiscPct) / 100);
@@ -4369,11 +4369,11 @@ class LmsController extends Controller
         $isOnline = str_contains($mode, 'online');
 
         $baseFee = (float) match ($normTenure) {
-            '28_days' => $isOnline ? 1500.0 : 2500.0,
-            '45_days' => $isOnline ? 3500.0 : 4500.0,
-            '3_months' => $isOnline ? 9500.0 : 12500.0,
-            '6_months' => $isOnline ? 15500.0 : 20500.0,
-            default => $isOnline ? 3500.0 : 4500.0,
+            '28_days' => $isOnline ? 2500.0 : 3500.0,
+            '45_days' => $isOnline ? 4500.0 : 5500.0,
+            '3_months' => $isOnline ? 10500.0 : 13500.0,
+            '6_months' => $isOnline ? 16500.0 : 21500.0,
+            default => $isOnline ? 4500.0 : 5500.0,
         };
 
         $discountAmount = (int) round(($baseFee * $discountPercent) / 100);
@@ -4682,11 +4682,11 @@ class LmsController extends Controller
                     default => '45_days',
                 };
                 $price = (float) match ($normTenure) {
-                    '28_days' => $isOnline ? 1500.0 : 2500.0,
-                    '45_days' => $isOnline ? 3500.0 : 4500.0,
-                    '3_months' => $isOnline ? 9500.0 : 12500.0,
-                    '6_months' => $isOnline ? 15500.0 : 20500.0,
-                    default => $isOnline ? 3500.0 : 4500.0,
+                    '28_days' => $isOnline ? 2500.0 : 3500.0,
+                    '45_days' => $isOnline ? 4500.0 : 5500.0,
+                    '3_months' => $isOnline ? 10500.0 : 13500.0,
+                    '6_months' => $isOnline ? 16500.0 : 21500.0,
+                    default => $isOnline ? 4500.0 : 5500.0,
                 };
             }
 

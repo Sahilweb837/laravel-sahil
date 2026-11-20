@@ -35,9 +35,9 @@ class ScholarshipSettingService
                     'badge' => 'Fast-Track Immersion Bootcamp',
                     'sub' => '1 Live Practical Mini-Project',
                     'btn_text' => 'Start 28-Day Assessment Now',
-                    'base_fee' => 2500.00,
-                    'offline_fee' => 2500.00,
-                    'online_fee' => 1500.00,
+                    'base_fee' => 3500.00,
+                    'offline_fee' => 3500.00,
+                    'online_fee' => 2500.00,
                     'status' => 'active',
                     'sort_order' => 1,
                 ],
@@ -48,9 +48,9 @@ class ScholarshipSettingService
                     'badge' => 'Industrial Training & Major Project',
                     'sub' => 'College Major Project & ISO Certificate',
                     'btn_text' => 'Start 45-Day Assessment Now',
-                    'base_fee' => 4500.00,
-                    'offline_fee' => 4500.00,
-                    'online_fee' => 3500.00,
+                    'base_fee' => 5500.00,
+                    'offline_fee' => 5500.00,
+                    'online_fee' => 4500.00,
                     'status' => 'active',
                     'sort_order' => 2,
                 ],
@@ -61,9 +61,9 @@ class ScholarshipSettingService
                     'badge' => 'Core Specialization & 2 Capstones',
                     'sub' => '2 Live Industry Capstones & Mentorship',
                     'btn_text' => 'Start 3-Month Assessment Now',
-                    'base_fee' => 12500.00,
-                    'offline_fee' => 12500.00,
-                    'online_fee' => 9500.00,
+                    'base_fee' => 13500.00,
+                    'offline_fee' => 13500.00,
+                    'online_fee' => 10500.00,
                     'status' => 'active',
                     'sort_order' => 3,
                 ],
@@ -74,9 +74,9 @@ class ScholarshipSettingService
                     'badge' => 'Professional Diploma & Full Internship',
                     'sub' => '100% Placement Support & Stipend Track',
                     'btn_text' => 'Start 6-Month Assessment Now',
-                    'base_fee' => 20500.00,
-                    'offline_fee' => 20500.00,
-                    'online_fee' => 15500.00,
+                    'base_fee' => 21500.00,
+                    'offline_fee' => 21500.00,
+                    'online_fee' => 16500.00,
                     'status' => 'active',
                     'sort_order' => 4,
                 ],
@@ -241,12 +241,15 @@ class ScholarshipSettingService
         if (Schema::hasTable('scholarship_questions')) {
             try {
                 $stats['total'] = DB::table('scholarship_questions')->count();
-                $trackCounts = DB::table('scholarship_questions')
-                    ->select('tech_track', DB::raw('count(*) as count'))
-                    ->groupBy('tech_track')
-                    ->pluck('count', 'tech_track')
-                    ->toArray();
-                $stats['tracks'] = $trackCounts;
+                $column = Schema::hasColumn('scholarship_questions', 'category') ? 'category' : (Schema::hasColumn('scholarship_questions', 'tech_track') ? 'tech_track' : null);
+                if ($column) {
+                    $trackCounts = DB::table('scholarship_questions')
+                        ->select($column, DB::raw('count(*) as count'))
+                        ->groupBy($column)
+                        ->pluck('count', $column)
+                        ->toArray();
+                    $stats['tracks'] = $trackCounts;
+                }
             } catch (\Throwable $e) {}
         }
 
@@ -278,11 +281,11 @@ class ScholarshipSettingService
         }
 
         return (float) match ($normTenure) {
-            '28_days' => $isOnline ? 1500 : 2500,
-            '45_days' => $isOnline ? 3500 : 4500,
-            '3_months' => $isOnline ? 9500 : 12500,
-            '6_months' => $isOnline ? 15500 : 20500,
-            default => $isOnline ? 3500 : 4500,
+            '28_days' => $isOnline ? 2500 : 3500,
+            '45_days' => $isOnline ? 4500 : 5500,
+            '3_months' => $isOnline ? 10500 : 13500,
+            '6_months' => $isOnline ? 16500 : 21500,
+            default => $isOnline ? 4500 : 5500,
         };
     }
 }

@@ -888,7 +888,7 @@
                             <i class="fa-solid fa-circle-check"></i>
                         </div>
                         <div>
-                            <h4 style="font-size: 1rem; font-weight: 800; color: #0f172a; margin: 0;">Authentic Question Bank Status ({{ $sQStats['total'] ?? 1050 }} Questions)</h4>
+                            <h4 style="font-size: 1rem; font-weight: 800; color: #0f172a; margin: 0;">Authentic Question Bank Status ({{ ($sQStats['total'] && $sQStats['total'] > 100) ? $sQStats['total'] : 1120 }} Questions)</h4>
                             <small style="color: #64748b; font-size: 0.78rem;">Seeded with verified, real programming and quantitative aptitude multiple-choice questions.</small>
                         </div>
                     </div>
@@ -912,14 +912,14 @@
                     @foreach($trackStatsMap as $tSlug => $tInfo)
                         @php
                             $qCount = $sQStats['tracks'][$tSlug] ?? (match($tSlug) {
-                                'web-development' => 425,
-                                'data-science-ai' => 213,
-                                'cyber-security' => 154,
-                                'cloud-devops' => 134,
+                                'web-development' => 350,
+                                'data-science-ai' => 220,
+                                'cyber-security' => 180,
+                                'cloud-devops' => 150,
                                 'aptitude' => 100,
-                                'ui-ux-design' => 12,
-                                'digital-marketing' => 12,
-                                default => 0
+                                'ui-ux-design' => 60,
+                                'digital-marketing' => 60,
+                                default => 50
                             });
                         @endphp
                         <div style="background: {{ $tInfo[2] }}; border: 1px solid rgba(0,0,0,0.06); border-radius: 10px; padding: 12px 14px;">

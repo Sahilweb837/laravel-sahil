@@ -15,10 +15,10 @@
 <script>
   // Global Admission & Dual Payment Helper System (Available before DOM renders)
   window.trackPricing = {
-    "28_days": { label: "28 Days Bootcamp", online: 1500, offline: 2500, reg: 500 },
-    "45_days": { label: "45 Days Industrial Training", online: 3500, offline: 4500, reg: 500 },
-    "3_months": { label: "3 Months Specialization", online: 9500, offline: 12500, reg: 1000 },
-    "6_months": { label: "6 Months Professional Diploma", online: 15500, offline: 20500, reg: 1000 }
+    "28_days": { label: "28 Days Bootcamp", online: 2500, offline: 3500, reg: 500 },
+    "45_days": { label: "45 Days Industrial Training", online: 4500, offline: 5500, reg: 500 },
+    "3_months": { label: "3 Months Specialization", online: 10500, offline: 13500, reg: 1000 },
+    "6_months": { label: "6 Months Professional Diploma", online: 16500, offline: 21500, reg: 1000 }
   };
 
   /* ================================================================
@@ -30,16 +30,16 @@
 
   window.REG_FEE_MATRIX = {
     'offline': {
-      '28-days': { label: '28 Days Bootcamp', fee: 2500, reg: 500 },
-      '45-days': { label: '45 Days Industrial Training', fee: 4500, reg: 500 },
-      '3-months': { label: '3 Months Specialization', fee: 12500, reg: 500 },
-      '6-months': { label: '6 Months Professional Diploma', fee: 20500, reg: 500 }
+      '28-days': { label: '28 Days Bootcamp', fee: 3500, reg: 500 },
+      '45-days': { label: '45 Days Industrial Training', fee: 5500, reg: 500 },
+      '3-months': { label: '3 Months Specialization', fee: 13500, reg: 500 },
+      '6-months': { label: '6 Months Professional Diploma', fee: 21500, reg: 500 }
     },
     'online': {
-      '28-days': { label: '28 Days Bootcamp', fee: 1500, reg: 500 },
-      '45-days': { label: '45 Days Industrial Training', fee: 3500, reg: 500 },
-      '3-months': { label: '3 Months Specialization', fee: 9500, reg: 500 },
-      '6-months': { label: '6 Months Professional Diploma', fee: 15500, reg: 500 }
+      '28-days': { label: '28 Days Bootcamp', fee: 2500, reg: 500 },
+      '45-days': { label: '45 Days Industrial Training', fee: 4500, reg: 500 },
+      '3-months': { label: '3 Months Specialization', fee: 10500, reg: 500 },
+      '6-months': { label: '6 Months Professional Diploma', fee: 16500, reg: 500 }
     }
   };
 
@@ -3505,7 +3505,7 @@
             <b>Online from
 
             </b>
-            <span>₹1,500</span>
+            <span>₹2,500</span>
           </div>
 
         </div>
@@ -3983,17 +3983,17 @@
         <article class="tm-fee-card tm-fee-card--featured" data-tm-card="offline">
           <span class="tm-fee-badge">On campus</span>
           <div class="tm-fee-mode" data-tm-mode>Offline · 6 months</div>
-          <p class="tm-fee-price" data-tm-price>&#8377;20,500</p>
+          <p class="tm-fee-price" data-tm-price>&#8377;21,500</p>
           <p class="tm-fee-note" data-tm-note>Classroom + lab at our Dharamshala campus.</p>
-          <a class="color-btn tm-fee-cta" data-tm-cta href="#registration" onclick="if(typeof selectPlan==='function'){selectPlan('6 months', '₹20,500', 'offline');return false;}">Book this seat <span aria-hidden="true">&#8594;</span></a>
+          <a class="color-btn tm-fee-cta" data-tm-cta href="#registration" onclick="if(typeof selectPlan==='function'){selectPlan('6 months', '₹21,500', 'offline');return false;}">Book this seat <span aria-hidden="true">&#8594;</span></a>
         </article>
 
         <article class="tm-fee-card" data-tm-card="online">
           <span class="tm-fee-badge">Live online</span>
           <div class="tm-fee-mode" data-tm-mode>Online · 6 months</div>
-          <p class="tm-fee-price" data-tm-price>&#8377;15,500</p>
+          <p class="tm-fee-price" data-tm-price>&#8377;16,500</p>
           <p class="tm-fee-note" data-tm-note>Live classes · <span class="tm-fee-save">save &#8377;5,000</span> vs offline.</p>
-          <a class="color-btn tm-fee-cta" data-tm-cta href="#registration" onclick="if(typeof selectPlan==='function'){selectPlan('6 months', '₹15,500', 'online');return false;}">Book this seat <span aria-hidden="true">&#8594;</span></a>
+          <a class="color-btn tm-fee-cta" data-tm-cta href="#registration" onclick="if(typeof selectPlan==='function'){selectPlan('6 months', '₹16,500', 'online');return false;}">Book this seat <span aria-hidden="true">&#8594;</span></a>
         </article>
 
         <article class="tm-fee-card" data-tm-card="hybrid">
@@ -4014,10 +4014,10 @@
               <tr><th scope="col">Duration</th><th scope="col">Offline</th><th scope="col">Online</th><th scope="col">Hybrid</th></tr>
             </thead>
             <tbody>
-              <tr data-tm-row="28"><td>28 days</td><td>&#8377;2,500</td><td>&#8377;1,500</td><td class="tm-ask">Ask counsellor</td></tr>
-              <tr data-tm-row="45"><td>45 days</td><td>&#8377;4,500</td><td>&#8377;3,500</td><td class="tm-ask">Ask counsellor</td></tr>
-              <tr data-tm-row="90"><td>3 months</td><td>&#8377;12,500</td><td>&#8377;9,500</td><td class="tm-ask">Ask counsellor</td></tr>
-              <tr data-tm-row="180" class="is-active"><td>6 months</td><td>&#8377;20,500</td><td>&#8377;15,500</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="28"><td>28 days</td><td>&#8377;3,500</td><td>&#8377;2,500</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="45"><td>45 days</td><td>&#8377;5,500</td><td>&#8377;4,500</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="90"><td>3 months</td><td>&#8377;13,500</td><td>&#8377;10,500</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="180" class="is-active"><td>6 months</td><td>&#8377;21,500</td><td>&#8377;16,500</td><td class="tm-ask">Ask counsellor</td></tr>
             </tbody>
           </table>
         </div>
@@ -4058,11 +4058,11 @@
             <div class="reg-mode-selector">
               <div class="reg-mode-card is-active" id="regModeCardOffline" onclick="setRegMode('offline')">
                 <span class="reg-mode-title">Offline (Dharamshala Campus)</span>
-                <span class="reg-mode-sub">In-Person Labs &bull; 28D: ₹2,500 | 45D: ₹4,500</span>
+                <span class="reg-mode-sub">In-Person Labs &bull; 28D: ₹3,500 | 45D: ₹5,500</span>
               </div>
               <div class="reg-mode-card" id="regModeCardOnline" onclick="setRegMode('online')">
                 <span class="reg-mode-title">Live Interactive Online</span>
-                <span class="reg-mode-sub">Remote Mentorship &bull; 28D: ₹1,500 | 45D: ₹3,500</span>
+                <span class="reg-mode-sub">Remote Mentorship &bull; 28D: ₹2,500 | 45D: ₹4,500</span>
               </div>
             </div>
           </div>
@@ -4146,10 +4146,10 @@
               </label>
               <select id="regDurationSelect" name="duration" class="reg-form-input" style="cursor: pointer;" onchange="updateRegPaymentSummary()" oninput="updateRegPaymentSummary()">
                 <option value="" selected>-- Select Training Duration (Optional) --</option>
-                <option value="28-days" data-price="2500">28 Days - ₹2,500</option>
-                <option value="45-days" data-price="4500">45 Days - ₹4,500</option>
-                <option value="3-months" data-price="12500">3 Months - ₹12,500</option>
-                <option value="6-months" data-price="20500">6 Months - ₹20,500</option>
+                <option value="28-days" data-price="3500">28 Days - ₹3,500</option>
+                <option value="45-days" data-price="5500">45 Days - ₹5,500</option>
+                <option value="3-months" data-price="13500">3 Months - ₹13,500</option>
+                <option value="6-months" data-price="21500">6 Months - ₹21,500</option>
               </select>
             </div>
           </div>
@@ -4208,11 +4208,11 @@
                 </div>
                 <div class="reg-summary-row">
                   <span>Course Fee:</span>
-                  <span class="reg-summary-val" id="regSummaryCourseFee">₹4,500</span>
+                  <span class="reg-summary-val" id="regSummaryCourseFee">₹5,500</span>
                 </div>
                 <div class="reg-summary-row" style="color: #16a34a;">
                   <span>Discount (10%):</span>
-                  <span class="reg-summary-val" id="regSummaryDiscount" style="color: #16a34a;">- ₹450</span>
+                  <span class="reg-summary-val" id="regSummaryDiscount" style="color: #16a34a;">- ₹550</span>
                 </div>
                 <div class="reg-summary-row">
                   <span>Amount to Pay:</span>
@@ -5293,10 +5293,10 @@
 <script>
   // Course Tracks Direct Admission & Dual Payment System
   const trackPricing = {
-    "28_days": { label: "28 Days Bootcamp", online: 1500, offline: 2500, reg: 500 },
-    "45_days": { label: "45 Days Industrial Training", online: 3500, offline: 4500, reg: 500 },
-    "3_months": { label: "3 Months Specialization", online: 9500, offline: 12500, reg: 1000 },
-    "6_months": { label: "6 Months Professional Diploma", online: 15500, offline: 20500, reg: 1000 }
+    "28_days": { label: "28 Days Bootcamp", online: 2500, offline: 3500, reg: 500 },
+    "45_days": { label: "45 Days Industrial Training", online: 4500, offline: 5500, reg: 500 },
+    "3_months": { label: "3 Months Specialization", online: 10500, offline: 13500, reg: 1000 },
+    "6_months": { label: "6 Months Professional Diploma", online: 16500, offline: 21500, reg: 1000 }
   };
 
   let currentEnrollMode = 'online';
@@ -5598,10 +5598,10 @@
     if (!root) return;
 
     const fees = {
-      "28":  { label: "28 days",  offline: "₹2,500",  online: "₹1,500",  save: "₹1,000" },
-      "45":  { label: "45 days",  offline: "₹4,500",  online: "₹3,500",  save: "₹1,000" },
-      "90":  { label: "3 months", offline: "₹12,500", online: "₹9,500",  save: "₹3,000" },
-      "180": { label: "6 months", offline: "₹20,500", online: "₹15,500", save: "₹5,000" }
+      "28":  { label: "28 days",  offline: "₹3,500",  online: "₹2,500",  save: "₹1,000" },
+      "45":  { label: "45 days",  offline: "₹5,500",  online: "₹4,500",  save: "₹1,000" },
+      "90":  { label: "3 months", offline: "₹13,500", online: "₹10,500", save: "₹3,000" },
+      "180": { label: "6 months", offline: "₹21,500", online: "₹16,500", save: "₹5,000" }
     };
 
     const tabs = [...root.querySelectorAll(".tm-duration")];

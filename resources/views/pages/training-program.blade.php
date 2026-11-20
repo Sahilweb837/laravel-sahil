@@ -608,10 +608,10 @@
           <div class="border-t border-gray-800 pt-6 flex items-center justify-between">
             <div>
               <div class="text-xs text-gray-400">Starting fee (Online/Offline)</div>
-              <div class="text-3xl font-black text-white">₹1,500 <span class="text-xs font-normal text-gray-400">/ ₹2,500</span></div>
+              <div class="text-3xl font-black text-white">₹2,500 <span class="text-xs font-normal text-gray-400">/ ₹3,500</span></div>
             </div>
             <div class="text-right">
-              <span class="text-xs font-semibold text-gray-400 block line-through">₹3,000</span>
+              <span class="text-xs font-semibold text-gray-400 block line-through">₹4,000</span>
               <span class="text-sm font-bold text-green-400">Save 10% Online</span>
             </div>
           </div>
@@ -836,7 +836,7 @@
 
         <div class="mb-6 pb-6 border-b border-gray-100">
           <div class="flex items-baseline gap-1">
-            <span class="text-3xl font-black text-gray-900 plan-price" data-offline="2500" data-online="1500">₹2,500</span>
+            <span class="text-3xl font-black text-gray-900 plan-price" data-offline="3500" data-online="2500">₹3,500</span>
           </div>
           <div class="text-xs text-green-600 font-semibold mt-1.5">
             <i class="fa-solid fa-check-circle mr-1"></i> Save 10% with pre-registration
@@ -879,7 +879,7 @@
 
         <div class="mb-6 pb-6 border-b border-gray-100">
           <div class="flex items-baseline gap-1">
-            <span class="text-3xl font-black text-[#FF5532] plan-price" data-offline="4500" data-online="3500">₹4,500</span>
+            <span class="text-3xl font-black text-[#FF5532] plan-price" data-offline="5500" data-online="4500">₹5,500</span>
           </div>
           <div class="text-xs text-green-600 font-semibold mt-1.5">
             <i class="fa-solid fa-check-circle mr-1"></i> Full Semester Credit Approved
@@ -920,8 +920,7 @@
 
         <div class="mb-6 pb-6 border-b border-gray-100">
           <div class="flex items-baseline gap-1">
-            <span class="text-3xl font-black text-gray-900 plan-price" data-offline="12500" data-online="10500">₹12,500</span>
-            <span class="text-3xl font-black text-gray-900 plan-price" data-offline="12500" data-online="9500">₹12,500</span>
+            <span class="text-3xl font-black text-gray-900 plan-price" data-offline="13500" data-online="10500">₹13,500</span>
           </div>
           <div class="text-xs text-green-600 font-semibold mt-1.5">
             <i class="fa-solid fa-check-circle mr-1"></i> Advanced Mastery &amp; Mentorship
@@ -962,8 +961,7 @@
 
         <div class="mb-6 pb-6 border-b border-gray-100">
           <div class="flex items-baseline gap-1">
-            <span class="text-3xl font-black text-gray-900 plan-price" data-offline="25000" data-online="12000">₹25,000</span>
-            <span class="text-3xl font-black text-gray-900 plan-price" data-offline="20500" data-online="15500">₹20,500</span>
+            <span class="text-3xl font-black text-gray-900 plan-price" data-offline="21500" data-online="16500">₹21,500</span>
           </div>
           <div class="text-xs text-green-600 font-semibold mt-1.5">
             <i class="fa-solid fa-check-circle mr-1"></i> Guaranteed Placement Support
@@ -1097,10 +1095,10 @@
                 <div>
                   <label class="block text-sm font-semibold text-gray-700 mb-1.5">Duration <span class="text-red-500">*</span></label>
                   <select name="tenure" id="durationSelect" required class="input">
-                    <option value="28_days" data-price-offline="2500" data-price-online="1500">28 Days Sprint &bull; Offline ₹2,500 / Online ₹1,500</option>
-                    <option value="45_days" data-price-offline="4500" data-price-online="3500" selected>45 Days Major Track &bull; Offline ₹4,500 / Online ₹3,500</option>
-                    <option value="3_months" data-price-offline="12500" data-price-online="9500">3 Months Immersion &bull; Offline ₹12,500 / Online ₹9,500</option>
-                    <option value="6_months" data-price-offline="20500" data-price-online="15500">6 Months Placement &bull; Offline ₹20,500 / Online ₹15,500</option>
+                    <option value="28_days" data-price-offline="3500" data-price-online="2500">28 Days Sprint &bull; Offline ₹3,500 / Online ₹2,500</option>
+                    <option value="45_days" data-price-offline="5500" data-price-online="4500" selected>45 Days Major Track &bull; Offline ₹5,500 / Online ₹4,500</option>
+                    <option value="3_months" data-price-offline="13500" data-price-online="10500">3 Months Immersion &bull; Offline ₹13,500 / Online ₹10,500</option>
+                    <option value="6_months" data-price-offline="21500" data-price-online="16500">6 Months Placement &bull; Offline ₹21,500 / Online ₹16,500</option>
                   </select>
                 </div>
               </div>
@@ -1186,11 +1184,11 @@
                 <div class="bg-gray-50 rounded-2xl p-4.5 mb-4 border border-gray-100 space-y-2">
                   <div class="flex justify-between text-sm">
                     <span class="text-gray-500">Base Program Fee</span>
-                    <span class="font-semibold text-gray-900" id="courseFee">₹4,500</span>
+                    <span class="font-semibold text-gray-900" id="courseFee">₹5,500</span>
                   </div>
                   <div class="flex justify-between text-sm text-green-600" id="discountRow">
                     <span>Pre-Registration Discount (10%)</span>
-                    <span class="font-semibold" id="discountAmount">&minus; ₹450</span>
+                    <span class="font-semibold" id="discountAmount">&minus; ₹550</span>
                   </div>
                   <div class="border-t border-gray-200 pt-2 flex justify-between items-center">
                     <span class="text-sm font-bold text-gray-900">Total Payable Now</span>
@@ -1573,8 +1571,8 @@
     if (!opt) return;
 
     const baseFee = currentMode === 'offline'
-      ? parseInt(opt.getAttribute('data-price-offline') || 4500)
-      : parseInt(opt.getAttribute('data-price-online') || 3500);
+      ? parseInt(opt.getAttribute('data-price-offline') || 5500)
+      : parseInt(opt.getAttribute('data-price-online') || 4500);
 
     const type = document.querySelector('input[name="payment_type"]:checked')?.value || 'registration';
     const discount = Math.round(baseFee * 0.10);
@@ -1660,11 +1658,11 @@
 
         const durSelect = document.getElementById('durationSelect');
         const opt = durSelect ? durSelect.options[durSelect.selectedIndex] : null;
-        let baseFee = 4500;
+        let baseFee = 5500;
         if (opt) {
           baseFee = mode === 'offline'
-            ? parseInt(opt.getAttribute('data-price-offline') || '4500', 10)
-            : parseInt(opt.getAttribute('data-price-online') || '3500', 10);
+            ? parseInt(opt.getAttribute('data-price-offline') || '5500', 10)
+            : parseInt(opt.getAttribute('data-price-online') || '4500', 10);
         }
         const discount = Math.round(baseFee * 0.10);
         const discountedFee = baseFee - discount;

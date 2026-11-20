@@ -54,10 +54,10 @@
                 <div class="advisor-input-field">
                     <label for="advTrack">Preferred Program Track</label>
                     <select id="advTrack" name="track">
-                        <option value="28-day" selected>28-Day Fast-Track Bootcamp (Starts ₹3,000)</option>
+                        <option value="28-day" selected>28-Day Fast-Track Bootcamp (Starts ₹2,500)</option>
                         <option value="45-day">45-Day Applied Project Track (Starts ₹4,500)</option>
-                        <option value="3-month">3-Month Professional Track (Starts ₹8,000)</option>
-                        <option value="6-month">6-Month 100% Placement Guarantee (Starts ₹24,999)</option>
+                        <option value="3-month">3-Month Professional Track (Starts ₹10,500)</option>
+                        <option value="6-month">6-Month Career Placement Diploma (Starts ₹16,500)</option>
                     </select>
                 </div>
 
