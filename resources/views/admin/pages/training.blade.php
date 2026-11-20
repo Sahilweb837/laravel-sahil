@@ -805,48 +805,100 @@
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
                     {{-- 28 Days --}}
-                    <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 14px 16px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <span style="font-weight: 800; font-size: 0.88rem; color: #0f172a;">28 Days Boot Camp</span>
+                    <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed #e2e8f0;">
+                            <span style="font-weight: 800; font-size: 0.9rem; color: #0f172a;">28 Days Boot Camp</span>
                             <span style="font-size: 0.7rem; font-weight: 700; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 999px;">Sprint</span>
                         </div>
-                        <label style="display: block; font-size: 0.76rem; font-weight: 600; color: #64748b; margin-bottom: 4px;">Base Program Fee (₹):</label>
-                        <input type="number" step="50" min="0" name="tenures[28_days][base_fee]" value="{{ $sTenures['28_days']['base_fee'] ?? 6500 }}" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 800; color: #0f172a; font-size: 0.95rem;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px;">
+                            <div>
+                                <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #ea580c; margin-bottom: 4px;">
+                                    <i class="fa-solid fa-building-columns"></i> Offline (₹)
+                                </label>
+                                <input type="number" step="50" min="0" name="tenures[28_days][offline_fee]" value="{{ $sTenures['28_days']['offline_fee'] ?? 3500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #fed7aa; border-radius: 8px; font-weight: 800; color: #c2410c; font-size: 0.92rem; background: #fffaf5;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #0284c7; margin-bottom: 4px;">
+                                    <i class="fa-solid fa-laptop"></i> Online (₹)
+                                </label>
+                                <input type="number" step="50" min="0" name="tenures[28_days][online_fee]" value="{{ $sTenures['28_days']['online_fee'] ?? 2500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #bae6fd; border-radius: 8px; font-weight: 800; color: #0369a1; font-size: 0.92rem; background: #f0f9ff;">
+                            </div>
+                        </div>
+                        <input type="hidden" name="tenures[28_days][base_fee]" value="{{ $sTenures['28_days']['offline_fee'] ?? ($sTenures['28_days']['base_fee'] ?? 3500) }}">
                         <small style="color: #94a3b8; font-size: 0.72rem; margin-top: 4px; display: block;">1 Live Practical Mini-Project</small>
                     </div>
 
                     {{-- 45 Days --}}
-                    <div style="background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 14px 16px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <span style="font-weight: 800; font-size: 0.88rem; color: #c2410c;">45 Days Industrial Training</span>
+                    <div style="background: #fffaf5; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 16px; box-shadow: 0 1px 3px rgba(234,88,12,0.06);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed #fed7aa;">
+                            <span style="font-weight: 800; font-size: 0.9rem; color: #c2410c;">45 Days Industrial Training</span>
                             <span style="font-size: 0.7rem; font-weight: 700; background: #ea580c; color: #fff; padding: 2px 8px; border-radius: 999px;">Popular</span>
                         </div>
-                        <label style="display: block; font-size: 0.76rem; font-weight: 600; color: #64748b; margin-bottom: 4px;">Base Program Fee (₹):</label>
-                        <input type="number" step="50" min="0" name="tenures[45_days][base_fee]" value="{{ $sTenures['45_days']['base_fee'] ?? 9500 }}" style="width: 100%; padding: 8px 12px; border: 1px solid #fdba74; border-radius: 8px; font-weight: 800; color: #ea580c; font-size: 0.95rem;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px;">
+                            <div>
+                                <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #ea580c; margin-bottom: 4px;">
+                                    <i class="fa-solid fa-building-columns"></i> Offline (₹)
+                                </label>
+                                <input type="number" step="50" min="0" name="tenures[45_days][offline_fee]" value="{{ $sTenures['45_days']['offline_fee'] ?? 5500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #fdba74; border-radius: 8px; font-weight: 800; color: #c2410c; font-size: 0.92rem; background: #ffffff;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #0284c7; margin-bottom: 4px;">
+                                    <i class="fa-solid fa-laptop"></i> Online (₹)
+                                </label>
+                                <input type="number" step="50" min="0" name="tenures[45_days][online_fee]" value="{{ $sTenures['45_days']['online_fee'] ?? 4500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #bae6fd; border-radius: 8px; font-weight: 800; color: #0369a1; font-size: 0.92rem; background: #f0f9ff;">
+                            </div>
+                        </div>
+                        <input type="hidden" name="tenures[45_days][base_fee]" value="{{ $sTenures['45_days']['offline_fee'] ?? ($sTenures['45_days']['base_fee'] ?? 5500) }}">
                         <small style="color: #94a3b8; font-size: 0.72rem; margin-top: 4px; display: block;">College Major Project Submission</small>
                     </div>
 
                     {{-- 3 Months --}}
-                    <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 14px 16px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <span style="font-weight: 800; font-size: 0.88rem; color: #0f172a;">3 Months Specialization</span>
+                    <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed #e2e8f0;">
+                            <span style="font-weight: 800; font-size: 0.9rem; color: #0f172a;">3 Months Specialization</span>
                             <span style="font-size: 0.7rem; font-weight: 700; background: #f3e8ff; color: #7e22ce; padding: 2px 8px; border-radius: 999px;">Immersion</span>
                         </div>
-                        <label style="display: block; font-size: 0.76rem; font-weight: 600; color: #64748b; margin-bottom: 4px;">Base Program Fee (₹):</label>
-                        <input type="number" step="50" min="0" name="tenures[3_months][base_fee]" value="{{ $sTenures['3_months']['base_fee'] ?? 16500 }}" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 800; color: #0f172a; font-size: 0.95rem;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px;">
+                            <div>
+                                <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #ea580c; margin-bottom: 4px;">
+                                    <i class="fa-solid fa-building-columns"></i> Offline (₹)
+                                </label>
+                                <input type="number" step="50" min="0" name="tenures[3_months][offline_fee]" value="{{ $sTenures['3_months']['offline_fee'] ?? 13500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #fed7aa; border-radius: 8px; font-weight: 800; color: #c2410c; font-size: 0.92rem; background: #fffaf5;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #0284c7; margin-bottom: 4px;">
+                                    <i class="fa-solid fa-laptop"></i> Online (₹)
+                                </label>
+                                <input type="number" step="50" min="0" name="tenures[3_months][online_fee]" value="{{ $sTenures['3_months']['online_fee'] ?? 10500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #bae6fd; border-radius: 8px; font-weight: 800; color: #0369a1; font-size: 0.92rem; background: #f0f9ff;">
+                            </div>
+                        </div>
+                        <input type="hidden" name="tenures[3_months][base_fee]" value="{{ $sTenures['3_months']['offline_fee'] ?? ($sTenures['3_months']['base_fee'] ?? 13500) }}">
                         <small style="color: #94a3b8; font-size: 0.72rem; margin-top: 4px; display: block;">2 Live Industry Capstones</small>
                     </div>
 
                     {{-- 6 Months --}}
-                    <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 14px 16px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <span style="font-weight: 800; font-size: 0.88rem; color: #0f172a;">6 Months Diploma</span>
+                    <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed #e2e8f0;">
+                            <span style="font-weight: 800; font-size: 0.9rem; color: #0f172a;">6 Months Diploma</span>
                             <span style="font-size: 0.7rem; font-weight: 700; background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 999px;">Placement</span>
                         </div>
-                        <label style="display: block; font-size: 0.76rem; font-weight: 600; color: #64748b; margin-bottom: 4px;">Base Program Fee (₹):</label>
-                        <input type="number" step="50" min="0" name="tenures[6_months][base_fee]" value="{{ $sTenures['6_months']['base_fee'] ?? 28500 }}" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 800; color: #0f172a; font-size: 0.95rem;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px;">
+                            <div>
+                                <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #ea580c; margin-bottom: 4px;">
+                                    <i class="fa-solid fa-building-columns"></i> Offline (₹)
+                                </label>
+                                <input type="number" step="50" min="0" name="tenures[6_months][offline_fee]" value="{{ $sTenures['6_months']['offline_fee'] ?? 21500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #fed7aa; border-radius: 8px; font-weight: 800; color: #c2410c; font-size: 0.92rem; background: #fffaf5;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #0284c7; margin-bottom: 4px;">
+                                    <i class="fa-solid fa-laptop"></i> Online (₹)
+                                </label>
+                                <input type="number" step="50" min="0" name="tenures[6_months][online_fee]" value="{{ $sTenures['6_months']['online_fee'] ?? 16500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #bae6fd; border-radius: 8px; font-weight: 800; color: #0369a1; font-size: 0.92rem; background: #f0f9ff;">
+                            </div>
+                        </div>
+                        <input type="hidden" name="tenures[6_months][base_fee]" value="{{ $sTenures['6_months']['offline_fee'] ?? ($sTenures['6_months']['base_fee'] ?? 21500) }}">
                         <small style="color: #94a3b8; font-size: 0.72rem; margin-top: 4px; display: block;">Full Industrial Internship &amp; Stipend</small>
                     </div>
 

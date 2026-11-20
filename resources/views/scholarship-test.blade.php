@@ -997,13 +997,13 @@
         <!-- Connecting Line 2-3 -->
         <div class="stepper-line min-w-[8px]" id="stepLine2"></div>
 
-        <!-- Step 3: Technical Assessment -->
+        <!-- Step 3: Aptitude Assessment -->
         <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0" id="stepIndicator3">
           <div class="stepper-circle !w-6 !h-6 sm:!w-8 sm:!h-8 text-[11px] sm:text-xs" id="stepCircle3">
             <span id="stepIcon3">3</span>
           </div>
           <span class="stepper-label text-[11px] sm:text-sm font-bold" id="stepLabel3">
-            Technical <span class="hidden sm:inline">Assessment</span><span class="sm:hidden">Test</span>
+            Aptitude <span class="hidden sm:inline">Assessment</span><span class="sm:hidden">Test</span>
           </span>
         </div>
       </div>
@@ -1094,14 +1094,14 @@
                   </div>
                 </div>
 
-                {{-- 2. Technical Domain CEE --}}
+                {{-- 2. General Aptitude & Reasoning --}}
                 <div class="flex items-center gap-3 text-left">
                   <div class="w-7 h-7 rounded-full bg-[#f3e8ff] text-[#9333ea] flex items-center justify-center text-xs shrink-0 font-bold shadow-2xs">
-                    <i class="fa-solid fa-gear"></i>
+                    <i class="fa-solid fa-brain"></i>
                   </div>
                   <div class="text-xs sm:text-[13px] leading-tight">
-                    <span class="font-extrabold text-gray-950">Technical Domain CEE:</span>
-                    <span class="text-gray-600 font-semibold text-[11px] sm:text-xs block">30 Questions (Core Coding &amp; Tech) - 1%</span>
+                    <span class="font-extrabold text-gray-950">General Aptitude & Reasoning:</span>
+                    <span class="text-gray-600 font-semibold text-[11px] sm:text-xs block">30 Questions (Math, Logic & GK) - 1%</span>
                   </div>
                 </div>
 
@@ -1299,15 +1299,16 @@
 
           @php
             $activeCourses = !empty($scholarshipSettings['courses']) ? $scholarshipSettings['courses'] : [
-              ['slug' => 'full-stack-web-development', 'name' => 'Full-Stack Web Development — MERN & Laravel Core', 'short_name' => 'Full-Stack Web Development', 'sub' => 'MERN & Laravel Core', 'badge' => 'High Demand', 'icon' => 'fa-graduation-cap', 'category' => 'web-development'],
-              ['slug' => 'data-science-machine-learning', 'name' => 'Python AI & Machine Learning — Data Science & Deep Learning', 'short_name' => 'Python AI & Machine Learning', 'sub' => 'AI Models & Data', 'badge' => 'Hot & Trending', 'icon' => 'fa-robot', 'category' => 'data-science-ai'],
-              ['slug' => 'cyber-security-ethical-hacking', 'name' => 'Cyber Security & Ethical Hacking — Network & Bug Bounty', 'short_name' => 'Cyber Security & Ethical Hacking', 'sub' => 'Network & Bug Bounty', 'badge' => 'Top Rated', 'icon' => 'fa-shield-halved', 'category' => 'cyber-security'],
-              ['slug' => 'cloud-computing-devops', 'name' => 'Cloud Computing & DevOps — AWS, Docker & CI/CD', 'short_name' => 'Cloud Computing & DevOps', 'sub' => 'AWS, Docker & CI/CD', 'badge' => 'Enterprise', 'icon' => 'fa-cloud', 'category' => 'cloud-devops'],
-              ['slug' => 'ui-ux-design-masterclass', 'name' => 'UI/UX Design & Product Figma — Design Systems & Wireframing', 'short_name' => 'UI/UX Design & Product Figma', 'sub' => 'Figma & Design Systems', 'badge' => 'Creative', 'icon' => 'fa-palette', 'category' => 'ui-ux-design'],
-              ['slug' => 'digital-marketing-growth', 'name' => 'Digital Marketing & Growth SEO — Ads, Analytics & Performance', 'short_name' => 'Digital Marketing & Growth SEO', 'sub' => 'Ads, Analytics & SEO', 'badge' => 'Live ROI', 'icon' => 'fa-bullhorn', 'category' => 'digital-marketing'],
-              ['slug' => 'php-training', 'name' => 'PHP & Modern Laravel Framework — MVC & RESTful APIs', 'short_name' => 'PHP & Modern Laravel Framework', 'sub' => 'MVC & RESTful APIs', 'badge' => 'Core IT', 'icon' => 'fa-cubes', 'category' => 'web-development'],
-              ['slug' => 'mern-stack', 'name' => 'MERN Stack Engineering — React, Node, Express & MongoDB', 'short_name' => 'MERN Stack Engineering', 'sub' => 'React, Node & MongoDB', 'badge' => 'Popular', 'icon' => 'fa-layer-group', 'category' => 'web-development'],
-              ['slug' => 'data-analytics', 'name' => 'Data Analytics & Business Intelligence — Power BI, SQL & Tableau', 'short_name' => 'Data Analytics & Power BI', 'sub' => 'Power BI & SQL Analysis', 'badge' => 'In Demand', 'icon' => 'fa-chart-pie', 'category' => 'data-science-ai'],
+              ['slug' => 'web-design', 'name' => 'Web Design — HTML, CSS & Responsive UI', 'short_name' => 'Web Design', 'sub' => 'HTML, CSS & Responsive UI', 'badge' => 'Foundation', 'icon' => 'fa-pen-ruler', 'category' => 'web-development'],
+              ['slug' => 'web-development', 'name' => 'Web Development — Full-Stack with React & Node', 'short_name' => 'Web Development', 'sub' => 'React, Node & APIs', 'badge' => 'High Demand', 'icon' => 'fa-code', 'category' => 'web-development'],
+              ['slug' => 'ui-ux-design', 'name' => 'UI & UX Design — Figma, Prototyping & Design Systems', 'short_name' => 'UI & UX Design', 'sub' => 'Figma & Prototyping', 'badge' => 'Creative', 'icon' => 'fa-palette', 'category' => 'ui-ux-design'],
+              ['slug' => 'python-with-ai', 'name' => 'Python with AI — Machine Learning & Deep Learning', 'short_name' => 'Python with AI', 'sub' => 'AI, ML & Deep Learning', 'badge' => 'Hot & Trending', 'icon' => 'fa-robot', 'category' => 'data-science-ai'],
+              ['slug' => 'embedded-systems', 'name' => 'Embedded Systems — Microcontrollers, RTOS & IoT Hardware', 'short_name' => 'Embedded Systems', 'sub' => 'Microcontrollers & RTOS', 'badge' => 'Engineering', 'icon' => 'fa-microchip', 'category' => 'embedded-iot'],
+              ['slug' => 'iot-training', 'name' => 'IoT — Internet of Things, Sensors & Smart Systems', 'short_name' => 'IoT — Internet of Things', 'sub' => 'Sensors & Smart Systems', 'badge' => 'Future Tech', 'icon' => 'fa-wifi', 'category' => 'embedded-iot'],
+              ['slug' => 'ethical-hacking', 'name' => 'Ethical Hacking — Penetration Testing & Cyber Security', 'short_name' => 'Ethical Hacking', 'sub' => 'Pen Testing & Security', 'badge' => 'Top Rated', 'icon' => 'fa-shield-halved', 'category' => 'cyber-security'],
+              ['slug' => 'digital-marketing', 'name' => 'Digital Marketing — SEO, Social Media & Google Ads', 'short_name' => 'Digital Marketing', 'sub' => 'SEO, Ads & Analytics', 'badge' => 'Live ROI', 'icon' => 'fa-bullhorn', 'category' => 'digital-marketing'],
+              ['slug' => 'autocad-training', 'name' => 'AutoCAD — 2D Drafting, 3D Modeling & Engineering Design', 'short_name' => 'AutoCAD', 'sub' => '2D & 3D CAD Design', 'badge' => 'Engineering', 'icon' => 'fa-drafting-compass', 'category' => 'cad-design'],
+              ['slug' => 'solidworks-training', 'name' => 'SolidWorks — 3D Mechanical Design & Product Engineering', 'short_name' => 'SolidWorks', 'sub' => '3D Mechanical Design', 'badge' => 'Manufacturing', 'icon' => 'fa-cube', 'category' => 'cad-design'],
             ];
 
             $activeTenures = !empty($scholarshipSettings['tenures']) ? $scholarshipSettings['tenures'] : [
@@ -1331,16 +1332,16 @@
               </div>
               <div class="relative rounded-2xl border-2 border-orange-200/90 hover:border-[#ff5532] focus-within:border-[#ff5532] bg-white shadow-2xs transition group cursor-pointer">
                 <div class="flex items-center gap-3 p-3.5 sm:p-4 pointer-events-none">
-                  <i class="fa-solid fa-graduation-cap text-[#ff5532] text-2xl sm:text-3xl shrink-0" id="selectedTrackIcon"></i>
+                  <i class="fa-solid fa-pen-ruler text-[#ff5532] text-2xl sm:text-3xl shrink-0" id="selectedTrackIcon"></i>
                   <div class="min-w-0 flex-1">
                     <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Course Specialization</span>
-                    <div id="selectedTrackDisplay" class="font-extrabold text-xs sm:text-sm text-gray-900 truncate leading-tight mt-0.5">Full-Stack Web Development — MERN &amp; Laravel Core</div>
+                    <div id="selectedTrackDisplay" class="font-extrabold text-xs sm:text-sm text-gray-900 truncate leading-tight mt-0.5">Web Design — HTML, CSS &amp; Responsive UI</div>
                   </div>
                   <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-gray-700 text-xs shrink-0"></i>
                 </div>
                 <select id="scholarTrackSelect" onchange="onTrackDropdownChange(this)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" aria-label="Course Specialization">
                   @foreach ($activeCourses as $idx => $trk)
-                    <option value="{{ $trk['slug'] ?? 'full-stack-web-development' }}" 
+                    <option value="{{ $trk['slug'] ?? 'web-design' }}" 
                             data-name="{{ $trk['short_name'] ?? ($trk['name'] ?? 'Track') }}" 
                             data-icon="{{ $trk['icon'] ?? 'fa-graduation-cap' }}" 
                             data-sub="{{ $trk['sub'] ?? 'Core Program' }}" 
@@ -1354,10 +1355,10 @@
               <div class="mt-2.5 flex items-center gap-2 flex-wrap">
                 <span class="inline-flex items-center gap-1.5 font-bold text-gray-800 bg-white border border-gray-200/90 px-3 py-1 rounded-full text-xs shadow-2xs" id="trackInfoSub">
                   <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
-                  <span>MERN &amp; Laravel Core</span>
+                  <span>HTML, CSS &amp; Responsive UI</span>
                 </span>
                 <span class="font-bold text-[#ff5532] bg-[#fff1ec] border border-orange-200/60 px-3 py-1 rounded-full text-xs" id="trackInfoBadge">
-                  High Demand
+                  Foundation
                 </span>
               </div>
             </div>
@@ -1508,10 +1509,10 @@
             {{-- Left: Section Title & Info Icon --}}
             <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
               <span class="w-6 h-6 rounded-md bg-[#ff5532]/10 text-[#ff5532] flex items-center justify-center text-xs font-bold shrink-0">
-                <i class="fa-solid fa-code text-[11px]"></i>
+                <i class="fa-solid fa-brain text-[11px]"></i>
               </span>
               <h2 id="cbtSectionTitle" class="text-xs sm:text-base md:text-lg font-bold text-gray-900 tracking-tight truncate max-w-[130px] sm:max-w-none">
-                Technical Assessment Core
+                General Aptitude &amp; Reasoning
               </h2>
               <button type="button" onclick="openSectionInfoModal()" class="w-5 h-5 rounded-full border border-gray-300 text-gray-400 hover:text-gray-700 hover:border-gray-500 flex items-center justify-center text-[10px] sm:text-[11px] font-serif italic transition shrink-0 cursor-pointer" title="Section Blueprint & Details">
                 i
@@ -1659,7 +1660,7 @@
               {{-- Section & Clear Shortcuts --}}
               <div class="pt-4 mt-4 flex items-center justify-between text-xs">
                 <div class="text-xs text-gray-500 font-medium truncate">
-                  <i class="fa-solid fa-code text-[#ff5532] mr-1"></i> Technical Assessment (1% / Q)
+                  <i class="fa-solid fa-brain text-[#ff5532] mr-1"></i> General Aptitude & Reasoning (1% / Q)
                 </div>
                 <button type="button" onclick="clearCurrentAnswer()" class="text-xs text-gray-400 hover:text-red-500 transition font-medium flex items-center gap-1 cursor-pointer shrink-0">
                   <i class="fa-solid fa-eraser"></i>
@@ -1686,7 +1687,7 @@
               {{-- Dropdown Question Palette Flyout (Appears directly above button) --}}
               <div id="cbtJumpDropdownMenu" class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-[calc(100vw-32px)] max-w-sm sm:max-w-md bg-white rounded-2xl shadow-2xl border border-gray-200 p-3 sm:p-4 z-40 hidden transition-all">
                 <div class="flex items-center justify-between pb-2 mb-3 border-b border-gray-100 text-xs">
-                  <span class="font-extrabold text-gray-800">Technical Question Palette</span>
+                  <span class="font-extrabold text-gray-800">Question Palette</span>
                   <div class="flex items-center gap-2 text-[10px] font-bold">
                     <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-emerald-500"></span> Done</span>
                     <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-purple-500"></span> Review</span>
@@ -1694,7 +1695,7 @@
                   </div>
                 </div>
 
-                {{-- Unified 30 Technical Questions Grid --}}
+                {{-- Unified 30 Aptitude Questions Grid --}}
                 <div>
                   <div class="text-[10px] font-extrabold uppercase text-[#ff5532] tracking-wider mb-2 flex items-center justify-between">
                     <span>Questions (1-30)</span>
@@ -2176,8 +2177,8 @@
     let currentMode = 'online';
 
     // Scholarship Studio State
-    let selectedTrackName = 'Full-Stack Web Development';
-    let selectedTrackSlug = 'full-stack-web-development';
+    let selectedTrackName = 'Web Design';
+    let selectedTrackSlug = 'web-design';
     let selectedDurationKey = '45_days';
     let selectedCampusMode = 'online';
 
@@ -3745,7 +3746,7 @@
         ]
       };
 
-      const rawList = clientBank[category] || clientBank['web-development'];
+      const rawList = clientBank['aptitude'] || Object.values(clientBank).flat();
       const shuffledQuestions = shuffleArray(rawList).slice(0, 30);
 
       return shuffledQuestions.map((item, idx) => {
@@ -3770,12 +3771,12 @@
           id: 9000 + idx + 1,
           num: idx + 1,
           section: 1,
-          section_name: 'Technical Domain',
-          category: 'Technical Core',
+          section_name: 'General Aptitude',
+          category: 'aptitude',
           question: item.q,
           options: shuffledOptions,
           correct_option: newCorrect,
-          hint: item.hint || 'Carefully evaluate standard programming principles and system architecture.',
+          hint: item.hint || 'Apply logical reasoning and analytical thinking to solve this aptitude question.',
           difficulty: 'intermediate'
         };
       });
@@ -3967,11 +3968,11 @@
       const prevBtn = document.getElementById('testBtnPrev');
       const nextBtnText = document.getElementById('cbtBtnNextText');
 
-      if (secTitle) secTitle.textContent = 'Technical Assessment Core — ' + selectedTrackName;
-      if (passHeading) passHeading.textContent = 'Technical Problem Statement';
+      if (secTitle) secTitle.textContent = 'General Aptitude & Reasoning — ' + selectedTrackName;
+      if (passHeading) passHeading.textContent = 'Read the Question Carefully';
       if (wBadge) {
-        wBadge.textContent = 'Technical Domain Assessment';
-        wBadge.className = 'px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-wider bg-orange-50 text-[#ff5532] border border-orange-200';
+        wBadge.textContent = 'General Aptitude Assessment';
+        wBadge.className = 'px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200';
       }
 
       if (trkBadge) trkBadge.textContent = selectedTrackName;
@@ -3998,7 +3999,7 @@
         } else if (q.hint) {
           hintText.innerHTML = formatCodeSnippet(q.hint);
         } else {
-          hintText.textContent = 'Evaluate standard library functions, algorithm efficiency, and best practices for ' + selectedTrackName + '.';
+          hintText.textContent = 'Apply logical reasoning and analytical thinking to solve this aptitude question.';
         }
       }
       if (hintBox) {
@@ -5255,9 +5256,9 @@
         </div>
         <div class="space-y-3 text-xs text-gray-600">
           <div class="p-3 rounded-xl bg-orange-50 border border-orange-100">
-            <strong class="text-[#ff5532] font-black block mb-0.5">Technical Assessment Structure:</strong>
-            Total: 30 Questions (Core Coding, Web Dev, Databases, APIs, Cyber Security &amp; System Architecture)<br>
-            100% pure technical domain evaluation. Each correct answer awards 1% scholarship discount (up to 30% max).
+            <strong class="text-[#ff5532] font-black block mb-0.5">General Aptitude & Reasoning Assessment:</strong>
+            Total: 30 Questions (Mathematics, Logical Reasoning, Basic Computer Knowledge, Environmental Science & General Science)<br>
+            100% aptitude-based evaluation. Each correct answer awards 1% scholarship discount (up to 30% max).
           </div>
           <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
             <strong class="text-gray-900 font-bold block mb-0.5">Scoring &amp; Marking Scheme:</strong>

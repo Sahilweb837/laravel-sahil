@@ -3744,19 +3744,17 @@ class LmsController extends Controller
             $course = self::resolveCourse($slug, $track);
         } catch (\Throwable $e) {}
 
-        $technicalQuestions = collect();
+        $aptitudeQuestions = collect();
 
-        // 1. Fetch 30 Course Technical Questions (100% Technical Domain Only)
+        // 1. Fetch 30 General Aptitude & Reasoning Questions (category = 'aptitude', randomized per user)
         try {
             if (Schema::hasTable('scholarship_questions')) {
-                $queryTrack = $track ?: ($course?->title ?? 'web');
-                $candidates = ScholarshipQuestion::forTrack($queryTrack)
-                    ->where('category', '!=', 'aptitude')
+                $candidates = ScholarshipQuestion::where('category', 'aptitude')
                     ->where('is_active', true)
                     ->whereColumn('option_a', '!=', 'option_b')
                     ->whereColumn('option_a', '!=', 'option_c')
                     ->inRandomOrder()
-                    ->limit(60)
+                    ->limit(80)
                     ->get();
 
                 // Guarantee 100% distinct questions with unique option signatures
@@ -3778,18 +3776,16 @@ class LmsController extends Controller
                     }
                 }
 
-                $technicalQuestions = $uniqueCollection;
+                $aptitudeQuestions = $uniqueCollection;
 
-                if ($technicalQuestions->count() < 30) {
-                    $needed = 30 - $technicalQuestions->count();
-                    $existingIds = $technicalQuestions->pluck('id')->toArray();
-                    $extra = ScholarshipQuestion::where('category', '!=', 'aptitude')
+                // If still not enough, grab any remaining aptitude questions
+                if ($aptitudeQuestions->count() < 30) {
+                    $existingIds = $aptitudeQuestions->pluck('id')->toArray();
+                    $extra = ScholarshipQuestion::where('category', 'aptitude')
                         ->whereNotIn('id', $existingIds)
                         ->where('is_active', true)
-                        ->whereColumn('option_a', '!=', 'option_b')
-                        ->whereColumn('option_a', '!=', 'option_c')
                         ->inRandomOrder()
-                        ->limit(40)
+                        ->limit(50)
                         ->get();
 
                     foreach ($extra as $eq) {
@@ -3799,35 +3795,36 @@ class LmsController extends Controller
 
                         if (!isset($seenSignatures[$sig])) {
                             $seenSignatures[$sig] = true;
-                            $technicalQuestions->push($eq);
+                            $aptitudeQuestions->push($eq);
                         }
 
-                        if ($technicalQuestions->count() >= 30) {
+                        if ($aptitudeQuestions->count() >= 30) {
                             break;
                         }
                     }
                 }
             }
         } catch (\Throwable $e) {
-            Log::warning('Technical questions lookup notice: ' . $e->getMessage());
+            Log::warning('Aptitude questions lookup notice: ' . $e->getMessage());
         }
 
-        if ($technicalQuestions->count() < 30) {
-            $fallbackTech = self::getFallbackQuestions($track, 30);
-            $technicalQuestions = collect($fallbackTech);
+        // Fallback to built-in aptitude pool if DB questions insufficient
+        if ($aptitudeQuestions->count() < 30) {
+            $fallbackAptitude = self::getAptitudeFallbackQuestions(30);
+            $aptitudeQuestions = collect($fallbackAptitude);
         }
 
-        // 2. Map 30 Technical Domain Questions (1% Scholarship per question)
+        // 2. Map 30 General Aptitude Questions (1% Scholarship per question)
         $letters = ['A', 'B', 'C', 'D'];
-        $finalQuestions = $technicalQuestions->take(30)->values()->map(function ($q, $idx) use ($track, $letters) {
+        $finalQuestions = $aptitudeQuestions->take(30)->values()->map(function ($q, $idx) use ($track, $letters) {
             $isObj = is_object($q);
             $rawOptions = [
-                'A' => $isObj ? $q->option_a : ($q['options']['A'] ?? $q['option_a'] ?? ''),
-                'B' => $isObj ? $q->option_b : ($q['options']['B'] ?? $q['option_b'] ?? ''),
-                'C' => $isObj ? $q->option_c : ($q['options']['C'] ?? $q['option_c'] ?? ''),
-                'D' => $isObj ? $q->option_d : ($q['options']['D'] ?? $q['option_d'] ?? ''),
+                'A' => $isObj ? $q->option_a : ($q['options']['A'] ?? $q['option_a'] ?? $q['a'] ?? ''),
+                'B' => $isObj ? $q->option_b : ($q['options']['B'] ?? $q['option_b'] ?? $q['b'] ?? ''),
+                'C' => $isObj ? $q->option_c : ($q['options']['C'] ?? $q['option_c'] ?? $q['c'] ?? ''),
+                'D' => $isObj ? $q->option_d : ($q['options']['D'] ?? $q['option_d'] ?? $q['d'] ?? ''),
             ];
-            $rawCorrect = strtoupper(trim((string)($isObj ? $q->correct_option : ($q['correct_option'] ?? 'A'))));
+            $rawCorrect = strtoupper(trim((string)($isObj ? $q->correct_option : ($q['correct_option'] ?? $q['ans'] ?? 'A'))));
             $correctText = $rawOptions[$rawCorrect] ?? $rawOptions['A'];
 
             // Dynamically shuffle options so answers are evenly distributed across A, B, C, D
@@ -3844,18 +3841,18 @@ class LmsController extends Controller
             }
 
             return [
-                'id' => $isObj ? $q->id : ($q['id'] ?? (2000 + $idx + 1)),
+                'id' => $isObj ? $q->id : ($q['id'] ?? (9000 + $idx + 1)),
                 'num' => $idx + 1,
                 'section' => 1,
-                'section_title' => 'Technical Domain Assessment - ' . $track,
-                'section_name' => 'Technical Domain',
-                'category' => $isObj ? ($q->category ?? 'Technical Core') : ($q['category'] ?? 'Technical Core'),
-                'question' => $isObj ? $q->question : $q['question'],
+                'section_title' => 'General Aptitude & Reasoning Assessment',
+                'section_name' => 'General Aptitude',
+                'category' => $isObj ? ($q->category ?? 'aptitude') : ($q['category'] ?? 'aptitude'),
+                'question' => $isObj ? $q->question : ($q['question'] ?? $q['q'] ?? ''),
                 'options' => $shuffledOptions,
                 'correct_option' => $newCorrectOption,
-                'hint' => $isObj ? ($q->hint ?? 'Carefully evaluate standard programming principles and system architecture.') : ($q['hint'] ?? 'Carefully evaluate standard programming principles and system architecture.'),
-                'explanation' => $isObj ? ($q->explanation ?? '') : ($q['explanation'] ?? ''),
-                'difficulty' => 'intermediate',
+                'hint' => $isObj ? ($q->explanation ?? 'Apply logical reasoning to this aptitude question.') : ($q['explanation'] ?? $q['hint'] ?? $q['exp'] ?? 'Apply logical reasoning to this aptitude question.'),
+                'explanation' => $isObj ? ($q->explanation ?? '') : ($q['explanation'] ?? $q['exp'] ?? ''),
+                'difficulty' => $isObj ? ($q->difficulty ?? 'intermediate') : ($q['difficulty'] ?? 'intermediate'),
             ];
         });
 
@@ -3863,12 +3860,12 @@ class LmsController extends Controller
         try {
             session([
                 'scholarship_test_session' => [
-                    'course_slug' => $course?->slug ?? 'full-stack-web-development',
+                    'course_slug' => $course?->slug ?? 'general-aptitude',
                     'course_title' => $course?->title ?? $track,
                     'question_ids' => $finalQuestions->pluck('id')->toArray(),
                     'session_questions' => $finalQuestions->keyBy('id')->toArray(),
                     'started_at' => now()->timestamp,
-                    'duration_seconds' => 1800, // 30 minutes for 30 Technical Questions
+                    'duration_seconds' => 1800, // 30 minutes for 30 Aptitude Questions
                 ]
             ]);
         } catch (\Throwable $e) {}
@@ -3882,7 +3879,7 @@ class LmsController extends Controller
 
         return response()->json([
             'success' => true,
-            'course_slug' => $course?->slug ?? 'full-stack-web-development',
+            'course_slug' => $course?->slug ?? 'general-aptitude',
             'course_title' => $course?->title ?? $track,
             'total' => $clientQuestions->count(),
             'section_1_count' => $clientQuestions->count(),
@@ -4316,13 +4313,7 @@ class LmsController extends Controller
             };
             $mode = strtolower(trim((string)($existingAttempt->mode ?: ($validated['mode'] ?? 'offline'))));
             $isOnline = str_contains($mode, 'online');
-            $existingBaseFee = (float)($existingAttempt->base_fee ?: match ($normTenure) {
-                '28_days' => $isOnline ? 2500.0 : 3500.0,
-                '45_days' => $isOnline ? 4500.0 : 5500.0,
-                '3_months' => $isOnline ? 10500.0 : 13500.0,
-                '6_months' => $isOnline ? 16500.0 : 21500.0,
-                default => $isOnline ? 4500.0 : 5500.0,
-            });
+            $existingBaseFee = (float)($existingAttempt->base_fee ?: \App\Services\ScholarshipSettingService::getFee($normTenure, $mode));
             $existingDiscPct = (int)($existingAttempt->discount_percent ?: 30);
             $existingDiscAmount = (int)round(($existingBaseFee * $existingDiscPct) / 100);
             $existingDiscountedFee = (float)($existingAttempt->discounted_fee ?: max(0, $existingBaseFee - $existingDiscAmount));
@@ -4399,13 +4390,7 @@ class LmsController extends Controller
         $mode = strtolower(trim((string)($validated['mode'] ?? session('selected_tenure.mode') ?? 'offline')));
         $isOnline = str_contains($mode, 'online');
 
-        $baseFee = (float) match ($normTenure) {
-            '28_days' => $isOnline ? 2500.0 : 3500.0,
-            '45_days' => $isOnline ? 4500.0 : 5500.0,
-            '3_months' => $isOnline ? 10500.0 : 13500.0,
-            '6_months' => $isOnline ? 16500.0 : 21500.0,
-            default => $isOnline ? 4500.0 : 5500.0,
-        };
+        $baseFee = (float) \App\Services\ScholarshipSettingService::getFee($normTenure, $mode);
 
         $discountAmount = (int) round(($baseFee * $discountPercent) / 100);
         $discountedFee = max(0, $baseFee - $discountAmount);
