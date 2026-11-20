@@ -558,6 +558,14 @@ class AdminBlogController extends Controller
                         }
                     }
                 }
+
+                // Sync backwards-compatibility keys
+                if (isset($settings['tenures']['4_weeks'])) {
+                    $settings['tenures']['28_days'] = $settings['tenures']['4_weeks'];
+                }
+                if (isset($settings['tenures']['6_weeks'])) {
+                    $settings['tenures']['45_days'] = $settings['tenures']['6_weeks'];
+                }
             }
 
             // Update courses if provided

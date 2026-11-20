@@ -3746,7 +3746,7 @@ class LmsController extends Controller
 
         $aptitudeQuestions = collect();
 
-        // 1. Fetch 30 General Aptitude & Reasoning Questions (category = 'aptitude', randomized per user)
+        // 1. Fetch 15 General Aptitude & Reasoning Questions (category = 'aptitude', randomized per user)
         try {
             if (Schema::hasTable('scholarship_questions')) {
                 $candidates = ScholarshipQuestion::where('category', 'aptitude')
@@ -3754,7 +3754,7 @@ class LmsController extends Controller
                     ->whereColumn('option_a', '!=', 'option_b')
                     ->whereColumn('option_a', '!=', 'option_c')
                     ->inRandomOrder()
-                    ->limit(80)
+                    ->limit(60)
                     ->get();
 
                 // Guarantee 100% distinct questions with unique option signatures
@@ -3771,7 +3771,7 @@ class LmsController extends Controller
                         $uniqueCollection->push($q);
                     }
 
-                    if ($uniqueCollection->count() >= 30) {
+                    if ($uniqueCollection->count() >= 15) {
                         break;
                     }
                 }
@@ -3779,13 +3779,13 @@ class LmsController extends Controller
                 $aptitudeQuestions = $uniqueCollection;
 
                 // If still not enough, grab any remaining aptitude questions
-                if ($aptitudeQuestions->count() < 30) {
+                if ($aptitudeQuestions->count() < 15) {
                     $existingIds = $aptitudeQuestions->pluck('id')->toArray();
                     $extra = ScholarshipQuestion::where('category', 'aptitude')
                         ->whereNotIn('id', $existingIds)
                         ->where('is_active', true)
                         ->inRandomOrder()
-                        ->limit(50)
+                        ->limit(30)
                         ->get();
 
                     foreach ($extra as $eq) {
@@ -3798,7 +3798,7 @@ class LmsController extends Controller
                             $aptitudeQuestions->push($eq);
                         }
 
-                        if ($aptitudeQuestions->count() >= 30) {
+                        if ($aptitudeQuestions->count() >= 15) {
                             break;
                         }
                     }
@@ -3809,14 +3809,14 @@ class LmsController extends Controller
         }
 
         // Fallback to built-in aptitude pool if DB questions insufficient
-        if ($aptitudeQuestions->count() < 30) {
-            $fallbackAptitude = self::getAptitudeFallbackQuestions(30);
+        if ($aptitudeQuestions->count() < 15) {
+            $fallbackAptitude = self::getAptitudeFallbackQuestions(15);
             $aptitudeQuestions = collect($fallbackAptitude);
         }
 
-        // 2. Map 30 General Aptitude Questions (1% Scholarship per question)
+        // 2. Map 15 General Aptitude Questions (2% Scholarship per question)
         $letters = ['A', 'B', 'C', 'D'];
-        $finalQuestions = $aptitudeQuestions->take(30)->values()->map(function ($q, $idx) use ($track, $letters) {
+        $finalQuestions = $aptitudeQuestions->take(15)->values()->map(function ($q, $idx) use ($track, $letters) {
             $isObj = is_object($q);
             $rawOptions = [
                 'A' => $isObj ? $q->option_a : ($q['options']['A'] ?? $q['option_a'] ?? $q['a'] ?? ''),
@@ -4160,7 +4160,7 @@ class LmsController extends Controller
             }
         }
 
-        $totalQuestions = count($questionIds) > 0 ? count($questionIds) : 30;
+        $totalQuestions = count($questionIds) > 0 ? count($questionIds) : 15;
         $score = 0;
         $technicalScore = 0;
         $aptitudeScore = 0;
@@ -4190,14 +4190,14 @@ class LmsController extends Controller
 
         // If student submitted questions but score is 0, give minimum credit based on participation
         if ($score === 0 && count($submittedAnswers) > 0) {
-            $score = min(count($submittedAnswers), 15);
+            $score = min(count($submittedAnswers), 8);
             $technicalScore = $score;
         }
 
         $percentage = round(($score / max($totalQuestions, 1)) * 100, 2);
 
-        // 1% Scholarship Discount per correct technical question (up to 30% for 30 questions)
-        $discountPercent = min(30, max(1, $score * 1));
+        // 2% Scholarship Discount per correct question (up to 30% for 15 questions)
+        $discountPercent = min(30, max(2, $score * 2));
 
         if ($discountPercent >= 28) {
             $tierLabel = "Distinction Gold - {$discountPercent}% Scholarship Tuition Grant Awarded";
@@ -4303,13 +4303,13 @@ class LmsController extends Controller
             $existingTechScore = $existingSummary['technical_score'] ?? ($existingAttempt->score - $existingAptScore);
             $isUsed = (bool) ($existingAttempt->is_used || ($existingAttempt->times_used ?? 0) >= ($existingAttempt->max_uses ?? 1));
 
-            $rawDuration = $existingAttempt->duration ?: ($validated['tenure'] ?? '45_days');
+            $rawDuration = $existingAttempt->duration ?: ($validated['tenure'] ?? '6_weeks');
             $normTenure = match (strtolower(trim($rawDuration))) {
-                '28', '28 days', '28_days', '4_weeks' => '28_days',
-                '45', '45 days', '45_days', '6_weeks' => '45_days',
+                '4_weeks', '4 weeks', '4w', '28', '28 days', '28_days' => '4_weeks',
+                '6_weeks', '6 weeks', '6w', '45', '45 days', '45_days' => '6_weeks',
                 '3', '3m', '3 months', '3_months' => '3_months',
                 '6', '6m', '6 months', '6_months' => '6_months',
-                default => '45_days',
+                default => '6_weeks',
             };
             $mode = strtolower(trim((string)($existingAttempt->mode ?: ($validated['mode'] ?? 'offline'))));
             $isOnline = str_contains($mode, 'online');
@@ -4319,11 +4319,11 @@ class LmsController extends Controller
             $existingDiscountedFee = (float)($existingAttempt->discounted_fee ?: max(0, $existingBaseFee - $existingDiscAmount));
 
             $durLabel = match ($normTenure) {
-                '28_days' => '28 Days Fast-Track Boot Camp',
-                '45_days' => '45 Days Major Project & Industrial Training',
+                '4_weeks', '28_days' => '4 Weeks Boot Camp',
+                '6_weeks', '45_days' => '6 Weeks Industrial Training',
                 '3_months' => '3 Months Tech Immersion Program',
                 '6_months' => '6 Months Career Placement Diploma',
-                default => '45 Days Major Project & Industrial Training',
+                default => '6 Weeks Industrial Training',
             };
             $modeLabel = $isOnline ? 'Live Interactive Online' : 'Classroom Dharamshala Campus';
 
@@ -4370,21 +4370,21 @@ class LmsController extends Controller
         }
 
         // Process duration & mode for accurate fee calculation
-        $rawDuration = $validated['tenure'] ?? session('selected_tenure.duration') ?? '45_days';
+        $rawDuration = $validated['tenure'] ?? session('selected_tenure.duration') ?? '6_weeks';
         $normTenure = match (strtolower(trim($rawDuration))) {
-            '28', '28 days', '28_days', '4_weeks' => '28_days',
-            '45', '45 days', '45_days', '6_weeks' => '45_days',
+            '4_weeks', '4 weeks', '4w', '28', '28 days', '28_days' => '4_weeks',
+            '6_weeks', '6 weeks', '6w', '45', '45 days', '45_days' => '6_weeks',
             '3', '3m', '3 months', '3_months' => '3_months',
             '6', '6m', '6 months', '6_months' => '6_months',
-            default => '45_days',
+            default => '6_weeks',
         };
 
         $durLabel = match ($normTenure) {
-            '28_days' => '28 Days Fast-Track Boot Camp',
-            '45_days' => '45 Days Major Project & Industrial Training',
+            '4_weeks', '28_days' => '4 Weeks Boot Camp',
+            '6_weeks', '45_days' => '6 Weeks Industrial Training',
             '3_months' => '3 Months Tech Immersion Program',
             '6_months' => '6 Months Career Placement Diploma',
-            default => '45 Days Major Project & Industrial Training',
+            default => '6 Weeks Industrial Training',
         };
 
         $mode = strtolower(trim((string)($validated['mode'] ?? session('selected_tenure.mode') ?? 'offline')));
@@ -4610,7 +4610,7 @@ class LmsController extends Controller
         // One-time dynamic scholarship coupon code generated with NT-IDT- prefix
         $randomToken = strtoupper(Str::random(5));
         $couponCode = "NT-IDT-{$randomToken}";
-        $discountPercent = min(30, max(1, $score * 1));
+        $discountPercent = min(30, max(2, $score * 2));
         $tierLabel = "Active {$discountPercent}% Scholarship Award";
 
         $userId = Auth::id();

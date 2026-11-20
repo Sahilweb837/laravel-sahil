@@ -60,15 +60,15 @@ class ScholarshipAttempt extends Model
 
     /**
      * Compute marks calculation & scholarship tier with one-time unique coupon
-     * Exactly 1% scholarship discount per correct technical question (max 30% for 30 questions)
+     * Exactly 2% scholarship discount per correct question (max 30% for 15 questions)
      */
-    public static function calculateMarks(int $score, int $total = 30, ?string $seedToken = null): array
+    public static function calculateMarks(int $score, int $total = 15, ?string $seedToken = null): array
     {
         $total = max(1, $total);
         $pct = round(($score / $total) * 100, 1);
 
-        // 1% per correct technical question (max 30%)
-        $discount = min(30, max(1, $score * 1));
+        // 2% per correct question (max 30% for 15 questions)
+        $discount = min(30, max(2, $score * 2));
 
         if ($discount >= 28) {
             $tier = "Distinction Gold Scholar - {$discount}% Scholarship Awarded";

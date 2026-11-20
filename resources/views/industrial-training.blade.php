@@ -15,8 +15,10 @@
 <script>
   // Global Admission & Dual Payment Helper System (Available before DOM renders)
   window.trackPricing = {
-    "28_days": { label: "28 Days Bootcamp", online: 2500, offline: 3500, reg: 500 },
-    "45_days": { label: "45 Days Industrial Training", online: 4500, offline: 5500, reg: 500 },
+    "4_weeks": { label: "4 Weeks Bootcamp", online: 1500, offline: 2500, reg: 500 },
+    "28_days": { label: "4 Weeks Bootcamp", online: 1500, offline: 2500, reg: 500 },
+    "6_weeks": { label: "6 Weeks Industrial Training", online: 4500, offline: 5500, reg: 500 },
+    "45_days": { label: "6 Weeks Industrial Training", online: 4500, offline: 5500, reg: 500 },
     "3_months": { label: "3 Months Specialization", online: 10500, offline: 13500, reg: 1000 },
     "6_months": { label: "6 Months Professional Diploma", online: 16500, offline: 21500, reg: 1000 }
   };
@@ -30,14 +32,18 @@
 
   window.REG_FEE_MATRIX = {
     'offline': {
-      '28-days': { label: '28 Days Bootcamp', fee: 3500, reg: 500 },
-      '45-days': { label: '45 Days Industrial Training', fee: 5500, reg: 500 },
+      '4-weeks': { label: '4 Weeks Bootcamp', fee: 2500, reg: 500 },
+      '28-days': { label: '4 Weeks Bootcamp', fee: 2500, reg: 500 },
+      '6-weeks': { label: '6 Weeks Industrial Training', fee: 5500, reg: 500 },
+      '45-days': { label: '6 Weeks Industrial Training', fee: 5500, reg: 500 },
       '3-months': { label: '3 Months Specialization', fee: 13500, reg: 500 },
       '6-months': { label: '6 Months Professional Diploma', fee: 21500, reg: 500 }
     },
     'online': {
-      '28-days': { label: '28 Days Bootcamp', fee: 2500, reg: 500 },
-      '45-days': { label: '45 Days Industrial Training', fee: 4500, reg: 500 },
+      '4-weeks': { label: '4 Weeks Bootcamp', fee: 1500, reg: 500 },
+      '28-days': { label: '4 Weeks Bootcamp', fee: 1500, reg: 500 },
+      '6-weeks': { label: '6 Weeks Industrial Training', fee: 4500, reg: 500 },
+      '45-days': { label: '6 Weeks Industrial Training', fee: 4500, reg: 500 },
       '3-months': { label: '3 Months Specialization', fee: 10500, reg: 500 },
       '6-months': { label: '6 Months Professional Diploma', fee: 16500, reg: 500 }
     }
@@ -46,8 +52,8 @@
   window.normalizeDurationKey = function(k) {
     if (!k) return '';
     var s = String(k).toLowerCase().replace(/_/g, '-').trim();
-    if (s.includes('28')) return '28-days';
-    if (s.includes('45')) return '45-days';
+    if (s.includes('4-w') || s.includes('4w') || s.includes('28')) return '4-weeks';
+    if (s.includes('6-w') || s.includes('6w') || s.includes('45')) return '6-weeks';
     if (s.includes('3') || s.includes('90')) return '3-months';
     if (s.includes('6') || s.includes('180')) return '6-months';
     return s;
@@ -69,8 +75,8 @@
       var m = window.REG_FEE_MATRIX[window.currentRegMode];
       durSelect.innerHTML = `
         <option value="" ${!curNorm ? 'selected' : ''}>-- Select Training Duration (Optional) --</option>
-        <option value="28-days" data-price="${m['28-days'].fee}" ${curNorm === '28-days' ? 'selected' : ''}>28 Days - ₹${m['28-days'].fee.toLocaleString('en-IN')}</option>
-        <option value="45-days" data-price="${m['45-days'].fee}" ${curNorm === '45-days' ? 'selected' : ''}>45 Days - ₹${m['45-days'].fee.toLocaleString('en-IN')}</option>
+        <option value="4-weeks" data-price="${m['4-weeks'].fee}" ${curNorm === '4-weeks' ? 'selected' : ''}>4 Weeks - ₹${m['4-weeks'].fee.toLocaleString('en-IN')}</option>
+        <option value="6-weeks" data-price="${m['6-weeks'].fee}" ${curNorm === '6-weeks' ? 'selected' : ''}>6 Weeks - ₹${m['6-weeks'].fee.toLocaleString('en-IN')}</option>
         <option value="3-months" data-price="${m['3-months'].fee}" ${curNorm === '3-months' ? 'selected' : ''}>3 Months - ₹${m['3-months'].fee.toLocaleString('en-IN')}</option>
         <option value="6-months" data-price="${m['6-months'].fee}" ${curNorm === '6-months' ? 'selected' : ''}>6 Months - ₹${m['6-months'].fee.toLocaleString('en-IN')}</option>
       `;
@@ -159,7 +165,7 @@
     }
 
     var matrix = window.REG_FEE_MATRIX[window.currentRegMode] || window.REG_FEE_MATRIX['offline'];
-    var cfg = matrix[durKey] || matrix['45-days'];
+    var cfg = matrix[durKey] || matrix['6-weeks'] || matrix['45-days'];
 
     var basePrice = cfg.fee;
     var discount = Math.round(basePrice * 0.10);
@@ -3890,9 +3896,9 @@
 
       <div class="controls">
         <div class="filters duration-filters" id="durationTabs" role="group" aria-label="Choose a training duration">
-          <button class="filter active" type="button" data-duration="28" aria-pressed="true">28 days</button>
-          <button class="filter" type="button" data-duration="45" aria-pressed="false">45 days</button>
-          <button class="filter" type="button" data-duration="90" aria-pressed="false">3 months</button>
+          <button class="filter active" type="button" data-duration="28" aria-pressed="true">4 Weeks</button>
+          <button class="filter" type="button" data-duration="45" aria-pressed="false">6 Weeks</button>
+          <button class="filter" type="button" data-duration="90" aria-pressed="false">3 Months</button>
         </div>
         <label class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
@@ -3917,7 +3923,7 @@
         <div>
           <div class="modal-label" id="modalId">TRACK 01</div>
           <h2 id="modalTitle">Web Design &amp; UI Development</h2>
-          <div class="modal-category" id="modalCategory">45 Days &bull; Design &amp; Frontend</div>
+          <div class="modal-category" id="modalCategory">6 Weeks &bull; Design &amp; Frontend</div>
         </div>
         <button class="close" id="closeModal" aria-label="Close details">&times;</button>
       </div>
@@ -3970,8 +3976,8 @@
         <div class="tm-fees-head-right">
           <p class="tm-fees-sub">Choose a duration and compare classroom, live online, and hybrid training options.</p>
           <div class="tm-fees-durations" id="tmDurationTabs" role="group" aria-label="Choose training duration">
-            <button class="tm-duration" type="button" data-duration="28" aria-pressed="false">28 days</button>
-            <button class="tm-duration" type="button" data-duration="45" aria-pressed="false">45 days</button>
+            <button class="tm-duration" type="button" data-duration="28" aria-pressed="false">4 weeks</button>
+            <button class="tm-duration" type="button" data-duration="45" aria-pressed="false">6 weeks</button>
             <button class="tm-duration" type="button" data-duration="90" aria-pressed="false">3 months</button>
             <button class="tm-duration is-active" type="button" data-duration="180" aria-pressed="true">6 months</button>
           </div>
@@ -4014,8 +4020,8 @@
               <tr><th scope="col">Duration</th><th scope="col">Offline</th><th scope="col">Online</th><th scope="col">Hybrid</th></tr>
             </thead>
             <tbody>
-              <tr data-tm-row="28"><td>28 days</td><td>&#8377;3,500</td><td>&#8377;2,500</td><td class="tm-ask">Ask counsellor</td></tr>
-              <tr data-tm-row="45"><td>45 days</td><td>&#8377;5,500</td><td>&#8377;4,500</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="28"><td>4 weeks</td><td>&#8377;2,500</td><td>&#8377;1,500</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="45"><td>6 weeks</td><td>&#8377;5,500</td><td>&#8377;4,500</td><td class="tm-ask">Ask counsellor</td></tr>
               <tr data-tm-row="90"><td>3 months</td><td>&#8377;13,500</td><td>&#8377;10,500</td><td class="tm-ask">Ask counsellor</td></tr>
               <tr data-tm-row="180" class="is-active"><td>6 months</td><td>&#8377;21,500</td><td>&#8377;16,500</td><td class="tm-ask">Ask counsellor</td></tr>
             </tbody>
@@ -4146,8 +4152,8 @@
               </label>
               <select id="regDurationSelect" name="duration" class="reg-form-input" style="cursor: pointer;" onchange="updateRegPaymentSummary()" oninput="updateRegPaymentSummary()">
                 <option value="" selected>-- Select Training Duration (Optional) --</option>
-                <option value="28-days" data-price="3500">28 Days - ₹3,500</option>
-                <option value="45-days" data-price="5500">45 Days - ₹5,500</option>
+                <option value="4-weeks" data-price="2500">4 Weeks - ₹2,500</option>
+                <option value="6-weeks" data-price="5500">6 Weeks - ₹5,500</option>
                 <option value="3-months" data-price="13500">3 Months - ₹13,500</option>
                 <option value="6-months" data-price="21500">6 Months - ₹21,500</option>
               </select>
@@ -4647,7 +4653,7 @@
     const durationButtons = [...section.querySelectorAll("[data-duration]")];
     const modal = document.getElementById("trackModal");
     const modalBox = modal.querySelector(".modal-box");
-    const durationLabels = { "28": "28 days", "45": "45 days", "90": "3 months" };
+    const durationLabels = { "28": "4 Weeks", "45": "6 Weeks", "90": "3 Months", "180": "6 Months" };
     let duration = "28";
     let query = "";
     let lastFocus = null;
@@ -4850,8 +4856,8 @@
     const durSelect = document.getElementById('regDurationSelect');
     if (durSelect) {
       const d = String(duration || '').toLowerCase();
-      if (d.includes('28')) durSelect.value = '28-days';
-      else if (d.includes('45')) durSelect.value = '45-days';
+      if (d.includes('4-w') || d.includes('4w') || d.includes('28')) durSelect.value = '4-weeks';
+      else if (d.includes('6-w') || d.includes('6w') || d.includes('45')) durSelect.value = '6-weeks';
       else if (d.includes('3') || d.includes('90')) durSelect.value = '3-months';
       else if (d.includes('6') || d.includes('180')) durSelect.value = '6-months';
     }
@@ -4881,8 +4887,8 @@
       const dur = document.getElementById('regDurationSelect');
       if (dur) {
         const d = String(durationKey).toLowerCase();
-        if (d === '28' || d.includes('28')) dur.value = '28-days';
-        else if (d === '45' || d.includes('45')) dur.value = '45-days';
+        if (d === '28' || d.includes('4-w') || d.includes('4w') || d.includes('28')) dur.value = '4-weeks';
+        else if (d === '45' || d.includes('6-w') || d.includes('6w') || d.includes('45')) dur.value = '6-weeks';
         else if (d === '90' || d.includes('3') || d.includes('90')) dur.value = '3-months';
         else if (d === '180' || d.includes('6') || d.includes('180')) dur.value = '6-months';
       }
@@ -5011,7 +5017,7 @@
               </p>
               <div style="background: #ffffff; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;">
                 <div style="font-size: 12.5px; color: #374151;">
-                  Our Senior Academic Counsellor will reach out via WhatsApp & phone to help you pick the best duration (28 days / 45 days / 3 or 6 months), share the syllabus, and finalize batch timings.
+                  Our Senior Academic Counsellor will reach out via WhatsApp & phone to help you pick the best duration (4 Weeks / 6 Weeks / 3 or 6 Months), share the syllabus, and finalize batch timings.
                 </div>
               </div>
               <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: #22c55e; color: #ffffff; padding: 9px 18px; border-radius: 8px; font-weight: 700; font-size: 13.5px; text-decoration: none; box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);">
@@ -5033,7 +5039,7 @@
         }
         const normDur = (typeof window.normalizeDurationKey === 'function') ? window.normalizeDurationKey(duration) : duration;
         const matrix = window.REG_FEE_MATRIX[mode] || window.REG_FEE_MATRIX['offline'];
-        const cfg = matrix[normDur] || matrix['45-days'];
+        const cfg = matrix[normDur] || matrix['6-weeks'] || matrix['45-days'];
         const baseFee = cfg.fee;
         const discount = Math.round(baseFee * 0.10);
         const discountedFee = baseFee - discount;
@@ -5293,10 +5299,12 @@
 <script>
   // Course Tracks Direct Admission & Dual Payment System
   const trackPricing = {
-    "28_days": { label: "28 Days Bootcamp", online: 2500, offline: 3500, reg: 500 },
-    "45_days": { label: "45 Days Industrial Training", online: 4500, offline: 5500, reg: 500 },
+    "4_weeks": { label: "4 Weeks Bootcamp", online: 1500, offline: 2500, reg: 500 },
+    "6_weeks": { label: "6 Weeks Industrial Training", online: 4500, offline: 5500, reg: 500 },
     "3_months": { label: "3 Months Specialization", online: 10500, offline: 13500, reg: 1000 },
-    "6_months": { label: "6 Months Professional Diploma", online: 16500, offline: 21500, reg: 1000 }
+    "6_months": { label: "6 Months Professional Diploma", online: 16500, offline: 21500, reg: 1000 },
+    "28_days": { label: "4 Weeks Bootcamp", online: 1500, offline: 2500, reg: 500 },
+    "45_days": { label: "6 Weeks Industrial Training", online: 4500, offline: 5500, reg: 500 }
   };
 
   let currentEnrollMode = 'online';
@@ -5306,7 +5314,7 @@
     const email = (document.getElementById('efApplicantEmail')?.value || '').trim();
     const college = (document.getElementById('efApplicantCollege')?.value || '').trim();
     const track = document.getElementById('formTrackTitle')?.value || 'Industrial Training';
-    const p = window.trackPricing[window.currentEnrollTenure] || window.trackPricing["45_days"];
+    const p = window.trackPricing[window.currentEnrollTenure] || window.trackPricing["6_weeks"] || window.trackPricing["45_days"];
     
     const fullBase = window.currentEnrollMode === 'online' ? p.online : p.offline;
     const discount = Math.round(fullBase * 0.10);
@@ -5598,8 +5606,8 @@
     if (!root) return;
 
     const fees = {
-      "28":  { label: "28 days",  offline: "₹3,500",  online: "₹2,500",  save: "₹1,000" },
-      "45":  { label: "45 days",  offline: "₹5,500",  online: "₹4,500",  save: "₹1,000" },
+      "28":  { label: "4 weeks",  offline: "₹2,500",  online: "₹1,500",  save: "₹1,000" },
+      "45":  { label: "6 weeks",  offline: "₹5,500",  online: "₹4,500",  save: "₹1,000" },
       "90":  { label: "3 months", offline: "₹13,500", online: "₹10,500", save: "₹3,000" },
       "180": { label: "6 months", offline: "₹21,500", online: "₹16,500", save: "₹5,000" }
     };

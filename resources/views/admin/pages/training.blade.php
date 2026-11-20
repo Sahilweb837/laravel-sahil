@@ -107,8 +107,16 @@
     @php
         $tList = isset($trainingApplications) ? $trainingApplications : collect();
         $sList = isset($scholarshipAttempts) ? $scholarshipAttempts : collect();
-        $count28 = $tList->whereIn('duration', ['28_days', '28 days', '28'])->count();
-        $count45 = $tList->whereIn('duration', ['45_days', '45 days', '45'])->count();
+        $count4w = $tList->filter(function($i) {
+            $d = strtolower($i->duration ?? '');
+            return str_contains($d, '4_w') || str_contains($d, '4 w') || str_contains($d, '4w') || str_contains($d, '28');
+        })->count();
+        $count6w = $tList->filter(function($i) {
+            $d = strtolower($i->duration ?? '');
+            return str_contains($d, '6_w') || str_contains($d, '6 w') || str_contains($d, '6w') || str_contains($d, '45');
+        })->count();
+        $count28 = $count4w;
+        $count45 = $count6w;
         $count3m = $tList->whereIn('duration', ['3_months', '3 months', '3m'])->count();
         $count6m = $tList->whereIn('duration', ['6_months', '6 months', '6m'])->count();
         $countPending = $tList->where('status', 'pending')->count();
@@ -353,14 +361,14 @@
                             <td>
                                 <div style="display: flex; align-items: baseline; gap: 6px;">
                                     <span style="font-size: 1.15rem; font-weight: 900; color: #0f172a;">{{ $attempt->score }}</span>
-                                    <span style="font-size: 0.8rem; font-weight: 600; color: #64748b;"> / {{ $attempt->total_questions ?: 28 }}</span>
+                                    <span style="font-size: 0.8rem; font-weight: 600; color: #64748b;"> / {{ $attempt->total_questions ?: 15 }}</span>
                                     <span style="display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.76rem; font-weight: 800; color: #fff; background: {{ $pctColor }};">
                                         {{ $attempt->percentage }}%
                                     </span>
                                 </div>
                                 <div style="font-size: 0.73rem; color: #475569; font-weight: 600; margin-top: 3px; display: flex; gap: 8px;">
-                                    <span><i class="fa-solid fa-trophy" style="color: #f59e0b; font-size: 11px;"></i> W1: <strong>{{ $aptScore }}</strong>/20</span>
-                                    <span><i class="fa-solid fa-wrench" style="color: #64748b; font-size: 11px;"></i> W2: <strong>{{ $techScore }}</strong>/20</span>
+                                    <span><i class="fa-solid fa-trophy" style="color: #f59e0b; font-size: 11px;"></i> <strong>{{ $attempt->score }}</strong>/{{ $attempt->total_questions ?: 15 }} Correct</span>
+                                    <span><i class="fa-solid fa-percent" style="color: #ea580c; font-size: 11px;"></i> <strong>{{ $attempt->discount_percent }}%</strong> Awarded</span>
                                     @if($timeSpent !== '—')
                                         <span><i class="fa-solid fa-clock" style="color: #94a3b8; font-size: 11px;"></i> {{ $timeSpent }}</span>
                                     @endif
@@ -434,7 +442,7 @@
                                                 'duration' => $durLabel,
                                                 'mode' => $modeLabel,
                                                 'score' => $attempt->score,
-                                                'total' => $attempt->total_questions ?: 28,
+                                                'total' => $attempt->total_questions ?: 15,
                                                 'percentage' => $attempt->percentage,
                                                 'aptitude_score' => $aptScore,
                                                 'technical_score' => $techScore,
@@ -491,8 +499,8 @@
             <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
                 <select id="adminTrainingDurationFilter" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; color: #334155;" onchange="filterAdminTrainingTable()">
                     <option value="">All Program Tracks</option>
-                    <option value="28_days">28 Days Boot Camp</option>
-                    <option value="45_days">45 Days Major Project</option>
+                    <option value="4_weeks">4 Weeks Boot Camp</option>
+                    <option value="6_weeks">6 Weeks Industrial Training</option>
                     <option value="3_months">3 Months Immersion</option>
                     <option value="6_months">6 Months Placement</option>
                 </select>
@@ -785,7 +793,7 @@
                         Scholarship Test Tracks &amp; Program Fee Management
                     </h3>
                     <p style="font-size: 0.85rem; color: #64748b; margin: 0;">
-                        Control live training program fees across tenures (<strong>28 Days, 45 Days, 3 Months, 6 Months</strong>), scholarship discount ranges (<strong>10% to 30%</strong>), and active test tracks.
+                        Control live training program fees across tenures (<strong>4 Weeks, 6 Weeks, 3 Months, 6 Months</strong>), scholarship discount ranges (<strong>10% to 30%</strong>), and active test tracks.
                     </p>
                 </div>
                 <button type="submit" id="btnSaveScholarConfigTop" class="btn-action-top" style="background: #ea580c; border-color: #ea580c; color: #fff; font-weight: 800; padding: 10px 22px; font-size: 0.9rem; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);">
@@ -806,10 +814,10 @@
                 </div>
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
-                    {{-- 28 Days --}}
+                    {{-- 4 Weeks --}}
                     <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed #e2e8f0;">
-                            <span style="font-weight: 800; font-size: 0.9rem; color: #0f172a;">28 Days Boot Camp</span>
+                            <span style="font-weight: 800; font-size: 0.9rem; color: #0f172a;">4 Weeks Boot Camp</span>
                             <span style="font-size: 0.7rem; font-weight: 700; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 999px;">Sprint</span>
                         </div>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px;">
@@ -817,23 +825,23 @@
                                 <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #ea580c; margin-bottom: 4px;">
                                     <i class="fa-solid fa-building-columns"></i> Offline (₹)
                                 </label>
-                                <input type="number" step="50" min="0" name="tenures[28_days][offline_fee]" value="{{ $sTenures['28_days']['offline_fee'] ?? 3500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #fed7aa; border-radius: 8px; font-weight: 800; color: #c2410c; font-size: 0.92rem; background: #fffaf5;">
+                                <input type="number" step="50" min="0" name="tenures[4_weeks][offline_fee]" value="{{ $sTenures['4_weeks']['offline_fee'] ?? ($sTenures['28_days']['offline_fee'] ?? 2500) }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #fed7aa; border-radius: 8px; font-weight: 800; color: #c2410c; font-size: 0.92rem; background: #fffaf5;">
                             </div>
                             <div>
                                 <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #0284c7; margin-bottom: 4px;">
                                     <i class="fa-solid fa-laptop"></i> Online (₹)
                                 </label>
-                                <input type="number" step="50" min="0" name="tenures[28_days][online_fee]" value="{{ $sTenures['28_days']['online_fee'] ?? 2500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #bae6fd; border-radius: 8px; font-weight: 800; color: #0369a1; font-size: 0.92rem; background: #f0f9ff;">
+                                <input type="number" step="50" min="0" name="tenures[4_weeks][online_fee]" value="{{ $sTenures['4_weeks']['online_fee'] ?? ($sTenures['28_days']['online_fee'] ?? 1500) }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #bae6fd; border-radius: 8px; font-weight: 800; color: #0369a1; font-size: 0.92rem; background: #f0f9ff;">
                             </div>
                         </div>
-                        <input type="hidden" name="tenures[28_days][base_fee]" value="{{ $sTenures['28_days']['offline_fee'] ?? ($sTenures['28_days']['base_fee'] ?? 3500) }}">
+                        <input type="hidden" name="tenures[4_weeks][base_fee]" value="{{ $sTenures['4_weeks']['offline_fee'] ?? ($sTenures['4_weeks']['base_fee'] ?? 2500) }}">
                         <small style="color: #94a3b8; font-size: 0.72rem; margin-top: 4px; display: block;">1 Live Practical Mini-Project</small>
                     </div>
 
-                    {{-- 45 Days --}}
+                    {{-- 6 Weeks --}}
                     <div style="background: #fffaf5; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 16px; box-shadow: 0 1px 3px rgba(234,88,12,0.06);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed #fed7aa;">
-                            <span style="font-weight: 800; font-size: 0.9rem; color: #c2410c;">45 Days Industrial Training</span>
+                            <span style="font-weight: 800; font-size: 0.9rem; color: #c2410c;">6 Weeks Industrial Training</span>
                             <span style="font-size: 0.7rem; font-weight: 700; background: #ea580c; color: #fff; padding: 2px 8px; border-radius: 999px;">Popular</span>
                         </div>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px;">
@@ -841,16 +849,16 @@
                                 <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #ea580c; margin-bottom: 4px;">
                                     <i class="fa-solid fa-building-columns"></i> Offline (₹)
                                 </label>
-                                <input type="number" step="50" min="0" name="tenures[45_days][offline_fee]" value="{{ $sTenures['45_days']['offline_fee'] ?? 5500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #fdba74; border-radius: 8px; font-weight: 800; color: #c2410c; font-size: 0.92rem; background: #ffffff;">
+                                <input type="number" step="50" min="0" name="tenures[6_weeks][offline_fee]" value="{{ $sTenures['6_weeks']['offline_fee'] ?? ($sTenures['45_days']['offline_fee'] ?? 5500) }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #fdba74; border-radius: 8px; font-weight: 800; color: #c2410c; font-size: 0.92rem; background: #ffffff;">
                             </div>
                             <div>
                                 <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #0284c7; margin-bottom: 4px;">
                                     <i class="fa-solid fa-laptop"></i> Online (₹)
                                 </label>
-                                <input type="number" step="50" min="0" name="tenures[45_days][online_fee]" value="{{ $sTenures['45_days']['online_fee'] ?? 4500 }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #bae6fd; border-radius: 8px; font-weight: 800; color: #0369a1; font-size: 0.92rem; background: #f0f9ff;">
+                                <input type="number" step="50" min="0" name="tenures[6_weeks][online_fee]" value="{{ $sTenures['6_weeks']['online_fee'] ?? ($sTenures['45_days']['online_fee'] ?? 4500) }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #bae6fd; border-radius: 8px; font-weight: 800; color: #0369a1; font-size: 0.92rem; background: #f0f9ff;">
                             </div>
                         </div>
-                        <input type="hidden" name="tenures[45_days][base_fee]" value="{{ $sTenures['45_days']['offline_fee'] ?? ($sTenures['45_days']['base_fee'] ?? 5500) }}">
+                        <input type="hidden" name="tenures[6_weeks][base_fee]" value="{{ $sTenures['6_weeks']['offline_fee'] ?? ($sTenures['6_weeks']['base_fee'] ?? 5500) }}">
                         <small style="color: #94a3b8; font-size: 0.72rem; margin-top: 4px; display: block;">College Major Project Submission</small>
                     </div>
 
@@ -1489,7 +1497,7 @@
                     <div>
                         <h5 id="mScholarTrack" style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0 0 6px;">Full-Stack Web Development</h5>
                         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <span id="mScholarDurBadge" style="font-size: 0.76rem; font-weight: 700; background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; padding: 2px 8px; border-radius: 6px;">45 Days</span>
+                            <span id="mScholarDurBadge" style="font-size: 0.76rem; font-weight: 700; background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; padding: 2px 8px; border-radius: 6px;">6 Weeks</span>
                             <span id="mScholarModeBadge" style="font-size: 0.76rem; font-weight: 700; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; padding: 2px 8px; border-radius: 6px;">Online Live</span>
                         </div>
                     </div>
@@ -1516,22 +1524,22 @@
                     {{-- Total Score --}}
                     <div style="background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 14px; text-align: center;">
                         <span style="font-size: 0.7rem; font-weight: 800; color: #c2410c; text-transform: uppercase;">Total Score</span>
-                        <div id="mScholarScoreTotal" style="font-size: 1.5rem; font-weight: 900; color: #ea580c; margin: 4px 0 2px;">11 / 28</div>
-                        <span id="mScholarPctBadge" style="display: inline-block; font-size: 0.76rem; font-weight: 800; background: #ea580c; color: #fff; padding: 2px 8px; border-radius: 999px;">39.29%</span>
+                        <div id="mScholarScoreTotal" style="font-size: 1.5rem; font-weight: 900; color: #ea580c; margin: 4px 0 2px;">10 / 15</div>
+                        <span id="mScholarPctBadge" style="display: inline-block; font-size: 0.76rem; font-weight: 800; background: #ea580c; color: #fff; padding: 2px 8px; border-radius: 999px;">66.7%</span>
                     </div>
 
-                    {{-- Window 1: Aptitude --}}
+                    {{-- Questions Attempted / Correct --}}
                     <div style="background: #fefce8; border: 1.5px solid #fef08a; border-radius: 12px; padding: 14px; text-align: center;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: #854d0e; text-transform: uppercase;">Window 1 (Aptitude)</span>
-                        <div id="mScholarAptitude" style="font-size: 1.5rem; font-weight: 900; color: #ca8a04; margin: 4px 0 2px;">8 / 20</div>
-                        <small style="color: #a16207; font-weight: 700; font-size: 0.72rem;">Logical &amp; Quant</small>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: #854d0e; text-transform: uppercase;">Aptitude Questions</span>
+                        <div id="mScholarAptitude" style="font-size: 1.5rem; font-weight: 900; color: #ca8a04; margin: 4px 0 2px;">10 / 15</div>
+                        <small style="color: #a16207; font-weight: 700; font-size: 0.72rem;">Math, Logic &amp; GK</small>
                     </div>
 
-                    {{-- Window 2: Technical --}}
+                    {{-- Award Rate --}}
                     <div style="background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px; text-align: center;">
-                        <span style="font-size: 0.7rem; font-weight: 800; color: #1e40af; text-transform: uppercase;">Window 2 (Technical)</span>
-                        <div id="mScholarTechnical" style="font-size: 1.5rem; font-weight: 900; color: #2563eb; margin: 4px 0 2px;">3 / 20</div>
-                        <small style="color: #3b82f6; font-weight: 700; font-size: 0.72rem;">Core Domain Skills</small>
+                        <span style="font-size: 0.7rem; font-weight: 800; color: #1e40af; text-transform: uppercase;">Award Rate</span>
+                        <div id="mScholarTechnical" style="font-size: 1.5rem; font-weight: 900; color: #2563eb; margin: 4px 0 2px;">+2% / Q</div>
+                        <small style="color: #3b82f6; font-weight: 700; font-size: 0.72rem;">Per Correct Question</small>
                     </div>
 
                     {{-- Time Spent --}}
@@ -1794,7 +1802,7 @@
 
         // Program Specialization & Fees
         document.getElementById('mScholarTrack').textContent = data.track || 'Full-Stack Web Development';
-        document.getElementById('mScholarDurBadge').textContent = data.duration || '45 Days';
+        document.getElementById('mScholarDurBadge').textContent = data.duration || '6 Weeks';
         document.getElementById('mScholarModeBadge').textContent = data.mode || 'Online Live';
 
         const baseFee = Number(data.base_fee || 9500);
@@ -1810,8 +1818,8 @@
         const pctNum = parseFloat(data.percentage) || 0;
         pctEl.style.background = pctNum >= 75 ? '#059669' : (pctNum >= 50 ? '#2563eb' : (pctNum >= 35 ? '#d97706' : '#ea580c'));
 
-        document.getElementById('mScholarAptitude').textContent = `${data.aptitude_score ?? '—'} / 20`;
-        document.getElementById('mScholarTechnical').textContent = `${data.technical_score ?? '—'} / 20`;
+        document.getElementById('mScholarAptitude').textContent = `${data.score} / ${data.total}`;
+        document.getElementById('mScholarTechnical').textContent = `+${data.discount_percent}%`;
         document.getElementById('mScholarTimeSpent').textContent = data.time_spent || '—';
 
         // Tier & Coupon
@@ -1975,7 +1983,13 @@
             const rPayment = row.getAttribute('data-payment-status') || '';
 
             const matchQuery = !query || name.includes(query) || phone.includes(query) || email.includes(query) || college.includes(query) || domain.includes(query);
-            const matchDuration = !duration || rDuration === duration;
+            let matchDuration = !duration || rDuration === duration;
+            if (!matchDuration && duration) {
+                if (duration === '4_weeks' && (rDuration === '28_days' || rDuration === '28' || rDuration.includes('4'))) matchDuration = true;
+                if (duration === '6_weeks' && (rDuration === '45_days' || rDuration === '45' || rDuration.includes('6'))) matchDuration = true;
+                if (duration === '28_days' && (rDuration === '4_weeks' || rDuration === '28')) matchDuration = true;
+                if (duration === '45_days' && (rDuration === '6_weeks' || rDuration === '45')) matchDuration = true;
+            }
             const matchStatus = !status || rStatus === status;
             const matchPayment = !payment || rPayment === payment;
 

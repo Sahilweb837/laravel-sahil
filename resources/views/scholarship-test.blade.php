@@ -32,8 +32,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All-India IT Scholarship Test 2026 | Up to 30% Fee Grant on Industrial Training - Netcoder Technology</title>
-  <meta name="description" content="Take Netcoder Technology's All-India IT Scholarship Assessment. Earn up to 30% merit scholarship on 28-day, 45-day, 3-month, and 6-month industrial training in Full-Stack Web Development, Python AI/ML, Cyber Security, and Cloud DevOps. Online live interactive & offline Dharamshala campus with 100% placement support.">
-  <meta name="keywords" content="IT Scholarship Test 2026, All-India IT Scholarship, Netcoder Technology, Industrial Training Scholarship, 45 Days Industrial Training, 6 Months Internship, Full Stack Web Development, Python AI Machine Learning, Cyber Security Course, Online IT Training India, Dharamshala IT Training">
+  <meta name="description" content="Take Netcoder Technology's All-India IT Scholarship Assessment. Earn up to 30% merit scholarship on 4-Week, 6-Week, 3-Month, and 6-Month industrial training in Web Development, Python AI, Embedded Systems, IoT, Ethical Hacking, Digital Marketing, and CAD. Online live interactive & offline Dharamshala campus with 100% placement support.">
+  <meta name="keywords" content="IT Scholarship Test 2026, All-India IT Scholarship, Netcoder Technology, Industrial Training Scholarship, 6 Weeks Industrial Training, 4 Weeks Training, 6 Months Internship, Web Development, Python AI, Embedded Systems, Online IT Training India, Dharamshala IT Training">
   <meta name="author" content="Netcoder Technology">
   <meta name="publisher" content="https://netcoder.in">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -43,7 +43,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Netcoder Technology">
   <meta property="og:title" content="All-India IT Scholarship Test 2026 | Netcoder Technology">
-  <meta property="og:description" content="Qualify for up to 30% merit scholarship on 28-day, 45-day, 3-month & 6-month industrial training. 30-question technical domain CBT assessment • 1% scholarship per question.">
+  <meta property="og:description" content="Qualify for up to 30% merit scholarship on 4-Week, 6-Week, 3-Month & 6-Month industrial training. 15-question general aptitude & reasoning CBT assessment • 2% scholarship per question.">
   <meta property="og:url" content="https://netcoder.in/scholarship-test">
   <meta property="og:image" content="{{ asset('images/logo.png') }}">
   <meta property="og:locale" content="en_IN">
@@ -51,7 +51,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="All-India IT Scholarship Test 2026 | Netcoder Technology">
-  <meta name="twitter:description" content="Take the 30-question technical CBT assessment and earn 1% scholarship discount per question (up to 30% off) on premium industrial training tracks.">
+  <meta name="twitter:description" content="Take the 15-question general aptitude CBT assessment and earn 2% scholarship discount per question (up to 30% off) on premium industrial training tracks.">
   <meta name="twitter:image" content="{{ asset('images/logo.png') }}">
 
   <!-- JSON-LD Structured Data for Scholarship Examination -->
@@ -59,8 +59,8 @@
   {
     "@@context": "https://schema.org",
     "@@type": "Quiz",
-    "name": "All-India IT Scholarship Technical CBT Assessment 2026",
-    "description": "Standardized 30-question assessment evaluating Technical Domain Core for IT industrial training scholarships at Netcoder Technology (1% scholarship discount per correct question).",
+    "name": "All-India IT Scholarship Aptitude CBT Assessment 2026",
+    "description": "Standardized 15-question assessment evaluating General Aptitude & Critical Reasoning for IT industrial training scholarships at Netcoder Technology (2% scholarship discount per correct question, up to 30%).",
     "educationalLevel": "College / Graduate / Professional",
     "provider": {
       "@@type": "EducationalOrganization",
@@ -1101,7 +1101,7 @@
                   </div>
                   <div class="text-xs sm:text-[13px] leading-tight">
                     <span class="font-extrabold text-gray-950">General Aptitude & Reasoning:</span>
-                    <span class="text-gray-600 font-semibold text-[11px] sm:text-xs block">30 Questions (Math, Logic & GK) - 1%</span>
+                    <span class="text-gray-600 font-semibold text-[11px] sm:text-xs block">15 Questions (Math, Logic & GK) — 2% per question</span>
                   </div>
                 </div>
 
@@ -1111,7 +1111,7 @@
                     <i class="fa-regular fa-clock"></i>
                   </div>
                   <div class="text-xs sm:text-[13px] font-extrabold text-gray-950 leading-tight">
-                    Duration: 30 Minutes &bull; No Negative Marking
+                    Duration: 15 Minutes &bull; No Negative Marking
                   </div>
                 </div>
 
@@ -1312,8 +1312,8 @@
             ];
 
             $activeTenures = !empty($scholarshipSettings['tenures']) ? $scholarshipSettings['tenures'] : [
-              '28_days' => ['id' => '28_days', 'name' => '28 Days — Fast-Track Bootcamp', 'display_name' => '28 Days', 'badge' => 'Fast-Track Immersion Bootcamp', 'sub' => '1 Live Practical Mini-Project', 'btn_text' => 'Start 28-Day Assessment Now', 'base_fee' => 3500.00, 'offline_fee' => 3500.00, 'online_fee' => 2500.00],
-              '45_days' => ['id' => '45_days', 'name' => '45 Days — Industrial Training (Popular)', 'display_name' => '45 Days', 'badge' => 'Industrial Training & Major Project', 'sub' => 'College Major Project & ISO Certificate', 'btn_text' => 'Start 45-Day Assessment Now', 'base_fee' => 5500.00, 'offline_fee' => 5500.00, 'online_fee' => 4500.00],
+              '4_weeks' => ['id' => '4_weeks', 'name' => '4 Weeks — Fast-Track Bootcamp', 'display_name' => '4 Weeks', 'badge' => 'Fast-Track Immersion Bootcamp', 'sub' => '1 Live Practical Mini-Project', 'btn_text' => 'Start 4-Week Assessment Now', 'base_fee' => 2500.00, 'offline_fee' => 2500.00, 'online_fee' => 1500.00],
+              '6_weeks' => ['id' => '6_weeks', 'name' => '6 Weeks — Industrial Training (Popular)', 'display_name' => '6 Weeks', 'badge' => 'Industrial Training & Major Project', 'sub' => 'College Major Project & ISO Certificate', 'btn_text' => 'Start 6-Week Assessment Now', 'base_fee' => 5500.00, 'offline_fee' => 5500.00, 'online_fee' => 4500.00],
               '3_months' => ['id' => '3_months', 'name' => '3 Months — Core Specialization', 'display_name' => '3 Months', 'badge' => 'Core Specialization & 2 Capstones', 'sub' => '2 Live Industry Capstones & Mentorship', 'btn_text' => 'Start 3-Month Assessment Now', 'base_fee' => 13500.00, 'offline_fee' => 13500.00, 'online_fee' => 10500.00],
               '6_months' => ['id' => '6_months', 'name' => '6 Months — Professional Diploma', 'display_name' => '6 Months', 'badge' => 'Professional Diploma & Full Internship', 'sub' => '100% Placement Support & Stipend Track', 'btn_text' => 'Start 6-Month Assessment Now', 'base_fee' => 21500.00, 'offline_fee' => 21500.00, 'online_fee' => 16500.00],
             ];
@@ -1374,19 +1374,20 @@
                   <i class="fa-regular fa-calendar-days text-[#ff5532] text-2xl sm:text-3xl shrink-0"></i>
                   <div class="min-w-0 flex-1">
                     <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Program Duration</span>
-                    <div id="selectedTenureDisplay" class="font-extrabold text-xs sm:text-sm text-gray-900 truncate leading-tight mt-0.5">45 Days — Industrial Training (Popular)</div>
+                    <div id="selectedTenureDisplay" class="font-extrabold text-xs sm:text-sm text-gray-900 truncate leading-tight mt-0.5">6 Weeks — Industrial Training (Popular)</div>
                   </div>
                   <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-gray-700 text-xs shrink-0"></i>
                 </div>
                 <select id="scholarTenureSelect" onchange="onTenureDropdownChange(this)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" aria-label="Program Duration">
                   @foreach ($activeTenures as $tKey => $tItem)
+                    @if(in_array($tKey, ['28_days', '45_days'])) @continue @endif
                     <option value="{{ $tKey }}" 
                             data-name="{{ $tItem['display_name'] ?? $tKey }}" 
                             data-btn="{{ $tItem['btn_text'] ?? 'Start Assessment' }}" 
                             data-sub="{{ $tItem['badge'] ?? ($tItem['sub'] ?? '') }}" 
-                            data-offline="{{ $tItem['offline_fee'] ?? 5500 }}"
-                            data-online="{{ $tItem['online_fee'] ?? 4500 }}"
-                            {{ $tKey === '45_days' ? 'selected' : '' }}>
+                            data-offline="{{ $tItem['offline_fee'] ?? ($tKey === '4_weeks' ? 2500 : 5500) }}"
+                            data-online="{{ $tItem['online_fee'] ?? ($tKey === '4_weeks' ? 1500 : 4500) }}"
+                            {{ $tKey === '6_weeks' ? 'selected' : '' }}>
                       {{ $tItem['name'] ?? $tKey }}
                     </option>
                   @endforeach
@@ -1459,7 +1460,7 @@
                   <i class="fa-regular fa-calendar-days text-[#ff5532]"></i> Tenure:
                 </div>
                 <div class="font-extrabold text-xs sm:text-sm text-gray-900 mt-0.5" id="summarySelectedTenure">
-                  45 Days
+                  6 Weeks
                 </div>
               </div>
 
@@ -1481,7 +1482,7 @@
             <div class="bg-[#e8f7ee] rounded-2xl px-5 sm:px-6 py-2.5 sm:py-3 text-center border border-[#a7e8be] shrink-0 w-full md:w-auto shadow-2xs">
               <div class="text-xs font-bold text-gray-700">Assessment Fee:</div>
               <div class="text-xl sm:text-2xl font-black text-emerald-600" id="scholarBaseFeeDisplay">100% FREE</div>
-              <div class="text-[11px] font-bold text-[#ff5532] mt-0.5">Earn 30% Tuition Grant</div>
+              <div class="text-[11px] font-bold text-[#ff5532] mt-0.5">Earn Up to 30% Tuition Grant</div>
             </div>
           </div>
 
@@ -1492,7 +1493,7 @@
               <span>Back to Candidate Details</span>
             </button>
             <button type="button" id="startTestBtn" onclick="initiateScholarshipTest()" class="w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 rounded-full bg-[#ff5532] hover:bg-[#e64522] text-white font-black text-sm sm:text-base shadow-lg shadow-orange-500/30 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer">
-              <span id="startBtnText">Start 45-Day Assessment Now</span>
+              <span id="startBtnText">Start 6-Week Assessment Now</span>
               <i class="fa-solid fa-chevron-right text-xs"></i>
             </button>
           </div>
@@ -1519,11 +1520,11 @@
               </button>
             </div>
 
-            {{-- Center: Capsule Timer with Eye Toggle (Matches screenshot [ 30:00 👁️ ]) --}}
+            {{-- Center: Capsule Timer with Eye Toggle (Matches screenshot [ 15:00 👁️ ]) --}}
             <div class="flex items-center justify-center">
               <div id="cbtTimerCapsule" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-gray-100/90 border border-gray-200/80 text-xs sm:text-sm font-mono font-bold text-gray-800 shadow-2xs shrink-0">
                 <i class="fa-regular fa-clock text-orange-500 text-[11px]"></i>
-                <span id="testTimerDisplay">30:00</span>
+                <span id="testTimerDisplay">15:00</span>
                 <button type="button" onclick="toggleTimerVisibility()" id="btnToggleTimerEye" class="text-gray-400 hover:text-gray-700 transition cursor-pointer text-xs ml-0.5" title="Toggle timer visibility">
                   <i class="fa-regular fa-eye" id="timerEyeIcon"></i>
                 </button>
@@ -1572,7 +1573,7 @@
                       <span id="cbtPassageHeading">Technical Problem Statement</span>
                     </span>
                     <span class="text-[11px] font-semibold text-gray-500 bg-gray-50 border border-gray-200/80 px-2 py-0.5 rounded-md" id="testQuestionMarkValue">
-                      +1 Mark &bull; No negative
+                      +2 Marks &bull; No negative
                     </span>
                   </div>
                   <p class="text-xs text-gray-400 font-normal">
@@ -1660,7 +1661,7 @@
               {{-- Section & Clear Shortcuts --}}
               <div class="pt-4 mt-4 flex items-center justify-between text-xs">
                 <div class="text-xs text-gray-500 font-medium truncate">
-                  <i class="fa-solid fa-brain text-[#ff5532] mr-1"></i> General Aptitude & Reasoning (1% / Q)
+                  <i class="fa-solid fa-brain text-[#ff5532] mr-1"></i> General Aptitude &amp; Reasoning (2% / Q)
                 </div>
                 <button type="button" onclick="clearCurrentAnswer()" class="text-xs text-gray-400 hover:text-red-500 transition font-medium flex items-center gap-1 cursor-pointer shrink-0">
                   <i class="fa-solid fa-eraser"></i>
@@ -1677,10 +1678,10 @@
               <i class="fa-regular fa-circle-question text-sm"></i>
             </button>
 
-            {{-- Center: Question X of 30 ▾ Dropdown Navigator Capsule --}}
+            {{-- Center: Question X of 15 ▾ Dropdown Navigator Capsule --}}
             <div class="relative shrink-0">
               <button type="button" onclick="toggleQuestionJumpDropdown()" id="btnQuestionJumpNav" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-gray-100 hover:bg-gray-200 border border-gray-200 text-xs font-bold text-gray-800 transition cursor-pointer shadow-2xs">
-                <span id="cbtFooterQuestionTracker">Question 1 of 30</span>
+                <span id="cbtFooterQuestionTracker">Question 1 of 15</span>
                 <i class="fa-solid fa-chevron-up text-[10px] text-gray-500 transition-transform duration-200" id="jumpNavChevron"></i>
               </button>
 
@@ -1695,13 +1696,13 @@
                   </div>
                 </div>
 
-                {{-- Unified 30 Aptitude Questions Grid --}}
+                {{-- Unified 15 Aptitude Questions Grid --}}
                 <div>
                   <div class="text-[10px] font-extrabold uppercase text-[#ff5532] tracking-wider mb-2 flex items-center justify-between">
-                    <span>Questions (1-30)</span>
-                    <span id="sec1AnsweredCount" class="font-bold">0/30</span>
+                    <span>Questions (1-15)</span>
+                    <span id="sec1AnsweredCount" class="font-bold">0/15</span>
                   </div>
-                  <div id="paletteGridUnified" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+                  <div id="paletteGridUnified" class="grid grid-cols-5 gap-1.5"></div>
                 </div>
               </div>
             </div>
@@ -1877,7 +1878,7 @@
             </div>
             <div>
               <span style="color: #64748b; font-weight: 600;">Program Duration &amp; Format:</span>
-              <div id="pdfDurationMode" style="color: #0f172a; font-weight: 700; font-size: 13px; margin-top: 2px;">45 Days Major Track (Offline Dharamshala)</div>
+              <div id="pdfDurationMode" style="color: #0f172a; font-weight: 700; font-size: 13px; margin-top: 2px;">6 Weeks Major Track (Offline Dharamshala)</div>
             </div>
           </div>
         </div>
@@ -1917,7 +1918,7 @@
             </thead>
             <tbody>
               <tr style="border-bottom: 1px solid #e2e8f0;">
-                <td style="padding: 9px 14px; color: #475569;">Standard Program Fee (<span id="pdfTableTenure">45 Days</span>)</td>
+                <td style="padding: 9px 14px; color: #475569;">Standard Program Fee (<span id="pdfTableTenure">6 Weeks</span>)</td>
                 <td id="pdfTableBaseFee" style="padding: 9px 14px; color: #0f172a; font-weight: 700; text-align: right;">₹5,500</td>
               </tr>
               <tr style="border-bottom: 1px solid #e2e8f0; color: #059669;">
@@ -2074,7 +2075,7 @@
     // Scholarship Studio State
     let selectedTrackName = 'Web Design';
     let selectedTrackSlug = 'web-design';
-    let selectedDurationKey = '45_days';
+    let selectedDurationKey = '6_weeks';
     let selectedCampusMode = 'online';
 
     let scholarQuestions = [];
@@ -2083,7 +2084,7 @@
     let testAnswers = {};
     let flaggedQuestions = new Set();
     let testTimerInterval = null;
-    let testTimeRemaining = 1800; // 30 minutes (30 Technical Questions • 1% per Question)
+    let testTimeRemaining = 900; // 15 minutes (15 Aptitude Questions • 2% per Question)
     let testSubmitted = false;
     let transitionCountdownTimer = null;
     let isTimerVisible = true;
@@ -2352,8 +2353,10 @@
       const summaryTenure = document.getElementById('summarySelectedTenure');
       if (summaryTenure) {
         const tenureLabels = {
-          '28_days': '28 Days',
-          '45_days': '45 Days',
+          '4_weeks': '4 Weeks',
+          '28_days': '4 Weeks',
+          '6_weeks': '6 Weeks',
+          '45_days': '6 Weeks',
           '3_months': '3 Months',
           '6_months': '6 Months'
         };
@@ -2368,18 +2371,22 @@
       const startBtnText = document.getElementById('startBtnText');
       if (startBtnText) {
         const tenureBtnMap = {
-          '28_days': 'Start 28-Day Assessment Now',
-          '45_days': 'Start 45-Day Assessment Now',
+          '4_weeks': 'Start 4-Week Assessment Now',
+          '28_days': 'Start 4-Week Assessment Now',
+          '6_weeks': 'Start 6-Week Assessment Now',
+          '45_days': 'Start 6-Week Assessment Now',
           '3_months': 'Start 3-Month Assessment Now',
           '6_months': 'Start 6-Month Assessment Now'
         };
-        startBtnText.textContent = tenureBtnMap[selectedDurationKey] || 'Start 45-Day Assessment Now';
+        startBtnText.textContent = tenureBtnMap[selectedDurationKey] || 'Start 6-Week Assessment Now';
       }
     }
 
     const SCHOLAR_FEE_MATRIX = {
-      '28_days': { offline: 3500, online: 2500, label: '28 Days' },
-      '45_days': { offline: 5500, online: 4500, label: '45 Days' },
+      '4_weeks': { offline: 2500, online: 1500, label: '4 Weeks' },
+      '28_days': { offline: 2500, online: 1500, label: '4 Weeks' },
+      '6_weeks': { offline: 5500, online: 4500, label: '6 Weeks' },
+      '45_days': { offline: 5500, online: 4500, label: '6 Weeks' },
       '3_months': { offline: 13500, online: 10500, label: '3 Months' },
       '6_months': { offline: 21500, online: 16500, label: '6 Months' }
     };
@@ -3642,7 +3649,7 @@
       };
 
       const rawList = clientBank['aptitude'] || Object.values(clientBank).flat();
-      const shuffledQuestions = shuffleArray(rawList).slice(0, 30);
+      const shuffledQuestions = shuffleArray(rawList).slice(0, 15);
 
       return shuffledQuestions.map((item, idx) => {
         const letters = ['A', 'B', 'C', 'D'];
@@ -3677,7 +3684,7 @@
       });
     }
 
-        // ---------- Stage 3: Initiate 30-Question Technical Core CBT Assessment ----------
+    // ---------- Stage 3: Initiate 15-Question Aptitude & Reasoning CBT Assessment ----------
     async function initiateScholarshipTest() {
       const btn = document.getElementById('startTestBtn');
       const originalHTML = btn ? btn.innerHTML : '';
@@ -3713,7 +3720,7 @@
       testAnswers = {};
       flaggedQuestions.clear();
       testSubmitted = false;
-      testTimeRemaining = 1800; // 30:00 (30 minutes technical assessment)
+      testTimeRemaining = 900; // 15:00 (15 minutes assessment - 2% per question)
 
       const badge = document.getElementById('testTrackBadge');
       if (badge) badge.textContent = selectedTrackName;
@@ -3772,7 +3779,7 @@
         if (testTimeRemaining <= 0) {
           clearInterval(testTimerInterval);
           testTimeRemaining = 0;
-          alert('Time is up! Submitting your 30-question assessment automatically.');
+          alert('Time is up! Submitting your assessment automatically.');
           submitScholarshipTest();
           return;
         }
@@ -4326,9 +4333,9 @@
         if (data.success) {
           renderCelebrationStage(data);
         } else {
-          // Fallback calculation display for 30 technical questions (1% per correct question)
-          const fallbackScore = 25;
-          const fallbackDisc = Math.min(30, Math.max(1, fallbackScore * 1));
+          // Fallback calculation display for 15 aptitude questions (2% per correct question)
+          const fallbackScore = 15;
+          const fallbackDisc = Math.min(30, Math.max(2, fallbackScore * 2));
           const fallbackBase = (selectedCampusMode === 'online' ? 4500 : 5500);
           const fallbackDiscAmt = Math.round((fallbackBase * fallbackDisc) / 100);
           const fallbackNet = fallbackBase - fallbackDiscAmt;
@@ -4337,8 +4344,8 @@
             coupon_code: 'NT-IDT-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
             score: fallbackScore,
             technical_score: fallbackScore,
-            total_questions: 30,
-            percentage: Math.round((fallbackScore / 30) * 100),
+            total_questions: 15,
+            percentage: Math.round((fallbackScore / 15) * 100),
             base_fee: fallbackBase,
             discount_amount: fallbackDiscAmt,
             discounted_fee: fallbackNet,
@@ -4348,8 +4355,8 @@
         }
       } catch (e) {
         console.error(e);
-        const fallbackScore = 25;
-        const fallbackDisc = Math.min(30, Math.max(1, fallbackScore * 1));
+        const fallbackScore = 15;
+        const fallbackDisc = Math.min(30, Math.max(2, fallbackScore * 2));
         const fallbackBase = (selectedCampusMode === 'online' ? 4500 : 5500);
         const fallbackDiscAmt = Math.round((fallbackBase * fallbackDisc) / 100);
         const fallbackNet = fallbackBase - fallbackDiscAmt;
@@ -4358,8 +4365,8 @@
           coupon_code: 'NT-IDT-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
           score: fallbackScore,
           technical_score: fallbackScore,
-          total_questions: 30,
-          percentage: Math.round((fallbackScore / 30) * 100),
+          total_questions: 15,
+          percentage: Math.round((fallbackScore / 15) * 100),
           base_fee: fallbackBase,
           discount_amount: fallbackDiscAmt,
           discounted_fee: fallbackNet,
@@ -4391,22 +4398,22 @@
       const reachEmail = document.getElementById('resReachEmail');
       if (reachEmail) reachEmail.textContent = email;
 
-      // Score and discount handling (30 questions technical core • 1% per question)
+      // Score and discount handling (15 questions aptitude core • 2% per question)
       const discountPct = Number(data.discount_percent || 30);
       window.currentScholarshipDiscount = discountPct;
-      const scoreVal = data.score !== undefined ? data.score : (data.technical_score !== undefined ? data.technical_score : discountPct);
+      const scoreVal = data.score !== undefined ? data.score : (data.technical_score !== undefined ? data.technical_score : Math.round(discountPct / 2));
 
       const scoreRatio = document.getElementById('resScoreRatio');
-      if (scoreRatio) scoreRatio.textContent = scoreVal + ' / 30 Correct';
+      if (scoreRatio) scoreRatio.textContent = scoreVal + ' / 15 Correct';
       const pctSub = document.getElementById('resPercentageSub');
-      if (pctSub) pctSub.textContent = discountPct + '% Tuition Waiver (1% per question)';
+      if (pctSub) pctSub.textContent = discountPct + '% Tuition Waiver (2% per question)';
       const aptDisp = document.getElementById('resAptitudeScore');
-      if (aptDisp) aptDisp.textContent = scoreVal + ' / 30';
+      if (aptDisp) aptDisp.textContent = scoreVal + ' / 15';
       const techDisp = document.getElementById('resTechnicalScore');
-      if (techDisp) techDisp.textContent = selectedTrackName || 'Web Development';
+      if (techDisp) techDisp.textContent = selectedTrackName || 'Web Design';
 
       const tierBadge = document.getElementById('resBadgeTier');
-      if (tierBadge) tierBadge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i><span>' + discountPct + '% Scholarship Awarded! (' + scoreVal + '/30 Questions &bull; 1% per Question)</span>';
+      if (tierBadge) tierBadge.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i><span>' + discountPct + '% Scholarship Awarded! (' + scoreVal + '/15 Questions &bull; 2% per Question)</span>';
 
       const couponVal = data.coupon_code || ('NT-IDT-' + Math.random().toString(36).substring(2, 7).toUpperCase());
       const uniqueIdVal = data.coupon_unique_id || ('NET-SCH-' + Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase());
@@ -4455,16 +4462,18 @@
 
       // Calculate dynamic scholarship fees based on user-selected tenure & mode
       const matrix = (typeof SCHOLAR_FEE_MATRIX !== 'undefined') ? SCHOLAR_FEE_MATRIX : {
-        '28_days': { offline: 3500, online: 2500, label: '28 Days Fast-Track Boot Camp' },
-        '45_days': { offline: 5500, online: 4500, label: '45 Days Major Project & Industrial Training' },
+        '4_weeks': { offline: 2500, online: 1500, label: '4 Weeks Fast-Track Boot Camp' },
+        '28_days': { offline: 2500, online: 1500, label: '4 Weeks Fast-Track Boot Camp' },
+        '6_weeks': { offline: 5500, online: 4500, label: '6 Weeks Major Project & Industrial Training' },
+        '45_days': { offline: 5500, online: 4500, label: '6 Weeks Major Project & Industrial Training' },
         '3_months': { offline: 13500, online: 10500, label: '3 Months Tech Immersion Program' },
         '6_months': { offline: 21500, online: 16500, label: '6 Months Career Placement Diploma' }
       };
 
-      const durationKey = data.duration || window.selectedDurationKey || '45_days';
+      const durationKey = data.duration || window.selectedDurationKey || '6_weeks';
       const modeKey = data.mode || window.selectedCampusMode || 'offline';
       const isOnline = (modeKey === 'online' || String(modeKey).includes('online'));
-      const tenureConfig = matrix[durationKey] || matrix['45_days'];
+      const tenureConfig = matrix[durationKey] || matrix['6_weeks'] || matrix['45_days'] || { offline: 5500, online: 4500, label: '6 Weeks' };
       const baseFee = (data.base_fee && Number(data.base_fee) > 1) ? Number(data.base_fee) : (isOnline ? tenureConfig.online : tenureConfig.offline);
       const discountAmount = data.discount_amount !== undefined ? Number(data.discount_amount) : Math.round((baseFee * discountPct) / 100);
       const netFee = data.discounted_fee !== undefined ? Number(data.discounted_fee) : Math.max(0, baseFee - discountAmount);
@@ -4931,7 +4940,7 @@
           </div>
           <div>
             <h3 class="text-lg font-black text-gray-900 leading-tight">Assessment Review</h3>
-            <p class="text-xs text-gray-500 font-semibold mt-0.5">Summary of attempted questions in 30-Question Technical Domain Assessment</p>
+            <p class="text-xs text-gray-500 font-semibold mt-0.5">Summary of attempted questions in 15-Question Aptitude &amp; Reasoning Assessment</p>
           </div>
         </div>
         <button type="button" onclick="closeSubmitReviewModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-400 hover:text-gray-700 hover:bg-gray-200 flex items-center justify-center text-sm transition cursor-pointer">
@@ -4940,19 +4949,19 @@
       </div>
 
       <div class="p-6 space-y-4">
-        {{-- Technical Domain Assessment Card --}}
+        {{-- Aptitude Assessment Card --}}
         <div class="p-3.5 rounded-2xl bg-orange-50/70 border border-orange-100">
           <div class="flex items-center justify-between text-xs mb-1.5">
             <span class="font-extrabold text-[#ff5532] flex items-center gap-1.5">
-              <i class="fa-solid fa-code"></i> Technical Domain Core (30 Questions)
+              <i class="fa-solid fa-brain"></i> General Aptitude &amp; Reasoning (15 Questions)
             </span>
-            <span class="font-black text-gray-900"><span id="modalSec1Attempted">0</span> / 30 Attempted</span>
+            <span class="font-black text-gray-900"><span id="modalSec1Attempted">0</span> / 15 Attempted</span>
           </div>
           <div class="w-full h-2 bg-orange-200/50 rounded-full overflow-hidden">
             <div id="modalSec1Bar" class="h-full bg-[#ff5532] rounded-full transition-all duration-300" style="width: 0%;"></div>
           </div>
           <div class="mt-2 text-[11px] text-gray-500 font-medium flex items-center justify-between">
-            <span>Scheme: 1% Scholarship Discount per Correct Question</span>
+            <span>Scheme: 2% Scholarship Discount per Correct Question</span>
             <span class="font-bold text-[#ff5532]">Max 30% Waiver</span>
           </div>
         </div>
@@ -4961,11 +4970,11 @@
         <div class="grid grid-cols-3 gap-2 text-center">
           <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
             <div class="text-[10px] uppercase font-bold text-gray-500">Total Answered</div>
-            <div class="text-lg font-black text-emerald-600 mt-0.5"><span id="modalTotalAttempted">0</span><span class="text-xs text-gray-400 font-semibold">/30</span></div>
+            <div class="text-lg font-black text-emerald-600 mt-0.5"><span id="modalTotalAttempted">0</span><span class="text-xs text-gray-400 font-semibold">/15</span></div>
           </div>
           <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
             <div class="text-[10px] uppercase font-bold text-gray-500">Unanswered</div>
-            <div class="text-lg font-black text-red-500 mt-0.5" id="modalUnansweredCount">30</div>
+            <div class="text-lg font-black text-red-500 mt-0.5" id="modalUnansweredCount">15</div>
           </div>
           <div class="p-3 rounded-xl bg-gray-50 border border-gray-100">
             <div class="text-[10px] uppercase font-bold text-gray-500">Review Flagged</div>
@@ -5154,19 +5163,19 @@
         </div>
         <div class="space-y-3 text-xs text-gray-600">
           <div class="p-3 rounded-xl bg-orange-50 border border-orange-100">
-            <strong class="text-[#ff5532] font-black block mb-0.5">General Aptitude & Reasoning Assessment:</strong>
-            Total: 30 Questions (Mathematics, Logical Reasoning, Basic Computer Knowledge, Environmental Science & General Science)<br>
-            100% aptitude-based evaluation. Each correct answer awards 1% scholarship discount (up to 30% max).
+            <strong class="text-[#ff5532] font-black block mb-0.5">General Aptitude &amp; Reasoning Assessment:</strong>
+            Total: 15 Questions (Mathematics, Logical Reasoning, Basic Computer Knowledge, Environmental Science &amp; General Science)<br>
+            100% aptitude-based evaluation. Each correct answer awards 2% scholarship discount (up to 30% max).
           </div>
           <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
             <strong class="text-gray-900 font-bold block mb-0.5">Scoring &amp; Marking Scheme:</strong>
-            &bull; +1 Correct Question = 1% Scholarship Discount<br>
-            &bull; 30 Correct Questions = 30% Full Scholarship Grant<br>
+            &bull; +1 Correct Question = 2% Scholarship Discount<br>
+            &bull; 15 Correct Questions = 30% Full Scholarship Grant<br>
             &bull; No negative marking
           </div>
           <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800">
             <strong class="font-bold block mb-0.5">Duration &amp; Policy:</strong>
-            30 Minutes total test time. One single validated attempt per candidate.
+            15 Minutes total test time. One single validated attempt per candidate.
           </div>
         </div>
         <button type="button" onclick="closeSectionInfoModal()" class="w-full mt-5 py-2.5 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition cursor-pointer">
