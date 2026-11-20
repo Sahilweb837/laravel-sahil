@@ -1785,6 +1785,12 @@
             <span id="resCouponStatusBadge">Strictly 1-Time Use Only</span>
             <span id="resCouponUniqueIdDisplay">NET-SCH-84K2-9P21</span>
             <span id="resCouponDisplay">NT-IDT-84920</span>
+            <span id="reachSummaryTrack"></span>
+            <span id="reachSummaryTenureMode"></span>
+            <span id="reachSummaryStandardFee"></span>
+            <span id="reachSummaryDiscountAmount"></span>
+            <span id="reachSummaryNetPayable"></span>
+            <a id="reachWhatsappBtn" href="https://wa.me/919816732055"></a>
           </div>
 
           {{-- 2. VERIFIED SCHOLARSHIP REWARD COUPON TICKET (SIMPLE & RESPONSIVE) --}}
@@ -1804,118 +1810,7 @@
                 <i class="fa-regular fa-copy copy-coupon-btn-icon" id="copyResIcon"></i>
                 <span class="copy-coupon-btn-text" id="copyResText">Copy Code</span>
               </button>
-              <button type="button" onclick="openRewardCouponPopup()" class="px-5 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
-                <i class="fa-solid fa-expand text-xs"></i>
-                <span>View Fullscreen</span>
-              </button>
             </div>
-          </div>
-
-
-
-          {{-- 5. REACH US TO CLAIM YOUR SCHOLARSHIP (Dedicated Admissions Desk & Batch Confirmation Hub) --}}
-          <div class="mb-7 bg-white rounded-3xl p-5 sm:p-7 border border-orange-200/80 shadow-xs">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-4 mb-5 border-b border-gray-100">
-              <div>
-                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-orange-100 text-[#ff5532] text-[11px] font-black uppercase tracking-wider mb-1">
-                  <i class="fa-solid fa-headset"></i> Immediate Admission Assistance
-                </div>
-                <h3 class="text-lg sm:text-xl font-black text-gray-950 flex items-center gap-2">
-                  <span>Reach Us to Claim Your 30% Scholarship Grant</span>
-                </h3>
-                <p class="text-xs text-gray-500 font-medium mt-0.5">
-                  Connect directly with Netcoder Dharamshala Admissions Desk or visit campus to reserve your batch seat.
-                </p>
-              </div>
-              <span class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full self-start sm:self-auto">
-                <i class="fa-solid fa-certificate text-emerald-600 mr-1"></i> Admissions Active 2026
-              </span>
-            </div>
-
-            {{-- 3 Clean Action Cards: WhatsApp (Primary), Phone, Visit Campus --}}
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-
-              {{-- CARD 1: WHATSAPP ADMISSIONS (RECOMMENDED) --}}
-              <div class="rounded-2xl p-4 sm:p-5 border-2 border-emerald-400 bg-emerald-50/40 relative flex flex-col justify-between shadow-2xs hover:shadow-md transition">
-                <div>
-                  <div class="flex items-center justify-between mb-3">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-black text-[10px] uppercase tracking-wider">
-                      <i class="fa-solid fa-bolt"></i> Instant Confirmation
-                    </span>
-                    <div class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center text-lg shadow-sm">
-                      <i class="fa-brands fa-whatsapp"></i>
-                    </div>
-                  </div>
-                  <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Chat on WhatsApp</h4>
-                  <p class="text-xs text-gray-600 font-medium mt-1 leading-relaxed">
-                    Instantly send your unique coupon &amp; candidate verification to our Admissions Officer for priority batch seat reservation.
-                  </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-emerald-200/80">
-                  <a id="reachWhatsappBtn" href="https://wa.me/919816732055?text=Hello%20Netcoder%20Admissions%2C%20I%20have%20qualified%20the%20Scholarship%20Assessment%20with%20a%2030%25%20Tuition%20Grant!%20Please%20confirm%20my%20batch%20seat." target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl bg-[#00a859] hover:bg-[#008f4c] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition hover:scale-[1.01]">
-                    <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span>WhatsApp Admissions &rarr;</span>
-                  </a>
-                </div>
-              </div>
-
-              {{-- CARD 2: CALL ADMISSIONS HELPLINE --}}
-              <div class="rounded-2xl p-4 sm:p-5 border border-orange-200 bg-[#fffaf6] relative flex flex-col justify-between shadow-2xs hover:shadow-md transition">
-                <div>
-                  <div class="flex items-center justify-between mb-3">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff5532] font-black text-[10px] uppercase tracking-wider">
-                      <i class="fa-solid fa-phone"></i> Direct Helpline
-                    </span>
-                    <div class="w-10 h-10 rounded-full bg-[#ff5532] text-white flex items-center justify-center text-base shadow-sm">
-                      <i class="fa-solid fa-headset"></i>
-                    </div>
-                  </div>
-                  <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Call Admissions Desk</h4>
-                  <p class="text-xs text-gray-600 font-medium mt-1 leading-relaxed">
-                    Speak directly with our Academic Counselors for batch schedules, project curriculum, mentor pairing &amp; hostel facility.
-                  </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-orange-200/80">
-                  <a href="tel:+919816732055" class="w-full py-2.5 px-4 rounded-xl bg-white border-2 border-orange-300 hover:border-[#ff5532] text-gray-900 hover:text-[#ff5532] font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-2xs transition">
-                    <i class="fa-solid fa-phone text-[#ff5532] text-xs"></i>
-                    <span>+91 98167 32055</span>
-                  </a>
-                </div>
-              </div>
-
-              {{-- CARD 3: DHARAMSHALA CAMPUS VISIT --}}
-              <div class="rounded-2xl p-4 sm:p-5 border border-gray-200 bg-gray-50/60 relative flex flex-col justify-between shadow-2xs hover:shadow-md transition">
-                <div>
-                  <div class="flex items-center justify-between mb-3">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gray-200 text-gray-700 font-black text-[10px] uppercase tracking-wider">
-                      <i class="fa-solid fa-location-dot"></i> Campus Walk-in
-                    </span>
-                    <div class="w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center text-base shadow-sm">
-                      <i class="fa-solid fa-building-user"></i>
-                    </div>
-                  </div>
-                  <h4 class="font-extrabold text-sm sm:text-base text-gray-950">Visit Dharamshala Campus</h4>
-                  <p class="text-xs text-gray-600 font-medium mt-1 leading-relaxed">
-                    Visit our state-of-the-art software lab in person. Present your Scholarship Coupon Code to complete classroom enrollment.
-                  </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-gray-200 text-xs text-gray-700 font-semibold space-y-1">
-                  <div class="text-[11px] text-gray-500">Near ITI, Dari, Dharamshala, HP 176057</div>
-                  <div class="text-[11px] text-emerald-700 font-bold">Mon - Sat &bull; 9:30 AM to 6:30 PM</div>
-                </div>
-              </div>
-
-            </div>
-
-            {{-- Hidden compatibility elements for fee calculation script bindings --}}
-            <div class="hidden" aria-hidden="true" style="display: none;">
-              <span id="reachSummaryTrack"></span>
-              <span id="reachSummaryTenureMode"></span>
-              <span id="reachSummaryStandardFee"></span>
-              <span id="reachSummaryDiscountAmount"></span>
-              <span id="reachSummaryNetPayable"></span>
-            </div>
-
           </div>
 
         </div>
@@ -4631,7 +4526,7 @@
       }
 
       goToScholarStep(4);
-      openRewardCouponPopup(data);
+      window.fireCelebrationConfetti();
       triggerAutoRewardCouponDownload(data);
     }
 
@@ -4688,15 +4583,18 @@
       }
     };
 
-    // Auto-trigger coupon PDF download with delay
+    // Auto-trigger coupon PDF download with delay (One-time download only)
+    let hasAutoDownloadedCoupon = false;
     function triggerAutoRewardCouponDownload(data) {
+      if (hasAutoDownloadedCoupon) return;
+      hasAutoDownloadedCoupon = true;
       setTimeout(() => {
         try {
           window.downloadRewardCouponPDF();
         } catch (e) {
           console.warn('Auto coupon PDF download notice:', e);
         }
-      }, 1400);
+      }, 1200);
     }
 
     // Download Reward Coupon in Exact Frame Layout as PDF

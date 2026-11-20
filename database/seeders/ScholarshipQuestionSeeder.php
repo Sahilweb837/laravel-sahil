@@ -9,6 +9,11 @@ class ScholarshipQuestionSeeder extends Seeder
 {
     public function run(): void
     {
+        if (class_exists(AptitudeQuestionSeeder::class)) {
+            $this->call(AptitudeQuestionSeeder::class);
+            return;
+        }
+
         // Clear existing questions to prevent duplicates
         DB::table('scholarship_questions')->truncate();
 

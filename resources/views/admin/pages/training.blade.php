@@ -194,7 +194,7 @@
             <i class="fa-solid fa-sliders mr-1"></i> Course Tracks &amp; Fee Config
         </button>
         <button type="button" id="tabBtnAnswerSheet" onclick="switchTrainingSubTab('answerSheet')" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1.5px solid #cbd5e1; background: #fff; color: #475569; transition: all 0.2s ease;">
-            <i class="fa-solid fa-file-circle-check mr-1" style="color: #10b981;"></i> Question Answer Sheet ({{ isset($allScholarshipQuestions) ? $allScholarshipQuestions->count() : 690 }})
+            <i class="fa-solid fa-file-circle-check mr-1" style="color: #10b981;"></i> Question Answer Sheet ({{ isset($allScholarshipQuestions) && $allScholarshipQuestions->count() > 0 ? $allScholarshipQuestions->count() : 1000 }})
         </button>
     </div>
 
@@ -1087,7 +1087,7 @@
                     Official Scholarship CBT Exam Question Answer Sheet
                 </h3>
                 <p style="font-size: 0.84rem; color: #334155; margin: 0; max-width: 800px; line-height: 1.45;">
-                    Complete question-by-question answer sheet containing all <strong>{{ $masterTotal }} authentic questions</strong>, option permutations (A, B, C, D), verified correct answers, and conceptual blueprints across all 10 specialized training domains.
+                    Complete question-by-question answer sheet containing all <strong>{{ $masterTotal }} authentic questions</strong>, option permutations (A, B, C, D), verified correct answers, and conceptual blueprints across all examination domains (General Aptitude, Critical Reasoning, Basic Computer, Environmental Science &amp; General Knowledge).
                 </p>
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -1134,9 +1134,11 @@
                 @endphp
                 @foreach($domainLabels as $cSlug => $cMeta)
                     @php $cCount = isset($catGroups[$cSlug]) ? $catGroups[$cSlug]->count() : 0; @endphp
-                    <button type="button" class="ans-domain-pill" data-category="{{ $cSlug }}" onclick="selectAnswerDomainFilter('{{ $cSlug }}', this)" style="padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s ease;">
-                        <i class="fa-solid {{ $cMeta[1] }} mr-1" style="color: {{ $cMeta[2] }};"></i> {{ $cMeta[0] }} ({{ $cCount }})
-                    </button>
+                    @if($cCount > 0)
+                        <button type="button" class="ans-domain-pill" data-category="{{ $cSlug }}" onclick="selectAnswerDomainFilter('{{ $cSlug }}', this)" style="padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s ease;">
+                            <i class="fa-solid {{ $cMeta[1] }} mr-1" style="color: {{ $cMeta[2] }};"></i> {{ $cMeta[0] }} ({{ $cCount }})
+                        </button>
+                    @endif
                 @endforeach
             </div>
 
