@@ -1743,6 +1743,32 @@ class LmsController extends Controller
             } catch (\Throwable $e) {}
         }
 
+        if (!$existingAttempt && session()->has('scholarship_attempt_id')) {
+            try {
+                if (Schema::hasTable('scholarship_test_attempts')) {
+                    $existingAttempt = ScholarshipTestAttempt::find(session('scholarship_attempt_id'));
+                }
+            } catch (\Throwable $e) {}
+        }
+
+        if (!$existingAttempt && $request->hasCookie('scholarship_attempt_id')) {
+            try {
+                if (Schema::hasTable('scholarship_test_attempts')) {
+                    $existingAttempt = ScholarshipTestAttempt::find($request->cookie('scholarship_attempt_id'));
+                }
+            } catch (\Throwable $e) {}
+        }
+
+        if (!$existingAttempt && $request->hasCookie('scholarship_attempt_phone')) {
+            try {
+                if (Schema::hasTable('scholarship_test_attempts')) {
+                    $cPhone = preg_replace('/[^0-9]/', '', (string)$request->cookie('scholarship_attempt_phone'));
+                    if (strlen($cPhone) > 10) $cPhone = substr($cPhone, -10);
+                    $existingAttempt = ScholarshipTestAttempt::where('student_phone', $cPhone)->latest('id')->first();
+                }
+            } catch (\Throwable $e) {}
+        }
+
         $scholarshipSettings = \App\Services\ScholarshipSettingService::getSettings();
 
         return view('scholarship-test', compact('authUser', 'courses', 'existingAttempt', 'scholarshipSettings'));
@@ -4540,6 +4566,13 @@ class LmsController extends Controller
             'guest_email' => $finalStudentEmail,
             'guest_phone' => $finalStudentPhone,
         ]);
+
+        if ($attempt?->id) {
+            Cookie::queue(Cookie::make('scholarship_attempt_id', (string)$attempt->id, 43200, '/', null, false, false));
+        }
+        if (!empty($finalStudentPhone)) {
+            Cookie::queue(Cookie::make('scholarship_attempt_phone', (string)$finalStudentPhone, 43200, '/', null, false, false));
+        }
 
         return response()->json([
             'success' => true,

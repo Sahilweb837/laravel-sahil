@@ -4064,12 +4064,10 @@
             <div class="reg-mode-selector">
               <div class="reg-mode-card is-active" id="regModeCardOffline" onclick="setRegMode('offline')">
                 <span class="reg-mode-title">Offline (Dharamshala Campus)</span>
-                <span class="reg-mode-sub">In-Person Labs &bull; 28D: ₹3,500 | 45D: ₹5,500</span>
-              </div>
+               </div>
               <div class="reg-mode-card" id="regModeCardOnline" onclick="setRegMode('online')">
                 <span class="reg-mode-title">Live Interactive Online</span>
-                <span class="reg-mode-sub">Remote Mentorship &bull; 28D: ₹2,500 | 45D: ₹4,500</span>
-              </div>
+               </div>
             </div>
           </div>
 
@@ -4161,13 +4159,12 @@
           </div>
 
           <!-- Helper Prompt when Duration is not selected -->
-          <div id="regDurationPrompt" class="reg-duration-prompt" style="padding: 14px 18px; background: #fffaf5; border: 1.5px dashed #fed7aa; border-radius: 14px; display: flex; align-items: center; gap: 12px; color: #9a3412; font-size: 13.5px; margin-top: 4px;">
+          <!-- <div id="regDurationPrompt" class="reg-duration-prompt" style="padding: 14px 18px; background: #fffaf5; border: 1.5px dashed #fed7aa; border-radius: 14px; display: flex; align-items: center; gap: 12px; color: #9a3412; font-size: 13.5px; margin-top: 4px;">
             <span style="font-size: 20px; line-height: 1;">⚡</span>
             <div>
               <div style="font-weight: 600; color: #7c2d12;">Pre-Register Free or Choose Duration for Live Fees</div>
-              <div style="font-size: 12.5px; color: #9a3412; opacity: 0.9;">You can submit right now for free counselling, or choose a <strong>Training Duration</strong> above to unlock live batch fees, 10% instant discount, and seat booking options.</div>
-            </div>
-          </div>
+             </div>
+          </div> -->
 
           <!-- Payment Options Box (dynamically displayed when duration is selected) -->
           <div id="regPaymentSection" class="reg-payment-section" style="display: none;">

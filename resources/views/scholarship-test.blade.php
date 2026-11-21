@@ -358,9 +358,9 @@
           const alreadyDone = checkData.has_attempted || checkData.has_attempt;
           const prevAttempt = checkData.attempt;
           if (alreadyDone && prevAttempt) {
-            alert('Notice: You have already completed your one-time scholarship assessment.\nLoading your verified 30% scholarship grant and award letter.');
+            alert('Notice: You have already completed your one-time scholarship assessment.\nDisplaying your verified scholarship submission.');
             if (typeof window.renderCelebrationStage === 'function') {
-              window.renderCelebrationStage(prevAttempt);
+              window.renderCelebrationStage(prevAttempt, false);
             }
             return;
           }
@@ -1015,7 +1015,7 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 lg:py-10">
 
     {{-- Universal Top Stepper Bar (Step 1: Details -> Step 2: Specialization & Tenure -> Step 3: Technical Assessment) --}}
-    <div id="topStepperContainer" class="bg-white rounded-2xl shadow-sm border border-orange-100 p-2.5 sm:p-4 mb-4 sm:mb-6 overflow-x-auto scrollbar-thin">
+    <div id="topStepperContainer" class="bg-white rounded-2xl shadow-sm border border-orange-100 p-2.5 sm:p-4 mb-4 sm:mb-6 overflow-x-auto scrollbar-thin" @if(!empty($existingAttempt)) style="display: none !important;" @endif>
       <div class="min-w-[340px] sm:min-w-0 max-w-xl mx-auto flex items-center justify-between gap-1.5 sm:gap-4">
         <!-- Step 1: Your Details -->
         <div class="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer shrink-0" onclick="goToScholarStep(1)" id="stepIndicator1">
@@ -1059,7 +1059,7 @@
     <div class="w-full relative">
 
       {{-- STAGE 1: SCHOLARSHIP REGISTRATION FORM (Exact Match to media_1795067604765_8d194552.jpg) --}}
-      <div id="scholarStage1" class="scholar-stage active">
+      <div id="scholarStage1" class="scholar-stage @if(empty($existingAttempt)) active @endif">
         <div class="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#fff7f4] via-[#fff1eb] to-[#fff6f2] p-3.5 sm:p-6 lg:p-8 border border-orange-200/80 shadow-md relative overflow-hidden">
           
           {{-- Subtle Architectural / Mountain Sketch Background at Bottom Left --}}
@@ -1361,7 +1361,7 @@
 
             $activeTenures = !empty($scholarshipSettings['tenures']) ? $scholarshipSettings['tenures'] : [
               '4_weeks' => ['id' => '4_weeks', 'name' => '4 Weeks — Fast-Track Bootcamp', 'display_name' => '4 Weeks', 'badge' => 'Fast-Track Immersion Bootcamp', 'sub' => '1 Live Practical Mini-Project', 'btn_text' => 'Start 4-Week Assessment Now', 'base_fee' => 2500.00, 'offline_fee' => 2500.00, 'online_fee' => 1500.00],
-              '6_weeks' => ['id' => '6_weeks', 'name' => '6 Weeks — Industrial Training (Popular)', 'display_name' => '6 Weeks', 'badge' => 'Industrial Training & Major Project', 'sub' => 'College Major Project & ISO Certificate', 'btn_text' => 'Start 6-Week Assessment Now', 'base_fee' => 5500.00, 'offline_fee' => 5500.00, 'online_fee' => 4500.00],
+              '6_weeks' => ['id' => '6_weeks', 'name' => '6 Weeks — Industrial Training (Popular)', 'display_name' => '6 Weeks', 'badge' => 'Industrial Training & Major Project', 'sub' => 'College Major Project & ISO Certificate', 'btn_text' => 'Start 6-Week Assessment Now', 'base_fee' => 5500.00, 'offline_fee' => 4500.00, 'online_fee' => 5500.00],
               '3_months' => ['id' => '3_months', 'name' => '3 Months — Core Specialization', 'display_name' => '3 Months', 'badge' => 'Core Specialization & 2 Capstones', 'sub' => '2 Live Industry Capstones & Mentorship', 'btn_text' => 'Start 3-Month Assessment Now', 'base_fee' => 13500.00, 'offline_fee' => 13500.00, 'online_fee' => 10500.00],
               '6_months' => ['id' => '6_months', 'name' => '6 Months — Professional Diploma', 'display_name' => '6 Months', 'badge' => 'Professional Diploma & Full Internship', 'sub' => '100% Placement Support & Stipend Track', 'btn_text' => 'Start 6-Month Assessment Now', 'base_fee' => 21500.00, 'offline_fee' => 21500.00, 'online_fee' => 16500.00],
             ];
@@ -1433,8 +1433,8 @@
                             data-name="{{ $tItem['display_name'] ?? $tKey }}" 
                             data-btn="{{ $tItem['btn_text'] ?? 'Start Assessment' }}" 
                             data-sub="{{ $tItem['badge'] ?? ($tItem['sub'] ?? '') }}" 
-                            data-offline="{{ $tItem['offline_fee'] ?? ($tKey === '4_weeks' ? 2500 : 5500) }}"
-                            data-online="{{ $tItem['online_fee'] ?? ($tKey === '4_weeks' ? 1500 : 4500) }}"
+                            data-offline="{{ $tItem['offline_fee'] ?? ($tKey === '4_weeks' ? 2500 : ($tKey === '6_weeks' ? 4500 : 5500)) }}"
+                            data-online="{{ $tItem['online_fee'] ?? ($tKey === '4_weeks' ? 1500 : ($tKey === '6_weeks' ? 5500 : 4500)) }}"
                             {{ $tKey === '6_weeks' ? 'selected' : '' }}>
                       {{ $tItem['name'] ?? $tKey }}
                     </option>
@@ -1447,7 +1447,7 @@
                   <span>Industrial Training &amp; Major Project</span>
                 </span>
                 <span class="inline-flex items-center gap-1 font-bold text-gray-700 bg-white border border-gray-200/80 px-2.5 py-1 rounded-full text-xs shadow-2xs" id="tenureFeeBadge">
-                  <span class="text-[#ff5532]">Offline ₹5,500</span> &bull; <span class="text-emerald-700">Online ₹4,500</span>
+                  <span class="text-[#ff5532]">Offline ₹4,500</span> &bull; <span class="text-emerald-700">Online ₹5,500</span>
                 </span>
               </div>
             </div>
@@ -1463,7 +1463,7 @@
                 <button type="button" id="modeBtnOnline" onclick="selectScholarModeDirect('online')" class="mode-card-item active rounded-2xl py-3.5 px-3 sm:px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 shadow-xs transition">
                   <i class="fa-solid fa-laptop text-base sm:text-lg"></i>
                   <span>Online</span>
-                  <span class="text-[11px] font-bold text-[#ff5532] bg-orange-100/90 px-1.5 py-0.5 rounded" id="modeFeeOnline">₹4,500</span>
+                  <span class="text-[11px] font-bold text-[#ff5532] bg-orange-100/90 px-1.5 py-0.5 rounded" id="modeFeeOnline">₹5,500</span>
                   <span class="mode-check font-black text-xs">✓</span>
                 </button>
 
@@ -1471,7 +1471,7 @@
                 <button type="button" id="modeBtnOffline" onclick="selectScholarModeDirect('offline')" class="mode-card-item rounded-2xl py-3.5 px-3 sm:px-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 shadow-2xs transition">
                   <i class="fa-solid fa-users text-base sm:text-lg"></i>
                   <span>Offline</span>
-                  <span class="text-[11px] font-bold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded" id="modeFeeOffline">₹5,500</span>
+                  <span class="text-[11px] font-bold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded" id="modeFeeOffline">₹4,500</span>
                   <span class="mode-check font-black text-xs hidden">✓</span>
                 </button>
               </div>
@@ -1772,8 +1772,25 @@
       <div id="sectionTransitionModal" class="hidden" aria-hidden="true"></div>
 
       {{-- STAGE 4: THANKS FOR TAKING THE TEST & OUR TEAM WILL REACH OUT & PAY NOW (Exact Match to Reference Screenshot with Two Payment Options) --}}
-      <div id="scholarStage4" class="scholar-stage relative">
+      <div id="scholarStage4" class="scholar-stage relative @if(!empty($existingAttempt)) active @endif">
         <div class="max-w-4xl mx-auto relative">
+
+          {{-- Auto Redirect Notice Bar on Fresh Submission --}}
+          <div id="redirectNoticeBar" class="hidden mb-6 p-4 sm:p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm animate-in fade-in duration-300">
+            <div class="flex items-center gap-3.5 text-center sm:text-left">
+              <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 shadow-2xs">
+                <i class="fa-solid fa-circle-check text-xl"></i>
+              </div>
+              <div>
+                <div class="font-black text-sm sm:text-base text-emerald-900">Assessment Submitted Successfully! Certificate PDF Downloaded.</div>
+                <div class="text-xs text-emerald-700 font-medium mt-0.5">Redirecting to main page in <span id="redirectCountdown" class="font-extrabold text-emerald-900">4</span> seconds...</div>
+              </div>
+            </div>
+            <a href="{{ url('/') }}" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition hover:scale-[1.02] active:scale-95 shrink-0">
+              <i class="fa-solid fa-house"></i>
+              <span>Go to Main Page</span>
+            </a>
+          </div>
 
           {{-- Decorative Dot Grid Background Elements Matching Reference Mockup --}}
           <div class="absolute -top-4 -right-2 sm:right-0 pointer-events-none opacity-40 select-none hidden sm:block" aria-hidden="true">
@@ -1851,11 +1868,15 @@
 
             <!-- Action Controls Beneath Coupon -->
             <div class="mt-4 pt-4 border-t border-orange-100 flex items-center justify-center flex-wrap gap-3">
-              <button type="button" onclick="downloadRewardCouponPDF()" class="coupon-pdf-download-btn px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#ff4726] to-[#ea580c] hover:from-[#e63e1e] hover:to-[#c2410c] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-orange-500/20 transition hover:scale-[1.02] active:scale-95 cursor-pointer">
+              <a href="{{ url('/') }}" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#ff4726] to-[#ea580c] hover:from-[#e63e1e] hover:to-[#c2410c] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-orange-500/20 transition hover:scale-[1.02] active:scale-95 cursor-pointer">
+                <i class="fa-solid fa-house text-sm"></i>
+                <span>Return to Main Page</span>
+              </a>
+              <button type="button" onclick="downloadRewardCouponPDF()" class="coupon-pdf-download-btn px-5 py-2.5 rounded-xl border border-orange-300 bg-white text-[#ff5532] hover:bg-orange-50 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-2xs transition hover:scale-[1.02] active:scale-95 cursor-pointer">
                 <i class="fa-solid fa-file-pdf text-sm"></i>
                 <span>Download Coupon (PDF)</span>
               </button>
-              <button type="button" onclick="copyScholarCoupon()" id="copyResCouponBtn" class="px-5 py-2.5 rounded-xl border border-orange-300 bg-white text-[#ff5532] hover:bg-orange-50 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs">
+              <button type="button" onclick="copyScholarCoupon()" id="copyResCouponBtn" class="px-5 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs">
                 <i class="fa-regular fa-copy copy-coupon-btn-icon" id="copyResIcon"></i>
                 <span class="copy-coupon-btn-text" id="copyResText">Copy Code</span>
               </button>
@@ -2150,17 +2171,24 @@
       updateScholarFees();
       updateSelectedSummaryBanner();
 
-      // If user already took the test, immediately show completed result and Pay Now
-      if (window.existingUserAttempt) {
-        console.log('Prior scholarship attempt detected:', window.existingUserAttempt);
-        const a = window.existingUserAttempt;
+      // If user already took the test, immediately show completed result (NOT auto-downloading PDF)
+      const storedAttempt = localStorage.getItem('scholarship_attempt_data');
+      const storedSubmitted = localStorage.getItem('scholarship_test_submitted');
+      let priorAttempt = window.existingUserAttempt;
+      if (!priorAttempt && storedSubmitted && storedAttempt) {
+        try { priorAttempt = JSON.parse(storedAttempt); } catch (e) {}
+      }
+
+      if (priorAttempt) {
+        console.log('Prior scholarship attempt detected:', priorAttempt);
+        const a = priorAttempt;
         if (document.getElementById('stuFullName')) document.getElementById('stuFullName').value = a.student_name || '';
         if (document.getElementById('stuPhone')) document.getElementById('stuPhone').value = a.student_phone || '';
         if (document.getElementById('stuEmail')) document.getElementById('stuEmail').value = a.student_email || '';
         if (document.getElementById('stuCollege')) document.getElementById('stuCollege').value = a.college || '';
         if (a.tech_track) selectedTrackName = a.tech_track;
         if (a.course_slug) selectedTrackSlug = a.course_slug;
-        renderCelebrationStage(a);
+        renderCelebrationStage(a, false); // false = DO NOT auto-download PDF on refresh and DO NOT auto-redirect!
       }
 
       // Real-time error remover on typing / change & enter submit
@@ -2217,8 +2245,8 @@
     function updateTopStepper(stepIndex) {
       const topContainer = document.getElementById('topStepperContainer');
       if (topContainer) {
-        // Step 2 & 3 have their own dedicated navigation pills & clean layouts matching reference mockups
-        if (stepIndex === 2 || stepIndex === 3) {
+        // Step 2, 3, and 4 (completion) hide the top stepper for a clean layout
+        if (stepIndex === 2 || stepIndex === 3 || stepIndex >= 4) {
           topContainer.style.display = 'none';
         } else {
           topContainer.style.display = 'block';
@@ -2469,8 +2497,8 @@
     const SCHOLAR_FEE_MATRIX = {
       '4_weeks': { offline: 2500, online: 1500, label: '4 Weeks' },
       '28_days': { offline: 2500, online: 1500, label: '4 Weeks' },
-      '6_weeks': { offline: 5500, online: 4500, label: '6 Weeks' },
-      '45_days': { offline: 5500, online: 4500, label: '6 Weeks' },
+      '6_weeks': { offline: 4500, online: 5500, label: '6 Weeks' },
+      '45_days': { offline: 4500, online: 5500, label: '6 Weeks' },
       '3_months': { offline: 13500, online: 10500, label: '3 Months' },
       '6_months': { offline: 21500, online: 16500, label: '6 Months' }
     };
@@ -2478,7 +2506,7 @@
     function updateScholarFees() {
       const selectEl = document.getElementById('scholarTenureSelect');
       const opt = selectEl ? selectEl.options[selectEl.selectedIndex] : null;
-      const matrix = SCHOLAR_FEE_MATRIX[selectedDurationKey] || SCHOLAR_FEE_MATRIX['45_days'] || { offline: 5500, online: 4500, label: '45 Days' };
+      const matrix = SCHOLAR_FEE_MATRIX[selectedDurationKey] || SCHOLAR_FEE_MATRIX['6_weeks'] || { offline: 4500, online: 5500, label: '6 Weeks' };
 
       const offlineFee = opt && opt.getAttribute('data-offline') ? parseInt(opt.getAttribute('data-offline'), 10) : matrix.offline;
       const onlineFee = opt && opt.getAttribute('data-online') ? parseInt(opt.getAttribute('data-online'), 10) : matrix.online;
@@ -3526,12 +3554,6 @@
           { q: "In Meta (Facebook & Instagram) Advertising, what is the \"Meta Pixel\" (Conversion API)?", a: "A graphic design vector tool", b: "A tracking snippet that measures user actions on your website to optimize ads, build custom audiences, and track conversions", c: "A digital camera feature", d: "A high-resolution display monitor", ans: "B", hint: "The Meta Pixel tracks visitor events on websites to power retargeting campaigns and conversion tracking." },
           { q: "What is the \"Bounce Rate\" in digital analytics?", a: "The percentage of emails that failed delivery", b: "The percentage of visitors who leave a website after viewing only a single page without interacting", c: "The speed of user mouse movements", d: "The number of repeated visits", ans: "B", hint: "Bounce rate reflects single-page sessions without engagement or progression through the site." },
           { q: "In email marketing, what is a \"Double Opt-In\"?", a: "Sending two promotional emails at once", b: "Requiring a user to confirm their subscription via an email verification link before adding them to an active list", c: "Charging double price for newsletter access", d: "Unsubscribing users automatically", ans: "B", hint: "Double opt-in guarantees list quality, high deliverability, and compliance with anti-spam laws (CAN-SPAM, GDPR)." },
-          { q: "What is Schema Markup (Structured Data / JSON-LD) used for in modern SEO?", a: "Writing database SQL tables", b: "Providing explicit semantic metadata to search engines to qualify for rich snippets (stars, reviews, FAQs, courses)", c: "Designing CSS animations", d: "Accelerating WordPress database queries", ans: "B", hint: "Schema.org JSON-LD gives crawlers structured knowledge about products, reviews, and events for rich SERP displays." },
-          { q: "In Google Ads, what is the function of \"Negative Keywords\"?", a: "Insulting competitor brand names", b: "Preventing your ads from being triggered by specific search queries that are irrelevant to your business (saving budget)", c: "Keywords with negative profitability", d: "Banned words by Google", ans: "B", hint: "Negative keywords filter out unqualified search traffic (e.g. adding \"free\" to avoid people seeking unpaid courses)." },
-          { q: "What is the primary objective of \"Retargeting\" (Remarketing) campaigns?", a: "Targeting only people who have never heard of your brand", b: "Re-engaging visitors who previously browsed your website or interacted with your brand without converting", c: "Changing your website domain name", d: "Sending bulk cold emails", ans: "B", hint: "Remarketing targets warm prospects who showed initial interest, driving higher conversion rates." },
-          { q: "What does LTV (Customer Lifetime Value) represent in growth marketing?", a: "The total duration of a YouTube video ad", b: "The total gross revenue a single customer is projected to spend with your business over the duration of your relationship", c: "The warranty period of hardware", d: "Average customer age", ans: "B", hint: "LTV dictates how much a business can afford to spend on customer acquisition (CAC)." },
-          { q: "What is an \"Anchor Text\" in hyperlinking for SEO?", a: "A maritime shipping document", b: "The clickable, visible text inside a hyperlink that gives context to search engines about the destination page", c: "The URL string itself", d: "The website footer copyright notice", ans: "B", hint: "Anchor text provides crucial semantic signals to search engines regarding the topic of the linked destination." },
-          { q: "What is the difference between Short-Tail and Long-Tail keywords?", a: "Short-tail keywords are high-volume broad queries (e.g. \"courses\"); long-tail are specific, lower-volume, higher-intent queries (e.g. \"best python training in dharamshala\")", b: "Long-tail keywords are always hyphenated", c: "Short-tail keywords cost zero money", d: "There is no difference", ans: "A", hint: "Long-tail keywords typically have lower competition and much higher commercial conversion intent." },
           { q: "In digital marketing analytics, what does \"Attribution Modeling\" determine?", a: "Who owns the copyright of images", b: "How credit for conversions is assigned to touchpoints across the customer conversion path (e.g. First-Click, Last-Click, Data-Driven)", c: "Calculating employee sales bonuses", d: "Tracking website server IP addresses", ans: "B", hint: "Attribution models assign financial value to different marketing channels along the buyer journey." },
           { q: "What is a \"301 Redirect\" in technical website migration?", a: "A temporary page move", b: "A permanent redirect that passes approximately 90-99% of original link equity (PageRank) to the destination URL", c: "A page not found error", d: "A server maintenance error", ans: "B", hint: "HTTP 301 permanently routes users and search bots to the new URL while preserving accumulated SEO authority." },
           { q: "What is the primary danger of \"Keyword Stuffing\" on web pages?", a: "Increases page file size by 50MB", b: "Violates Google Search Essentials spam policies, resulting in algorithmic or manual ranking penalties", c: "Breaks CSS styling in Safari", d: "Disconnects SSL certificates", ans: "B", hint: "Artificially repeating keywords degrades readability and triggers Google spam detection algorithms." },
@@ -4414,12 +4436,17 @@
         const data = await res.json();
 
         if (data.success) {
-          renderCelebrationStage(data);
+          renderCelebrationStage(data, true);
         } else {
           // Fallback calculation display for 15 aptitude questions (2% per correct question)
           const fallbackScore = 15;
           const fallbackDisc = Math.min(30, Math.max(2, fallbackScore * 2));
-          const fallbackBase = (selectedCampusMode === 'online' ? 4500 : 5500);
+          const feeMatrix = (typeof SCHOLAR_FEE_MATRIX !== 'undefined') ? SCHOLAR_FEE_MATRIX : {
+            '4_weeks': { offline: 2500, online: 1500 },
+            '6_weeks': { offline: 4500, online: 5500 }
+          };
+          const curCfg = feeMatrix[selectedDurationKey] || feeMatrix['6_weeks'] || { offline: 4500, online: 5500 };
+          const fallbackBase = (selectedCampusMode === 'online' ? curCfg.online : curCfg.offline);
           const fallbackDiscAmt = Math.round((fallbackBase * fallbackDisc) / 100);
           const fallbackNet = fallbackBase - fallbackDiscAmt;
           renderCelebrationStage({
@@ -4434,13 +4461,18 @@
             discounted_fee: fallbackNet,
             checkout_url: '/lms/checkout/' + selectedTrackSlug + '?coupon=NT-IDT-SCHOLAR&tenure=' + selectedDurationKey + '&mode=' + selectedCampusMode,
             dashboard_url: '{{ route("lms.dashboard") }}',
-          });
+          }, true);
         }
       } catch (e) {
         console.error(e);
         const fallbackScore = 15;
         const fallbackDisc = Math.min(30, Math.max(2, fallbackScore * 2));
-        const fallbackBase = (selectedCampusMode === 'online' ? 4500 : 5500);
+        const feeMatrix = (typeof SCHOLAR_FEE_MATRIX !== 'undefined') ? SCHOLAR_FEE_MATRIX : {
+          '4_weeks': { offline: 2500, online: 1500 },
+          '6_weeks': { offline: 4500, online: 5500 }
+        };
+        const curCfg = feeMatrix[selectedDurationKey] || feeMatrix['6_weeks'] || { offline: 4500, online: 5500 };
+        const fallbackBase = (selectedCampusMode === 'online' ? curCfg.online : curCfg.offline);
         const fallbackDiscAmt = Math.round((fallbackBase * fallbackDisc) / 100);
         const fallbackNet = fallbackBase - fallbackDiscAmt;
         renderCelebrationStage({
@@ -4455,12 +4487,12 @@
           discounted_fee: fallbackNet,
           checkout_url: '/lms/checkout/' + selectedTrackSlug + '?coupon=NT-IDT-SCHOLAR&tenure=' + selectedDurationKey + '&mode=' + selectedCampusMode,
           dashboard_url: '{{ route("lms.dashboard") }}',
-        });
+        }, true);
       }
     }
 
     // Render Stage 4 "Thanks for Taking the Test! Our Team Will Reach Out & Award Letter Download"
-    function renderCelebrationStage(data) {
+    function renderCelebrationStage(data, isFreshSubmission = false) {
       data = data || {};
       const name = (document.getElementById('stuFullName')?.value || '').trim() || data.student_name || 'Candidate Student';
       const phone = (document.getElementById('stuPhone')?.value || '').trim() || data.student_phone || '9816732055';
@@ -4545,10 +4577,10 @@
 
       // Calculate dynamic scholarship fees based on user-selected tenure & mode
       const matrix = (typeof SCHOLAR_FEE_MATRIX !== 'undefined') ? SCHOLAR_FEE_MATRIX : {
-        '4_weeks': { offline: 2500, online: 1500, label: '4 Weeks Fast-Track Boot Camp' },
-        '28_days': { offline: 2500, online: 1500, label: '4 Weeks Fast-Track Boot Camp' },
-        '6_weeks': { offline: 5500, online: 4500, label: '6 Weeks Major Project & Industrial Training' },
-        '45_days': { offline: 5500, online: 4500, label: '6 Weeks Major Project & Industrial Training' },
+        '4_weeks': { offline: 2500, online: 1500, label: '4 Weeks Fast-Track Bootcamp' },
+        '28_days': { offline: 2500, online: 1500, label: '4 Weeks Fast-Track Bootcamp' },
+        '6_weeks': { offline: 4500, online: 5500, label: '6 Weeks Major Project & Industrial Training' },
+        '45_days': { offline: 4500, online: 5500, label: '6 Weeks Major Project & Industrial Training' },
         '3_months': { offline: 13500, online: 10500, label: '3 Months Tech Immersion Program' },
         '6_months': { offline: 21500, online: 16500, label: '6 Months Career Placement Diploma' }
       };
@@ -4556,7 +4588,7 @@
       const durationKey = data.duration || window.selectedDurationKey || '6_weeks';
       const modeKey = data.mode || window.selectedCampusMode || 'offline';
       const isOnline = (modeKey === 'online' || String(modeKey).includes('online'));
-      const tenureConfig = matrix[durationKey] || matrix['6_weeks'] || matrix['45_days'] || { offline: 5500, online: 4500, label: '6 Weeks' };
+      const tenureConfig = matrix[durationKey] || matrix['6_weeks'] || matrix['45_days'] || { offline: 4500, online: 5500, label: '6 Weeks' };
       const baseFee = (data.base_fee && Number(data.base_fee) > 1) ? Number(data.base_fee) : (isOnline ? tenureConfig.online : tenureConfig.offline);
       const discountAmount = data.discount_amount !== undefined ? Number(data.discount_amount) : Math.round((baseFee * discountPct) / 100);
       const netFee = data.discounted_fee !== undefined ? Number(data.discounted_fee) : Math.max(0, baseFee - discountAmount);
@@ -4618,8 +4650,32 @@
       }
 
       goToScholarStep(4);
-      window.fireCelebrationConfetti();
-      triggerAutoRewardCouponDownload(data);
+
+      if (isFreshSubmission) {
+        window.fireCelebrationConfetti();
+        triggerAutoRewardCouponDownload(data, true);
+
+        // Show redirect notice and countdown to main page
+        const redirectBar = document.getElementById('redirectNoticeBar');
+        if (redirectBar) {
+          redirectBar.classList.remove('hidden');
+          let count = 4;
+          const countEl = document.getElementById('redirectCountdown');
+          if (countEl) countEl.textContent = count;
+          const rInt = setInterval(() => {
+            count--;
+            if (countEl) countEl.textContent = count;
+            if (count <= 0) {
+              clearInterval(rInt);
+              window.location.href = "{{ url('/') }}";
+            }
+          }, 1000);
+        }
+      } else {
+        // Not fresh submission (refresh / returning student)
+        const redirectBar = document.getElementById('redirectNoticeBar');
+        if (redirectBar) redirectBar.classList.add('hidden');
+      }
     }
 
     window.renderCelebrationStage = renderCelebrationStage;
@@ -4675,18 +4731,26 @@
       }
     };
 
-    // Auto-trigger coupon PDF download with delay (One-time download only)
-    let hasAutoDownloadedCoupon = false;
-    function triggerAutoRewardCouponDownload(data) {
-      if (hasAutoDownloadedCoupon) return;
-      hasAutoDownloadedCoupon = true;
+    // Auto-trigger coupon PDF download with delay (Strictly One-time download upon fresh submission only)
+    function triggerAutoRewardCouponDownload(data, isFreshSubmission) {
+      if (!isFreshSubmission) return; // NEVER auto-download on refresh or page reload
+      const attemptKey = (data && (data.coupon_code || data.id || data.student_phone)) ? String(data.coupon_code || data.id || data.student_phone) : 'submitted';
+      if (localStorage.getItem('scholarship_pdf_downloaded_' + attemptKey)) {
+        return; // Already downloaded once
+      }
+      localStorage.setItem('scholarship_pdf_downloaded_' + attemptKey, 'true');
+      localStorage.setItem('scholarship_test_submitted', 'true');
+      if (data) {
+        try { localStorage.setItem('scholarship_attempt_data', JSON.stringify(data)); } catch (e) {}
+      }
+
       setTimeout(() => {
         try {
           window.downloadRewardCouponPDF();
         } catch (e) {
           console.warn('Auto coupon PDF download notice:', e);
         }
-      }, 1200);
+      }, 1000);
     }
 
     // Download Reward Coupon in Exact Frame Layout as PDF

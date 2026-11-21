@@ -49,8 +49,8 @@ class ScholarshipSettingService
                     'sub' => 'College Major Project & ISO Certificate',
                     'btn_text' => 'Start 6-Week Assessment Now',
                     'base_fee' => 5500.00,
-                    'offline_fee' => 5500.00,
-                    'online_fee' => 4500.00,
+                    'offline_fee' => 4500.00,
+                    'online_fee' => 5500.00,
                     'status' => 'active',
                     'sort_order' => 2,
                 ],
@@ -102,8 +102,8 @@ class ScholarshipSettingService
                     'sub' => 'College Major Project & ISO Certificate',
                     'btn_text' => 'Start 6-Week Assessment Now',
                     'base_fee' => 5500.00,
-                    'offline_fee' => 5500.00,
-                    'online_fee' => 4500.00,
+                    'offline_fee' => 4500.00,
+                    'online_fee' => 5500.00,
                     'status' => 'active',
                     'sort_order' => 2,
                 ],
@@ -320,10 +320,10 @@ class ScholarshipSettingService
 
         return (float) match ($normTenure) {
             '4_weeks', '28_days' => $isOnline ? 1500 : 2500,
-            '6_weeks', '45_days' => $isOnline ? 4500 : 5500,
+            '6_weeks', '45_days' => $isOnline ? 5500 : 4500,
             '3_months' => $isOnline ? 10500 : 13500,
             '6_months' => $isOnline ? 16500 : 21500,
-            default => $isOnline ? 4500 : 5500,
+            default => $isOnline ? 5500 : 4500,
         };
     }
 }
