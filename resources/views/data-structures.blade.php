@@ -2,7 +2,7 @@
 
 @section('title', 'Algorithms & Data Structures in Python Course in Dharamshala')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/data-structures/">
+    <link rel="canonical" href="https://www.netcoder.in/data-structures">
 @endsection
 @section('schema')
 <script type="application/ld+json">
@@ -36,13 +36,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Courses",
-     "item": "https://www.netcoder.in/courses/"
+     "item": "https://www.netcoder.in/courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Algorithms & Data Structures in Python",
-     "item": "https://www.netcoder.in/data-structures.html/"
+     "item": "https://www.netcoder.in/data-structures"
    }
  ]
 }

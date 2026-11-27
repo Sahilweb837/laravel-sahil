@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
 @section('title', 'How is Artificial Intelligence (AI) shaping the future of web development? | Netcoder Technology')
+@section('canonical')
+    <link rel="canonical" href="https://www.netcoder.in/web-dev-blog">
+@endsection
 @section('content')
 <main class="container">
         <div class="blog-nav">

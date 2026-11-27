@@ -53,7 +53,7 @@
             </div>
             <div class="browser-address">
                 <i class="fa-solid fa-lock" style="font-size: 0.7rem; color: #10b981;"></i>
-                <span id="previewAddressUrl">https://netcoder.in/blog/preview</span>
+                <span id="previewAddressUrl">https://www.netcoder.in/blog/preview</span>
             </div>
             <div class="browser-viewport-badge" id="previewResolutionBadge">
                 100% Fluid
@@ -423,7 +423,7 @@
         const addressEl = document.getElementById('previewAddressUrl');
         if (addressEl) {
             const cleanSlug = slug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-            addressEl.textContent = 'https://netcoder.in/blog/' + (cleanSlug || 'preview');
+            addressEl.textContent = 'https://www.netcoder.in/blog/' + (cleanSlug || 'preview');
         }
 
         // Prepare FormData

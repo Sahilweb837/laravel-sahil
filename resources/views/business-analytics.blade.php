@@ -3,7 +3,7 @@
 @section('title', 'Data Science & Business Analytics Course in Dharamshala Kangra H.P – Netcoder Technology')
 @section('meta_description', 'Learn Data Science, Business Analytics, Python, Power BI, SQL, machine learning, and data visualization with practical training and real-world projects at Netcoder Technology.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/business-analytics/">
+    <link rel="canonical" href="https://www.netcoder.in/business-analytics">
 @endsection
 @section('schema')
 <script type="application/ld+json">
@@ -63,13 +63,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Courses",
-     "item": "https://www.netcoder.in/courses/"
+     "item": "https://www.netcoder.in/courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Data Science & Business Analytics",
-     "item": "https://www.netcoder.in/business-analytics.html"
+     "item": "https://www.netcoder.in/business-analytics"
    }
  ]
 }

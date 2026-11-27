@@ -35,16 +35,16 @@
   <meta name="description" content="Take Netcoder Technology's All-India IT Scholarship Assessment. Earn up to 30% merit scholarship on 4-Week, 6-Week, 3-Month, and 6-Month industrial training in Web Development, Python AI, Embedded Systems, IoT, Ethical Hacking, Digital Marketing, and CAD. Online live interactive & offline Dharamshala campus with 100% placement support.">
   <meta name="keywords" content="IT Scholarship Test 2026, All-India IT Scholarship, Netcoder Technology, Industrial Training Scholarship, 6 Weeks Industrial Training, 4 Weeks Training, 6 Months Internship, Web Development, Python AI, Embedded Systems, Online IT Training India, Dharamshala IT Training">
   <meta name="author" content="Netcoder Technology">
-  <meta name="publisher" content="https://netcoder.in">
+  <meta name="publisher" content="https://www.netcoder.in/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <link rel="canonical" href="https://netcoder.in/scholarship-test">
+  <link rel="canonical" href="https://www.netcoder.in/scholarship-test">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Netcoder Technology">
   <meta property="og:title" content="All-India IT Scholarship Test 2026 | Netcoder Technology">
   <meta property="og:description" content="Qualify for up to 30% merit scholarship on 4-Week, 6-Week, 3-Month & 6-Month industrial training. 15-question general aptitude & reasoning CBT assessment • 2% scholarship per question.">
-  <meta property="og:url" content="https://netcoder.in/scholarship-test">
+  <meta property="og:url" content="https://www.netcoder.in/scholarship-test">
   <meta property="og:image" content="{{ asset('images/logo.png') }}">
   <meta property="og:locale" content="en_IN">
 
@@ -65,7 +65,7 @@
     "provider": {
       "@@type": "EducationalOrganization",
       "name": "Netcoder Technology",
-      "url": "https://netcoder.in"
+      "url": "https://www.netcoder.in/"
     },
     "offers": {
       "@@type": "Offer",

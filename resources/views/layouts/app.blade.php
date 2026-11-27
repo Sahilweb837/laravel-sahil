@@ -470,7 +470,7 @@
                     <a href="{{ url('/digital-marketing-online') }}">Digital Marketing</a>
                     <a href="{{ url('/data-science-online') }}">Data Science</a>
                     <a href="{{ url('/data-analytics-online') }}">Data Analytics</a>
-                    <a href="{{ url('/Ethical-hacking-online') }}">Ethical Hacking</a>
+                    <a href="{{ url('/ethical-hacking-online') }}">Ethical Hacking</a>
                 </div>
             </div>
             <a href="{{ url('/services') }}" class="mobile-only-link">Services</a>

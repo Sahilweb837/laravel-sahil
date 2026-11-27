@@ -37,13 +37,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Online Courses",
-     "item": "https://www.netcoder.in/online-courses/"
+     "item": "https://www.netcoder.in/#online-courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Online Digital Marketing Course",
-     "item": "https://www.netcoder.in/digital-marketing-online.php"
+     "item": "https://www.netcoder.in/digital-marketing-online"
    }
  ]
 }

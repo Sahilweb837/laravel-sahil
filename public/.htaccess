@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Force canonical www domain on production
+    RewriteCond %{HTTP_HOST} ^netcoder\.in$ [NC]
+    RewriteRule ^(.*)$ https://www.netcoder.in/$1 [R=301,L]
+
     # Block sensitive file extensions
     <FilesMatch "\.(env|sql|git|log|bak|config|md|yml|yaml|json|lock)$">
         Require all denied

@@ -1237,7 +1237,7 @@ class LmsController extends Controller
                 "Need immediate assistance? Connect with our academic desk on WhatsApp: https://wa.me/917590832055\n\n" .
                 "Warm regards,\n" .
                 "Netcoder Technology Admissions Team\n" .
-                "Website: https://netcoder.in | Phone: +91 9816732055";
+                "Website: https://www.netcoder.in | Phone: +91 9816732055";
 
             Mail::raw($studentBody, function ($message) use ($studentEmail, $studentSubject) {
                 $message->to($studentEmail)->subject($studentSubject);

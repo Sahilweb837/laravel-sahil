@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
 @section('title', 'How Can Typography Be Used Effectively In Branding And Social Media Graphics? | Netcoder Technology')
+@section('canonical')
+    <link rel="canonical" href="https://www.netcoder.in/typography-blog">
+@endsection
 @section('content')
 <main class="container">
         <div class="blog-nav">

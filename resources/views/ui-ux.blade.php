@@ -2,7 +2,7 @@
 
 @section('title', 'UI/UX Design Course in Dharamshala | UI UX Training')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/ui&ux">
+    <link rel="canonical" href="https://www.netcoder.in/ui-ux">
 @endsection
 @section('schema')
 <script type="application/ld+json">
@@ -92,13 +92,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Courses",
-     "item": "https://www.netcoder.in/courses/"
+     "item": "https://www.netcoder.in/courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "UI/UX Design Course",
-     "item": "https://www.netcoder.in/ui&ux.html"
+     "item": "https://www.netcoder.in/ui-ux"
    }
  ]
 }

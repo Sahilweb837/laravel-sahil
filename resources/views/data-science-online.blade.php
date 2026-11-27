@@ -37,13 +37,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Online Courses",
-     "item": "https://www.netcoder.in/online-courses/"
+     "item": "https://www.netcoder.in/#online-courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Online Data Science & AI Course",
-     "item": "https://www.netcoder.in/data-science-online.php/"
+     "item": "https://www.netcoder.in/data-science-online"
    }
  ]
 }
