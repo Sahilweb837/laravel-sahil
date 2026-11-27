@@ -67,71 +67,69 @@ class SitemapController extends Controller
             }
         }
 
-        $mainPages = [
-            ['/', 'daily', '1.0'],
-            ['/on-campus-courses', 'weekly', '0.9'],
-            ['/industrial-training', 'weekly', '0.9'],
-            ['/scholarship-test', 'weekly', '0.9'],
-            ['/bootcamp', 'monthly', '0.8'],
-            ['/services', 'monthly', '0.8'],
-            ['/about', 'monthly', '0.8'],
-            ['/contact', 'monthly', '0.8'],
-            ['/blog', 'daily', '0.9'],
-            ['/career', 'monthly', '0.7'],
-            ['/gallery', 'monthly', '0.6'],
-            ['/feedback', 'yearly', '0.4'],
-            ['/privacy-policy', 'yearly', '0.3'],
-        ];
-
-        $coursePages = [
-            '/foundation-graphic',
-            '/web-designing',
-            '/ui-ux',
-            '/animation',
-            '/motion-graphics',
-            '/graphic-and-web-designing',
-            '/digital-content-creator',
-            '/autocad',
-            '/web-development',
-            '/fullstack-web-development',
-            '/mern-stack',
-            '/mean-stack',
-            '/php-training',
-            '/wordpress',
-            '/digital-marketing',
-            '/social-media-marketing',
-            '/seo-course',
-            '/data-science-machine-learning',
-            '/business-analytics',
-            '/data-analytics',
-            '/cyber-security',
-            '/ethical-hacking',
-            '/software-engineering',
-            '/system-design',
-            '/data-structures',
-            '/devops-course',
-        ];
-
-        $onlinePages = [
-            '/web-app-online',
-            '/digital-marketing-online',
-            '/data-science-online',
-            '/data-analytics-online',
-            '/ethical-hacking-online',
-        ];
-
-        $staticBlogs = [
-            '/web-dev-blog',
-            '/graphics-trend-blog',
-            '/typography-blog',
-            '/blog-4',
+        $sections = [
+            'MAIN PAGES' => [
+                ['/', 'daily', '1.0'],
+                ['/scholarship-test', 'daily', '1.0'],
+                ['/industrial-training', 'weekly', '0.9'],
+                ['/on-campus-courses', 'weekly', '0.9'],
+                ['/about', 'monthly', '0.8'],
+                ['/contact', 'monthly', '0.8'],
+                ['/services', 'monthly', '0.8'],
+                ['/career', 'monthly', '0.7'],
+                ['/gallery', 'monthly', '0.6'],
+                ['/blog', 'daily', '0.9'],
+                ['/feedback', 'yearly', '0.4'],
+                ['/bootcamp', 'monthly', '0.8'],
+                ['/privacy-policy', 'yearly', '0.3'],
+            ],
+            'ON-CAMPUS COURSES - DESIGN & MULTIMEDIA' => [
+                ['/foundation-graphic', 'monthly', '0.8'],
+                ['/web-designing', 'monthly', '0.8'],
+                ['/ui-ux', 'monthly', '0.8'],
+                ['/animation', 'monthly', '0.8'],
+                ['/motion-graphics', 'monthly', '0.8'],
+                ['/graphic-and-web-designing', 'monthly', '0.8'],
+                ['/digital-content-creator', 'monthly', '0.8'],
+                ['/autocad', 'monthly', '0.7'],
+            ],
+            'ON-CAMPUS COURSES - WEB & DEVELOPMENT' => [
+                ['/web-development', 'monthly', '0.9'],
+                ['/fullstack-web-development', 'monthly', '0.9'],
+                ['/mern-stack', 'monthly', '0.8'],
+                ['/mean-stack', 'monthly', '0.8'],
+                ['/php-training', 'monthly', '0.8'],
+                ['/wordpress', 'monthly', '0.7'],
+            ],
+            'ON-CAMPUS COURSES - DIGITAL MARKETING' => [
+                ['/digital-marketing', 'monthly', '0.8'],
+                ['/social-media-marketing', 'monthly', '0.8'],
+                ['/seo-course', 'monthly', '0.8'],
+            ],
+            'ON-CAMPUS COURSES - PROFESSIONAL TRAINING' => [
+                ['/data-science-machine-learning', 'monthly', '0.9'],
+                ['/business-analytics', 'monthly', '0.8'],
+                ['/data-analytics', 'monthly', '0.8'],
+                ['/cyber-security', 'monthly', '0.8'],
+                ['/ethical-hacking', 'monthly', '0.8'],
+                ['/software-engineering', 'monthly', '0.8'],
+                ['/system-design', 'monthly', '0.7'],
+                ['/data-structures', 'monthly', '0.7'],
+                ['/devops-course', 'monthly', '0.8'],
+            ],
+            'ONLINE COURSES' => [
+                ['/web-app-online', 'monthly', '0.8'],
+                ['/digital-marketing-online', 'monthly', '0.8'],
+                ['/data-science-online', 'monthly', '0.8'],
+                ['/data-analytics-online', 'monthly', '0.8'],
+                ['/ethical-hacking-online', 'monthly', '0.8'],
+            ],
         ];
 
         $lines = [
             '<?xml version="1.0" encoding="UTF-8"?>',
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-            '',
-            '  <!-- ========== MAIN PAGES ========== -->',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+            '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
         ];
 
         $appendUrl = function (string $path, string $lastmod, string $freq, string $priority) use (&$lines) {
@@ -146,39 +144,29 @@ class SitemapController extends Controller
             $lines[] = '  </url>';
         };
 
-        foreach ($mainPages as [$slug, $freq, $pri]) {
-            $appendUrl($slug, $today, $freq, $pri);
-        }
-
-        $lines[] = '';
-        $lines[] = '  <!-- ========== ON-CAMPUS COURSES ========== -->';
-        foreach ($coursePages as $slug) {
-            $appendUrl($slug, $today, 'monthly', '0.8');
-        }
-
-        $lines[] = '';
-        $lines[] = '  <!-- ========== ONLINE COURSES ========== -->';
-        foreach ($onlinePages as $slug) {
-            $appendUrl($slug, $today, 'monthly', '0.8');
-        }
-
-        $lines[] = '';
-        $lines[] = '  <!-- ========== BLOG ARTICLES ========== -->';
-        foreach ($staticBlogs as $slug) {
-            $appendUrl($slug, $today, 'monthly', '0.6');
-        }
-
-        foreach ($blogs as $blog) {
-            $slug = $blog->slug ?: $blog->id;
-            $rawLm = $blog->updated_at ?? ($blog->date_posted ?? null);
-            if ($rawLm instanceof \DateTimeInterface) {
-                $lm = $rawLm->format('Y-m-d');
-            } elseif (is_string($rawLm) && trim($rawLm) !== '') {
-                $lm = substr(trim($rawLm), 0, 10);
-            } else {
-                $lm = $today;
+        foreach ($sections as $sectionTitle => $items) {
+            $lines[] = '';
+            $lines[] = "  <!-- ========== {$sectionTitle} ========== -->";
+            foreach ($items as [$slug, $freq, $pri]) {
+                $appendUrl($slug, $today, $freq, $pri);
             }
-            $appendUrl('/blog/' . $slug, $lm, 'weekly', '0.8');
+        }
+
+        if ($blogs->isNotEmpty()) {
+            $lines[] = '';
+            $lines[] = '  <!-- ========== BLOG ARTICLES ========== -->';
+            foreach ($blogs as $blog) {
+                $slug = $blog->slug ?: $blog->id;
+                $rawLm = $blog->updated_at ?? ($blog->date_posted ?? null);
+                if ($rawLm instanceof \DateTimeInterface) {
+                    $lm = $rawLm->format('Y-m-d');
+                } elseif (is_string($rawLm) && trim($rawLm) !== '') {
+                    $lm = substr(trim($rawLm), 0, 10);
+                } else {
+                    $lm = $today;
+                }
+                $appendUrl('/blog/' . $slug, $lm, 'weekly', '0.8');
+            }
         }
 
         $lines[] = '';

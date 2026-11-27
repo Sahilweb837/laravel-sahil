@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <!-- ========== MAIN PAGES ========== -->
   <url>
@@ -9,10 +10,10 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.netcoder.in/on-campus-courses</loc>
+    <loc>https://www.netcoder.in/scholarship-test</loc>
     <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.netcoder.in/industrial-training</loc>
@@ -21,22 +22,10 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.netcoder.in/scholarship-test</loc>
+    <loc>https://www.netcoder.in/on-campus-courses</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/bootcamp</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/services</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.netcoder.in/about</loc>
@@ -51,10 +40,10 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.netcoder.in/blog</loc>
+    <loc>https://www.netcoder.in/services</loc>
     <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.netcoder.in/career</loc>
@@ -69,10 +58,22 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.netcoder.in/blog</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.netcoder.in/feedback</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.netcoder.in/bootcamp</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.netcoder.in/privacy-policy</loc>
@@ -81,7 +82,7 @@
     <priority>0.3</priority>
   </url>
 
-  <!-- ========== ON-CAMPUS COURSES ========== -->
+  <!-- ========== ON-CAMPUS COURSES - DESIGN & MULTIMEDIA ========== -->
   <url>
     <loc>https://www.netcoder.in/foundation-graphic</loc>
     <lastmod>2026-11-27</lastmod>
@@ -128,19 +129,21 @@
     <loc>https://www.netcoder.in/autocad</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
+
+  <!-- ========== ON-CAMPUS COURSES - WEB & DEVELOPMENT ========== -->
   <url>
     <loc>https://www.netcoder.in/web-development</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.netcoder.in/fullstack-web-development</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.netcoder.in/mern-stack</loc>
@@ -164,8 +167,10 @@
     <loc>https://www.netcoder.in/wordpress</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
+
+  <!-- ========== ON-CAMPUS COURSES - DIGITAL MARKETING ========== -->
   <url>
     <loc>https://www.netcoder.in/digital-marketing</loc>
     <lastmod>2026-11-27</lastmod>
@@ -184,11 +189,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- ========== ON-CAMPUS COURSES - PROFESSIONAL TRAINING ========== -->
   <url>
     <loc>https://www.netcoder.in/data-science-machine-learning</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.netcoder.in/business-analytics</loc>
@@ -224,13 +231,13 @@
     <loc>https://www.netcoder.in/system-design</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.netcoder.in/data-structures</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.netcoder.in/devops-course</loc>
@@ -272,30 +279,6 @@
   </url>
 
   <!-- ========== BLOG ARTICLES ========== -->
-  <url>
-    <loc>https://www.netcoder.in/web-dev-blog</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/graphics-trend-blog</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/typography-blog</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/blog-4</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
   <url>
     <loc>https://www.netcoder.in/blog/future-of-full-stack-web-development-2026</loc>
     <lastmod>2026-11-04</lastmod>
