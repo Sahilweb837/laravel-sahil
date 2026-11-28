@@ -167,10 +167,14 @@
     var matrix = window.REG_FEE_MATRIX[window.currentRegMode] || window.REG_FEE_MATRIX['offline'];
     var cfg = matrix[durKey] || matrix['6-weeks'] || matrix['45-days'];
 
-    var basePrice = cfg.fee;
-    var discount = Math.round(basePrice * 0.10);
-    var discountedFull = basePrice - discount;
-    var regFee = cfg.reg || 500;
+    var studentCountInput = document.getElementById('regStudentCount');
+    var studentCount = Math.max(1, parseInt(studentCountInput ? studentCountInput.value : '1', 10) || 1);
+    var perStudentPrice = cfg.fee;
+    var perStudentDiscount = Math.round(perStudentPrice * 0.10);
+    var basePrice = perStudentPrice * studentCount;
+    var discount = perStudentDiscount * studentCount;
+    var discountedFull = (perStudentPrice - perStudentDiscount) * studentCount;
+    var regFee = (cfg.reg || 500) * studentCount;
 
     var fullFeeDisplay = document.getElementById('regFullFeeDisplay');
     if (fullFeeDisplay) fullFeeDisplay.textContent = '₹' + discountedFull.toLocaleString('en-IN');
@@ -183,6 +187,9 @@
 
     var modeSummaryEl = document.getElementById('regSummaryMode');
     if (modeSummaryEl) modeSummaryEl.textContent = (window.currentRegMode === 'online') ? 'Live Online' : 'Offline Dharamshala';
+
+    var studentCountSummaryEl = document.getElementById('regSummaryStudentCount');
+    if (studentCountSummaryEl) studentCountSummaryEl.textContent = String(studentCount);
 
     var courseFeeEl = document.getElementById('regSummaryCourseFee');
     if (courseFeeEl) courseFeeEl.textContent = '₹' + basePrice.toLocaleString('en-IN');
@@ -4100,7 +4107,7 @@
           </div>
 
           <!-- Row 1: Full Name & WhatsApp Number -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px;">
             <div>
               <label for="regFullName" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
                 Full Name <span style="color: #ea580c;">*</span>
@@ -4184,6 +4191,13 @@
                 <option value="6-months" data-price="21500">6 Months - ₹21,500</option>
               </select>
             </div>
+            <div>
+              <label for="regStudentCount" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
+                Number of Students <span style="color: #ea580c;">*</span>
+              </label>
+              <input type="number" id="regStudentCount" name="student_count" class="reg-form-input" value="1" min="1" max="50" step="1" inputmode="numeric" required oninput="updateRegPaymentSummary()" aria-describedby="regStudentCountHint">
+              <small id="regStudentCountHint" style="display: block; margin-top: 5px; color: #64748b; font-size: 11.5px;">Choose 1–50 students; payable totals update automatically.</small>
+            </div>
           </div>
 
           <!-- Helper Prompt when Duration is not selected -->
@@ -4236,6 +4250,10 @@
                 <div class="reg-summary-row">
                   <span>Selected Mode:</span>
                   <span class="reg-summary-val" id="regSummaryMode">Offline Dharamshala</span>
+                </div>
+                <div class="reg-summary-row">
+                  <span>Number of Students:</span>
+                  <span class="reg-summary-val" id="regSummaryStudentCount">1</span>
                 </div>
                 <div class="reg-summary-row">
                   <span>Course Fee:</span>
@@ -4947,9 +4965,17 @@
         const course = (document.getElementById('regAcademicCourse')?.value || '').trim();
         const preferredCourse = (document.getElementById('regPreferredCourse')?.value || '').trim();
         const duration = (document.getElementById('regDurationSelect')?.value || '').trim();
+        const studentCount = Number(document.getElementById('regStudentCount')?.value || 1);
         const message = (document.getElementById('regMessage')?.value || '').trim();
         const paymentType = window.currentRegPaymentType || 'registration';
         const paymentMethod = window.currentRegPaymentMethod || 'upi';
+        const applicationNotes = [message, `Students requested: ${studentCount}`].filter(Boolean).join(' | ');
+
+        if (!Number.isInteger(studentCount) || studentCount < 1 || studentCount > 50) {
+          alert('Please choose a whole number from 1 to 50 students.');
+          document.getElementById('regStudentCount')?.focus();
+          return;
+        }
 
         if (!name) {
           alert('Please enter your full name.');
@@ -5015,13 +5041,14 @@
                 preferred_course: preferredCourse,
                 course_domain: preferredCourse,
                 duration: '45_days',
+                student_count: studentCount,
                 training_mode: mode,
                 mode: mode,
                 payment_type: 'pre_registration',
                 amount: 0,
                 otp: window.industrialTrainingVerifiedOtp || '',
                 otp_verified: Boolean(window.industrialTrainingVerifiedOtp),
-                notes: message || 'Simple Pre-Registration without upfront payment'
+                notes: [applicationNotes, 'Simple Pre-Registration without upfront payment'].filter(Boolean).join(' | ')
               })
             });
           } catch (err) {
@@ -5065,10 +5092,14 @@
         const normDur = (typeof window.normalizeDurationKey === 'function') ? window.normalizeDurationKey(duration) : duration;
         const matrix = window.REG_FEE_MATRIX[mode] || window.REG_FEE_MATRIX['offline'];
         const cfg = matrix[normDur] || matrix['6-weeks'] || matrix['45-days'];
-        const baseFee = cfg.fee;
-        const discount = Math.round(baseFee * 0.10);
-        const discountedFee = baseFee - discount;
-        const payAmount = paymentType === 'registration' ? (cfg.reg || 500) : discountedFee;
+        const perStudentFee = cfg.fee;
+        const perStudentDiscount = Math.round(perStudentFee * 0.10);
+        const baseFee = perStudentFee * studentCount;
+        const discount = perStudentDiscount * studentCount;
+        const discountedFee = (perStudentFee - perStudentDiscount) * studentCount;
+        const payAmount = paymentType === 'registration'
+          ? (cfg.reg || 500) * studentCount
+          : discountedFee;
         const planLabel = paymentType === 'registration' ? 'Registration Fee' : 'Full Payment (10% Discount)';
 
         // Set loading state
@@ -5099,13 +5130,14 @@
               preferred_course: preferredCourse,
               course_domain: preferredCourse,
               duration: duration,
+              student_count: studentCount,
               training_mode: mode,
               mode: mode,
               payment_type: paymentType,
               amount: payAmount,
               otp: window.industrialTrainingVerifiedOtp || '',
               otp_verified: Boolean(window.industrialTrainingVerifiedOtp),
-              notes: message
+              notes: applicationNotes
             })
           });
         } catch (applyErr) {
