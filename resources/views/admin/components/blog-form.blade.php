@@ -155,7 +155,7 @@
 
                 <div class="form-group">
                     <label>Canonical URL</label>
-                    <input type="text" name="canonical_url" id="blogCanonicalUrl" class="form-control" placeholder="https://netcoder.in/blog/...">
+                    <input type="text" name="canonical_url" id="blogCanonicalUrl" class="form-control" placeholder="https://www.netcoder.in/blog/...">
                 </div>
 
                 {{-- Interactive Live SEO & Social Card Preview Tool --}}
@@ -176,7 +176,7 @@
                             <div style="width: 18px; height: 18px; border-radius: 50%; background: #ea580c; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: bold;">N</div>
                             <div style="font-size: 12px; color: #202124; line-height: 1;">Netcoder Technology</div>
                         </div>
-                        <div style="font-size: 11px; color: #4d5156; margin-bottom: 4px;" id="serpUrlPreview">https://netcoder.in › blog › your-slug</div>
+                        <div style="font-size: 11px; color: #4d5156; margin-bottom: 4px;" id="serpUrlPreview">https://www.netcoder.in › blog › your-slug</div>
                         <div style="font-size: 16px; font-weight: 400; color: #1a0dab; line-height: 1.3; cursor: pointer; text-decoration: none;" id="serpTitlePreview">
                             Enter a blog title to see live Google preview...
                         </div>
@@ -468,7 +468,7 @@
         const serpUrl = document.getElementById('serpUrlPreview');
         const serpDesc = document.getElementById('serpDescPreview');
         if (serpTitle) serpTitle.textContent = title + ' | Netcoder Technology';
-        if (serpUrl) serpUrl.textContent = 'https://netcoder.in › blog › ' + slug;
+        if (serpUrl) serpUrl.textContent = 'https://www.netcoder.in › blog › ' + slug;
         if (serpDesc) serpDesc.textContent = excerpt;
 
         // Social Card

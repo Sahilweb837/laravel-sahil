@@ -7,6 +7,7 @@
   <title>Frontend Developer Bootcamp | Netcoder Technology</title>
   <meta name="description"
     content="Become a job-ready front-end developer in 6 months with HTML, CSS, JavaScript, React, real projects, mentorship and placement support." />
+  <link rel="canonical" href="https://www.netcoder.in/bootcamp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link
     href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap"

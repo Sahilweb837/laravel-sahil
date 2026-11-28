@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
 @section('title', 'Top Graphic Design Trends to Watch in 2025 | Netcoder Technology')
+@section('canonical')
+    <link rel="canonical" href="https://www.netcoder.in/graphics-trend-blog">
+@endsection
 @section('content')
 <main class="container">
         <div class="blog-nav">

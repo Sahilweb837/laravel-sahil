@@ -3,7 +3,7 @@
 @section('title', 'Best IT Training Institute in Dharamshala | Netcoder Technology')
 
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in">
+    <link rel="canonical" href="https://www.netcoder.in/">
 @endsection
 
 @section('schema')
@@ -13,7 +13,7 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Netcoder Technology",
-  "url": "https://www.netcoder.in",
+  "url": "https://www.netcoder.in/",
   "logo": "https://www.netcoder.in/images/logo.png",
   "description": "Netcoder Technology is an EdTech and IT services company in Dharamshala, Himachal Pradesh, offering professional training in Data Science, AI, Cyber Security, Full Stack Development, Digital Marketing, UI/UX Design, Animation, AutoCAD, and other industry-focused programs.",
   "foundingDate": "2016",
@@ -594,7 +594,7 @@
     <!-- popular courses end-->
 
     <!-- online courses -->
-    <section class="mentorship-section container" aria-labelledby="online-mentorship-title">
+    <section id="online-courses" class="mentorship-section container" aria-labelledby="online-mentorship-title">
         <div class="online-mentorship-banner">
             <div class="online-mentorship-content">
                 <div class="mentorship-header">

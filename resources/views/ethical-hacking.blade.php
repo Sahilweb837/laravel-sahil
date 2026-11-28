@@ -36,13 +36,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Courses",
-     "item": "https://www.netcoder.in/courses/"
+     "item": "https://www.netcoder.in/courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Ethical Hacking Course",
-     "item": "https://www.netcoder.in/ethical-hacking.html"
+     "item": "https://www.netcoder.in/ethical-hacking"
    }
  ]
 }

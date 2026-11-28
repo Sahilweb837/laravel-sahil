@@ -1,6 +1,10 @@
 @extends('layouts.app')
 
 @section('title', 'PHP Training Course in Dharamshala | Netcoder Technology')
+@section('meta_description', 'Join Netcoder Technology’s PHP Training Course in Dharamshala to learn PHP, MySQL, Laravel, REST APIs, and dynamic web application development with live projects.')
+@section('canonical')
+    <link rel="canonical" href="https://www.netcoder.in/php-training">
+@endsection
 @section('content')
 <div class="course-single">
         <div>

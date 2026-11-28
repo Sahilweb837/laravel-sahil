@@ -2,7 +2,7 @@
 
 @section('title', 'Data Science, Machine Learning & AI Course in Dharamshala, Kangra H.P.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/machine-learning">
+    <link rel="canonical" href="https://www.netcoder.in/data-science-machine-learning">
 @endsection
 @section('schema')
 <script type="application/ld+json">
@@ -92,13 +92,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Courses",
-     "item": "https://www.netcoder.in/courses/"
+     "item": "https://www.netcoder.in/courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Data Science, Machine Learning & AI Course",
-     "item": "https://www.netcoder.in/data-science-machine-learning.html"
+     "item": "https://www.netcoder.in/data-science-machine-learning"
    }
  ]
 }

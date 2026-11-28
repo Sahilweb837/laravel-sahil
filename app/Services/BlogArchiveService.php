@@ -77,6 +77,11 @@ class BlogArchiveService
             // Write to storage/app (local backup)
             File::put(self::getStorageArchivePath(), $jsonData);
 
+            // Keep public/sitemap.xml synchronized with published blogs
+            if (class_exists(\App\Http\Controllers\SitemapController::class)) {
+                \App\Http\Controllers\SitemapController::syncStaticFile();
+            }
+
             return [
                 'success' => true,
                 'count'   => $blogCount,

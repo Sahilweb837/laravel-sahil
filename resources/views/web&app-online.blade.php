@@ -3,7 +3,7 @@
 @section('title', 'Online Full Stack & Native App Development Course in India')
 @section('meta_description', 'Join Netcoder Technology’s Online Full Stack & Native App Development course and learn web development, mobile app development, frontend & backend technologies, APIs, databases, and native app development through live online training.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/web&app-online">
+    <link rel="canonical" href="https://www.netcoder.in/web-app-online">
 @endsection
 @section('schema')
 <script type="application/ld+json">
@@ -102,13 +102,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Online Courses",
-     "item": "https://www.netcoder.in/online-courses/"
+     "item": "https://www.netcoder.in/#online-courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Full Stack & Native App Development Online Course",
-     "item": "https://www.netcoder.in/web&app-online.php"
+     "item": "https://www.netcoder.in/web-app-online"
    }
  ]
 }

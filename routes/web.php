@@ -61,11 +61,10 @@ Route::get('/', function () {
 })->name('home');
 
 // Static Pages
-Route::get('/courses', function () { return view('courses'); })->name('courses');
+Route::get('/courses', function () { return view('on-campus-courses'); })->name('courses');
 Route::get('/services', function () { return view('services'); })->name('services');
-Route::get('/gateway', function () { return view('gateway'); })->name('gateway');
-Route::redirect('/course', '/courses', 301);
-Route::redirect('/learning', '/courses', 301);
+Route::redirect('/course', '/on-campus-courses', 301);
+Route::redirect('/learning', '/on-campus-courses', 301);
 Route::redirect('/service', '/services', 301);
 Route::get('/about', function () { return view('about'); })->name('about');
 Route::get('/contact', function () { return view('contact'); })->name('contact');
@@ -93,7 +92,7 @@ Route::post('/lms/placement/apply', [\App\Http\Controllers\Student\LmsController
 // On-Campus Courses
 Route::get('/on-campus', function () { return view('on-campus-courses'); })->name('on-campus');
 Route::get('/on-campus-courses', function () { return view('on-campus-courses'); })->name('on-campus.courses');
-Route::get('/online-courses', function () { return view('courses'); })->name('online-courses');
+Route::get('/online-courses', function () { return redirect('/#online-courses', 301); })->name('online-courses');
 Route::get('/foundation-graphic', function () { return view('foundation-graphic'); });
 Route::get('/web-designing', function () { return view('web-designing'); });
 Route::get('/ui-ux', function () { return view('ui-ux'); });
@@ -143,7 +142,6 @@ Route::get('/robots.txt', [\App\Http\Controllers\SitemapController::class, 'robo
 
 // Static Blogs
 Route::get('/blog-4', function () { return view('blog-4'); });
-Route::get('/blog-5', function () { return view('blog-5'); });
 Route::get('/graphics-trend-blog', function () { return view('graphics-trend-blog'); });
 Route::get('/typography-blog', function () { return view('typography-blog'); });
 Route::get('/web-dev-blog', function () { return view('web-dev-blog'); });

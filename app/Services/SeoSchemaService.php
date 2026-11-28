@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 
 class SeoSchemaService
 {
-    public const DOMAIN = 'https://netcoder.in';
+    public const DOMAIN = 'https://www.netcoder.in';
     public const SITE_NAME = 'NetCoder';
     public const TAGLINE = 'Learn • Build • Grow';
     public const REGION = 'Himachal Pradesh';

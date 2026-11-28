@@ -2,6 +2,9 @@
 
 @section('title', 'Privacy Policy | Netcoder Technology - Your Data Protection Matters')
 @section('meta_description', 'Read the Privacy Policy of Netcoder Technology to understand how we protect your personal information and data. Learn about our data collection practices, user rights, and commitment to information security.')
+@section('canonical')
+    <link rel="canonical" href="https://www.netcoder.in/privacy-policy">
+@endsection
 @section('content')
 <section class="page-hero">
         <ul class="circles">

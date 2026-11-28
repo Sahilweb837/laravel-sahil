@@ -2,6 +2,9 @@
 
 @section('title', 'Top Programming Languages to Learn in 2025')
 @section('meta_description', 'Discover how AI is revolutionizing web development. Explore trends in AI-powered design and coding for the future in Dharamshala  with Netcoder Technology.')
+@section('canonical')
+    <link rel="canonical" href="https://www.netcoder.in/blog-4">
+@endsection
 @section('content')
 <main class="container">
         <div class="blog-nav">
