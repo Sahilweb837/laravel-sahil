@@ -4114,7 +4114,8 @@
               <label for="regPhone" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
                 WhatsApp Number <span style="color: #ea580c;">*</span>
               </label>
-              <input type="tel" id="regPhone" name="phone" required class="reg-form-input" placeholder="+91 98167 32055" pattern="[0-9+\s\-]{10,15}">
+              <input type="tel" id="regPhone" name="phone" required class="reg-form-input" placeholder="10-digit WhatsApp number" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{10}" maxlength="10" title="Enter exactly 10 digits, without spaces or symbols." aria-describedby="regPhoneError">
+              <small id="regPhoneError" style="display: none; margin-top: 5px; color: #dc2626; font-size: 12px;" role="alert">Enter a valid 10-digit number using digits only.</small>
             </div>
           </div>
 
@@ -4187,13 +4188,6 @@
                 <option value="6-months" data-price="21500">6 Months - ₹21,500</option>
               </select>
             </div>
-            <div>
-              <label for="regStudentCount" style="display: block; font-size: 13.5px; font-weight: 500; color: #374151; margin-bottom: 6px;">
-                Number of Students <span style="color: #ea580c;">*</span>
-              </label>
-              <input type="number" id="regStudentCount" name="student_count" class="reg-form-input" value="1" min="1" max="50" step="1" inputmode="numeric" required oninput="updateRegPaymentSummary()" aria-describedby="regStudentCountHint">
-              <small id="regStudentCountHint" style="display: block; margin-top: 5px; color: #64748b; font-size: 11.5px;">Choose 1–50 students; payable totals update automatically.</small>
-            </div>
           </div>
 
           <!-- Helper Prompt when Duration is not selected -->
@@ -4246,10 +4240,6 @@
                 <div class="reg-summary-row">
                   <span>Selected Mode:</span>
                   <span class="reg-summary-val" id="regSummaryMode">Offline Dharamshala</span>
-                </div>
-                <div class="reg-summary-row">
-                  <span>Number of Students:</span>
-                  <span class="reg-summary-val" id="regSummaryStudentCount">1</span>
                 </div>
                 <div class="reg-summary-row">
                   <span>Course Fee:</span>
@@ -4947,6 +4937,25 @@
 
     const regForm = document.getElementById('pageRegistrationForm');
     if (regForm) {
+      const phoneInput = document.getElementById('regPhone');
+      const phoneError = document.getElementById('regPhoneError');
+
+      function validatePhone(showEmptyError) {
+        const value = (phoneInput?.value || '').trim();
+        const valid = /^\d{10}$/.test(value);
+        if (phoneError) phoneError.style.display = (valid || (!value && !showEmptyError)) ? 'none' : 'block';
+        if (phoneInput) phoneInput.setAttribute('aria-invalid', String(!valid && (!!value || showEmptyError)));
+        return valid;
+      }
+
+      if (phoneInput) {
+        phoneInput.addEventListener('input', function() {
+          const digitsOnly = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+          if (phoneInput.value !== digitsOnly) phoneInput.value = digitsOnly;
+          validatePhone(false);
+        });
+        phoneInput.addEventListener('blur', function() { validatePhone(false); });
+      }
       regForm.addEventListener('submit', async function(e) {
         e.preventDefault();
 
@@ -4961,26 +4970,19 @@
         const course = (document.getElementById('regAcademicCourse')?.value || '').trim();
         const preferredCourse = (document.getElementById('regPreferredCourse')?.value || '').trim();
         const duration = (document.getElementById('regDurationSelect')?.value || '').trim();
-        const studentCount = Number(document.getElementById('regStudentCount')?.value || 1);
+        const studentCount = 1;
         const message = (document.getElementById('regMessage')?.value || '').trim();
         const paymentType = window.currentRegPaymentType || 'registration';
         const paymentMethod = window.currentRegPaymentMethod || 'upi';
         const applicationNotes = [message, `Students requested: ${studentCount}`].filter(Boolean).join(' | ');
-
-        if (!Number.isInteger(studentCount) || studentCount < 1 || studentCount > 50) {
-          alert('Please choose a whole number from 1 to 50 students.');
-          document.getElementById('regStudentCount')?.focus();
-          return;
-        }
 
         if (!name) {
           alert('Please enter your full name.');
           document.getElementById('regFullName')?.focus();
           return;
         }
-        if (!phone || phone.length < 10) {
-          alert('Please enter a valid 10-digit WhatsApp number.');
-          document.getElementById('regPhone')?.focus();
+        if (!validatePhone(true)) {
+          phoneInput?.focus();
           return;
         }
         if (!email || !email.includes('@')) {
