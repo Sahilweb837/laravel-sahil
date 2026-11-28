@@ -3226,11 +3226,7 @@
 @endsection
 
 @section('content')
-@php
-  $isScholarshipDone = session('scholarship_completed') || request('scholarship_completed');
-@endphp
-
-<div id="scholarshipCelebrationBanner" class="{{ $isScholarshipDone ? '' : 'hidden' }}" style="{{ $isScholarshipDone ? '' : 'display: none;' }} background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%); color: #ffffff; padding: 16px 20px; box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.35); border-bottom: 2px solid #047857;">
+<div style="display: none; background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%); color: #ffffff; padding: 16px 20px; box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.35); border-bottom: 2px solid #047857;">
   <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
     <div style="display: flex; align-items: center; gap: 14px;">
       <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">
@@ -5055,7 +5051,7 @@
             console.warn('Pre-registration notice:', err);
           }
 
-          const waUrl = `https://wa.me/919816732055?text=Hello%20Netcoder%2C%20I%20have%20submitted%20my%20Pre-Registration%20for%20${encodeURIComponent(preferredCourse || 'Industrial Training')}.%0AName%3A%20${encodeURIComponent(name)}%0APhone%3A%20${phone}%0AEmail%3A%20${encodeURIComponent(email)}%0ACollege%3A%20${encodeURIComponent(college)}.%20Please%20guide%20me%20on%20upcoming%20batch%20details.`;
+          const waUrl = `https://wa.me/919816732055?text=Hello%20Netcoder%2C%20I%20have%20submitted%20my%20Pre-Registration%20for%20${encodeURIComponent(preferredCourse || 'Industrial Training')}.%0AStudents%3A%20${studentCount}%0AName%3A%20${encodeURIComponent(name)}%0APhone%3A%20${phone}%0AEmail%3A%20${encodeURIComponent(email)}%0ACollege%3A%20${encodeURIComponent(college)}.%20Please%20guide%20me%20on%20upcoming%20batch%20details.`;
 
           const successAlert = document.getElementById('regSuccessAlert');
           const successContent = document.getElementById('regSuccessContent');
@@ -5065,7 +5061,7 @@
                 Pre-Registration Successfully Recorded!
               </div>
               <p style="margin: 0 0 10px 0; color: #15803d; font-size: 14px;">
-                Thank you <strong>${name}</strong>! Your application for <strong>${preferredCourse || 'Industrial Training'}</strong> has been saved in our system.
+                Thank you <strong>${name}</strong>! Your application for <strong>${studentCount} student${studentCount === 1 ? '' : 's'}</strong> in <strong>${preferredCourse || 'Industrial Training'}</strong> has been saved in our system.
               </p>
               <div style="background: #ffffff; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;">
                 <div style="font-size: 12.5px; color: #374151;">
@@ -5158,7 +5154,7 @@
           'embedded-systems': 'full-stack-web-development'
         };
         const matchedSlug = slugMap[preferredCourse] || 'full-stack-web-development';
-        const waUrl = `https://wa.me/919816732055?text=Hello%20Netcoder%2C%20I%20have%20submitted%20my%20Pre-Registration%20for%20${encodeURIComponent(preferredCourse)}%20(${encodeURIComponent(duration)}).%0AName%3A%20${encodeURIComponent(name)}%0APhone%3A%20${phone}%0AEmail%3A%20${encodeURIComponent(email)}%0APlan%3A%20${encodeURIComponent(planLabel)}%20(%E2%82%B9${payAmount}).%20Please%20confirm%20my%20seat.`;
+        const waUrl = `https://wa.me/919816732055?text=Hello%20Netcoder%2C%20I%20have%20submitted%20my%20Pre-Registration%20for%20${encodeURIComponent(preferredCourse)}%20(${encodeURIComponent(duration)}).%0AStudents%3A%20${studentCount}%0AName%3A%20${encodeURIComponent(name)}%0APhone%3A%20${phone}%0AEmail%3A%20${encodeURIComponent(email)}%0APlan%3A%20${encodeURIComponent(planLabel)}%20(%E2%82%B9${payAmount}).%20Please%20confirm%20my%20seat${studentCount === 1 ? '' : 's'}.`;
 
         // 2. Initiate checkout via /api/checkout/process
         try {
@@ -5193,7 +5189,7 @@
               amount: order.amount,
               currency: 'INR',
               name: 'Netcoder Technology',
-              description: `Pre-Registration: ${preferredCourse} (${duration})`,
+              description: `Pre-Registration: ${preferredCourse} (${duration}) - ${studentCount} student${studentCount === 1 ? '' : 's'}`,
               image: "{{ asset('images/logo.png') }}",
               prefill: {
                 name: name,
@@ -5204,7 +5200,7 @@
               modal: {
                 ondismiss: function() {
                   resetButton();
-                  showRegSuccessOrAlert(name, preferredCourse, duration, payAmount, planLabel, waUrl);
+                  showRegSuccessOrAlert(name, preferredCourse, duration, payAmount, planLabel, waUrl, studentCount);
                 }
               },
               handler: async function(paymentResponse) {
@@ -5229,11 +5225,11 @@
                   if (verified.success && verified.receipt && typeof openPaymentSlipModal === 'function') {
                     openPaymentSlipModal(verified.receipt, verified.redirect || "{{ route('lms.dashboard') }}");
                   } else {
-                    showRegPaymentSuccess(name, paymentResponse.razorpay_payment_id, payAmount, paymentMethod);
+                    showRegPaymentSuccess(name, paymentResponse.razorpay_payment_id, payAmount, paymentMethod, studentCount);
                   }
                 } catch (err) {
                   resetButton();
-                  showRegPaymentSuccess(name, paymentResponse.razorpay_payment_id, payAmount, paymentMethod);
+                  showRegPaymentSuccess(name, paymentResponse.razorpay_payment_id, payAmount, paymentMethod, studentCount);
                 }
               }
             };
@@ -5245,7 +5241,7 @@
             const rzp = new Razorpay(options);
             rzp.on('payment.failed', function(resp) {
               resetButton();
-              showRegSuccessOrAlert(name, preferredCourse, duration, payAmount, planLabel, waUrl);
+              showRegSuccessOrAlert(name, preferredCourse, duration, payAmount, planLabel, waUrl, studentCount);
             });
             rzp.open();
             return;
@@ -5255,7 +5251,7 @@
         }
 
         resetButton();
-        showRegSuccessOrAlert(name, preferredCourse, duration, payAmount, planLabel, waUrl);
+        showRegSuccessOrAlert(name, preferredCourse, duration, payAmount, planLabel, waUrl, studentCount);
 
         function resetButton() {
           if (btn) {
@@ -5270,13 +5266,13 @@
     }
   });
 
-  function showRegPaymentSuccess(name, paymentId, amount, method) {
+  function showRegPaymentSuccess(name, paymentId, amount, method, studentCount) {
     const alertBox = document.getElementById('regSuccessAlert');
     const alertContent = document.getElementById('regSuccessContent');
     if (alertBox && alertContent) {
       alertContent.innerHTML = `
         <div style="font-weight: 700; font-size: 15px; margin-bottom: 4px;">Payment &amp; Pre-Registration Successful! 🎉</div>
-        <div>Thank you <strong>${name}</strong>! Your seat has been confirmed.</div>
+        <div>Thank you <strong>${name}</strong>! ${studentCount} ${studentCount === 1 ? 'seat has' : 'seats have'} been confirmed.</div>
         <div style="margin-top: 8px; font-size: 12.5px; opacity: 0.95;">
           <div><strong>Payment ID:</strong> ${paymentId}</div>
           <div><strong>Amount Paid:</strong> ₹${amount.toLocaleString('en-IN')} via ${method.toUpperCase()}</div>
@@ -5309,14 +5305,14 @@
     }
   }
 
-  function showRegSuccessOrAlert(name, track, duration, amount, planLabel, waUrl) {
+  function showRegSuccessOrAlert(name, track, duration, amount, planLabel, waUrl, studentCount) {
     if (typeof Swal !== 'undefined') {
       Swal.fire({
         title: `<span style="font-family: Inter, sans-serif; font-size: 20px; font-weight: 800; color: #0f172a;">Application Recorded &bull; <span style="color: #ea580c;">Payment Incomplete</span></span>`,
         html: `
           <div style="font-size: 13.5px; color: #475569; line-height: 1.6; margin-top: 6px; text-align: left;">
             <p style="margin-bottom: 8px;">
-              Thank you <strong style="color: #ea580c;">${name}</strong>! Your seat application for <strong>${track}</strong> (${duration}) is recorded in our system.
+              Thank you <strong style="color: #ea580c;">${name}</strong>! Your application for <strong>${studentCount} student${studentCount === 1 ? '' : 's'}</strong> in <strong>${track}</strong> (${duration}) is recorded in our system.
             </p>
             <div style="background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 12px; padding: 12px 14px; margin: 12px 0;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
@@ -5801,18 +5797,9 @@
 </script>
 
 <script>
-  // Scholarship Completed Auto-Sync & Form Pre-Fill
+  // Scholarship Form Pre-Fill
   document.addEventListener('DOMContentLoaded', function() {
     try {
-      var isSubmitted = localStorage.getItem('scholarship_test_submitted') === 'true';
-      var isUrlFlag = window.location.search.indexOf('scholarship_completed') !== -1;
-      var banner = document.getElementById('scholarshipCelebrationBanner');
-
-      if (banner && (isSubmitted || isUrlFlag)) {
-        banner.classList.remove('hidden');
-        banner.style.display = 'block';
-      }
-
       var rawAttempt = localStorage.getItem('scholarship_attempt_data');
       if (rawAttempt) {
         var attempt = JSON.parse(rawAttempt);

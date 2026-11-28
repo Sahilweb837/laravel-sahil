@@ -903,7 +903,6 @@
             } else if (typeof updatePreviewContent === 'function') {
                 updatePreviewContent();
             }
-            }
             
             // If auto-accept is checked, optionally submit the form
             if (autoAccept) {
