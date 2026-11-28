@@ -849,16 +849,16 @@
                                 <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #ea580c; margin-bottom: 4px;">
                                     <i class="fa-solid fa-building-columns"></i> Offline (₹)
                                 </label>
-                                <input type="number" step="50" min="0" name="tenures[6_weeks][offline_fee]" value="{{ $sTenures['6_weeks']['offline_fee'] ?? ($sTenures['45_days']['offline_fee'] ?? 5500) }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #fdba74; border-radius: 8px; font-weight: 800; color: #c2410c; font-size: 0.92rem; background: #ffffff;">
+                                <input type="number" step="50" min="0" name="tenures[6_weeks][offline_fee]" value="{{ $sTenures['6_weeks']['offline_fee'] ?? ($sTenures['45_days']['offline_fee'] ?? 4500) }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #fdba74; border-radius: 8px; font-weight: 800; color: #c2410c; font-size: 0.92rem; background: #ffffff;">
                             </div>
                             <div>
                                 <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #0284c7; margin-bottom: 4px;">
                                     <i class="fa-solid fa-laptop"></i> Online (₹)
                                 </label>
-                                <input type="number" step="50" min="0" name="tenures[6_weeks][online_fee]" value="{{ $sTenures['6_weeks']['online_fee'] ?? ($sTenures['45_days']['online_fee'] ?? 4500) }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #bae6fd; border-radius: 8px; font-weight: 800; color: #0369a1; font-size: 0.92rem; background: #f0f9ff;">
+                                <input type="number" step="50" min="0" name="tenures[6_weeks][online_fee]" value="{{ $sTenures['6_weeks']['online_fee'] ?? ($sTenures['45_days']['online_fee'] ?? 5500) }}" style="width: 100%; padding: 7px 10px; border: 1.5px solid #bae6fd; border-radius: 8px; font-weight: 800; color: #0369a1; font-size: 0.92rem; background: #f0f9ff;">
                             </div>
                         </div>
-                        <input type="hidden" name="tenures[6_weeks][base_fee]" value="{{ $sTenures['6_weeks']['offline_fee'] ?? ($sTenures['6_weeks']['base_fee'] ?? 5500) }}">
+                        <input type="hidden" name="tenures[6_weeks][base_fee]" value="{{ $sTenures['6_weeks']['offline_fee'] ?? ($sTenures['6_weeks']['base_fee'] ?? 4500) }}">
                         <small style="color: #94a3b8; font-size: 0.72rem; margin-top: 4px; display: block;">College Major Project Submission</small>
                     </div>
 

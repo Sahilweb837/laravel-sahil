@@ -170,6 +170,8 @@ Route::any('/admin{any?}', function ($any = '') use ($adminPrefix) {
 // Secure Admin Gateway & Auth (under $adminPrefix)
 Route::group(['prefix' => $adminPrefix], function () use ($adminPrefix) {
     Route::get('/', function () use ($adminPrefix) { return redirect('/' . $adminPrefix . '/dashboard'); });
+    Route::get('/setup', [AdminAuthController::class, 'showSetup'])->name('admin.setup');
+    Route::post('/setup', [AdminAuthController::class, 'completeSetup']);
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
     Route::post('/login', [AdminAuthController::class, 'login']);
     Route::post('/login-firebase', [AdminAuthController::class, 'loginFirebase']);
@@ -226,6 +228,11 @@ Route::group(['prefix' => $adminPrefix], function () use ($adminPrefix) {
 
         // Admin Security & 2FA Configuration
         Route::post('/security/update', [AdminAuthController::class, 'updateSecuritySettings'])->name('admin.security.update');
+        Route::post('/security/credentials', [AdminAuthController::class, 'updateCredentials'])->name('admin.security.credentials');
+
+        // Admin Database Control & Scholarship Table Explorer Routes
+        Route::get('/database/tables', [AdminBlogController::class, 'getDatabaseTables'])->name('admin.database.tables');
+        Route::get('/database/table/{table}', [AdminBlogController::class, 'getDatabaseTableRows'])->name('admin.database.table');
 
         // Admin Feedback CRUD & Archive Protection Routes
         Route::post('/feedback/store', [AdminBlogController::class, 'storeFeedback'])->name('admin.feedback.store');
@@ -602,6 +609,8 @@ Route::get('/api/scholarship/questions', [\App\Http\Controllers\Student\LmsContr
 Route::get('/api/scholarship/settings', [\App\Http\Controllers\Student\LmsController::class, 'apiGetSettings'])->name('api.scholarship.settings');
 Route::match(['GET', 'POST'], '/api/scholarship/check-user', [\App\Http\Controllers\Student\LmsController::class, 'apiCheckUserAttempt'])->name('api.scholarship.check-user');
 Route::match(['GET', 'POST'], '/api/scholarship/check-attempt', [\App\Http\Controllers\Student\LmsController::class, 'apiCheckUserAttempt'])->name('api.scholarship.check-attempt');
+Route::post('/api/scholarship/send-otp', [\App\Http\Controllers\Student\LmsController::class, 'apiSendOtp'])->name('api.scholarship.send-otp');
+Route::post('/api/scholarship/verify-otp', [\App\Http\Controllers\Student\LmsController::class, 'apiVerifyOtp'])->name('api.scholarship.verify-otp');
 Route::post('/api/scholarship/register-lead', [\App\Http\Controllers\Student\LmsController::class, 'registerLead'])->name('api.scholarship.register-lead');
 Route::get('/lms/checkout/{slug}', [\App\Http\Controllers\Student\LmsController::class, 'checkout'])->name('lms.checkout');
 Route::get('/lms/checkout/success/{orderNumber?}', [\App\Http\Controllers\Student\LmsController::class, 'checkoutStatus'])->name('lms.checkout.status');

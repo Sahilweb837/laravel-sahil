@@ -18,6 +18,11 @@ class ScholarshipAttempt extends Model
         'student_name',
         'student_phone',
         'student_email',
+        'college',
+        'city',
+        'education_level',
+        'payment_status',
+        'attempt_status',
         'tech_track',
         'course_slug',
         'duration',
@@ -39,6 +44,7 @@ class ScholarshipAttempt extends Model
         'max_uses',
         'times_used',
         'answers_summary',
+        'ip_address',
     ];
 
     protected $casts = [
@@ -52,6 +58,17 @@ class ScholarshipAttempt extends Model
         'times_used' => 'integer',
         'answers_summary' => 'array',
     ];
+
+    public function scopeActive($query)
+    {
+        if (\Illuminate\Support\Facades\Schema::hasColumn($this->getTable(), 'attempt_status')) {
+            return $query->where(function ($q) {
+                $q->whereNull('attempt_status')
+                  ->orWhereNotIn('attempt_status', ['retake_reset', 'deleted_by_admin', 'registered']);
+            });
+        }
+        return $query;
+    }
 
     public function user(): BelongsTo
     {

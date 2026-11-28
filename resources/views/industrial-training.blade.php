@@ -17,8 +17,8 @@
   window.trackPricing = {
     "4_weeks": { label: "4 Weeks Bootcamp", online: 1500, offline: 2500, reg: 500 },
     "28_days": { label: "4 Weeks Bootcamp", online: 1500, offline: 2500, reg: 500 },
-    "6_weeks": { label: "6 Weeks Industrial Training", online: 4500, offline: 5500, reg: 500 },
-    "45_days": { label: "6 Weeks Industrial Training", online: 4500, offline: 5500, reg: 500 },
+    "6_weeks": { label: "6 Weeks Industrial Training", online: 5500, offline: 4500, reg: 500 },
+    "45_days": { label: "6 Weeks Industrial Training", online: 5500, offline: 4500, reg: 500 },
     "3_months": { label: "3 Months Specialization", online: 10500, offline: 13500, reg: 1000 },
     "6_months": { label: "6 Months Professional Diploma", online: 16500, offline: 21500, reg: 1000 }
   };
@@ -34,16 +34,16 @@
     'offline': {
       '4-weeks': { label: '4 Weeks Bootcamp', fee: 2500, reg: 500 },
       '28-days': { label: '4 Weeks Bootcamp', fee: 2500, reg: 500 },
-      '6-weeks': { label: '6 Weeks Industrial Training', fee: 5500, reg: 500 },
-      '45-days': { label: '6 Weeks Industrial Training', fee: 5500, reg: 500 },
+      '6-weeks': { label: '6 Weeks Industrial Training', fee: 4500, reg: 500 },
+      '45-days': { label: '6 Weeks Industrial Training', fee: 4500, reg: 500 },
       '3-months': { label: '3 Months Specialization', fee: 13500, reg: 500 },
       '6-months': { label: '6 Months Professional Diploma', fee: 21500, reg: 500 }
     },
     'online': {
       '4-weeks': { label: '4 Weeks Bootcamp', fee: 1500, reg: 500 },
       '28-days': { label: '4 Weeks Bootcamp', fee: 1500, reg: 500 },
-      '6-weeks': { label: '6 Weeks Industrial Training', fee: 4500, reg: 500 },
-      '45-days': { label: '6 Weeks Industrial Training', fee: 4500, reg: 500 },
+      '6-weeks': { label: '6 Weeks Industrial Training', fee: 5500, reg: 500 },
+      '45-days': { label: '6 Weeks Industrial Training', fee: 5500, reg: 500 },
       '3-months': { label: '3 Months Specialization', fee: 10500, reg: 500 },
       '6-months': { label: '6 Months Professional Diploma', fee: 16500, reg: 500 }
     }
@@ -3219,6 +3219,34 @@
 @endsection
 
 @section('content')
+@php
+  $isScholarshipDone = session('scholarship_completed') || request('scholarship_completed');
+@endphp
+
+<div id="scholarshipCelebrationBanner" class="{{ $isScholarshipDone ? '' : 'hidden' }}" style="{{ $isScholarshipDone ? '' : 'display: none;' }} background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%); color: #ffffff; padding: 16px 20px; box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.35); border-bottom: 2px solid #047857;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">
+        🎓
+      </div>
+      <div>
+        <div style="font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">
+          Scholarship Test Submitted Successfully!
+        </div>
+        <div style="font-size: 13px; font-weight: 500; color: #ecfdf5; margin-top: 2px;">
+          Thank you for taking the scholarship assessment! Your verified merit scholarship coupon has been recorded. Complete your seat reservation below.
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <a href="#registration" onclick="if(typeof window.scrollToRegistration==='function'){window.scrollToRegistration();}else{document.getElementById('registration')?.scrollIntoView({behavior:'smooth'});}return false;" style="background: #ffffff; color: #047857; padding: 9px 20px; border-radius: 10px; font-weight: 800; font-size: 13px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: inline-flex; align-items: center; gap: 6px;">
+        <span>Claim Scholarship Seat</span>
+        <i class="fa-solid fa-arrow-down" style="font-size: 11px;"></i>
+      </a>
+    </div>
+  </div>
+</div>
+
 <section id="hero" aria-label="Netcoder career programs">
     <div class="container hero-grid">
 
@@ -4021,7 +4049,7 @@
             </thead>
             <tbody>
               <tr data-tm-row="28"><td>4 weeks</td><td>&#8377;2,500</td><td>&#8377;1,500</td><td class="tm-ask">Ask counsellor</td></tr>
-              <tr data-tm-row="45"><td>6 weeks</td><td>&#8377;5,500</td><td>&#8377;4,500</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="45"><td>6 weeks</td><td>&#8377;4,500</td><td>&#8377;5,500</td><td class="tm-ask">Ask counsellor</td></tr>
               <tr data-tm-row="90"><td>3 months</td><td>&#8377;13,500</td><td>&#8377;10,500</td><td class="tm-ask">Ask counsellor</td></tr>
               <tr data-tm-row="180" class="is-active"><td>6 months</td><td>&#8377;21,500</td><td>&#8377;16,500</td><td class="tm-ask">Ask counsellor</td></tr>
             </tbody>
@@ -4151,7 +4179,7 @@
               <select id="regDurationSelect" name="duration" class="reg-form-input" style="cursor: pointer;" onchange="updateRegPaymentSummary()" oninput="updateRegPaymentSummary()">
                 <option value="" selected>-- Select Training Duration (Optional) --</option>
                 <option value="4-weeks" data-price="2500">4 Weeks - ₹2,500</option>
-                <option value="6-weeks" data-price="5500">6 Weeks - ₹5,500</option>
+                <option value="6-weeks" data-price="4500">6 Weeks - ₹4,500</option>
                 <option value="3-months" data-price="13500">3 Months - ₹13,500</option>
                 <option value="6-months" data-price="21500">6 Months - ₹21,500</option>
               </select>
@@ -4211,11 +4239,11 @@
                 </div>
                 <div class="reg-summary-row">
                   <span>Course Fee:</span>
-                  <span class="reg-summary-val" id="regSummaryCourseFee">₹5,500</span>
+                  <span class="reg-summary-val" id="regSummaryCourseFee">₹4,500</span>
                 </div>
                 <div class="reg-summary-row" style="color: #16a34a;">
                   <span>Discount (10%):</span>
-                  <span class="reg-summary-val" id="regSummaryDiscount" style="color: #16a34a;">- ₹550</span>
+                  <span class="reg-summary-val" id="regSummaryDiscount" style="color: #16a34a;">- ₹450</span>
                 </div>
                 <div class="reg-summary-row">
                   <span>Amount to Pay:</span>
@@ -4991,8 +5019,8 @@
                 mode: mode,
                 payment_type: 'pre_registration',
                 amount: 0,
-                otp: window.industrialTrainingVerifiedOtp || '123456',
-                otp_verified: true,
+                otp: window.industrialTrainingVerifiedOtp || '',
+                otp_verified: Boolean(window.industrialTrainingVerifiedOtp),
                 notes: message || 'Simple Pre-Registration without upfront payment'
               })
             });
@@ -5075,8 +5103,8 @@
               mode: mode,
               payment_type: paymentType,
               amount: payAmount,
-              otp: window.industrialTrainingVerifiedOtp || '123456',
-              otp_verified: true,
+              otp: window.industrialTrainingVerifiedOtp || '',
+              otp_verified: Boolean(window.industrialTrainingVerifiedOtp),
               notes: message
             })
           });
@@ -5297,11 +5325,11 @@
   // Course Tracks Direct Admission & Dual Payment System
   const trackPricing = {
     "4_weeks": { label: "4 Weeks Bootcamp", online: 1500, offline: 2500, reg: 500 },
-    "6_weeks": { label: "6 Weeks Industrial Training", online: 4500, offline: 5500, reg: 500 },
+    "6_weeks": { label: "6 Weeks Industrial Training", online: 5500, offline: 4500, reg: 500 },
     "3_months": { label: "3 Months Specialization", online: 10500, offline: 13500, reg: 1000 },
     "6_months": { label: "6 Months Professional Diploma", online: 16500, offline: 21500, reg: 1000 },
     "28_days": { label: "4 Weeks Bootcamp", online: 1500, offline: 2500, reg: 500 },
-    "45_days": { label: "6 Weeks Industrial Training", online: 4500, offline: 5500, reg: 500 }
+    "45_days": { label: "6 Weeks Industrial Training", online: 5500, offline: 4500, reg: 500 }
   };
 
   let currentEnrollMode = 'online';
@@ -5604,7 +5632,7 @@
 
     const fees = {
       "28":  { label: "4 weeks",  offline: "₹2,500",  online: "₹1,500",  save: "₹1,000" },
-      "45":  { label: "6 weeks",  offline: "₹5,500",  online: "₹4,500",  save: "₹1,000" },
+      "45":  { label: "6 weeks",  offline: "₹4,500",  online: "₹5,500",  save: "" },
       "90":  { label: "3 months", offline: "₹13,500", online: "₹10,500", save: "₹3,000" },
       "180": { label: "6 months", offline: "₹21,500", online: "₹16,500", save: "₹5,000" }
     };
@@ -5738,6 +5766,59 @@
     window.addEventListener("resize", updateControls);
     updateControls();
   })();
+</script>
+
+<script>
+  // Scholarship Completed Auto-Sync & Form Pre-Fill
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      var isSubmitted = localStorage.getItem('scholarship_test_submitted') === 'true';
+      var isUrlFlag = window.location.search.indexOf('scholarship_completed') !== -1;
+      var banner = document.getElementById('scholarshipCelebrationBanner');
+
+      if (banner && (isSubmitted || isUrlFlag)) {
+        banner.classList.remove('hidden');
+        banner.style.display = 'block';
+      }
+
+      var rawAttempt = localStorage.getItem('scholarship_attempt_data');
+      if (rawAttempt) {
+        var attempt = JSON.parse(rawAttempt);
+        if (attempt) {
+          var nameInput = document.getElementById('regFullName');
+          if (nameInput && !nameInput.value && attempt.student_name) {
+            nameInput.value = attempt.student_name;
+          }
+          var phoneInput = document.getElementById('regPhone');
+          if (phoneInput && !phoneInput.value && attempt.student_phone) {
+            phoneInput.value = attempt.student_phone;
+          }
+          var emailInput = document.getElementById('regEmail');
+          if (emailInput && !emailInput.value && attempt.student_email) {
+            emailInput.value = attempt.student_email;
+          }
+          var collegeInput = document.getElementById('regCollege');
+          if (collegeInput && !collegeInput.value && attempt.college) {
+            collegeInput.value = attempt.college;
+          }
+          if (attempt.mode && typeof window.setRegMode === 'function') {
+            window.setRegMode(String(attempt.mode).toLowerCase().indexOf('online') !== -1 ? 'online' : 'offline');
+          }
+          if (attempt.duration && document.getElementById('regDurationSelect')) {
+            var durKey = (typeof window.normalizeDurationKey === 'function') ? window.normalizeDurationKey(attempt.duration) : attempt.duration;
+            if (durKey) {
+              document.getElementById('regDurationSelect').value = durKey;
+              if (typeof window.updateRegPaymentSummary === 'function') {
+                window.updateRegPaymentSummary();
+              }
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('Scholarship sync notice:', e);
+    }
+  });
 </script>
 
   @include('partials.firebase-otp-modal')

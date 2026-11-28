@@ -32,7 +32,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All-India IT Scholarship Test 2026 | Up to 30% Fee Grant on Industrial Training - Netcoder Technology</title>
-  <meta name="description" content="Take Netcoder Technology's All-India IT Scholarship Assessment. Earn up to 30% merit scholarship on 4-Week, 6-Week, 3-Month, and 6-Month industrial training in Web Development, Python AI, Embedded Systems, IoT, Ethical Hacking, Digital Marketing, and CAD. Online live interactive & offline Dharamshala campus with 100% placement support.">
+  <meta name="description" content="Take Netcoder Technology's All-India IT Scholarship Assessment. Earn up to 30% merit scholarship on 4-Week, 6-Week, 3-Month, and 6-Month industrial training in Web Development, Python AI, Embedded Systems, IoT, Ethical Hacking, Digital Marketing, and CAD. Online live interactive & offline Dharamshala campus with placement support.">
   <meta name="keywords" content="IT Scholarship Test 2026, All-India IT Scholarship, Netcoder Technology, Industrial Training Scholarship, 6 Weeks Industrial Training, 4 Weeks Training, 6 Months Internship, Web Development, Python AI, Embedded Systems, Online IT Training India, Dharamshala IT Training">
   <meta name="author" content="Netcoder Technology">
   <meta name="publisher" content="https://netcoder.in">
@@ -1135,7 +1135,7 @@
                     <i class="fa-solid fa-check"></i>
                   </div>
                   <div class="text-xs sm:text-[13px] leading-tight">
-                    <span class="font-extrabold text-gray-950">100% Free Assessment Entry</span>
+                    <span class="font-extrabold text-gray-950">Free Assessment Entry</span>
                     <span class="text-gray-500 font-medium text-[11px] sm:text-xs block sm:inline sm:ml-1">(No Exam Fee)</span>
                   </div>
                 </div>
@@ -1363,7 +1363,7 @@
               '4_weeks' => ['id' => '4_weeks', 'name' => '4 Weeks — Fast-Track Bootcamp', 'display_name' => '4 Weeks', 'badge' => 'Fast-Track Immersion Bootcamp', 'sub' => '1 Live Practical Mini-Project', 'btn_text' => 'Start 4-Week Assessment Now', 'base_fee' => 2500.00, 'offline_fee' => 2500.00, 'online_fee' => 1500.00],
               '6_weeks' => ['id' => '6_weeks', 'name' => '6 Weeks — Industrial Training (Popular)', 'display_name' => '6 Weeks', 'badge' => 'Industrial Training & Major Project', 'sub' => 'College Major Project & ISO Certificate', 'btn_text' => 'Start 6-Week Assessment Now', 'base_fee' => 5500.00, 'offline_fee' => 4500.00, 'online_fee' => 5500.00],
               '3_months' => ['id' => '3_months', 'name' => '3 Months — Core Specialization', 'display_name' => '3 Months', 'badge' => 'Core Specialization & 2 Capstones', 'sub' => '2 Live Industry Capstones & Mentorship', 'btn_text' => 'Start 3-Month Assessment Now', 'base_fee' => 13500.00, 'offline_fee' => 13500.00, 'online_fee' => 10500.00],
-              '6_months' => ['id' => '6_months', 'name' => '6 Months — Professional Diploma', 'display_name' => '6 Months', 'badge' => 'Professional Diploma & Full Internship', 'sub' => '100% Placement Support & Stipend Track', 'btn_text' => 'Start 6-Month Assessment Now', 'base_fee' => 21500.00, 'offline_fee' => 21500.00, 'online_fee' => 16500.00],
+              '6_months' => ['id' => '6_months', 'name' => '6 Months — Professional Diploma', 'display_name' => '6 Months', 'badge' => 'Professional Diploma & Full Internship', 'sub' => 'Placement Support & Stipend Track', 'btn_text' => 'Start 6-Month Assessment Now', 'base_fee' => 21500.00, 'offline_fee' => 21500.00, 'online_fee' => 16500.00],
             ];
 
             $currentAssessmentFee = (int)($scholarshipSettings['assessment_fee'] ?? 1);
@@ -1529,7 +1529,7 @@
             {{-- Right: Assessment Fee --}}
             <div class="bg-[#e8f7ee] rounded-2xl px-5 sm:px-6 py-2.5 sm:py-3 text-center border border-[#a7e8be] shrink-0 w-full md:w-auto shadow-2xs">
               <div class="text-xs font-bold text-gray-700">Assessment Fee:</div>
-              <div class="text-xl sm:text-2xl font-black text-emerald-600" id="scholarBaseFeeDisplay">100% FREE</div>
+              <div class="text-xl sm:text-2xl font-black text-emerald-600" id="scholarBaseFeeDisplay">FREE</div>
               <div class="text-[11px] font-bold text-[#ff5532] mt-0.5">Earn Up to 30% Tuition Grant</div>
             </div>
           </div>
@@ -1783,12 +1783,12 @@
               </div>
               <div>
                 <div class="font-black text-sm sm:text-base text-emerald-900">Assessment Submitted Successfully! Certificate PDF Downloaded.</div>
-                <div class="text-xs text-emerald-700 font-medium mt-0.5">Redirecting to main page in <span id="redirectCountdown" class="font-extrabold text-emerald-900">4</span> seconds...</div>
+                <div class="text-xs text-emerald-700 font-medium mt-0.5">Redirecting to Industrial Training page in <span id="redirectCountdown" class="font-extrabold text-emerald-900">4</span> seconds...</div>
               </div>
             </div>
-            <a href="{{ url('/') }}" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition hover:scale-[1.02] active:scale-95 shrink-0">
-              <i class="fa-solid fa-house"></i>
-              <span>Go to Main Page</span>
+            <a href="{{ url('/industrial-training') }}?scholarship_completed=1" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition hover:scale-[1.02] active:scale-95 shrink-0">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Go to Industrial Training</span>
             </a>
           </div>
 
@@ -1868,9 +1868,9 @@
 
             <!-- Action Controls Beneath Coupon -->
             <div class="mt-4 pt-4 border-t border-orange-100 flex items-center justify-center flex-wrap gap-3">
-              <a href="{{ url('/') }}" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#ff4726] to-[#ea580c] hover:from-[#e63e1e] hover:to-[#c2410c] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-orange-500/20 transition hover:scale-[1.02] active:scale-95 cursor-pointer">
-                <i class="fa-solid fa-house text-sm"></i>
-                <span>Return to Main Page</span>
+              <a href="{{ url('/industrial-training') }}?scholarship_completed=1" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#ff4726] to-[#ea580c] hover:from-[#e63e1e] hover:to-[#c2410c] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-orange-500/20 transition hover:scale-[1.02] active:scale-95 cursor-pointer">
+                <i class="fa-solid fa-graduation-cap text-sm"></i>
+                <span>Go to Industrial Training</span>
               </a>
               <button type="button" onclick="downloadRewardCouponPDF()" class="coupon-pdf-download-btn px-5 py-2.5 rounded-xl border border-orange-300 bg-white text-[#ff5532] hover:bg-orange-50 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-2xs transition hover:scale-[1.02] active:scale-95 cursor-pointer">
                 <i class="fa-solid fa-file-pdf text-sm"></i>
@@ -2171,7 +2171,7 @@
       updateScholarFees();
       updateSelectedSummaryBanner();
 
-      // If user already took the test, immediately show completed result (NOT auto-downloading PDF)
+      // If user already took the test, do NOT show the scholarship test page; redirect to Industrial Training
       const storedAttempt = localStorage.getItem('scholarship_attempt_data');
       const storedSubmitted = localStorage.getItem('scholarship_test_submitted');
       let priorAttempt = window.existingUserAttempt;
@@ -2179,16 +2179,13 @@
         try { priorAttempt = JSON.parse(storedAttempt); } catch (e) {}
       }
 
-      if (priorAttempt) {
-        console.log('Prior scholarship attempt detected:', priorAttempt);
-        const a = priorAttempt;
-        if (document.getElementById('stuFullName')) document.getElementById('stuFullName').value = a.student_name || '';
-        if (document.getElementById('stuPhone')) document.getElementById('stuPhone').value = a.student_phone || '';
-        if (document.getElementById('stuEmail')) document.getElementById('stuEmail').value = a.student_email || '';
-        if (document.getElementById('stuCollege')) document.getElementById('stuCollege').value = a.college || '';
-        if (a.tech_track) selectedTrackName = a.tech_track;
-        if (a.course_slug) selectedTrackSlug = a.course_slug;
-        renderCelebrationStage(a, false); // false = DO NOT auto-download PDF on refresh and DO NOT auto-redirect!
+      if (priorAttempt || storedSubmitted === 'true') {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (!urlParams.has('preview')) {
+          console.log('Prior scholarship attempt detected. Redirecting to Industrial Training:', priorAttempt);
+          window.location.replace("{{ url('/industrial-training') }}?scholarship_completed=1");
+          return;
+        }
       }
 
       // Real-time error remover on typing / change & enter submit
@@ -2528,10 +2525,10 @@
       const discountAmount = Math.round(baseFee * 0.30);
       const discountedFee = baseFee - discountAmount;
 
-      // Update summary card display in Stage 2 (Assessment is 100% Free)
+      // Update summary card display in Stage 2 (Free Assessment)
       const baseEl = document.getElementById('scholarBaseFeeDisplay');
       const discEl = document.getElementById('scholarDiscountedPreview');
-      if (baseEl) baseEl.textContent = '100% FREE';
+      if (baseEl) baseEl.textContent = 'FREE';
       if (discEl) discEl.textContent = '₹' + discountedFee.toLocaleString('en-IN');
       window.currentCalculatedBaseFee = baseFee;
     }
@@ -3554,6 +3551,7 @@
           { q: "In Meta (Facebook & Instagram) Advertising, what is the \"Meta Pixel\" (Conversion API)?", a: "A graphic design vector tool", b: "A tracking snippet that measures user actions on your website to optimize ads, build custom audiences, and track conversions", c: "A digital camera feature", d: "A high-resolution display monitor", ans: "B", hint: "The Meta Pixel tracks visitor events on websites to power retargeting campaigns and conversion tracking." },
           { q: "What is the \"Bounce Rate\" in digital analytics?", a: "The percentage of emails that failed delivery", b: "The percentage of visitors who leave a website after viewing only a single page without interacting", c: "The speed of user mouse movements", d: "The number of repeated visits", ans: "B", hint: "Bounce rate reflects single-page sessions without engagement or progression through the site." },
           { q: "In email marketing, what is a \"Double Opt-In\"?", a: "Sending two promotional emails at once", b: "Requiring a user to confirm their subscription via an email verification link before adding them to an active list", c: "Charging double price for newsletter access", d: "Unsubscribing users automatically", ans: "B", hint: "Double opt-in guarantees list quality, high deliverability, and compliance with anti-spam laws (CAN-SPAM, GDPR)." },
+          { q: "In digital marketing analytics, what does \"Attribution Modeling\" determine?", a: "Who owns the copyright of images", b: "How credit for conversions is assigned to touchpoints across the customer conversion path (e.g. First-Click, Last-Click, Data-Driven)", c: "Calculating employee sales bonuses", d: "Tracking website server IP addresses", ans: "B", hint: "Attribution models assign financial value to different marketing channels along the buyer journey." },
           { q: "In digital marketing analytics, what does \"Attribution Modeling\" determine?", a: "Who owns the copyright of images", b: "How credit for conversions is assigned to touchpoints across the customer conversion path (e.g. First-Click, Last-Click, Data-Driven)", c: "Calculating employee sales bonuses", d: "Tracking website server IP addresses", ans: "B", hint: "Attribution models assign financial value to different marketing channels along the buyer journey." },
           { q: "What is a \"301 Redirect\" in technical website migration?", a: "A temporary page move", b: "A permanent redirect that passes approximately 90-99% of original link equity (PageRank) to the destination URL", c: "A page not found error", d: "A server maintenance error", ans: "B", hint: "HTTP 301 permanently routes users and search bots to the new URL while preserving accumulated SEO authority." },
           { q: "What is the primary danger of \"Keyword Stuffing\" on web pages?", a: "Increases page file size by 50MB", b: "Violates Google Search Essentials spam policies, resulting in algorithmic or manual ranking penalties", c: "Breaks CSS styling in Safari", d: "Disconnects SSL certificates", ans: "B", hint: "Artificially repeating keywords degrades readability and triggers Google spam detection algorithms." },
@@ -4667,7 +4665,7 @@
             if (countEl) countEl.textContent = count;
             if (count <= 0) {
               clearInterval(rInt);
-              window.location.href = "{{ url('/') }}";
+              window.location.href = "{{ url('/industrial-training') }}?scholarship_completed=1";
             }
           }, 1000);
         }
@@ -5312,7 +5310,7 @@
           <div class="p-3 rounded-xl bg-orange-50 border border-orange-100">
             <strong class="text-[#ff5532] font-black block mb-0.5">General Aptitude &amp; Reasoning Assessment:</strong>
             Total: 15 Questions (Mathematics, Logical Reasoning, Basic Computer Knowledge, Environmental Science &amp; General Science)<br>
-            100% aptitude-based evaluation. Each correct answer awards 2% scholarship discount (up to 30% max).
+            Aptitude-based evaluation. Each correct answer awards 2% scholarship discount (up to 30% max).
           </div>
           <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
             <strong class="text-gray-900 font-bold block mb-0.5">Scoring &amp; Marking Scheme:</strong>

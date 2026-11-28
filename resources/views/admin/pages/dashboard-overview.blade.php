@@ -2075,9 +2075,14 @@
         if (btn) setButtonLoading(btn, true);
         showToast('info', 'Creating Backup', 'Generating full snapshot of all blog posts...');
         try {
-            const res = await adminFetch('{{ admin_url("blog/backup/create") }}', {
+            const res = await fetch('{{ admin_url("blog/backup/create") }}', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
                 body: JSON.stringify({ note: 'Manual instant dashboard backup' })
             });
             const data = await res.json().catch(() => null);

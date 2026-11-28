@@ -54,18 +54,26 @@ return [
             return 'sqlite';
         }
 
-        // 3. If mysql is specified, but on local Windows where mysql is not running and sqlite exists:
+        // 3. On local Windows (not live server), verify MySQL credentials actually connect; otherwise fallback cleanly to SQLite
         if ($connection === 'mysql' && PHP_OS_FAMILY === 'Windows' && file_exists(database_path('database.sqlite'))) {
             $canConnectMysql = false;
             try {
                 $mHost = env('DB_HOST', '127.0.0.1');
                 $mPort = (int) env('DB_PORT', 3306);
-                $fp = @fsockopen($mHost, $mPort, $errno, $errstr, 0.2);
-                if ($fp) {
-                    fclose($fp);
-                    $canConnectMysql = true;
-                }
-            } catch (\Throwable $e) {}
+                $mDb   = env('DB_DATABASE', 'qzzgzqdsgr');
+                $mUser = env('DB_USERNAME', 'qzzgzqdsgr');
+                $mPass = env('DB_PASSWORD', '');
+                $pdo = @new \PDO(
+                    "mysql:host={$mHost};port={$mPort};dbname={$mDb}",
+                    $mUser,
+                    $mPass,
+                    [\PDO::ATTR_TIMEOUT => 1]
+                );
+                $canConnectMysql = ($pdo instanceof \PDO);
+                $pdo = null;
+            } catch (\Throwable $e) {
+                $canConnectMysql = false;
+            }
 
             if (!$canConnectMysql) {
                 return 'sqlite';

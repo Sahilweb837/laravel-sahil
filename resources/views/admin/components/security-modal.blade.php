@@ -8,16 +8,16 @@
             <button class="modal-close" onclick="closeSecurityModal()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="modal-body">
-            <form method="POST" action="{{ url('/admin/security/update') }}" id="securityForm" onsubmit="return handleSecuritySubmit(event)">
+            <form method="POST" action="{{ admin_url('/security/update') }}" id="securityModalForm" onsubmit="return handleSecuritySubmit(event)">
                 @csrf
                 <div class="form-group">
                     <label>Allowed Admin Email(s) <span style="color:var(--primary-color)">*</span></label>
-                    <input type="email" name="admin_allowed_email" class="form-control" value="{{ \App\Http\Controllers\AdminAuthController::getSetting('admin_allowed_email', '') }}" placeholder="admin@example.com (comma-separated for multiple)">
-                    <small style="color: var(--text-muted);">Comma-separated list of Google accounts allowed for Firebase login. First login auto-sets this.</small>
+                    <input type="text" name="admin_allowed_email" class="form-control" value="{{ \App\Http\Controllers\AdminAuthController::getSetting('admin_allowed_email', '') }}" placeholder="admin@example.com (comma-separated for multiple)">
+                    <small style="color: var(--text-muted);">Comma-separated list of authorized administrator emails.</small>
                 </div>
                 <div class="modal-foot">
                     <button type="button" class="btn-action-top" onclick="closeSecurityModal()"><i class="fa-solid fa-xmark"></i> Cancel</button>
-                    <button type="submit" class="btn-publish" id="securitySubmitBtn"><i class="fa-solid fa-save"></i> Save Settings</button>
+                    <button type="submit" class="btn-publish" id="securityModalSubmitBtn"><i class="fa-solid fa-save"></i> Save Settings</button>
                 </div>
             </form>
         </div>
@@ -38,31 +38,33 @@
     async function handleSecuritySubmit(event) {
         event.preventDefault();
         const form = event.target;
-        const btn = document.getElementById('securitySubmitBtn');
+        const btn = form.querySelector('button[type="submit"]') || document.getElementById('securitySubmitBtn');
         const formData = new FormData(form);
         
-        setButtonLoading(btn, true);
+        if (btn) setButtonLoading(btn, true);
         
         try {
             const response = await fetch(form.action, {
                 method: 'POST',
                 body: formData,
                 headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
                 }
             });
             
-            const text = await response.text();
-            if (text.includes('success')) {
-                showToast('success', 'Settings Saved', 'Admin security settings updated successfully!');
+            const data = await response.json().catch(() => null);
+            if (response.ok && data && data.success) {
+                showToast('success', 'Settings Saved', data.message || 'Admin security settings updated successfully!');
                 closeSecurityModal();
             } else {
-                showToast('error', 'Error', 'Failed to update settings');
+                showToast('error', 'Error', (data && data.message) || 'Failed to update settings');
             }
         } catch (error) {
             showToast('error', 'Error', 'Failed to update settings: ' + error.message);
         } finally {
-            setButtonLoading(btn, false);
+            if (btn) setButtonLoading(btn, false);
         }
         
         return false;

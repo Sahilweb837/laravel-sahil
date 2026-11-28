@@ -36,7 +36,9 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        $role = strtolower(trim((string) ($this->role ?? '')));
+        return in_array($role, ['admin', 'super_admin', 'super-admin'], true)
+            || (bool) ($this->is_admin ?? false);
     }
 
     public function isInstructor(): bool

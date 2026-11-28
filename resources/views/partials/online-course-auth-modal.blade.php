@@ -147,14 +147,14 @@
                 </div>
 
                 <div class="nc-input-group" style="margin-top:8px;">
-                    <input type="text" id="camMobileOtp" class="nc-otp-input" maxlength="6" inputmode="numeric" placeholder="123456" autocomplete="one-time-code" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
+                    <input type="text" id="camMobileOtp" class="nc-otp-input" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit SMS OTP" autocomplete="one-time-code" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6); if(this.value.length===6 && typeof window.handleCamOtpVerify==='function'){setTimeout(window.handleCamOtpVerify, 60);}">
                 </div>
 
+                <div id="cam-recaptcha-container"></div>
+
                 <div class="nc-otp-aux-row">
-                    <button type="button" class="nc-btn-autofill" onclick="autoFillCamOtp('123456')">
-                        <i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> Auto-Fill (123456)
-                    </button>
-                    <a href="javascript:void(0)" onclick="resendCamOtp()" class="nc-resend-link" id="camResendBtn">Resend Code</a>
+                    <span id="camOtpTimerWrap" style="font-size:12px;color:#64748b;">Resend in <strong id="camOtpTimer" style="color:#ff5532;">30</strong>s</span>
+                    <a href="javascript:void(0)" onclick="resendCamOtp()" class="nc-resend-link" id="camResendBtn" style="display:none;">Resend Code</a>
                 </div>
 
                 <button type="button" class="nc-btn-submit" id="camVerifyOtpBtn" onclick="handleCamOtpVerify()" style="margin-top:14px;">
@@ -1057,8 +1057,69 @@
         }
     };
 
+    let camConfirmationResult = null;
+    let camRecaptchaVerifier = null;
+    let camOtpTimerInterval = null;
+
+    function startCamOtpTimer() {
+        clearInterval(camOtpTimerInterval);
+        let secs = 30;
+        const timerWrap = document.getElementById('camOtpTimerWrap');
+        const timerEl = document.getElementById('camOtpTimer');
+        const resendBtn = document.getElementById('camResendBtn');
+        if (timerWrap) timerWrap.style.display = 'inline';
+        if (resendBtn) resendBtn.style.display = 'none';
+        if (timerEl) timerEl.textContent = secs;
+        camOtpTimerInterval = setInterval(() => {
+            secs--;
+            if (timerEl) timerEl.textContent = secs;
+            if (secs <= 0) {
+                clearInterval(camOtpTimerInterval);
+                if (timerWrap) timerWrap.style.display = 'none';
+                if (resendBtn) resendBtn.style.display = 'inline';
+            }
+        }, 1000);
+    }
+
+    async function sendLiveCamSmsOtp(phone10) {
+        showCamAlert('Dispatching 6-digit SMS OTP to +91 ' + phone10 + '...', true);
+        startCamOtpTimer();
+        camConfirmationResult = null;
+
+        if (typeof firebase === 'undefined' || !firebase.auth) {
+            showCamAlert('SMS verification service is loading. Please try again.', false);
+            return;
+        }
+
+        try {
+            if (camRecaptchaVerifier) {
+                try { camRecaptchaVerifier.clear(); } catch (e) {}
+                camRecaptchaVerifier = null;
+            }
+            const container = document.getElementById('cam-recaptcha-container');
+            if (container) container.innerHTML = '';
+
+            const app = firebase.apps && firebase.apps.length ? firebase.app() : null;
+            camRecaptchaVerifier = new firebase.auth.RecaptchaVerifier('cam-recaptcha-container', { size: 'invisible' }, app);
+            await camRecaptchaVerifier.render();
+
+            camConfirmationResult = await firebase.auth().signInWithPhoneNumber('+91' + phone10, camRecaptchaVerifier);
+            showCamAlert('OTP sent via SMS to +91 ' + phone10 + '. Enter the 6-digit code.', true);
+            const otpInput = document.getElementById('camMobileOtp');
+            if (otpInput) otpInput.focus();
+        } catch (err) {
+            console.warn('CAM Firebase OTP error:', err);
+            const timerWrap = document.getElementById('camOtpTimerWrap');
+            const resendBtn = document.getElementById('camResendBtn');
+            if (timerWrap) timerWrap.style.display = 'none';
+            if (resendBtn) resendBtn.style.display = 'inline';
+            showCamAlert(err && err.code === 'auth/too-many-requests' ? 'Too many OTP requests. Please wait a few minutes.' : 'Failed to send SMS OTP. Please verify your number and click Resend Code.', false);
+        }
+    }
+
     window.handleCamQuickMobile = function() {
-        const phone = (document.getElementById('camBottomPhoneInput')?.value || '').replace(/[^0-9]/g, '');
+        const rawPhone = (document.getElementById('camBottomPhoneInput')?.value || '').replace(/[^0-9]/g, '');
+        const phone = rawPhone.length > 10 ? rawPhone.slice(-10) : rawPhone;
         if (phone.length < 10) {
             showCamAlert('Please enter a valid 10-digit mobile number.', false);
             document.getElementById('camBottomPhoneInput')?.focus();
@@ -1082,19 +1143,20 @@
         if (otpSec) otpSec.style.display = 'block';
 
         if (title) title.textContent = 'Verify mobile number';
-        if (subtitle) subtitle.textContent = 'Enter the 6-digit one-time code to authenticate instantly.';
+        if (subtitle) subtitle.textContent = 'Enter the 6-digit SMS code sent to your phone.';
         if (phoneDisp) phoneDisp.textContent = phone.slice(0, 3) + '••••' + phone.slice(-3);
 
         const otpInput = document.getElementById('camMobileOtp');
         if (otpInput) {
-            otpInput.value = '123456';
+            otpInput.value = '';
             otpInput.focus();
         }
 
-        showCamAlert('Verification code sent to +91 ' + phone + '. Fast OTP: 123456', true);
+        sendLiveCamSmsOtp(phone);
     };
 
     window.camBackFromOtp = function() {
+        clearInterval(camOtpTimerInterval);
         const otpSec = document.getElementById('camOtpSection');
         const bottomSec = document.getElementById('camBottomMobileSection');
         if (otpSec) otpSec.style.display = 'none';
@@ -1102,25 +1164,23 @@
         switchCamTab(camCurrentTab);
     };
 
-    window.autoFillCamOtp = function(code) {
-        const input = document.getElementById('camMobileOtp');
-        if (input) {
-            input.value = code || '123456';
-            input.focus();
-        }
-    };
-
     window.resendCamOtp = function() {
-        showCamAlert('New 6-digit code resent: 123456', true);
-        autoFillCamOtp('123456');
+        if (!camCurrentPhone) return;
+        const otpInput = document.getElementById('camMobileOtp');
+        if (otpInput) {
+            otpInput.value = '';
+            otpInput.focus();
+        }
+        sendLiveCamSmsOtp(camCurrentPhone);
     };
 
     window.handleCamOtpVerify = async function() {
-        const phone = camCurrentPhone || (document.getElementById('camBottomPhoneInput')?.value || '').replace(/[^0-9]/g, '');
+        const rawPhone = camCurrentPhone || (document.getElementById('camBottomPhoneInput')?.value || '').replace(/[^0-9]/g, '');
+        const phone = rawPhone.length > 10 ? rawPhone.slice(-10) : rawPhone;
         const otp = (document.getElementById('camMobileOtp')?.value || '').trim();
 
-        if (otp.length < 4) {
-            showCamAlert('Please enter the 6-digit verification code.', false);
+        if (otp.length !== 6) {
+            showCamAlert('Please enter the 6-digit verification code received via SMS.', false);
             return;
         }
 
@@ -1133,6 +1193,11 @@
         if (text) text.textContent = 'Verifying...';
 
         try {
+            if (!camConfirmationResult || typeof camConfirmationResult.confirm !== 'function') {
+                throw new Error('OTP session not initialized. Please click Resend Code.');
+            }
+            await camConfirmationResult.confirm(otp);
+
             const res = await fetch('{{ route("auth.mobile-verify") }}', {
                 method: 'POST',
                 headers: {
@@ -1143,6 +1208,7 @@
                 body: JSON.stringify({
                     phone: phone,
                     otp: otp,
+                    firebase_verified: true,
                     enroll_course: camCurrentCourseSlug,
                     redirect_to: document.getElementById('camHiddenRedirect')?.value || '{{ route("lms.dashboard") }}'
                 })
@@ -1155,15 +1221,15 @@
                 if (icon) icon.className = 'fa-solid fa-check';
                 setTimeout(() => {
                     window.location.href = data.redirect || '{{ route("lms.dashboard") }}';
-                }, 350);
+                }, 250);
             } else {
-                showCamAlert(data.message || 'Invalid verification code. Please try again.', false);
+                showCamAlert(data.message || 'Verification failed. Please try again.', false);
                 if (btn) btn.disabled = false;
                 if (icon) icon.className = 'fa-solid fa-check';
                 if (text) text.textContent = 'Verify & Continue';
             }
         } catch (err) {
-            showCamAlert('Verification failed. Please check connection.', false);
+            showCamAlert(err && err.code === 'auth/invalid-verification-code' ? 'Incorrect OTP code. Please check your SMS.' : (err && err.message ? err.message : 'Verification failed. Please retry.'), false);
             if (btn) btn.disabled = false;
             if (icon) icon.className = 'fa-solid fa-check';
             if (text) text.textContent = 'Verify & Continue';

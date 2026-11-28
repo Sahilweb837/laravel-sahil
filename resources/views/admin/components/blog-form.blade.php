@@ -31,16 +31,19 @@
             </div>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span id="autoSaveIndicator" style="font-size: 0.78rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px;">
                 <i class="fa-solid fa-cloud" style="color: #94a3b8;"></i> <span id="autoSaveText">Ready</span>
             </span>
+            <button type="button" class="tb-btn" onclick="openNcDummyBlogModal()" title="Load Editable Dummy Article Template" style="background: #fff7ed; border-color: #fed7aa; color: #c2410c; font-weight: 600;">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Dummy Article
+            </button>
             <button type="button" class="tb-btn" onclick="saveLocalDraftNow()" title="Save Local Draft"><i class="fa-solid fa-floppy-disk"></i> Save Draft</button>
             <button type="button" class="tb-btn" onclick="syncLivePreview()" title="Push to Live Preview"><i class="fa-solid fa-bolt" style="color: var(--primary-color);"></i> Sync Preview</button>
         </div>
     </div>
     
-    <form method="POST" action="{{ url('/admin/blog/store') }}" id="blogForm" enctype="multipart/form-data" onsubmit="return handleBlogSubmit(event)">
+    <form method="POST" action="{{ admin_url('/blog/store') }}" id="blogForm" enctype="multipart/form-data" onsubmit="return handleBlogSubmit(event)">
         @csrf
         
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
@@ -228,8 +231,11 @@
         </div>
         
         {{-- Quick Content Insert Blocks Bar --}}
-        <div class="editor-top-bar" style="background: #f8fafc; border: 1px solid var(--border-color); border-bottom: none; border-radius: 8px 8px 0 0; padding: 8px 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+        <div class="editor-top-bar" style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-bottom: none; border-radius: 10px 10px 0 0; padding: 9px 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
             <span style="font-size: 0.74rem; font-weight: 700; color: #64748b; margin-right: 4px; text-transform: uppercase;">Quick Blocks:</span>
+            <button type="button" class="tb-btn" onclick="openNcTableModal('quillEditor')" title="Manual & Dummy Table Creator" style="font-size: 0.78rem; padding: 5px 10px; background: #fff7ed; border-color: #fdba74; color: #c2410c; font-weight: 700;">
+                <i class="fa-solid fa-table"></i> Manual / Dummy Table
+            </button>
             <button type="button" class="tb-btn" onclick="insertQuillSnippet('takeaways')" title="Key Takeaways Box" style="font-size: 0.78rem; padding: 4px 8px;">
                 <i class="fa-solid fa-thumbtack" style="color: #3b82f6;"></i> Takeaways
             </button>
@@ -238,9 +244,6 @@
             </button>
             <button type="button" class="tb-btn" onclick="insertQuillSnippet('note')" title="Important Note" style="font-size: 0.78rem; padding: 4px 8px;">
                 <i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> Warning
-            </button>
-            <button type="button" class="tb-btn" onclick="insertQuillSnippet('table')" title="Comparison Table" style="font-size: 0.78rem; padding: 4px 8px;">
-                <i class="fa-solid fa-table" style="color: #8b5cf6;"></i> Table
             </button>
             <button type="button" class="tb-btn" onclick="insertQuillSnippet('cta')" title="Course CTA Banner" style="font-size: 0.78rem; padding: 4px 8px;">
                 <i class="fa-solid fa-bullhorn" style="color: #ff5532;"></i> Course CTA
@@ -251,7 +254,7 @@
         </div>
         
         <div class="form-group" style="margin-bottom: 0;">
-            <div id="quillEditor" style="height: 420px; border-radius: 0 0 8px 8px; font-size: 1rem;"></div>
+            <div id="quillEditor" style="height: 420px; border-radius: 0 0 10px 10px; font-size: 1rem;"></div>
             <input type="hidden" name="content" id="quillContent">
         </div>
         
@@ -309,28 +312,25 @@
     let isSlugLocked = false;
     const DRAFT_KEY = 'netcoder_blog_draft_v1';
 
-    // Initialize Quill Editor
+    function escapeEditorAttr(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/"/g, '&quot;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
+    // Initialize Rich Article & Table Editor
     function initQuill() {
-        if (typeof Quill !== 'undefined' && !quill) {
-            quill = new Quill('#quillEditor', {
-                theme: 'snow',
-                modules: {
-                    toolbar: [
-                        [{ 'header': [1, 2, 3, 4, false] }],
-                        ['bold', 'italic', 'underline', 'strike'],
-                        [{ 'color': [] }, { 'background': [] }],
-                        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                        ['link', 'image', 'video'],
-                        ['blockquote', 'code-block'],
-                        ['clean']
-                    ]
-                },
-                placeholder: 'Write your comprehensive article content here...'
+        if (typeof NetcoderRichEditor !== 'undefined' && !quill) {
+            quill = new NetcoderRichEditor('#quillEditor', {
+                key: 'quillEditor',
+                placeholder: 'Write your comprehensive article content here... Click "Manual / Dummy Table" above or the Table button in the toolbar to build editable tables.'
             });
-            
+            window.quill = quill;
+
             quill.on('text-change', function() {
-                const html = quill.root.innerHTML;
-                document.getElementById('quillContent').value = html;
+                document.getElementById('quillContent').value = quill.root.innerHTML;
                 updateWordAndReadingTime();
                 triggerAutoSaveDraft();
                 updateSeoHealthScore();
@@ -356,29 +356,31 @@
         }
     }
 
-    // Quick Insert Snippets
-    function insertQuillSnippet(type) {
-        if (!quill) return;
-        const range = quill.getSelection(true) || { index: quill.getLength() };
-        let index = range.index;
+    // Quick Insert Semantic Snippets (preserves full HTML without stripping tables/boxes)
+    function insertQuillSnippet(type, targetKey = 'quillEditor') {
+        const targetEditor = (window.ncEditors && window.ncEditors[targetKey]) || window.quill || quill;
+        if (!targetEditor) return;
 
         let snippetHtml = '';
         if (type === 'takeaways') {
-            snippetHtml = '<p></p><blockquote style="background:#eff6ff; border-left:4px solid #3b82f6; padding:16px 20px; border-radius:0 10px 10px 0;"><strong>📌 Key Takeaways:</strong><ul><li>Crucial point 1 here...</li><li>Crucial point 2 here...</li><li>Crucial point 3 here...</li></ul></blockquote><p></p>';
+            snippetHtml = '<blockquote class="blog-callout blog-callout-info"><strong>&#128204; Key Takeaways:</strong><ul><li>Crucial point 1 here...</li><li>Crucial point 2 here...</li><li>Crucial point 3 here...</li></ul></blockquote><p><br></p>';
         } else if (type === 'tip') {
-            snippetHtml = '<p></p><blockquote style="background:#f0fdf4; border-left:4px solid #22c55e; padding:14px 18px; border-radius:0 10px 10px 0;"><strong>💡 Pro Tip:</strong> Always optimize your images and structure clean semantic headings for maximum performance.</blockquote><p></p>';
+            snippetHtml = '<blockquote class="blog-callout blog-callout-tip"><strong>&#128161; Pro Tip:</strong> Always optimize your images and structure clean semantic headings for maximum performance.</blockquote><p><br></p>';
         } else if (type === 'note') {
-            snippetHtml = '<p></p><blockquote style="background:#fffbeb; border-left:4px solid #f59e0b; padding:14px 18px; border-radius:0 10px 10px 0;"><strong>⚠️ Note:</strong> Make sure to backup your production databases before deploying breaking schema changes.</blockquote><p></p>';
+            snippetHtml = '<blockquote class="blog-callout blog-callout-warning"><strong>&#9888;&#65039; Important Note:</strong> Make sure to verify all test requirements and backup databases before deploying updates.</blockquote><p><br></p>';
         } else if (type === 'table') {
-            snippetHtml = '<p></p><table style="width:100%; border-collapse:collapse; margin:20px 0;"><thead><tr><th style="border:1px solid #cbd5e1; padding:10px; background:#f8fafc;">Feature</th><th style="border:1px solid #cbd5e1; padding:10px; background:#f8fafc;">Standard Solution</th><th style="border:1px solid #cbd5e1; padding:10px; background:#f8fafc;">Modern Best Practice</th></tr></thead><tbody><tr><td style="border:1px solid #cbd5e1; padding:10px;">Speed & Performance</td><td style="border:1px solid #cbd5e1; padding:10px;">Average</td><td style="border:1px solid #cbd5e1; padding:10px; font-weight:bold; color:#ea580c;">Lightning Fast</td></tr></tbody></table><p></p>';
+            if (typeof openNcTableModal === 'function') {
+                openNcTableModal(targetKey);
+                return;
+            }
         } else if (type === 'cta') {
-            snippetHtml = '<p></p><div style="background:linear-gradient(135deg, #fff7f5 0%, #ffedd5 100%); border:1.5px solid #fed7aa; border-radius:14px; padding:22px; text-align:center; margin:28px 0;"><h3 style="margin:0 0 6px; color:#0f172a;">Ready to Launch Your Career in Tech?</h3><p style="margin:0 0 14px; color:#64748b; font-size:0.95rem;">Join Netcoder Technology for job-oriented IT training with live industrial projects.</p><a href="/contact" style="display:inline-block; background:#ff5532; color:#fff; padding:10px 24px; border-radius:50px; text-decoration:none; font-weight:700;">Explore Programs &rarr;</a></div><p></p>';
+            snippetHtml = '<div class="blog-cta-box"><h3>Ready to Launch Your Career in Tech?</h3><p>Join Netcoder Technology for job-oriented IT training with live industrial projects.</p><a href="/contact">Explore Programs &rarr;</a></div><p><br></p>';
         } else if (type === 'code') {
-            snippetHtml = '<p></p><pre style="background:#0f172a; color:#f8fafc; padding:16px; border-radius:10px;"><code>// Your modern code snippet here\nfunction calculateSpeed() {\n    return true;\n}</code></pre><p></p>';
+            snippetHtml = '<pre><code>// Your modern code snippet here\nfunction calculateSpeed() {\n    return true;\n}</code></pre><p><br></p>';
         }
 
         if (snippetHtml) {
-            quill.clipboard.dangerouslyPasteHTML(index, snippetHtml, 'user');
+            targetEditor.insertHtml(snippetHtml);
             updateWordAndReadingTime();
         }
     }
@@ -625,24 +627,18 @@
     const sectionQuills = [];
     
     function createSectionQuill(editorId, hiddenInputId) {
-        if (typeof Quill === 'undefined') return null;
-        const q = new Quill(`#${editorId}`, {
-            theme: 'snow',
-            modules: {
-                toolbar: [
-                    [{ 'header': [2, 3, 4, false] }],
-                    ['bold', 'italic', 'underline'],
-                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                    ['link', 'image'],
-                    ['blockquote', 'code-block']
-                ]
-            },
-            placeholder: 'Write section content...'
+        if (typeof NetcoderRichEditor === 'undefined') return null;
+        const q = new NetcoderRichEditor(`#${editorId}`, {
+            key: editorId,
+            compact: true,
+            placeholder: 'Write section content (supports headings, lists, and editable tables)...'
         });
+        const host = document.getElementById(editorId);
+        if (host) host._editor = q;
         q.on('text-change', function() {
             const hiddenInput = document.getElementById(hiddenInputId);
             if (hiddenInput) hiddenInput.value = q.root.innerHTML;
-            triggerDebouncedPreview();
+            if (typeof triggerDebouncedPreview === 'function') triggerDebouncedPreview();
         });
         return q;
     }
@@ -652,7 +648,7 @@
         const index = sectionCounter++;
         const sectionId = `blogSection_${index}`;
         
-        const title = sectionData?.title || '';
+        const rawTitle = (sectionData?.title || '').replace(/<\/?h[1-6][^>]*>/gi, '');
         const headingType = sectionData?.heading_type || 'h2';
         const content = sectionData?.content || '';
         const videoUrl = sectionData?.video_url || '';
@@ -660,9 +656,9 @@
         const sectionHtml = `
             <div id="${sectionId}" class="section-card section-block-item" style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; position: relative;">
                 <div class="section-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 12px; flex-wrap: wrap;">
-                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; flex: 1;">
                         <span class="section-number" style="background: var(--primary-gradient); color: white; width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;">${index + 1}</span>
-                        <input type="text" name="section_titles[]" class="form-control" style="flex: 1; min-width: 200px; max-width: 400px;" placeholder="Section Title (e.g. 1. Introduction)" value="${title}" oninput="triggerDebouncedPreview()" required>
+                        <input type="text" name="section_titles[]" class="form-control" style="flex: 1; min-width: 200px; max-width: 400px;" placeholder="Section Title (e.g. 1. Introduction)" value="${escapeEditorAttr(rawTitle)}" oninput="if(typeof triggerDebouncedPreview==='function')triggerDebouncedPreview()" required>
                         <select name="section_heading_types[]" class="form-control" style="width: auto; min-width: 90px;">
                             <option value="h2" ${headingType === 'h2' ? 'selected' : ''}>H2</option>
                             <option value="h3" ${headingType === 'h3' ? 'selected' : ''}>H3</option>
@@ -670,22 +666,22 @@
                         </select>
                     </div>
                     <div style="display: flex; gap: 6px;">
-                        <button type="button" class="tb-btn" onclick="moveSectionUp(${index})" title="Move Up"><i class="fa-solid fa-arrow-up"></i></button>
-                        <button type="button" class="tb-btn" onclick="moveSectionDown(${index})" title="Move Down"><i class="fa-solid fa-arrow-down"></i></button>
-                        <button type="button" class="tb-btn" onclick="removeBlogSection(${index})" title="Remove" style="color: #ef4444; border-color: #fecaca;"><i class="fa-solid fa-trash"></i></button>
+                        <button type="button" class="tb-btn" onclick="moveSectionUp(this)" title="Move Up"><i class="fa-solid fa-arrow-up"></i></button>
+                        <button type="button" class="tb-btn" onclick="moveSectionDown(this)" title="Move Down"><i class="fa-solid fa-arrow-down"></i></button>
+                        <button type="button" class="tb-btn" onclick="removeBlogSection(this)" title="Remove" style="color: #ef4444; border-color: #fecaca;"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 </div>
                 
                 <div class="form-group" style="margin-bottom: 12px;">
                     <label>Section Body Content</label>
-                    <div id="sectionEditor_${index}" class="section-quill-editor" style="height: 220px; background: #fff;"></div>
-                    <input type="hidden" name="section_contents[]" id="section_content_${index}" value="${content}">
+                    <div id="sectionEditor_${index}" class="section-quill-editor" style="height: 220px;"></div>
+                    <input type="hidden" name="section_contents[]" class="section-content-input" id="section_content_${index}">
                 </div>
                 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label>Optional Video URL (YouTube embed)</label>
-                        <input type="text" name="section_video_urls[]" class="form-control" placeholder="https://www.youtube.com/embed/..." value="${videoUrl}">
+                        <input type="text" name="section_video_urls[]" class="form-control" placeholder="https://www.youtube.com/embed/..." value="${escapeEditorAttr(videoUrl)}">
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
                         <label>Section Visual Image</label>
@@ -698,44 +694,47 @@
         
         container.insertAdjacentHTML('beforeend', sectionHtml);
         
-        setTimeout(() => {
-            const sq = createSectionQuill(`sectionEditor_${index}`, `section_content_${index}`);
-            sectionQuills[index] = sq;
-            if (sq && content) {
-                sq.clipboard.dangerouslyPasteHTML(content);
-            }
-        }, 50);
+        const sq = createSectionQuill(`sectionEditor_${index}`, `section_content_${index}`);
+        sectionQuills[index] = sq;
+        if (sq && content) {
+            sq.clipboard.dangerouslyPasteHTML(content);
+            const inp = document.getElementById(`section_content_${index}`);
+            if (inp) inp.value = sq.root.innerHTML;
+        }
         
         updateSectionNumbers();
     }
     
-    function removeBlogSection(index) {
-        const section = document.getElementById(`blogSection_${index}`);
+    function removeBlogSection(target) {
+        const section = typeof target === 'number'
+            ? document.getElementById(`blogSection_${target}`)
+            : target?.closest('.section-card');
         if (section) section.remove();
-        sectionQuills[index] = null;
         updateSectionNumbers();
-        triggerDebouncedPreview();
+        if (typeof triggerDebouncedPreview === 'function') triggerDebouncedPreview();
     }
     
-    function moveSectionUp(index) {
-        const section = document.getElementById(`blogSection_${index}`);
+    function moveSectionUp(target) {
+        const section = typeof target === 'number'
+            ? document.getElementById(`blogSection_${target}`)
+            : target?.closest('.section-card');
         const prev = section?.previousElementSibling;
         if (prev && prev.classList.contains('section-card')) {
             section.parentNode.insertBefore(section, prev);
-            [sectionQuills[index], sectionQuills[index - 1]] = [sectionQuills[index - 1], sectionQuills[index]];
             updateSectionNumbers();
-            triggerDebouncedPreview();
+            if (typeof triggerDebouncedPreview === 'function') triggerDebouncedPreview();
         }
     }
     
-    function moveSectionDown(index) {
-        const section = document.getElementById(`blogSection_${index}`);
+    function moveSectionDown(target) {
+        const section = typeof target === 'number'
+            ? document.getElementById(`blogSection_${target}`)
+            : target?.closest('.section-card');
         const next = section?.nextElementSibling;
         if (next && next.classList.contains('section-card')) {
             section.parentNode.insertBefore(next, section);
-            [sectionQuills[index], sectionQuills[index + 1]] = [sectionQuills[index + 1], sectionQuills[index]];
             updateSectionNumbers();
-            triggerDebouncedPreview();
+            if (typeof triggerDebouncedPreview === 'function') triggerDebouncedPreview();
         }
     }
     
@@ -744,7 +743,6 @@
         sections.forEach((section, i) => {
             const numberEl = section.querySelector('.section-number');
             if (numberEl) numberEl.textContent = i + 1;
-            section.id = `blogSection_${i}`;
         });
     }
 
@@ -776,11 +774,12 @@
             document.getElementById('quillContent').value = quill.root.innerHTML;
         }
 
-        // Update all section quills
-        document.querySelectorAll('#blogSectionsContainer .section-quill-editor').forEach((editor, index) => {
-            if (editor._quill) {
-                const hiddenInput = document.getElementById(`section_content_${index}`);
-                if (hiddenInput) hiddenInput.value = editor._quill.root.innerHTML;
+        // Sync all dynamic sections reliably in DOM order
+        document.querySelectorAll('#blogSectionsContainer .section-card').forEach(card => {
+            const editorHost = card.querySelector('.section-quill-editor');
+            const hiddenInput = card.querySelector('.section-content-input');
+            if (editorHost && editorHost._editor && hiddenInput) {
+                hiddenInput.value = editorHost._editor.root.innerHTML;
             }
         });
 

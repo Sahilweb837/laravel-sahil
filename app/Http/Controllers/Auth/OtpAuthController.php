@@ -53,7 +53,7 @@ class OtpAuthController extends Controller
     }
 
     /**
-     * Verify Firebase Token or OTP + Register User Details
+     * Verify OTP + Register Student Details (Protected against unverified bypass & password overwrite)
      */
     public function verifyOtp(Request $request)
     {
@@ -61,10 +61,10 @@ class OtpAuthController extends Controller
 
         $request->validate([
             'phone' => 'required|string',
-            'otp' => 'nullable|string',
-            'name' => 'nullable|string',
-            'email' => 'nullable|email',
-            'password' => 'nullable|string',
+            'otp' => 'required|string|digits:6',
+            'name' => 'nullable|string|max:120',
+            'email' => 'nullable|email|max:255',
+            'password' => 'nullable|string|min:6|max:255',
         ]);
 
         $phone = preg_replace('/[^0-9]/', '', $request->phone);
@@ -72,12 +72,49 @@ class OtpAuthController extends Controller
             $phone = substr($phone, -10);
         }
 
+        if (strlen($phone) < 10) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Please provide a valid 10-digit mobile number.'
+            ], 422);
+        }
+
         try {
+            $otpValid = false;
+            $submittedOtp = trim((string) $request->input('otp'));
+            if (Schema::hasTable('scholarship_otp_verifications')) {
+                $otpRecord = \Illuminate\Support\Facades\DB::table('scholarship_otp_verifications')
+                    ->where('phone', $phone)
+                    ->where('otp_code', $submittedOtp)
+                    ->where('expires_at', '>=', now())
+                    ->orderByDesc('id')
+                    ->first();
+                if ($otpRecord) {
+                    $otpValid = true;
+                    \Illuminate\Support\Facades\DB::table('scholarship_otp_verifications')
+                        ->where('id', $otpRecord->id)
+                        ->update(['is_verified' => true, 'verified_at' => now()]);
+                }
+            }
+
+            $sessionOtp = (string) session('otp_code_' . $phone, '');
+            if (!$otpValid && $sessionOtp !== '' && hash_equals($sessionOtp, $submittedOtp)) {
+                $otpValid = true;
+                session()->forget('otp_code_' . $phone);
+            }
+
+            if (!$otpValid) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid or expired OTP code. Please request a valid verification code.'
+                ], 422);
+            }
+
             $email = $request->email ?: 'student_' . $phone . '@netcoder.in';
             $name = $request->name ?: 'Student ' . substr($phone, -4);
-            $password = $request->password ? bcrypt($request->password) : bcrypt(\Illuminate\Support\Str::random(16));
+            $password = $request->password ? bcrypt($request->password) : bcrypt(\Illuminate\Support\Str::random(24));
 
-            $user = User::where('email', $email)->first();
+            $user = User::where('email', strtolower($email))->first();
             if (!$user && Schema::hasColumn('users', 'phone')) {
                 $user = User::where('phone', $phone)->first();
             }
@@ -85,7 +122,7 @@ class OtpAuthController extends Controller
             if (!$user) {
                 $userData = [
                     'name' => $name,
-                    'email' => $email,
+                    'email' => strtolower($email),
                     'password' => $password,
                 ];
                 if (Schema::hasColumn('users', 'phone')) $userData['phone'] = $phone;
@@ -95,10 +132,17 @@ class OtpAuthController extends Controller
 
                 $user = User::create($userData);
             } else {
-                // Update name/email if provided
-                if ($request->name) $user->name = $request->name;
-                if ($request->password) $user->password = bcrypt($request->password);
-                $user->save();
+                // Never allow student OTP login to take over admin/instructor accounts or reset passwords silently
+                if ((method_exists($user, 'isAdmin') && $user->isAdmin()) || (method_exists($user, 'isInstructor') && $user->isInstructor())) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'This account cannot sign in via student OTP verification.'
+                    ], 403);
+                }
+                if ($request->filled('name')) {
+                    $user->name = $request->name;
+                    $user->save();
+                }
             }
 
             // Create/Update profile
@@ -111,73 +155,41 @@ class OtpAuthController extends Controller
                 } catch (\Throwable $err) {}
             }
 
+            $request->session()->regenerate();
             Auth::login($user, true);
 
             return response()->json([
                 'success' => true,
                 'message' => 'Registration & OTP login verified successfully!',
-                'redirect' => (method_exists($user, 'isAdmin') && $user->isAdmin()) ? url('/admin/dashboard') : url('/student/dashboard')
+                'redirect' => url('/student/dashboard')
             ]);
         } catch (\Throwable $e) {
             Log::error("OTP Login Exception: " . $e->getMessage());
             return response()->json([
                 'success' => false,
-                'message' => 'Login error: ' . $e->getMessage()
+                'message' => 'Unable to process OTP verification right now.'
             ], 500);
         }
     }
 
     /**
-     * Quick 1-Click Dummy Login for Roles
+     * Disabled dummy login endpoint (prevents unauthenticated role/admin impersonation).
      */
     public function dummyLogin(Request $request)
     {
-        $this->ensureUserColumnsExist();
+        Log::warning('Blocked attempt to access disabled dummyLogin endpoint.', [
+            'ip' => $request->ip(),
+            'role' => $request->get('role'),
+        ]);
 
-        $role = $request->get('role', 'student');
-
-        try {
-            if ($role === 'admin') {
-                $email = 'admin@netcoder.in';
-                $name = 'System Admin';
-                $phone = '9816732055';
-            } elseif ($role === 'instructor') {
-                $email = 'nitin@netcoder.in';
-                $name = 'Nitin Kapoor (Instructor)';
-                $phone = '9876543210';
-            } else {
-                $email = 'sahil@netcoder.in';
-                $name = 'Sahil Sandhu (Student)';
-                $phone = '9876543211';
-            }
-
-            $user = User::where('email', $email)->first();
-
-            if (!$user && Schema::hasColumn('users', 'phone')) {
-                $user = User::where('phone', $phone)->first();
-            }
-
-            if (!$user) {
-                $createData = [
-                    'name' => $name,
-                    'email' => $email,
-                    'password' => bcrypt('password123'),
-                ];
-                if (Schema::hasColumn('users', 'phone')) $createData['phone'] = $phone;
-                if (Schema::hasColumn('users', 'role')) $createData['role'] = $role;
-                if (Schema::hasColumn('users', 'status')) $createData['status'] = 'active';
-                if (Schema::hasColumn('users', 'avatar')) $createData['avatar'] = 'images/abhishek.png';
-                
-                $user = User::create($createData);
-            }
-
-            Auth::login($user, true);
-
-            return redirect('/student/dashboard')->with('success', 'Logged in as ' . ucfirst($role));
-        } catch (\Throwable $e) {
-            Log::error("Dummy Login Error: " . $e->getMessage());
-            return redirect('/')->with('error', 'Login error: ' . $e->getMessage());
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Quick demo login is disabled for security.'
+            ], 403);
         }
+
+        abort(403, 'Quick demo login has been disabled for security.');
     }
 
     /**

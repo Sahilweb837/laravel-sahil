@@ -10,7 +10,7 @@
     <i class="fa-solid fa-broom"></i>
     <span>Clear Cache</span>
 </a>
-<a href="{{ url('/admin/logout') }}" class="btn-action-top" style="color:#ef4444; border-color:#fee2e2; background:#fff5f5;">
+<a href="{{ admin_url('/logout') }}" class="btn-action-top" style="color:#ef4444; border-color:#fee2e2; background:#fff5f5;">
     <i class="fa-solid fa-power-off"></i>
     <span>Exit</span>
 </a>

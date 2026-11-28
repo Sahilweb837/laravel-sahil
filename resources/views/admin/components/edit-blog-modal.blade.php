@@ -96,9 +96,30 @@
                 </div>
                 
                 <hr style="margin: 20px 0; border-color: var(--border-color);">
-                <h4 style="font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 16px;">Rich Content (Quill Editor)</h4>
+                <h4 style="font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 10px;">Rich Article &amp; Table Editor</h4>
+                <div class="editor-top-bar" style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-bottom: none; border-radius: 10px 10px 0 0; padding: 8px 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span style="font-size: 0.74rem; font-weight: 700; color: #64748b; margin-right: 4px; text-transform: uppercase;">Quick Blocks:</span>
+                    <button type="button" class="tb-btn" onclick="openNcTableModal('editQuillEditor')" title="Manual & Dummy Table Creator" style="font-size: 0.78rem; padding: 5px 10px; background: #fff7ed; border-color: #fdba74; color: #c2410c; font-weight: 700;">
+                        <i class="fa-solid fa-table"></i> Manual / Dummy Table
+                    </button>
+                    <button type="button" class="tb-btn" onclick="insertQuillSnippet('takeaways', 'editQuillEditor')" style="font-size: 0.78rem; padding: 4px 8px;">
+                        <i class="fa-solid fa-thumbtack" style="color: #3b82f6;"></i> Takeaways
+                    </button>
+                    <button type="button" class="tb-btn" onclick="insertQuillSnippet('tip', 'editQuillEditor')" style="font-size: 0.78rem; padding: 4px 8px;">
+                        <i class="fa-solid fa-lightbulb" style="color: #10b981;"></i> Pro Tip
+                    </button>
+                    <button type="button" class="tb-btn" onclick="insertQuillSnippet('note', 'editQuillEditor')" style="font-size: 0.78rem; padding: 4px 8px;">
+                        <i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> Warning
+                    </button>
+                    <button type="button" class="tb-btn" onclick="insertQuillSnippet('cta', 'editQuillEditor')" style="font-size: 0.78rem; padding: 4px 8px;">
+                        <i class="fa-solid fa-bullhorn" style="color: #ff5532;"></i> Course CTA
+                    </button>
+                    <button type="button" class="tb-btn" onclick="insertQuillSnippet('code', 'editQuillEditor')" style="font-size: 0.78rem; padding: 4px 8px;">
+                        <i class="fa-solid fa-code" style="color: #0f172a;"></i> Code
+                    </button>
+                </div>
                 <div class="form-group" style="margin-bottom: 0;">
-                    <div id="editQuillEditor" style="height: 300px;"></div>
+                    <div id="editQuillEditor" style="height: 320px;"></div>
                     <input type="hidden" name="content" id="editQuillContent">
                 </div>
                 
@@ -126,27 +147,24 @@
 
 <script>
     let editQuill = null;
-    
+
+    function escapeEditAttr(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/"/g, '&quot;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
     function initEditQuill() {
-        if (typeof Quill !== 'undefined' && !editQuill) {
-            editQuill = new Quill('#editQuillEditor', {
-                theme: 'snow',
-                modules: {
-                    toolbar: [
-                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-                        ['bold', 'italic', 'underline', 'strike'],
-                        [{ 'color': [] }, { 'background': [] }],
-                        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                        ['link', 'image', 'video'],
-                        ['blockquote', 'code-block'],
-                        ['clean']
-                    ]
-                },
-                placeholder: 'Edit your blog content here...'
+        if (typeof NetcoderRichEditor !== 'undefined' && !editQuill) {
+            editQuill = new NetcoderRichEditor('#editQuillEditor', {
+                key: 'editQuillEditor',
+                placeholder: 'Edit your blog content here... Click any table cell directly to type or use Manual / Dummy Table.'
             });
-            
+
             window.editQuill = editQuill;
-            
+
             editQuill.on('text-change', function() {
                 document.getElementById('editQuillContent').value = editQuill.root.innerHTML;
                 if (typeof triggerDebouncedPreview === 'function') {
@@ -195,9 +213,11 @@
         }
         
         // Update form action
-        document.getElementById('editBlogForm').action = '/admin/blog/update/' + blogData.id;
-        
-        document.getElementById('editBlogModal').style.display = 'flex';
+        document.getElementById('editBlogForm').action = '{{ admin_url('/blog/update') }}/' + blogData.id;
+
+        const editModalEl = document.getElementById('editBlogModal');
+        editModalEl.classList.add('active');
+        editModalEl.style.display = 'flex';
         document.body.style.overflow = 'hidden';
         
         // Load existing sections
@@ -236,7 +256,7 @@
             
             // 2. Fallback: fetch from API
             showToast('info', 'Loading Article', 'Fetching blog data for edit...');
-            const res = await fetch('/admin/blog/data/' + blogId, {
+            const res = await fetch('{{ admin_url('/blog/data') }}/' + blogId, {
                 headers: {
                     'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest'
@@ -260,7 +280,9 @@
     }
     
     function closeEditModal() {
-        document.getElementById('editBlogModal').style.display = 'none';
+        const editModalEl = document.getElementById('editBlogModal');
+        editModalEl.classList.remove('active');
+        editModalEl.style.display = 'none';
         document.body.style.overflow = '';
     }
     
@@ -268,32 +290,30 @@
         event.preventDefault();
         const form = event.target;
         const btn = document.getElementById('editSubmitBtn');
-        const formData = new FormData(form);
         const blogId = document.getElementById('editBlogId')?.value;
-        
-        // Update main quill content
+
+        // Sync main editor content
         if (editQuill) {
-            const mainHtml = editQuill.root.innerHTML;
-            formData.set('content', mainHtml);
-            document.getElementById('editQuillContent').value = mainHtml;
+            document.getElementById('editQuillContent').value = editQuill.root.innerHTML;
         }
-        
-        // Update all section quill contents
-        document.querySelectorAll('#editBlogSectionsContainer .section-quill-editor').forEach((editor, index) => {
-            if (editor._quill) {
-                const hiddenInput = document.getElementById(`edit_section_content_${index}`);
-                if (hiddenInput) {
-                    hiddenInput.value = editor._quill.root.innerHTML;
-                }
+
+        // Sync all dynamic sections reliably in DOM order before creating FormData
+        document.querySelectorAll('#editBlogSectionsContainer .section-card').forEach(card => {
+            const editorHost = card.querySelector('.section-quill-editor');
+            const hiddenInput = card.querySelector('.section-content-input');
+            if (editorHost && editorHost._editor && hiddenInput) {
+                hiddenInput.value = editorHost._editor.root.innerHTML;
             }
         });
+
+        const formData = new FormData(form);
         
         setButtonLoading(btn, true);
         
         try {
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content 
                 || form.querySelector('input[name="_token"]')?.value || '';
-            const targetUrl = '/admin/blog/update/' + blogId;
+            const targetUrl = '{{ admin_url('/blog/update') }}/' + blogId;
             const response = await fetch(targetUrl, {
                 method: 'POST',
                 body: formData,
@@ -394,26 +414,19 @@
     const editSectionQuills = [];
     
     function createEditSectionQuill(editorId, hiddenInputId) {
-        if (typeof Quill === 'undefined') return null;
-        const quill = new Quill(`#${editorId}`, {
-            theme: 'snow',
-            modules: {
-                toolbar: [
-                    [{ 'header': [2, 3, 4, false] }],
-                    ['bold', 'italic', 'underline', 'strike'],
-                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                    ['link', 'image', 'video'],
-                    ['blockquote', 'code-block'],
-                    ['clean']
-                ]
-            },
-            placeholder: 'Edit section content...'
+        if (typeof NetcoderRichEditor === 'undefined') return null;
+        const ed = new NetcoderRichEditor(`#${editorId}`, {
+            key: editorId,
+            compact: true,
+            placeholder: 'Edit section content (supports headings, lists, and editable tables)...'
         });
-        quill.on('text-change', function() {
+        const host = document.getElementById(editorId);
+        if (host) host._editor = ed;
+        ed.on('text-change', function() {
             const hiddenInput = document.getElementById(hiddenInputId);
-            if (hiddenInput) hiddenInput.value = quill.root.innerHTML;
+            if (hiddenInput) hiddenInput.value = ed.root.innerHTML;
         });
-        return quill;
+        return ed;
     }
     
     function addEditBlogSection(sectionData = null) {
@@ -421,7 +434,7 @@
         const index = editSectionCounter++;
         const sectionId = `editBlogSection_${index}`;
         
-        const title = sectionData?.title || '';
+        const rawTitle = (sectionData?.title || '').replace(/<\/?h[1-6][^>]*>/gi, '');
         const headingType = sectionData?.heading_type || 'h2';
         const content = sectionData?.content || '';
         const videoUrl = sectionData?.video_url || '';
@@ -430,9 +443,9 @@
         const sectionHtml = `
             <div id="${sectionId}" class="section-card" style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; position: relative;">
                 <div class="section-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 12px; flex-wrap: wrap;">
-                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; flex: 1;">
                         <span class="section-number" style="background: var(--primary-gradient); color: white; width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;">${index + 1}</span>
-                        <input type="text" name="section_titles[]" class="form-control" style="flex: 1; min-width: 200px; max-width: 400px;" placeholder="Section Title" value="${title}" required>
+                        <input type="text" name="section_titles[]" class="form-control" style="flex: 1; min-width: 200px; max-width: 400px;" placeholder="Section Title" value="${escapeEditAttr(rawTitle)}" required>
                         <select name="section_heading_types[]" class="form-control" style="width: auto; min-width: 100px;">
                             <option value="h2" ${headingType === 'h2' ? 'selected' : ''}>H2</option>
                             <option value="h3" ${headingType === 'h3' ? 'selected' : ''}>H3</option>
@@ -440,25 +453,26 @@
                         </select>
                     </div>
                     <div style="display: flex; gap: 6px;">
-                        <button type="button" class="tb-btn" onclick="moveEditSectionUp(${index})" title="Move Up"><i class="fa-solid fa-arrow-up"></i></button>
-                        <button type="button" class="tb-btn" onclick="moveEditSectionDown(${index})" title="Move Down"><i class="fa-solid fa-arrow-down"></i></button>
-                        <button type="button" class="tb-btn" onclick="removeEditBlogSection(${index})" title="Remove" style="color: #ef4444; border-color: #fecaca;"><i class="fa-solid fa-trash"></i></button>
+                        <button type="button" class="tb-btn" onclick="moveEditSectionUp(this)" title="Move Up"><i class="fa-solid fa-arrow-up"></i></button>
+                        <button type="button" class="tb-btn" onclick="moveEditSectionDown(this)" title="Move Down"><i class="fa-solid fa-arrow-down"></i></button>
+                        <button type="button" class="tb-btn" onclick="removeEditBlogSection(this)" title="Remove" style="color: #ef4444; border-color: #fecaca;"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 </div>
                 
                 <div class="form-group" style="margin-bottom: 12px;">
                     <label>Rich Content</label>
                     <div id="editSectionEditor_${index}" class="section-quill-editor" style="height: 250px;"></div>
-                    <input type="hidden" name="section_contents[]" id="edit_section_content_${index}" value="${content}">
+                    <input type="hidden" name="section_contents[]" class="section-content-input" id="edit_section_content_${index}">
+                    <input type="hidden" name="existing_section_images[]" value="${escapeEditAttr(image)}">
                 </div>
                 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label>Video URL (YouTube embed)</label>
-                        <input type="text" name="section_video_urls[]" class="form-control" placeholder="https://www.youtube.com/embed/..." value="${videoUrl}">
+                        <input type="text" name="section_video_urls[]" class="form-control" placeholder="https://www.youtube.com/embed/..." value="${escapeEditAttr(videoUrl)}">
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
-                        <label>Image</label>
+                        <label>Image ${image ? '<span style="color:#059669; font-weight:600;">(Current preserved unless replaced)</span>' : ''}</label>
                         <input type="file" name="section_images[]" class="form-control" accept="image/*" onchange="previewImage(this, 'editSectionImagePreview_${index}')">
                         <div id="editSectionImagePreview_${index}" style="margin-top: 8px;"></div>
                     </div>
@@ -468,41 +482,43 @@
         
         container.insertAdjacentHTML('beforeend', sectionHtml);
         
-        // Initialize Quill for this section
-        setTimeout(() => {
-            const quill = createEditSectionQuill(`editSectionEditor_${index}`, `edit_section_content_${index}`);
-            editSectionQuills[index] = quill;
-            if (quill && content) {
-                quill.clipboard.dangerouslyPasteHTML(content);
-            }
-        }, 50);
+        const ed = createEditSectionQuill(`editSectionEditor_${index}`, `edit_section_content_${index}`);
+        editSectionQuills[index] = ed;
+        if (ed && content) {
+            ed.clipboard.dangerouslyPasteHTML(content);
+            const inp = document.getElementById(`edit_section_content_${index}`);
+            if (inp) inp.value = ed.root.innerHTML;
+        }
         
         updateEditSectionNumbers();
     }
     
-    function removeEditBlogSection(index) {
-        const section = document.getElementById(`editBlogSection_${index}`);
+    function removeEditBlogSection(target) {
+        const section = typeof target === 'number'
+            ? document.getElementById(`editBlogSection_${target}`)
+            : target?.closest('.section-card');
         if (section) section.remove();
-        editSectionQuills[index] = null;
         updateEditSectionNumbers();
     }
     
-    function moveEditSectionUp(index) {
-        const section = document.getElementById(`editBlogSection_${index}`);
+    function moveEditSectionUp(target) {
+        const section = typeof target === 'number'
+            ? document.getElementById(`editBlogSection_${target}`)
+            : target?.closest('.section-card');
         const prev = section?.previousElementSibling;
         if (prev && prev.classList.contains('section-card')) {
             section.parentNode.insertBefore(section, prev);
-            [editSectionQuills[index], editSectionQuills[index - 1]] = [editSectionQuills[index - 1], editSectionQuills[index]];
             updateEditSectionNumbers();
         }
     }
     
-    function moveEditSectionDown(index) {
-        const section = document.getElementById(`editBlogSection_${index}`);
+    function moveEditSectionDown(target) {
+        const section = typeof target === 'number'
+            ? document.getElementById(`editBlogSection_${target}`)
+            : target?.closest('.section-card');
         const next = section?.nextElementSibling;
         if (next && next.classList.contains('section-card')) {
             section.parentNode.insertBefore(next, section);
-            [editSectionQuills[index], editSectionQuills[index + 1]] = [editSectionQuills[index + 1], editSectionQuills[index]];
             updateEditSectionNumbers();
         }
     }
@@ -512,14 +528,13 @@
         sections.forEach((section, i) => {
             const numberEl = section.querySelector('.section-number');
             if (numberEl) numberEl.textContent = i + 1;
-            section.id = `editBlogSection_${i}`;
         });
     }
     
     // Load existing sections when opening edit modal
     function loadEditBlogSections(blogId) {
         // Fetch sections from server
-        fetch('/admin/blog/sections/' + blogId)
+        fetch('{{ admin_url('/blog/sections') }}/' + blogId)
             .then(response => response.json())
             .then(data => {
                 if (data.success && data.sections) {

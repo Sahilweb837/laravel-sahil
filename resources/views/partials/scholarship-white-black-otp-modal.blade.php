@@ -610,7 +610,7 @@
     if (allVal.length === 6 && /^\d{6}$/.test(allVal)) {
       setTimeout(function() {
         window.submitScholarshipOtp();
-      }, 120);
+      }, 50);
     }
   }
 
@@ -820,6 +820,51 @@
     sendRealPhoneOtp(currentTargetPhone);
   };
 
+  function verifyViaServerApi(phone, otp) {
+    isVerifyingOtp = true;
+    const btn = document.getElementById("schVerifyOtpBtn");
+    const spinner = document.getElementById("schVerifyBtnSpinner");
+    const btnText = document.getElementById("schVerifyBtnText");
+
+    if (btn) btn.disabled = true;
+    if (spinner) spinner.style.display = "inline-block";
+    if (btnText) btnText.textContent = "Verifying Code...";
+    setStatus('<span class="sch-otp-spinner-dark"></span><span>Verifying authentication code...</span>');
+
+    fetch('/api/scholarship/verify-otp', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+      },
+      body: JSON.stringify({ phone: phone, otp: otp })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data && data.success) {
+        onOtpVerifiedSuccess(otp);
+      } else {
+        isVerifyingOtp = false;
+        if (btn) btn.disabled = false;
+        if (spinner) spinner.style.display = "none";
+        if (btnText) btnText.innerHTML = "Verify &amp; Start Assessment &rarr;";
+        setStatus("");
+        shakeDigits();
+        setError(data && data.message ? data.message : "Incorrect or expired OTP code. Please verify and try again.");
+      }
+    })
+    .catch(function() {
+      isVerifyingOtp = false;
+      if (btn) btn.disabled = false;
+      if (spinner) spinner.style.display = "none";
+      if (btnText) btnText.innerHTML = "Verify &amp; Start Assessment &rarr;";
+      setStatus("");
+      shakeDigits();
+      setError("Network error while verifying OTP. Please check your connection and retry.");
+    });
+  }
+
   window.submitScholarshipOtp = function() {
     if (isVerifyingOtp) return;
 
@@ -837,7 +882,7 @@
     }
 
     if (!scholarshipConfirmationResult) {
-      setError("SMS OTP request is in progress. Please wait for the SMS code to arrive on your phone.");
+      verifyViaServerApi(currentTargetPhone, otp);
       return;
     }
 
@@ -845,14 +890,31 @@
     if (btn) btn.disabled = true;
     if (spinner) spinner.style.display = "inline-block";
     if (btnText) btnText.textContent = "Verifying Code...";
-    setStatus('<span class="sch-otp-spinner-dark"></span><span>Verifying authentication code...</span>');
+    setStatus('<span class="sch-otp-spinner-dark"></span><span>Verifying SMS authentication code...</span>');
 
     scholarshipConfirmationResult.confirm(otp)
       .then(function(result) {
+        // Non-blocking backend audit sync for Firebase-verified phone
+        try {
+          fetch('/api/scholarship/verify-otp', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+            },
+            body: JSON.stringify({
+              phone: currentTargetPhone,
+              firebase_verified: true,
+              firebase_uid: (result && result.user && result.user.uid) ? result.user.uid : ''
+            })
+          }).catch(function() {});
+        } catch (e) {}
+
         onOtpVerifiedSuccess(otp);
       })
       .catch(function(err) {
-        console.error("Firebase OTP confirm error:", err);
+        console.warn("Firebase OTP confirm error:", err);
         isVerifyingOtp = false;
         if (btn) btn.disabled = false;
         if (spinner) spinner.style.display = "none";
@@ -861,12 +923,10 @@
         shakeDigits();
 
         let msg = "Incorrect OTP code. Please enter the valid 6-digit code received via SMS.";
-        if (err && err.code === "auth/invalid-verification-code") {
-          msg = "Incorrect OTP code. Please enter the valid 6-digit code received via SMS.";
-        } else if (err && err.code === "auth/code-expired") {
+        if (err && err.code === "auth/code-expired") {
           msg = "Verification code has expired. Please click Resend OTP.";
-        } else if (err && err.message) {
-          msg = err.message;
+        } else if (err && err.code === "auth/invalid-verification-code") {
+          msg = "Incorrect OTP code. Please check your SMS and re-enter.";
         }
         setError(msg);
       });
@@ -898,19 +958,20 @@
       if (typeof window.onScholarshipPhoneVerifiedSuccess === "function") {
         window.onScholarshipPhoneVerifiedSuccess();
       }
-    }, 500);
+    }, 250);
   }
 
-  // Pre-initialize Firebase in background
+  // Pre-initialize Firebase SDK & reCAPTCHA state in background for zero cold-start delay
   function prewarmScholarshipFirebase() {
     if (window.firebase && firebase.auth) {
       getScholarshipAuth(false);
+      getScholarshipAuth(true);
     }
   }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function() { setTimeout(prewarmScholarshipFirebase, 600); });
+    document.addEventListener("DOMContentLoaded", function() { setTimeout(prewarmScholarshipFirebase, 150); });
   } else {
-    setTimeout(prewarmScholarshipFirebase, 600);
+    setTimeout(prewarmScholarshipFirebase, 150);
   }
 })();
 </script>

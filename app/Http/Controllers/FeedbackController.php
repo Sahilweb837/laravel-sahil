@@ -103,8 +103,8 @@ class FeedbackController extends Controller
     public function adminIndex(Request $request)
     {
         // Auth guard
-        if (!session('admin_logged_in')) {
-            return redirect('/admin/login');
+        if (session('admin_logged_in') !== true) {
+            return redirect(admin_url('/login'));
         }
 
         $this->ensureTableExists();
@@ -159,8 +159,8 @@ class FeedbackController extends Controller
      */
     public function adminDelete($id)
     {
-        if (!session('admin_logged_in')) {
-            return redirect('/admin/login');
+        if (session('admin_logged_in') !== true) {
+            return redirect(admin_url('/login'));
         }
         Feedback::findOrFail($id)->delete();
         \App\Services\FeedbackArchiveService::syncArchive();

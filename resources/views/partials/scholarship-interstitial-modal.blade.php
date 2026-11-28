@@ -51,7 +51,7 @@
 
             <div class="scholar-guarantee-note">
                 <i class="fa-solid fa-shield-halved"></i>
-                <span>100% Free · 25 Intermediate Questions · Instant 30% Scholarship Coupon &amp; Advisor Guidance</span>
+                <span>Free Assessment · 25 Intermediate Questions · Instant 30% Scholarship Coupon &amp; Advisor Guidance</span>
             </div>
         </div>
 

@@ -134,15 +134,17 @@ class AdminBlogController extends Controller
 
             // LMS & DB Control Stats
             $dbStats = [
-                'users'        => Schema::hasTable('users')        ? DB::table('users')->count()        : 0,
-                'courses'      => Schema::hasTable('courses')      ? DB::table('courses')->count()      : 0,
-                'enrollments'  => Schema::hasTable('enrollments')  ? DB::table('enrollments')->count()  : 0,
-                'quizzes'      => Schema::hasTable('quizzes')      ? DB::table('quizzes')->count()      : 0,
-                'orders'       => Schema::hasTable('orders')       ? DB::table('orders')->count()       : 0,
-                'payments'     => Schema::hasTable('payments')     ? DB::table('payments')->count()     : 0,
-                'certificates' => Schema::hasTable('certificates') ? DB::table('certificates')->count() : 0,
-                'php_version'  => PHP_VERSION,
-                'db_name'      => DB::connection()->getDatabaseName(),
+                'users'                     => Schema::hasTable('users')                     ? DB::table('users')->count()                     : 0,
+                'courses'                   => Schema::hasTable('courses')                   ? DB::table('courses')->count()                   : 0,
+                'enrollments'               => Schema::hasTable('enrollments')               ? DB::table('enrollments')->count()               : 0,
+                'scholarship_test_attempts' => Schema::hasTable('scholarship_test_attempts') ? DB::table('scholarship_test_attempts')->count() : 0,
+                'scholarship_questions'     => Schema::hasTable('scholarship_questions')     ? DB::table('scholarship_questions')->count()     : 0,
+                'training_applications'     => Schema::hasTable('training_applications')     ? DB::table('training_applications')->count()     : 0,
+                'orders'                    => Schema::hasTable('orders')                    ? DB::table('orders')->count()                    : 0,
+                'payments'                  => Schema::hasTable('payments')                  ? DB::table('payments')->count()                  : 0,
+                'certificates'              => Schema::hasTable('certificates')              ? DB::table('certificates')->count()              : 0,
+                'php_version'               => PHP_VERSION,
+                'db_name'                   => DB::connection()->getDatabaseName(),
             ];
 
             // OpenAI API Key Status
@@ -356,7 +358,8 @@ class AdminBlogController extends Controller
             $feedbackCourses   = [];
             $dbStats = [
                 'users' => 0, 'courses' => 0, 'enrollments' => 0,
-                'quizzes' => 0, 'orders' => 0, 'payments' => 0, 'certificates' => 0,
+                'scholarship_test_attempts' => 0, 'scholarship_questions' => 0, 'training_applications' => 0,
+                'orders' => 0, 'payments' => 0, 'certificates' => 0,
                 'php_version' => PHP_VERSION, 'db_name' => 'MySQL/SQLite'
             ];
         }
@@ -387,10 +390,12 @@ class AdminBlogController extends Controller
             }
         } catch (\Throwable $e) {}
 
+        $allScholarshipTableRows = collect();
         try {
             if (Schema::hasTable('scholarship_test_attempts')) {
-                $scholarshipAttempts = \App\Models\ScholarshipTestAttempt::orderBy('id', 'desc')->get();
+                $scholarshipAttempts = \App\Models\ScholarshipTestAttempt::active()->orderBy('id', 'desc')->get();
                 $totalScholarshipAttempts = $scholarshipAttempts->count();
+                $allScholarshipTableRows = \App\Models\ScholarshipTestAttempt::orderBy('id', 'desc')->get();
             }
         } catch (\Throwable $e) {}
 
@@ -504,7 +509,7 @@ class AdminBlogController extends Controller
             'hasOpenAiKey', 'backups',
             'feedbacks', 'totalFeedbacks', 'satisfiedCount', 'dissatisfiedCount', 'fbCourseList',
             'feedbackJsonData', 'feedbackRatings', 'feedbackCourses',
-            'trainingApplications', 'scholarshipAttempts', 'totalTrainingApplicants', 'totalScholarshipAttempts',
+            'trainingApplications', 'scholarshipAttempts', 'allScholarshipTableRows', 'totalTrainingApplicants', 'totalScholarshipAttempts',
             'totalEnrolledOrPaid', 'totalPaymentsCount', 'totalPaymentsAmount', 'ordersList',
             'scholarshipSettings', 'scholarshipQuestionStats', 'allScholarshipQuestions'
         ));
@@ -668,16 +673,16 @@ class AdminBlogController extends Controller
     }
 
     /**
-     * Delete a scholarship candidate attempt from the active table so the student can retake the test,
-     * while safely preserving their full data in SQL (scholarship_attempts_archive) and JSON archive.
+     * Reset a scholarship candidate attempt inside the single `scholarship_test_attempts` table
+     * so the student can retake the test while preserving 100% of their data in the SQL table.
      */
     public function destroyScholarshipAttempt(Request $request, $id)
     {
         try {
-            $deleted = false;
+            $updated = false;
             $candidateName = 'Candidate #' . $id;
+            $permanent = $request->boolean('permanent', false);
 
-            // Ensure archive table exists
             \App\Http\Controllers\Student\LmsController::ensureScholarshipTablesExist();
 
             if (Schema::hasTable('scholarship_test_attempts')) {
@@ -687,55 +692,64 @@ class AdminBlogController extends Controller
                     $phone = $attempt->student_phone;
                     $email = $attempt->student_email;
 
-                    // 1. Permanently preserve/archive record in SQL database table `scholarship_attempts_archive`
+                    // Mirror snapshot in SQL archive for legacy compatibility
                     self::archiveScholarshipRecordToSql($attempt, 'retake_reset');
 
-                    // If student has other duplicate attempts matching phone/email, archive them too
+                    $targetQuery = \App\Models\ScholarshipTestAttempt::query();
                     if ($request->input('delete_all_for_student', true)) {
-                        $duplicates = \App\Models\ScholarshipTestAttempt::where(function ($q) use ($phone, $email) {
+                        $targetQuery->where(function ($q) use ($id, $phone, $email) {
+                            $q->where('id', $id);
                             if (!empty($phone)) $q->orWhere('student_phone', $phone);
                             if (!empty($email)) $q->orWhere('student_email', $email);
-                        })->where('id', '!=', $id)->get();
-
-                        foreach ($duplicates as $dup) {
-                            self::archiveScholarshipRecordToSql($dup, 'retake_reset');
-                        }
-
-                        // Remove from active attempts table so student can retake test
-                        \App\Models\ScholarshipTestAttempt::where(function ($q) use ($phone, $email) {
-                            if (!empty($phone)) $q->orWhere('student_phone', $phone);
-                            if (!empty($email)) $q->orWhere('student_email', $email);
-                        })->delete();
+                        });
                     } else {
-                        $attempt->delete();
+                        $targetQuery->where('id', $id);
                     }
 
-                    $deleted = true;
+                    $affectedRows = (clone $targetQuery)->get();
+                    foreach ($affectedRows as $row) {
+                        self::archiveScholarshipRecordToSql($row, 'retake_reset');
+                        if (!empty($row->coupon_code) && Schema::hasTable('coupons')) {
+                            try {
+                                DB::table('coupons')->where('code', $row->coupon_code)->update(['is_active' => false]);
+                            } catch (\Throwable $e) {}
+                        }
+                    }
+
+                    if ($permanent) {
+                        $updated = $targetQuery->delete() > 0;
+                    } else {
+                        $updated = $targetQuery->update([
+                            'attempt_status' => 'retake_reset',
+                            'updated_at' => now(),
+                        ]) > 0;
+                    }
                 }
             }
 
-            // Also check legacy/sync table scholarship_attempts if present
-            if (Schema::hasTable('scholarship_attempts')) {
-                \App\Models\ScholarshipAttempt::where('id', $id)->delete();
-            }
-
-            if (!$deleted) {
-                // Direct DB delete fallback
-                if (Schema::hasTable('scholarship_test_attempts')) {
-                    $rawRow = DB::table('scholarship_test_attempts')->where('id', $id)->first();
-                    if ($rawRow) {
-                        self::archiveScholarshipRecordToSql($rawRow, 'retake_reset');
-                        $deleted = DB::table('scholarship_test_attempts')->where('id', $id)->delete() > 0;
+            if (!$updated && Schema::hasTable('scholarship_test_attempts')) {
+                $rawRow = DB::table('scholarship_test_attempts')->where('id', $id)->first();
+                if ($rawRow) {
+                    self::archiveScholarshipRecordToSql($rawRow, 'retake_reset');
+                    if ($permanent) {
+                        $updated = DB::table('scholarship_test_attempts')->where('id', $id)->delete() > 0;
+                    } else {
+                        $updated = DB::table('scholarship_test_attempts')->where('id', $id)->update([
+                            'attempt_status' => 'retake_reset',
+                            'updated_at' => now(),
+                        ]) > 0;
                     }
                 }
             }
 
-            // Sync archive after deletion
+            // Sync JSON backup
             try {
                 \App\Services\ScholarshipArchiveService::syncArchive();
             } catch (\Throwable $e) {}
 
-            $msg = "Scholarship test record for {$candidateName} has been archived in SQL & reset successfully! The student can now retake the assessment, and their data remains permanently preserved for CSV export.";
+            $msg = $permanent
+                ? "Scholarship record for {$candidateName} permanently removed."
+                : "Scholarship attempt for {$candidateName} has been reset (marked retake_reset in scholarship_test_attempts). Candidate can retake the test while all data stays preserved in SQL.";
 
             if ($request->expectsJson() || $request->ajax()) {
                 return response()->json([
@@ -747,7 +761,7 @@ class AdminBlogController extends Controller
 
             return redirect(admin_url('dashboard#trainingTab'))->with('success', $msg);
         } catch (\Throwable $e) {
-            $errMsg = 'Failed to delete scholarship attempt: ' . $e->getMessage();
+            $errMsg = 'Failed to update scholarship attempt: ' . $e->getMessage();
             if ($request->expectsJson() || $request->ajax()) {
                 return response()->json([
                     'success' => false,
@@ -759,7 +773,7 @@ class AdminBlogController extends Controller
     }
 
     /**
-     * Export all scholarship candidates (both active and retake/archived) as a CSV spreadsheet.
+     * Export all scholarship candidates (both active and retake-reset) cleanly from the single primary table.
      */
     public function exportScholarshipCsv(Request $request)
     {
@@ -772,7 +786,12 @@ class AdminBlogController extends Controller
                     ->orderBy('id', 'desc')
                     ->get()
                     ->map(function ($r) {
-                        $r->record_type = 'Active Candidate';
+                        $st = $r->attempt_status ?? 'active';
+                        $r->record_type = match ($st) {
+                            'retake_reset', 'deleted_by_admin' => 'Retake Allowed (Previous Attempt)',
+                            'registered' => 'Registered (Test Pending)',
+                            default => 'Active Candidate',
+                        };
                         return (array)$r;
                     });
             }
@@ -917,6 +936,125 @@ class AdminBlogController extends Controller
             return redirect(admin_url('dashboard#trainingTab'))->with('error', $res['message']);
         } catch (\Throwable $e) {
             return redirect(admin_url('dashboard#trainingTab'))->with('error', 'Restore failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Resolve all SQL table names cleanly for SQLite or MySQL.
+     */
+    private function getAllDatabaseTableNames(): array
+    {
+        $driver = DB::getDriverName();
+        $tables = [];
+
+        if ($driver === 'sqlite') {
+            $raw = DB::select("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name");
+            foreach ($raw as $row) {
+                if (!empty($row->name)) {
+                    $tables[] = $row->name;
+                }
+            }
+        } else {
+            $raw = DB::select('SHOW TABLES');
+            foreach ($raw as $row) {
+                $arr = (array) $row;
+                $name = reset($arr);
+                if (!empty($name)) {
+                    $tables[] = (string) $name;
+                }
+            }
+            sort($tables);
+        }
+
+        return $tables;
+    }
+
+    /**
+     * Admin: Return live database tables metadata and row counts.
+     */
+    public function getDatabaseTables(): JsonResponse
+    {
+        try {
+            \App\Http\Controllers\Student\LmsController::ensureScholarshipTablesExist();
+            $tableNames = $this->getAllDatabaseTableNames();
+            $results = [];
+
+            foreach ($tableNames as $tbl) {
+                try {
+                    $count = DB::table($tbl)->count();
+                    $cols = Schema::getColumnListing($tbl);
+                    $results[] = [
+                        'name' => $tbl,
+                        'rows' => $count,
+                        'columns_count' => count($cols),
+                        'columns' => $cols,
+                        'is_primary_scholarship' => ($tbl === 'scholarship_test_attempts'),
+                    ];
+                } catch (\Throwable $e) {
+                    $results[] = [
+                        'name' => $tbl,
+                        'rows' => 0,
+                        'columns_count' => 0,
+                        'columns' => [],
+                        'is_primary_scholarship' => ($tbl === 'scholarship_test_attempts'),
+                    ];
+                }
+            }
+
+            return response()->json([
+                'success' => true,
+                'driver' => DB::getDriverName(),
+                'database' => DB::connection()->getDatabaseName(),
+                'tables' => $results,
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to inspect database tables: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
+     * Admin: Inspect rows inside an authorized database table (read-only preview).
+     */
+    public function getDatabaseTableRows(Request $request, string $table): JsonResponse
+    {
+        try {
+            if (!preg_match('/^[a-zA-Z0-9_]+$/', $table)) {
+                return response()->json(['success' => false, 'message' => 'Invalid table name.'], 400);
+            }
+
+            $allowedTables = $this->getAllDatabaseTableNames();
+            if (!in_array($table, $allowedTables, true)) {
+                return response()->json(['success' => false, 'message' => 'Table not found in database.'], 404);
+            }
+
+            $columns = Schema::getColumnListing($table);
+            $hiddenCols = ['password', 'remember_token'];
+            $selectCols = array_values(array_diff($columns, $hiddenCols));
+
+            $limit = min(100, max(10, (int) $request->query('limit', 50)));
+            $orderCol = in_array('id', $selectCols, true) ? 'id' : ($selectCols[0] ?? null);
+
+            $query = DB::table($table)->select($selectCols);
+            if ($orderCol) {
+                $query->orderBy($orderCol, 'desc');
+            }
+            $rows = $query->limit($limit)->get();
+
+            return response()->json([
+                'success' => true,
+                'table' => $table,
+                'total_rows' => DB::table($table)->count(),
+                'columns' => $selectCols,
+                'rows' => $rows,
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to query table rows: ' . $e->getMessage(),
+            ], 500);
         }
     }
 
@@ -1125,9 +1263,9 @@ class AdminBlogController extends Controller
                 ? 'Blog article "' . $blog->title . '" published successfully!'
                 : 'Blog article "' . $blog->title . '" saved as a draft.';
 
-            return redirect('/admin/dashboard')->with('success', $message);
+            return redirect(admin_url('/dashboard'))->with('success', $message);
         } catch (\Throwable $e) {
-            return redirect('/admin/dashboard')->with('error', 'Error creating blog: ' . $e->getMessage());
+            return redirect(admin_url('/dashboard'))->with('error', 'Error creating blog: ' . $e->getMessage());
         }
     }
 
@@ -1224,11 +1362,12 @@ class AdminBlogController extends Controller
                     $titles = $request->section_titles;
                     $contents = $request->section_contents ?? [];
                     $videoUrls = $request->section_video_urls ?? [];
+                    $existingImages = $request->existing_section_images ?? [];
                     $images = $request->file('section_images') ?? [];
 
                     foreach ($titles as $index => $sTitle) {
                         if (trim($sTitle) !== '') {
-                            $sImagePath = null;
+                            $sImagePath = !empty($existingImages[$index]) ? $existingImages[$index] : null;
                             if (isset($images[$index]) && $images[$index]->isValid()) {
                                 $sFile = $images[$index];
                                 $sFilename = time() . '_sec_' . $index . '_' . Str::slug(pathinfo($sFile->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $sFile->getClientOriginalExtension();
@@ -1237,6 +1376,9 @@ class AdminBlogController extends Controller
                             }
 
                             $hTag = $request->section_heading_types[$index] ?? 'h2';
+                            if (!in_array($hTag, ['h2', 'h3', 'h4'], true)) {
+                                $hTag = 'h2';
+                            }
                             $formattedTitle = "<{$hTag}>" . htmlspecialchars($sTitle) . "</{$hTag}>";
 
                             BlogSection::create([
@@ -1280,7 +1422,7 @@ class AdminBlogController extends Controller
                 ]);
             }
 
-            return redirect('/admin/dashboard')->with('success', 'Blog article "' . $blog->title . '" updated successfully!');
+            return redirect(admin_url('/dashboard'))->with('success', 'Blog article "' . $blog->title . '" updated successfully!');
         } catch (\Throwable $e) {
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
@@ -1288,7 +1430,7 @@ class AdminBlogController extends Controller
                     'message' => 'Error updating blog: ' . $e->getMessage()
                 ], 422);
             }
-            return redirect('/admin/dashboard')->with('error', 'Error updating blog: ' . $e->getMessage());
+            return redirect(admin_url('/dashboard'))->with('error', 'Error updating blog: ' . $e->getMessage());
         }
     }
 
@@ -1911,7 +2053,10 @@ class AdminBlogController extends Controller
             if (is_array($rawSections)) {
                 foreach ($rawSections as $sec) {
                     $secObj = new \stdClass();
-                    $secObj->section_title = $sec['title'] ?? ($sec['section_title'] ?? '');
+                    $rawSecTitle = trim((string) ($sec['title'] ?? ($sec['section_title'] ?? '')));
+                    $secObj->section_title = ($rawSecTitle !== '' && !preg_match('/^<h[1-6]\b/i', $rawSecTitle))
+                        ? '<h2>' . e($rawSecTitle) . '</h2>'
+                        : $rawSecTitle;
                     $secObj->section_content = $sec['content'] ?? ($sec['section_content'] ?? '');
                     $secObj->section_image = $sec['image'] ?? ($sec['section_image'] ?? null);
                     if (!empty($secObj->section_title) || !empty($secObj->section_content) || !empty($secObj->section_image)) {
@@ -1921,12 +2066,13 @@ class AdminBlogController extends Controller
             }
             $blog->setRelation('sections', $sectionsCollection);
 
-            // Fetch recent blogs for the sidebar
+            // Fetch recent blogs & related placeholder for preview sidebar/footer
             $recentBlogs = \App\Models\Blog::where('status', 'published')
                 ->where('id', '!=', $blog->id)
                 ->orderBy('date_posted', 'desc')
                 ->limit(4)
                 ->get();
+            $relatedBlogs = collect();
 
             // Fetch categories for the sidebar
             $categories = \App\Models\Category::where('status', 'active')->limit(6)->get();
@@ -1946,7 +2092,7 @@ class AdminBlogController extends Controller
                 . '</div>';
 
             $viewName = view()->exists('frontend.blog.show') ? 'frontend.blog.show' : 'blogs.show';
-            $html = view($viewName, compact('blog', 'recentBlogs', 'categories'))->render();
+            $html = view($viewName, compact('blog', 'recentBlogs', 'relatedBlogs', 'categories'))->render();
 
             if (strpos($html, '<body') !== false) {
                 $html = preg_replace('/(<body[^>]*>)/i', '$1' . $previewNotice, $html, 1);

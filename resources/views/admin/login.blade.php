@@ -398,14 +398,19 @@
             <div id="authAlert" class="alert-error" style="display: none;"></div>
 
             @if (session('error'))
-                <div class="alert-error">
+                <div class="alert-error" role="alert">
                     <i class="fa-solid fa-circle-exclamation"></i>
                     <span>{{ session('error') }}</span>
+                </div>
+            @elseif ($errors->any())
+                <div class="alert-error" role="alert">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>Invalid credentials. Please verify your username/ID and password.</span>
                 </div>
             @endif
 
             @if (session('success'))
-                <div class="alert-success">
+                <div class="alert-success" role="status">
                     <i class="fa-solid fa-circle-check"></i>
                     <span>{{ session('success') }}</span>
                 </div>
@@ -415,18 +420,18 @@
             <form method="POST" action="{{ admin_url('/login') }}" autocomplete="off">
                 @csrf
                 <div class="form-group">
-                    <label for="username">USER PROFILE</label>
+                    <label for="username">ADMIN USERNAME OR EMAIL</label>
                     <div class="input-wrapper">
                         <i class="fa-regular fa-user input-icon"></i>
-                        <input type="text" id="username" name="username" class="form-control" placeholder="Enter admin username" value="{{ old('username') }}" required autofocus>
+                        <input type="text" id="username" name="username" class="form-control" placeholder="Enter username or email" value="{{ old('username') }}" autocomplete="username" required autofocus>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="password">SECURITY KEY</label>
+                    <label for="password">PASSWORD / SECURITY KEY</label>
                     <div class="input-wrapper">
                         <i class="fa-solid fa-key input-icon"></i>
-                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter password" required>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter password" autocomplete="current-password" required>
                         <i class="fa-regular fa-eye toggle-password" id="eyeToggle" onclick="togglePasswordVisibility()"></i>
                     </div>
                 </div>

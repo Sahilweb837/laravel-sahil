@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Student Registration & OTP Login - Netcoder Technology')
 
@@ -179,13 +179,6 @@
                     </button>
                 </div>
             </form>
-
-            <div class="dummy-box">
-                <span style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;display:block;margin-bottom:8px;">⚡ Instant 1-Click Fast Logins</span>
-                <a href="{{ url('/auth/dummy-login?role=student') }}" class="btn-dummy btn-dummy-student"><i class="fa-solid fa-user-graduate"></i> Student Login</a>
-                <a href="{{ url('/auth/dummy-login?role=instructor') }}" class="btn-dummy btn-dummy-instructor"><i class="fa-solid fa-user-tie"></i> Instructor Login</a>
-                <a href="{{ url('/auth/dummy-login?role=admin') }}" class="btn-dummy btn-dummy-admin"><i class="fa-solid fa-user-gear"></i> Admin Login</a>
-            </div>
         </div>
 
     </div>
@@ -218,7 +211,7 @@ function sendOtpStep() {
     setTimeout(() => {
         document.getElementById('phoneSection').style.display = 'none';
         document.getElementById('otpSection').style.display   = 'block';
-        document.getElementById('otpSentMsg').textContent     = '📱 OTP sent to +91 ' + phone + '  (Use 123456 for testing)';
+        document.getElementById('otpSentMsg').textContent     = '📱 OTP sent via SMS to +91 ' + phone;
         document.getElementById('stepDot1').className  = 'step-dot done';
         document.getElementById('stepDot1').innerHTML  = '<i class="fa-solid fa-check" style="font-size:11px;"></i>';
         document.getElementById('stepLine1').className = 'step-line done';
@@ -309,7 +302,7 @@ function verifyOtpStep() {
         document.getElementById('verifyingMsg').style.display = 'none';
         document.getElementById('verifyBtn').disabled = false;
         document.getElementById('verifyBtn').innerHTML = '<i class="fa-solid fa-check"></i> Verify &amp; Open Dashboard';
-        window.location.href = '{{ url("/auth/dummy-login?role=student") }}';
+        document.getElementById('err_otp').textContent = 'OTP verification failed. Please check your connection and try again.';
     });
 }
 
@@ -345,7 +338,7 @@ function startCountdown() {
 
 function resendOtp() {
     const phone = document.getElementById('userPhone').value.trim();
-    document.getElementById('otpSentMsg').textContent = '📱 New OTP sent to +91 ' + phone + '  (Use 123456 for testing)';
+    document.getElementById('otpSentMsg').textContent = '📱 New OTP sent via SMS to +91 ' + phone;
     otpIds.forEach(i => { document.getElementById(i).value=''; document.getElementById(i).classList.remove('otp-filled','otp-error'); });
     document.getElementById('otp1').focus();
     document.getElementById('err_otp').textContent = '';

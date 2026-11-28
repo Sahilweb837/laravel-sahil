@@ -41,25 +41,61 @@
         {{-- Admin Access Control --}}
         <div class="panel">
             <div class="panel-header">
-                <h2><i class="fa-solid fa-user-lock" style="color: var(--indigo);"></i> Admin Access Control</h2>
+                <h2><i class="fa-solid fa-user-lock" style="color: var(--indigo);"></i> Admin Access Control &amp; Auth</h2>
             </div>
             
-            <div style="background: #fff8f5; border: 1px solid #ffedd5; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
-                <h4 style="font-size: 0.95rem; font-weight: 700; color: #c2410c; margin-bottom: 12px;"><i class="fa-solid fa-circle-info"></i> How Firebase Admin Auth Works</h4>
-                <ul style="font-size: 0.85rem; color: #64748b; line-height: 1.8; padding-left: 20px;">
-                    <li>First Google login automatically becomes the authorized admin</li>
-                    <li>Additional emails can be added below (comma-separated)</li>
-                    <li>Only whitelisted Google accounts can access the admin panel</li>
-                    <li>Standard credentials (admin / admin123) always work as fallback</li>
+            @php
+                $hasCustomCreds = \App\Http\Controllers\AdminAuthController::hasCustomCredentials();
+                $configuredAdminUser = \App\Http\Controllers\AdminAuthController::getSetting('admin_username', admin_prefix());
+            @endphp
+
+            <div style="background: {{ $hasCustomCreds ? '#ecfdf5' : '#fff7ed' }}; border: 1px solid {{ $hasCustomCreds ? '#bbf7d0' : '#fed7aa' }}; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px;">
+                <h4 style="font-size: 0.95rem; font-weight: 700; color: {{ $hasCustomCreds ? '#065f46' : '#c2410c' }}; margin-bottom: 10px;">
+                    <i class="fa-solid fa-shield-halved"></i> {{ $hasCustomCreds ? 'Hardened Admin Auth Active' : 'Security Recommendation' }}
+                </h4>
+                <ul style="font-size: 0.85rem; color: #475569; line-height: 1.75; padding-left: 20px; margin: 0;">
+                    <li>Brute-force rate limiting (5 attempts / 2 min cooldown) active</li>
+                    <li>Failed logins never reveal valid usernames, IDs, or passwords</li>
+                    <li>Only verified admin accounts and configured credentials can sign in</li>
+                    <li>{{ $hasCustomCreds ? 'Custom bcrypt hashed admin password is active.' : 'Set a strong custom admin password below to lock down bootstrap access.' }}</li>
                 </ul>
             </div>
+
+            {{-- Admin Credentials Manager --}}
+            <form method="POST" action="{{ admin_url('/security/credentials') }}" id="credentialsForm" onsubmit="return handleCredentialsSubmit(event)" style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
+                @csrf
+                <h4 style="font-size: 0.92rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">
+                    <i class="fa-solid fa-key" style="color: var(--primary-color);"></i> Update Admin Username &amp; Password
+                </h4>
+                <div class="form-group">
+                    <label>Admin Username <span style="color:var(--primary-color)">*</span></label>
+                    <input type="text" name="admin_username" class="form-control" value="{{ $configuredAdminUser }}" required minlength="3" maxlength="100" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Current Password <span style="color:var(--primary-color)">*</span></label>
+                    <input type="password" name="current_password" class="form-control" placeholder="Enter your current admin password" required autocomplete="current-password">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>New Password <span style="color:var(--primary-color)">*</span></label>
+                        <input type="password" name="new_password" class="form-control" placeholder="Min. 8 characters" required minlength="8" autocomplete="new-password">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Confirm New Password <span style="color:var(--primary-color)">*</span></label>
+                        <input type="password" name="new_password_confirmation" class="form-control" placeholder="Re-enter new password" required minlength="8" autocomplete="new-password">
+                    </div>
+                </div>
+                <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+                    <button type="submit" class="btn-publish" id="credentialsSubmitBtn"><i class="fa-solid fa-lock"></i> Update Credentials</button>
+                </div>
+            </form>
             
-            <form method="POST" action="{{ url('/admin/security/update') }}" id="securityForm" onsubmit="return handleSecuritySubmit(event)">
+            <form method="POST" action="{{ admin_url('/security/update') }}" id="securityForm" onsubmit="return handleSecuritySubmit(event)">
                 @csrf
                 <div class="form-group">
                     <label>Allowed Admin Email(s) <span style="color:var(--primary-color)">*</span></label>
-                    <input type="email" name="admin_allowed_email" class="form-control" value="{{ \App\Http\Controllers\AdminAuthController::getSetting('admin_allowed_email', '') }}" placeholder="admin@example.com (comma-separated for multiple)">
-                    <small style="color: var(--text-muted);">Comma-separated list of Google accounts allowed for Firebase login. First login auto-sets this.</small>
+                    <input type="text" name="admin_allowed_email" class="form-control" value="{{ \App\Http\Controllers\AdminAuthController::getSetting('admin_allowed_email', '') }}" placeholder="admin@example.com (comma-separated for multiple)">
+                    <small style="color: var(--text-muted);">Comma-separated whitelist of Google accounts explicitly permitted for verified Firebase login.</small>
                 </div>
                 
                 <div class="form-group" style="margin-top: 20px;">
@@ -69,10 +105,10 @@
                             <div class="profile-avatar" style="width: 44px; height: 44px; font-size: 1.2rem;">{{ strtoupper(substr(session('admin_username', 'A'), 0, 1)) }}</div>
                             <div>
                                 <div style="font-weight: 700; font-size: 1rem;">{{ session('admin_username', 'Administrator') }}</div>
-                                <div style="font-size: 0.85rem; color: var(--text-muted);">{{ session('admin_email', 'No email') }}</div>
+                                <div style="font-size: 0.85rem; color: var(--text-muted);">{{ session('admin_email') ?: 'Session IP: ' . (session('admin_login_ip') ?? request()->ip()) }}</div>
                                 <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
                                     <span class="status-badge {{ session('admin_auth_method') === 'google_firebase' ? 'status-published' : 'status-draft' }}">
-                                        {{ session('admin_auth_method') === 'google_firebase' ? 'Firebase Google Auth' : 'Username/Password' }}
+                                        {{ session('admin_auth_method') === 'google_firebase' ? 'Firebase Google Auth' : 'Hashed Credentials' }}
                                     </span>
                                 </div>
                             </div>
@@ -81,7 +117,7 @@
                 </div>
                 
                 <div class="modal-foot" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-color);">
-                    <button type="submit" class="btn-publish" id="securitySubmitBtn"><i class="fa-solid fa-save"></i> Save Security Settings</button>
+                    <button type="submit" class="btn-publish" id="securitySubmitBtn"><i class="fa-solid fa-save"></i> Save Allowed Emails</button>
                 </div>
             </form>
         </div>
@@ -171,38 +207,94 @@
 </div>
 
 <script>
+    async function parseJsonOrTextResponse(response) {
+        const contentType = response.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+            return await response.json().catch(() => null);
+        }
+        const text = await response.text();
+        return { success: text.includes('success'), message: null };
+    }
+
+    async function handleCredentialsSubmit(event) {
+        event.preventDefault();
+        const form = event.target;
+        const btn = document.getElementById('credentialsSubmitBtn');
+        const formData = new FormData(form);
+
+        if (btn) setButtonLoading(btn, true);
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                }
+            });
+
+            if (response.redirected) {
+                window.location.href = response.url;
+                return false;
+            }
+
+            const data = await parseJsonOrTextResponse(response);
+            if (response.ok && data && data.success) {
+                showToast('success', 'Credentials Updated', data.message || 'Admin username and password updated cleanly!');
+                form.querySelectorAll('input[type="password"]').forEach(el => { el.value = ''; });
+            } else {
+                let errMsg = (data && data.message) ? data.message : 'Failed to update credentials.';
+                if (data && data.errors) {
+                    const firstErr = Object.values(data.errors).flat()[0];
+                    if (firstErr) errMsg = firstErr;
+                }
+                showToast('error', 'Verification Error', errMsg);
+            }
+        } catch (error) {
+            showToast('error', 'Error', 'Failed to update credentials: ' + error.message);
+        } finally {
+            if (btn) setButtonLoading(btn, false);
+        }
+
+        return false;
+    }
+
     async function handleSecuritySubmit(event) {
         event.preventDefault();
         const form = event.target;
         const btn = document.getElementById('securitySubmitBtn');
         const formData = new FormData(form);
         
-        setButtonLoading(btn, true);
+        if (btn) setButtonLoading(btn, true);
         
         try {
             const response = await fetch(form.action, {
                 method: 'POST',
                 body: formData,
                 headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
                 }
             });
             
             if (response.redirected) {
                 window.location.href = response.url;
-                return;
+                return false;
             }
             
-            const text = await response.text();
-            if (text.includes('success')) {
-                showToast('success', 'Settings Saved', 'Admin security settings updated successfully!');
+            const data = await parseJsonOrTextResponse(response);
+            if (response.ok && data && data.success) {
+                showToast('success', 'Settings Saved', data.message || 'Admin security settings updated successfully!');
             } else {
-                showToast('error', 'Error', 'Failed to update settings');
+                showToast('error', 'Error', (data && data.message) || 'Failed to update settings');
             }
         } catch (error) {
             showToast('error', 'Error', 'Failed to update settings: ' + error.message);
         } finally {
-            setButtonLoading(btn, false);
+            if (btn) setButtonLoading(btn, false);
         }
         
         return false;

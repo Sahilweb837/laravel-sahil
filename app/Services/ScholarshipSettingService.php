@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Schema;
 class ScholarshipSettingService
 {
     protected static string $settingsFile = 'scholarship_settings.json';
+    protected static ?array $cachedSettings = null;
 
     /**
      * Get path to the scholarship settings JSON file
@@ -72,7 +73,7 @@ class ScholarshipSettingService
                     'name' => '6 Months — Professional Diploma',
                     'display_name' => '6 Months',
                     'badge' => 'Professional Diploma & Full Internship',
-                    'sub' => '100% Placement Support & Stipend Track',
+                    'sub' => 'Placement Support & Stipend Track',
                     'btn_text' => 'Start 6-Month Assessment Now',
                     'base_fee' => 21500.00,
                     'offline_fee' => 21500.00,
@@ -229,6 +230,10 @@ class ScholarshipSettingService
      */
     public static function getSettings(): array
     {
+        if (self::$cachedSettings !== null) {
+            return self::$cachedSettings;
+        }
+
         $filePath = self::getFilePath();
         if (File::exists($filePath)) {
             try {
@@ -236,7 +241,8 @@ class ScholarshipSettingService
                 $decoded = json_decode($content, true);
                 if (is_array($decoded) && !empty($decoded['tenures'])) {
                     // Merge with defaults to ensure all keys exist
-                    return array_replace_recursive(self::getDefaultSettings(), $decoded);
+                    self::$cachedSettings = array_replace_recursive(self::getDefaultSettings(), $decoded);
+                    return self::$cachedSettings;
                 }
             } catch (\Throwable $e) {}
         }
@@ -244,6 +250,7 @@ class ScholarshipSettingService
         // Return defaults and write file
         $defaults = self::getDefaultSettings();
         self::saveSettings($defaults);
+        self::$cachedSettings = $defaults;
         return $defaults;
     }
 
@@ -253,6 +260,7 @@ class ScholarshipSettingService
     public static function saveSettings(array $settings): bool
     {
         try {
+            self::$cachedSettings = null;
             $filePath = self::getFilePath();
             $dir = dirname($filePath);
             if (!File::isDirectory($dir)) {

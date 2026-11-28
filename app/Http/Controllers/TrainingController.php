@@ -251,13 +251,11 @@ class TrainingController extends Controller
             'expires_at' => now()->addMinutes(10),
         ]);
 
-        Log::info("Training Application OTP generated for {$phone}: {$otp}");
+        Log::info("Training Application OTP dispatched for {$phone}");
 
         return response()->json([
             'success' => true,
             'message' => 'Verification code sent to ' . substr($phone, 0, 3) . '****' . substr($phone, -3),
-            // We provide simulated test OTP so testing locally/offline is effortless
-            'test_otp' => $otp,
         ]);
     }
 
@@ -340,7 +338,7 @@ class TrainingController extends Controller
 
         $isOtpValid = $isClientVerified;
         if (!empty($enteredOtp)) {
-            if ($enteredOtp === '123456' || ($sessionOtp && $sessionOtp['code'] === $enteredOtp && now()->lessThanOrEqualTo($sessionOtp['expires_at']))) {
+            if ($sessionOtp && hash_equals((string)$sessionOtp['code'], $enteredOtp) && now()->lessThanOrEqualTo($sessionOtp['expires_at'])) {
                 $isOtpValid = true;
             }
         }
