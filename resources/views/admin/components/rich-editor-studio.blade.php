@@ -203,7 +203,7 @@
     }
     .nc-surface .blog-table-wrap {
         overflow-x: auto;
-        border: 1px solid #cbd5e1;
+        border: 1.5px solid #94a3b8;
         border-radius: 10px;
         background: #ffffff;
     }
@@ -221,17 +221,19 @@
         font-weight: 700;
         font-size: 0.9rem;
         color: #0f172a;
-        padding: 10px 14px 6px;
+        padding: 10px 14px 8px;
+        background: #f8fafc;
+        border-bottom: 1.5px solid #cbd5e1;
     }
     .nc-surface th, .nc-surface td {
-        border: 1px solid #cbd5e1;
+        border: 1.5px solid #cbd5e1;
         padding: 10px 12px;
         text-align: left;
         vertical-align: top;
         min-width: 85px;
     }
     .nc-surface th {
-        background: #f8fafc;
+        background: #f1f5f9;
         font-weight: 700;
         color: #0f172a;
     }
@@ -241,15 +243,23 @@
         outline-offset: -2px;
         background: #fffaf5 !important;
     }
+    .nc-surface table.blog-table-grid thead th {
+        background: #f1f5f9;
+        color: #0f172a;
+        border: 1.5px solid #94a3b8;
+    }
+    .nc-surface table.blog-table-grid tbody td {
+        border: 1.5px solid #cbd5e1;
+    }
     .nc-surface table.blog-table-branded thead th {
         background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
         color: #ffffff;
-        border-color: #ea580c;
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
     }
     .nc-surface table.blog-table-dark thead th {
         background: #0f172a;
         color: #ffffff;
-        border-color: #1e293b;
+        border: 1.5px solid #334155;
     }
     .nc-surface table.blog-table-striped tbody tr:nth-child(even) td {
         background: #f8fafc;
@@ -362,49 +372,60 @@
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                         <div class="form-group" style="margin-bottom: 0;">
-                            <label>Columns (1–12)</label>
+                            <label>How Many Columns? (1–12)</label>
                             <input type="number" id="ncTableCols" class="form-control" min="1" max="12" value="3" oninput="refreshNcManualTablePreview()">
                         </div>
                         <div class="form-group" style="margin-bottom: 0;">
-                            <label>Rows (1–30)</label>
-                            <input type="number" id="ncTableRows" class="form-control" min="1" max="30" value="4" oninput="refreshNcManualTablePreview()">
+                            <label>How Many Rows? (1–50)</label>
+                            <input type="number" id="ncTableRows" class="form-control" min="1" max="50" value="4" oninput="refreshNcManualTablePreview()">
                         </div>
                         <div class="form-group" style="margin-bottom: 0;">
-                            <label>Design Style</label>
+                            <label>Data Grid Style</label>
                             <select id="ncTableStyle" class="form-control" onchange="refreshNcManualTablePreview()">
-                                <option value="blog-table-branded">Netcoder Orange Header</option>
-                                <option value="blog-table-striped">Striped Zebra Table</option>
-                                <option value="blog-table-dark">Dark Modern Header</option>
-                                <option value="blog-table-clean">Clean Bordered</option>
+                                <option value="blog-table-grid" selected>Data Grid (Full Border Lines)</option>
+                                <option value="blog-table-branded">Netcoder Orange Header Grid</option>
+                                <option value="blog-table-striped">Striped Zebra Data Grid</option>
+                                <option value="blog-table-dark">Dark Modern Header Grid</option>
+                                <option value="blog-table-clean">Clean Bordered Table</option>
                             </select>
                         </div>
                         <div class="form-group" style="margin-bottom: 0;">
-                            <label>Table Caption (Optional)</label>
-                            <input type="text" id="ncTableCaption" class="form-control" placeholder="e.g. Comparison Overview">
+                            <label>Table Caption / Heading (Optional)</label>
+                            <input type="text" id="ncTableCaption" class="form-control" placeholder="e.g. Fee Breakdown / Feature Comparison">
                         </div>
-                        <div style="grid-column: 1 / -1; display: flex; gap: 18px; align-items: center; padding-top: 4px;">
+                        <div style="grid-column: 1 / -1; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; padding-top: 4px;">
                             <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.84rem; margin: 0;">
                                 <input type="checkbox" id="ncTableHasHeader" checked onchange="refreshNcManualTablePreview()" style="accent-color: #ea580c;">
                                 Header Row (&lt;th&gt;)
                             </label>
                             <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.84rem; margin: 0;">
+                                <input type="checkbox" id="ncTableSerialCol" onchange="refreshNcManualTablePreview()" style="accent-color: #ea580c;">
+                                Add Row No. (#) Column
+                            </label>
+                            <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.84rem; margin: 0;">
                                 <input type="checkbox" id="ncTableFillDummy" checked onchange="refreshNcManualTablePreview()" style="accent-color: #ea580c;">
-                                Pre-fill Editable Sample Text
+                                Pre-fill Sample Text
                             </label>
                         </div>
                     </div>
                 </div>
 
                 <div style="margin-top: 16px;">
-                    <div style="font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 6px;">
-                        <i class="fa-solid fa-pen" style="color: #ea580c;"></i> Type or customize table cells below before inserting (you can also edit directly inside the article editor):
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                        <span style="font-size: 0.8rem; font-weight: 700; color: #334155;">
+                            <i class="fa-solid fa-table-cells" style="color: #ea580c;"></i> Editable Bordered Data Grid Preview (type right into any cell):
+                        </span>
+                        <div style="display: inline-flex; gap: 6px;">
+                            <button type="button" class="nc-ctx-btn" onclick="adjustNcGridDim('rows', 1)"><i class="fa-solid fa-plus"></i> Row</button>
+                            <button type="button" class="nc-ctx-btn" onclick="adjustNcGridDim('cols', 1)"><i class="fa-solid fa-plus"></i> Col</button>
+                        </div>
                     </div>
-                    <div id="ncManualTablePreviewWrap" style="max-height: 220px; overflow: auto; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff;"></div>
+                    <div id="ncManualTablePreviewWrap" style="max-height: 240px; overflow: auto; border: 1.5px solid #94a3b8; border-radius: 10px; background: #fff;"></div>
                 </div>
 
                 <div class="modal-foot" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
                     <button type="button" class="btn-action-top" onclick="closeNcTableModal()">Cancel</button>
-                    <button type="button" class="btn-publish" onclick="insertManualNcTable()"><i class="fa-solid fa-table"></i> Insert Table</button>
+                    <button type="button" class="btn-publish" onclick="insertManualNcTable()"><i class="fa-solid fa-table"></i> Insert Data Grid Table</button>
                 </div>
             </div>
 
@@ -831,8 +852,8 @@
                     }
                 }
             } else if (action === 'cycleStyle') {
-                const styles = ['blog-table-branded', 'blog-table-striped', 'blog-table-dark', 'blog-table-clean'];
-                const current = styles.find(s => table.classList.contains(s)) || 'blog-table-clean';
+                const styles = ['blog-table-grid', 'blog-table-branded', 'blog-table-striped', 'blog-table-dark', 'blog-table-clean'];
+                const current = styles.find(s => table.classList.contains(s)) || 'blog-table-grid';
                 const next = styles[(styles.indexOf(current) + 1) % styles.length];
                 styles.forEach(s => table.classList.remove(s));
                 table.classList.add(next);
@@ -1018,30 +1039,67 @@
         document.getElementById('ncDummyTablePane').style.display = tab === 'dummy' ? 'block' : 'none';
     };
 
+    window.adjustNcGridDim = function(dim, delta) {
+        const el = document.getElementById(dim === 'rows' ? 'ncTableRows' : 'ncTableCols');
+        if (!el) return;
+        const max = dim === 'rows' ? 50 : 12;
+        el.value = Math.min(max, Math.max(1, parseInt(el.value || '1', 10) + delta));
+        refreshNcManualTablePreview();
+    };
+
     window.refreshNcManualTablePreview = function() {
-        const rows = Math.min(30, Math.max(1, parseInt(document.getElementById('ncTableRows')?.value || '4', 10)));
+        const rows = Math.min(50, Math.max(1, parseInt(document.getElementById('ncTableRows')?.value || '4', 10)));
         const cols = Math.min(12, Math.max(1, parseInt(document.getElementById('ncTableCols')?.value || '3', 10)));
         const hasHeader = !!document.getElementById('ncTableHasHeader')?.checked;
+        const addSerial = !!document.getElementById('ncTableSerialCol')?.checked;
         const fillDummy = !!document.getElementById('ncTableFillDummy')?.checked;
+        const styleClass = document.getElementById('ncTableStyle')?.value || 'blog-table-grid';
         highlightNcGrid(Math.min(8, rows), Math.min(8, cols));
 
-        const previewRows = Math.min(rows, 10);
-        let html = '<table class="nc-mini-preview-table">';
+        // Preserve already typed cell values when dimensions change
+        const prevValues = {};
+        document.querySelectorAll('#ncManualTablePreviewWrap input').forEach(inp => {
+            prevValues[`${inp.dataset.r}_${inp.dataset.c}`] = inp.value;
+        });
+
+        const previewRows = Math.min(rows, 12);
+        const headerStyle = styleClass === 'blog-table-branded'
+            ? 'background:#ea580c; color:#fff; border:1.5px solid rgba(255,255,255,0.35);'
+            : (styleClass === 'blog-table-dark' ? 'background:#0f172a; color:#fff; border:1.5px solid #334155;' : 'background:#f1f5f9; color:#0f172a; border:1.5px solid #94a3b8;');
+
+        let html = `<table class="nc-mini-preview-table ${styleClass}">`;
         for (let r = 0; r < previewRows; r++) {
             const isHeader = hasHeader && r === 0;
+            const stripeBg = (!isHeader && styleClass === 'blog-table-striped' && r % 2 === 0) ? 'background:#f8fafc;' : '';
             html += '<tr>';
+            if (addSerial) {
+                if (isHeader) {
+                    html += `<th style="${headerStyle} width:48px; text-align:center;">#</th>`;
+                } else {
+                    const rowNum = hasHeader ? r : r + 1;
+                    html += `<td style="border:1.5px solid #cbd5e1; width:48px; text-align:center; font-weight:700; color:#64748b; ${stripeBg}">${rowNum}</td>`;
+                }
+            }
             for (let c = 0; c < cols; c++) {
-                const defaultVal = fillDummy
-                    ? (isHeader ? `Column ${c + 1}` : `Sample R${r + (hasHeader ? 0 : 1)} C${c + 1}`)
+                const key = `${r}_${c}`;
+                const fallbackVal = fillDummy
+                    ? (isHeader ? `Column ${c + 1}` : `Row ${r + (hasHeader ? 0 : 1)} Data`)
                     : '';
+                const cellVal = Object.prototype.hasOwnProperty.call(prevValues, key) ? prevValues[key] : fallbackVal;
                 const tag = isHeader ? 'th' : 'td';
-                html += `<${tag}><input type="text" data-r="${r}" data-c="${c}" value="${defaultVal.replace(/"/g, '&quot;')}" placeholder="${isHeader ? 'Header' : 'Text'}"></${tag}>`;
+                const tdCss = isHeader
+                    ? headerStyle
+                    : `border:1.5px solid #cbd5e1; ${stripeBg}`;
+                const inputColor = isHeader && (styleClass === 'blog-table-branded' || styleClass === 'blog-table-dark')
+                    ? 'color:#ffffff; font-weight:700;'
+                    : (isHeader ? 'color:#0f172a; font-weight:700;' : 'color:#0f172a;');
+                html += `<${tag} style="${tdCss}"><input type="text" data-r="${r}" data-c="${c}" value="${String(cellVal).replace(/"/g, '&quot;')}" placeholder="${isHeader ? 'Header' : 'Text'}" style="${inputColor}"></${tag}>`;
             }
             html += '</tr>';
         }
         html += '</table>';
-        if (rows > 10) {
-            html += `<div style="padding:6px 10px; font-size:0.75rem; color:#64748b; background:#f8fafc;">+ ${rows - 10} additional rows will also be inserted (editable directly inside editor).</div>`;
+        if (rows > 12) {
+            html += `<div style="padding:6px 10px; font-size:0.75rem; color:#64748b; background:#f8fafc; border-top:1px solid #cbd5e1;">+ ${rows - 12} more rows will be inserted into the editor data grid (all rows remain editable).</div>`;
         }
         const wrap = document.getElementById('ncManualTablePreviewWrap');
         if (wrap) wrap.innerHTML = html;
@@ -1056,11 +1114,12 @@
     }
 
     window.insertManualNcTable = function() {
-        const rows = Math.min(30, Math.max(1, parseInt(document.getElementById('ncTableRows')?.value || '4', 10)));
+        const rows = Math.min(50, Math.max(1, parseInt(document.getElementById('ncTableRows')?.value || '4', 10)));
         const cols = Math.min(12, Math.max(1, parseInt(document.getElementById('ncTableCols')?.value || '3', 10)));
         const hasHeader = !!document.getElementById('ncTableHasHeader')?.checked;
+        const addSerial = !!document.getElementById('ncTableSerialCol')?.checked;
         const fillDummy = !!document.getElementById('ncTableFillDummy')?.checked;
-        const styleClass = document.getElementById('ncTableStyle')?.value || 'blog-table-branded';
+        const styleClass = document.getElementById('ncTableStyle')?.value || 'blog-table-grid';
         const captionText = (document.getElementById('ncTableCaption')?.value || '').trim();
 
         const inputs = {};
@@ -1076,6 +1135,9 @@
         let startBodyRow = 0;
         if (hasHeader) {
             html += '<thead><tr>';
+            if (addSerial) {
+                html += '<th>#</th>';
+            }
             for (let c = 0; c < cols; c++) {
                 const v = inputs[`0_${c}`] ?? (fillDummy ? `Column ${c + 1}` : 'Header');
                 html += `<th>${escapeHtmlText(v || `Column ${c + 1}`)}</th>`;
@@ -1085,11 +1147,15 @@
         }
 
         html += '<tbody>';
-        const bodyRowsTotal = hasHeader && rows === 1 ? 1 : Math.max(1, rows - startBodyRow);
+        const bodyRowsTotal = (hasHeader && rows === 1) ? 1 : Math.max(1, rows - startBodyRow);
         for (let r = startBodyRow; r < startBodyRow + bodyRowsTotal; r++) {
+            const displayRowNum = hasHeader ? r : (r + 1);
             html += '<tr>';
+            if (addSerial) {
+                html += `<td><strong>${displayRowNum}</strong></td>`;
+            }
             for (let c = 0; c < cols; c++) {
-                const v = inputs[`${r}_${c}`] ?? (fillDummy ? `Detail ${r}.${c + 1}` : '');
+                const v = inputs[`${r}_${c}`] ?? (fillDummy ? `Row ${displayRowNum} Data` : '');
                 html += `<td>${v !== '' ? escapeHtmlText(v) : '<br>'}</td>`;
             }
             html += '</tr>';
@@ -1102,7 +1168,7 @@
         }
         closeNcTableModal();
         if (typeof showToast === 'function') {
-            showToast('success', 'Table Inserted', 'Click any table cell in the editor to type or customize rows/columns.');
+            showToast('success', 'Data Grid Inserted', 'Click any cell to edit text or use the table bar to add/remove rows & columns.');
         }
     };
 

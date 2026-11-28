@@ -357,7 +357,7 @@
             overflow-x: auto;
             margin: 28px 0;
             border-radius: 14px;
-            border: 1px solid var(--blog-border);
+            border: 1.5px solid #94a3b8;
             background: #ffffff;
             box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
             -webkit-overflow-scrolling: touch;
@@ -383,36 +383,37 @@
             color: var(--blog-text-main);
             padding: 14px 18px 10px;
             background: #f8fafc;
-            border-bottom: 1px solid var(--blog-border);
+            border-bottom: 1.5px solid #cbd5e1;
         }
         .article-body table th, .article-body table td {
-            border-bottom: 1px solid var(--blog-border);
-            border-right: 1px solid #eef2f7;
-            padding: 14px 18px;
+            border: 1.5px solid #cbd5e1;
+            padding: 13px 16px;
             text-align: left;
             vertical-align: top;
         }
-        .article-body table th:last-child, .article-body table td:last-child {
-            border-right: none;
-        }
-        .article-body table tbody tr:last-child td {
-            border-bottom: none;
-        }
         .article-body table th {
-            background: #f8fafc;
+            background: #f1f5f9;
             font-family: 'Outfit', sans-serif;
             font-weight: 700;
             color: var(--blog-text-main);
         }
+        .article-body table.blog-table-grid thead th {
+            background: #f1f5f9;
+            color: #0f172a;
+            border: 1.5px solid #94a3b8;
+        }
+        .article-body table.blog-table-grid tbody td {
+            border: 1.5px solid #cbd5e1;
+        }
         .article-body table.blog-table-branded thead th {
             background: linear-gradient(135deg, var(--blog-primary) 0%, var(--blog-primary-dark) 100%);
             color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.18);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
         }
         .article-body table.blog-table-dark thead th {
             background: #0f172a;
             color: #ffffff;
-            border-color: #1e293b;
+            border: 1.5px solid #334155;
         }
         .article-body table.blog-table-striped tbody tr:nth-child(even) td {
             background: #f8fafc;

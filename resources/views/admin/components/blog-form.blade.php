@@ -261,13 +261,18 @@
         <hr style="margin: 24px 0; border-color: var(--border-color);">
         
         {{-- Dynamic Sub-Sections Builder --}}
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
             <h4 style="font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 10px;">
                 <i class="fa-solid fa-layer-group" style="color: var(--purple);"></i> Multi-Part Sections (Optional)
             </h4>
-            <button type="button" class="btn-action-top" style="padding: 6px 14px; font-size: 0.82rem;" onclick="addBlogSection()">
-                <i class="fa-solid fa-plus"></i> Add Sub-Section
-            </button>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn-action-top" style="padding: 6px 14px; font-size: 0.82rem; background: #fff7ed; border-color: #fdba74; color: #c2410c;" onclick="addDataGridSection()">
+                    <i class="fa-solid fa-table"></i> Add Data Grid Section
+                </button>
+                <button type="button" class="btn-action-top" style="padding: 6px 14px; font-size: 0.82rem;" onclick="addBlogSection()">
+                    <i class="fa-solid fa-plus"></i> Add Sub-Section
+                </button>
+            </div>
         </div>
         
         <div id="blogSectionsContainer" style="display: flex; flex-direction: column; gap: 16px;">
@@ -673,7 +678,23 @@
                 </div>
                 
                 <div class="form-group" style="margin-bottom: 12px;">
-                    <label>Section Body Content</label>
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+                        <label style="margin: 0;">Section Body Content</label>
+                        <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                            <button type="button" class="tb-btn" onclick="openNcTableModal('sectionEditor_${index}')" style="font-size: 0.75rem; padding: 3px 9px; background: #fff7ed; border-color: #fdba74; color: #c2410c; font-weight: 700;">
+                                <i class="fa-solid fa-table"></i> Manual / Dummy Data Grid Table
+                            </button>
+                            <button type="button" class="tb-btn" onclick="insertQuillSnippet('takeaways', 'sectionEditor_${index}')" style="font-size: 0.74rem; padding: 3px 8px;">
+                                <i class="fa-solid fa-thumbtack" style="color: #3b82f6;"></i> Takeaways
+                            </button>
+                            <button type="button" class="tb-btn" onclick="insertQuillSnippet('tip', 'sectionEditor_${index}')" style="font-size: 0.74rem; padding: 3px 8px;">
+                                <i class="fa-solid fa-lightbulb" style="color: #10b981;"></i> Pro Tip
+                            </button>
+                            <button type="button" class="tb-btn" onclick="insertQuillSnippet('code', 'sectionEditor_${index}')" style="font-size: 0.74rem; padding: 3px 8px;">
+                                <i class="fa-solid fa-code" style="color: #0f172a;"></i> Code
+                            </button>
+                        </div>
+                    </div>
                     <div id="sectionEditor_${index}" class="section-quill-editor" style="height: 220px;"></div>
                     <input type="hidden" name="section_contents[]" class="section-content-input" id="section_content_${index}">
                 </div>
@@ -703,6 +724,18 @@
         }
         
         updateSectionNumbers();
+        return `sectionEditor_${index}`;
+    }
+
+    function addDataGridSection() {
+        const editorKey = addBlogSection({
+            title: 'Structured Comparison & Data Grid',
+            heading_type: 'h2',
+            content: ''
+        });
+        if (editorKey && typeof openNcTableModal === 'function') {
+            openNcTableModal(editorKey);
+        }
     }
     
     function removeBlogSection(target) {
