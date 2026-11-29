@@ -1,3 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- MAIN WEBSITE PAGES -->
+  <url>
+    <loc>https://netcoder.in/</loc>
+  </url>
+  <url>
+    <loc>https://netcoder.in/about</loc>
+  </url>
+  <url>
+    <loc>https://netcoder.in/services</loc>
+  </url>
+  <url>
+    <loc>https://netcoder.in/industrial-training</loc>
+  </url>
+  <url>
+    <loc>https://netcoder.in/gallery</loc>
+  </url>
+  <url>
+    <loc>https://netcoder.in/blog</loc>
+  </url>
+  <url>
+    <loc>https://netcoder.in/career</loc>
+  </url>
+  <url>
+    <loc>https://netcoder.in/contact</loc>
+  </url>
+  <url>
+    <loc>https://netcoder.in/privacy-policy</loc>
+  </url>
+  <!-- ON-CAMPUS COURSES - DESIGN AND MULTIMEDIA -->
+  <url>
     <loc>https://netcoder.in/foundation-graphic</loc>
   </url>
   <url>
