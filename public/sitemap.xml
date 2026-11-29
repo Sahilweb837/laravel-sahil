@@ -1,132 +1,108 @@
-<?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.netcoder.in/</loc>
+    <loc>https://netcoder.in/foundation-graphic</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/about</loc>
+    <loc>https://netcoder.in/web-designing</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/services</loc>
+    <loc>https://netcoder.in/ui-ux</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/blog</loc>
+    <loc>https://netcoder.in/animation</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/contact</loc>
+    <loc>https://netcoder.in/motion-graphics</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/industrial-training</loc>
+    <loc>https://netcoder.in/graphic-and-web-designing</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/gallery</loc>
+    <loc>https://netcoder.in/digital-content-creator</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/career</loc>
+    <loc>https://netcoder.in/autocad</loc>
+  </url>
+  <!-- ON-CAMPUS COURSES - WEB AND CMS TECHNOLOGIES -->
+  <url>
+    <loc>https://netcoder.in/web-development</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/privacy-policy</loc>
+    <loc>https://netcoder.in/fullstack-web-development</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/foundation-graphic</loc>
+    <loc>https://netcoder.in/mern-stack</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/web-designing</loc>
+    <loc>https://netcoder.in/mean-stack</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/ui-ux</loc>
+    <loc>https://netcoder.in/php-training</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/animation</loc>
+    <loc>https://netcoder.in/wordpress</loc>
+  </url>
+  <!-- ON-CAMPUS COURSES - DIGITAL MARKETING -->
+  <url>
+    <loc>https://netcoder.in/digital-marketing</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/motion-graphics</loc>
+    <loc>https://netcoder.in/social-media-marketing</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/graphic-and-web-designing</loc>
+    <loc>https://netcoder.in/seo-course</loc>
+  </url>
+  <!-- ON-CAMPUS COURSES - PROFESSIONAL TRAINING -->
+  <url>
+    <loc>https://netcoder.in/business-analytics</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/digital-content-creator</loc>
+    <loc>https://netcoder.in/data-science-machine-learning</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/autocad</loc>
+    <loc>https://netcoder.in/data-analytics</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/web-development</loc>
+    <loc>https://netcoder.in/cyber-security</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/fullstack-web-development</loc>
+    <loc>https://netcoder.in/ethical-hacking</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/mern-stack</loc>
+    <loc>https://netcoder.in/software-engineering</loc>
+  </url>
+  <!-- ON-CAMPUS COURSES - ADDITIONAL TECHNOLOGY -->
+  <url>
+    <loc>https://netcoder.in/system-design</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/mean-stack</loc>
+    <loc>https://netcoder.in/data-structures</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/php-training</loc>
+    <loc>https://netcoder.in/devops-course</loc>
+  </url>
+  <!-- ONLINE COURSES -->
+  <url>
+    <loc>https://netcoder.in/web-app-online</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/wordpress</loc>
+    <loc>https://netcoder.in/digital-marketing-online</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/digital-marketing</loc>
+    <loc>https://netcoder.in/data-science-online</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/social-media-marketing</loc>
+    <loc>https://netcoder.in/data-analytics-online</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/seo-course</loc>
+    <loc>https://netcoder.in/ethical-hacking-online</loc>
+  </url>
+  <!-- BLOG ARTICLES -->
+  <url>
+    <loc>https://netcoder.in/blog/how-ai-and-data-science-are-transforming-industries-in-2026</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/business-analytics</loc>
+    <loc>https://netcoder.in/blog/full-stack-development-explained-a-complete-beginner-s-guide-with-practical-code-examples</loc>
   </url>
   <url>
-    <loc>https://www.netcoder.in/data-science-machine-learning</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/data-analytics</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/cyber-security</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/ethical-hacking</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/software-engineering</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/system-design</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/data-structures</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/devops-course</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/web-app-online</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/digital-marketing-online</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/data-science-online</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/data-analytics-online</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/ethical-hacking-online</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/blog/social-media-marketing-trends-in-2026-human-creativity-meets-ai-powered-marketing</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/blog/how-ai-and-data-science-are-transforming-industries-in-2026</loc>
-  </url>
-  <url>
-    <loc>https://www.netcoder.in/blog/full-stack-development-explained-a-complete-beginner-s-guide-with-practical-code-examples</loc>
+    <loc>https://netcoder.in/blog/social-media-marketing-trends-in-2026-human-creativity-meets-ai-powered-marketing</loc>
   </url>
 </urlset>
