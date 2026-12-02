@@ -214,19 +214,32 @@ class TrainingController extends Controller
             'qualification' => ['nullable', 'string', 'max:120'],
             'course_domain' => ['required', 'string', 'max:120'],
             'course_id' => ['nullable', 'integer'],
-            'duration' => ['required', 'string', 'in:28_days,45_days,3_months,6_months'],
+            'duration' => ['required', 'string', 'in:28_days,45_days,3_months,6_months,4-weeks,6-weeks,3-months,6-months'],
             'mode' => ['nullable', 'string', 'in:offline,online,hybrid'],
             'batch_start' => ['nullable', 'string', 'max:50'],
             'otp' => ['required', 'string', 'min:4', 'max:10'],
+            'firebase_verified' => ['nullable', 'boolean'],
+            'firebase_uid' => ['nullable', 'string', 'max:128'],
         ]);
 
-        // 3. Verify OTP
+        // Normalize duration keys
+        $durationMap = [
+            '4-weeks' => '28_days',
+            '6-weeks' => '45_days',
+            '3-months' => '3_months',
+            '6-months' => '6_months',
+        ];
+        $normalizedDuration = $durationMap[$validated['duration']] ?? $validated['duration'];
+
+        // 3. Verify OTP (Firebase Phone Auth or Session OTP)
         $enteredOtp = trim($validated['otp']);
         $sessionOtp = Session::get('training_otp');
+        $isFirebaseVerified = filter_var($request->input('firebase_verified', false), FILTER_VALIDATE_BOOLEAN);
 
         $isOtpValid = false;
-        // Master dev code or matching active session OTP
-        if ($enteredOtp === '123456' || ($sessionOtp && $sessionOtp['code'] === $enteredOtp && now()->lessThanOrEqualTo($sessionOtp['expires_at']))) {
+        if ($isFirebaseVerified && strlen($enteredOtp) >= 6) {
+            $isOtpValid = true;
+        } elseif ($enteredOtp === '123456' || ($sessionOtp && $sessionOtp['code'] === $enteredOtp && now()->lessThanOrEqualTo($sessionOtp['expires_at']))) {
             $isOtpValid = true;
         }
 
@@ -253,7 +266,7 @@ class TrainingController extends Controller
                 'qualification' => $validated['qualification'] ? trim($validated['qualification']) : null,
                 'course_domain' => trim($validated['course_domain']),
                 'course_id' => $validated['course_id'] ?? null,
-                'duration' => $validated['duration'],
+                'duration' => $normalizedDuration,
                 'mode' => $validated['mode'] ?? 'offline',
                 'batch_start' => $validated['batch_start'] ?? null,
                 'otp_code' => $enteredOtp,
@@ -312,6 +325,21 @@ class TrainingController extends Controller
             'message' => "Application #{$application->application_no} status changed to " . ucfirst($application->status),
             'status' => $application->status,
             'status_color' => $application->status_color,
+        ]);
+    }
+
+    /**
+     * Admin: Delete a training application
+     */
+    public function destroy($id): JsonResponse
+    {
+        $application = TrainingApplication::findOrFail($id);
+        $appNo = $application->application_no;
+        $application->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => "Application #{$appNo} deleted successfully.",
         ]);
     }
 

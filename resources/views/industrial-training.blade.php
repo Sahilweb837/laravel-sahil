@@ -2,2697 +2,16 @@
 
 @section('title', 'Industrial Training & Internship in Dharamshala | Netcoder Technology')
 @section('meta_description', 'Join Netcoder Technology’s Industrial Training & Internship program in Dharamshala for BCA, MCA, B.Tech, Polytechnic, MBA, and IT students with live projects and practical training.')
+
 @section('canonical')
-    <link rel="canonical" href="https://netcoder.in/industrial-training">
+    <link rel="canonical" href="https://www.netcoder.in/industrial-training">
 @endsection
 
 @section('head')
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script>
-  // Global Admission & Dual Payment Helper System (Available before DOM renders)
-  window.trackPricing = {
-    "28_days": { label: "28 Days Bootcamp", online: 1500, offline: 2500, reg: 500 },
-    "45_days": { label: "45 Days Industrial Training", online: 3500, offline: 4500, reg: 500 },
-    "3_months": { label: "3 Months Specialization", online: 9500, offline: 12500, reg: 1000 },
-    "6_months": { label: "6 Months Professional Diploma", online: 15500, offline: 20500, reg: 1000 }
-  };
-
-  window.currentEnrollMode = 'online';
-  window.currentEnrollTenure = '45_days';
-
-  window.setEnrollMode = function(mode) {
-    window.currentEnrollMode = mode;
-    var formMode = document.getElementById('formTrackMode');
-    if (formMode) formMode.value = mode;
-    var onBtn = document.getElementById('efModeOnline');
-    var offBtn = document.getElementById('efModeOffline');
-    if (onBtn) onBtn.classList.toggle('is-active', mode === 'online');
-    if (offBtn) offBtn.classList.toggle('is-active', mode === 'offline');
-    if (typeof window.updateEnrollmentPricing === 'function') {
-      window.updateEnrollmentPricing();
-    }
-  };
-
-  window.setEnrollTenure = function(tenure) {
-    window.currentEnrollTenure = tenure;
-    var formDur = document.getElementById('formTrackDuration');
-    if (formDur) formDur.value = tenure;
-    if (typeof window.updateEnrollmentPricing === 'function') {
-      window.updateEnrollmentPricing();
-    }
-  };
-
-  window.updateEnrollmentPricing = function() {
-    var p = window.trackPricing[window.currentEnrollTenure] || window.trackPricing["45_days"];
-    var fullBaseFee = window.currentEnrollMode === 'online' ? p.online : p.offline;
-    var discount = Math.round(fullBaseFee * 0.10);
-    var fullFee = fullBaseFee - discount;
-    var regFee = p.reg;
-
-    var fullDisp = document.getElementById('efFullPriceDisplay');
-    var fullBtn = document.getElementById('fullBtnAmtText');
-    var regDisp = document.getElementById('efRegPriceDisplay');
-    var regBtn = document.getElementById('regBtnAmtText');
-    var discDisp = document.getElementById('efDiscountDisplay');
-    var baseDisp = document.getElementById('efBasePriceDisplay');
-
-    if (baseDisp) baseDisp.textContent = '₹' + fullBaseFee.toLocaleString('en-IN');
-    if (discDisp) discDisp.textContent = '- ₹' + discount.toLocaleString('en-IN');
-    if (fullDisp) fullDisp.textContent = '₹' + fullFee.toLocaleString('en-IN');
-    if (fullBtn) fullBtn.textContent = '₹' + fullFee.toLocaleString('en-IN') + ' (10% OFF)';
-    if (regDisp) regDisp.textContent = '₹' + regFee.toLocaleString('en-IN');
-    if (regBtn) regBtn.textContent = '₹' + regFee.toLocaleString('en-IN');
-
-    var trackName = document.getElementById('formTrackTitle') ? document.getElementById('formTrackTitle').value : 'Industrial Training';
-    var wa = document.getElementById('efWhatsappLink');
-    if (wa) {
-      var msg = encodeURIComponent('Hello Netcoder, I am inquiring about ' + trackName + ' (' + p.label + ', ' + window.currentEnrollMode.toUpperCase() + '). Please guide me regarding admission & seat confirmation.');
-      wa.href = 'https://wa.me/917590832055?text=' + msg;
-    }
-  };
-
-  window.validateEfStep1AndProceed = function() {
-    var name = document.getElementById('efApplicantName') ? document.getElementById('efApplicantName').value.trim() : '';
-    var phone = document.getElementById('efApplicantPhone') ? document.getElementById('efApplicantPhone').value.trim() : '';
-    var email = document.getElementById('efApplicantEmail') ? document.getElementById('efApplicantEmail').value.trim() : '';
-
-    if (!name || name.length < 2) {
-      if (typeof Swal !== 'undefined') {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Full Name Required',
-          text: 'Please enter candidate full name to proceed.',
-          confirmButtonColor: '#ff5532'
-        });
-      } else {
-        alert('Please enter your full name.');
-      }
-      document.getElementById('efApplicantName')?.focus();
-      return;
-    }
-
-    var cleanPhone = phone.replace(/[^0-9]/g, '');
-    if (!phone || cleanPhone.length < 10) {
-      if (typeof Swal !== 'undefined') {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Valid WhatsApp Number Required',
-          text: 'Please enter a valid 10-digit mobile number.',
-          confirmButtonColor: '#ff5532'
-        });
-      } else {
-        alert('Please enter a valid 10-digit phone number.');
-      }
-      document.getElementById('efApplicantPhone')?.focus();
-      return;
-    }
-
-    if (!email || !email.includes('@') || !email.includes('.')) {
-      if (typeof Swal !== 'undefined') {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Valid Email Required',
-          text: 'Please enter a valid email address for batch confirmation and course materials.',
-          confirmButtonColor: '#ff5532'
-        });
-      } else {
-        alert('Please enter a valid email address.');
-      }
-      document.getElementById('efApplicantEmail')?.focus();
-      return;
-    }
-
-    // Populate Recap Box
-    var track = document.getElementById('formTrackTitle')?.value || 'Industrial Training';
-    var p = window.trackPricing[window.currentEnrollTenure] || window.trackPricing["45_days"];
-    var recapName = document.getElementById('efRecapName');
-    var recapPhone = document.getElementById('efRecapPhone');
-    var recapTrack = document.getElementById('efRecapTrack');
-    var recapMode = document.getElementById('efRecapMode');
-
-    if (recapName) recapName.textContent = name;
-    if (recapPhone) recapPhone.textContent = phone;
-    if (recapTrack) recapTrack.textContent = track + ' (' + p.label + ')';
-    if (recapMode) recapMode.textContent = (window.currentEnrollMode === 'online' ? 'Live Online' : 'Classroom Campus');
-
-    // Show step 2
-    var step1 = document.getElementById('efStep1');
-    var step2 = document.getElementById('efStep2');
-    if (step1) step1.style.display = 'none';
-    if (step2) step2.style.display = 'block';
-
-    var pill = document.getElementById('efStepPill');
-    if (pill) pill.innerHTML = '<i class="fa-solid fa-credit-card"></i> Step 2 of 2: Payment Options';
-    var title = document.getElementById('efCardTitle');
-    if (title) title.textContent = 'Choose Payment Plan';
-    var sub = document.getElementById('efCardSub');
-    if (sub) sub.textContent = 'Lock seat with deposit or pay full tuition with 10% instant discount.';
-
-    window.updateEnrollmentPricing();
-  };
-
-  window.goBackToEfStep1 = function() {
-    var step1 = document.getElementById('efStep1');
-    var step2 = document.getElementById('efStep2');
-    if (step2) step2.style.display = 'none';
-    if (step1) step1.style.display = 'block';
-
-    var pill = document.getElementById('efStepPill');
-    if (pill) pill.innerHTML = '<i class="fa-solid fa-graduation-cap"></i> Step 1 of 2: Candidate Details';
-    var title = document.getElementById('efCardTitle');
-    if (title) title.textContent = 'Reserve Your Batch Seat';
-    var sub = document.getElementById('efCardSub');
-    if (sub) sub.textContent = 'Enter your basic contact details to unlock payment & admission confirmation.';
-  };
-</script>
-<style>
-
-    /* ================================================================
-       HERO SECTION — COMPLETE STYLING MATCHING ITRANING.HTML & STYLE.CSS
-       ================================================================ */
-    :root {
-      --hero-ink: #17171b;
-      --hero-muted: #71717a;
-      --hero-line: #e4e4e7;
-      --hero-paper: #fafafa;
-      --hero-shadow: 0 20px 45px rgba(23, 23, 27, .07);
-      --first-color: #ff5532;
-    }
-
-    #hero {
-      position: relative;
-      overflow: hidden;
-      padding: 130px 0 92px;
-      background: radial-gradient(800px 500px at 90% 0%, rgba(255, 85, 50, .13), transparent 65%),
-                  radial-gradient(650px 450px at -8% 50%, rgba(255, 188, 46, .12), transparent 65%),
-                  var(--hero-paper);
-    }
-
-    #hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: linear-gradient(rgba(255, 85, 50, .08) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255, 85, 50, .08) 1px, transparent 1px);
-      background-size: 38px 38px;
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(420px, 1fr);
-      gap: clamp(35px, 5vw, 75px);
-      align-items: center;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .eyebrow,
-    .slide-kicker {
-      color: var(--first-color);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border: 1px solid rgba(255, 85, 50, .22);
-      border-radius: 100px;
-      background: rgba(255, 255, 255, .75);
-    }
-
-    .hero-copy h1 {
-      max-width: 650px;
-      margin-top: 22px;
-      color: var(--hero-ink);
-      font-size: clamp(30px, 3.4vw, 48px);
-      line-height: 1.06;
-      letter-spacing: -.04em;
-      font-weight: 800;
-    }
-
-    .hero-copy h1 em {
-      color: var(--first-color);
-      font-style: normal;
-    }
-
-    .hero-copy .sub {
-      max-width: 570px;
-      margin-top: 20px;
-      color: var(--hero-muted);
-      font-size: 15px;
-      line-height: 1.75;
-    }
-
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    .hero-ctas .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 22px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      transition: all 0.25s ease;
-    }
-
-    .hero-ctas .btn-primary {
-      background: var(--first-color);
-      color: #fff;
-      box-shadow: 0 4px 15px rgba(255, 85, 50, 0.35);
-    }
-
-    .hero-ctas .btn-primary:hover {
-      background: #e64522;
-      transform: translateY(-2px);
-    }
-
-    .hero-ctas .btn-ghost {
-      border: 1px solid var(--hero-line);
-      background: #fff;
-      color: var(--hero-ink);
-    }
-
-    .hero-ctas .btn-ghost:hover {
-      border-color: #cbd5e1;
-      background: #f8fafc;
-      transform: translateY(-2px);
-    }
-
-    .avatar-proof {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 28px;
-    }
-
-    .avatar-stack {
-      display: flex;
-    }
-
-    .avatar-stack img {
-      width: 38px;
-      height: 38px;
-      margin-left: -11px;
-      border: 2px solid #fff;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .avatar-stack img:first-child {
-      margin-left: 0;
-    }
-
-    .ap-text b {
-      display: block;
-      color: var(--hero-ink);
-      font-size: 13px;
-    }
-
-    .ap-text span {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      color: var(--hero-muted);
-      font-size: 11px;
-    }
-
-    .ap-text span i {
-      color: #e9a91a;
-      font-size: 10px;
-    }
-
-    .trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-top: 32px;
-      padding-top: 22px;
-      border-top: 1px solid var(--hero-line);
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--hero-muted);
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .trust-item span {
-      font-weight: 800;
-      color: var(--hero-ink);
-    }
-
-    .trust-item i {
-      color: var(--first-color);
-    }
-
-    .hero-visual {
-      position: relative;
-      min-height: 480px;
-    }
-
-    .browser-mock {
-      position: relative;
-      z-index: 2;
-      overflow: hidden;
-      border: 1px solid var(--hero-line);
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: var(--hero-shadow);
-    }
-
-    .browser-topbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 17px;
-      border-bottom: 1px solid var(--hero-line);
-      background: #f7f5f3;
-    }
-
-    .browser-topbar .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-
-    .browser-topbar .dot:nth-child(1) { background: #ff5f57; }
-    .browser-topbar .dot:nth-child(2) { background: #febc2e; }
-    .browser-topbar .dot:nth-child(3) { background: #28c840; }
-
-    .browser-url {
-      flex: 1;
-      margin-left: 5px;
-      padding: 7px 12px;
-      border: 1px solid var(--hero-line);
-      border-radius: 100px;
-      background: #fff;
-      color: var(--hero-muted);
-      font-size: 11px;
-    }
-
-    .browser-url i {
-      margin-right: 5px;
-      color: #18b47b;
-      font-size: 9px;
-    }
-
-    .hero-slider {
-      position: relative;
-      min-height: 400px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #fff9f6, #fff);
-    }
-
-    .hero-slide {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-rows: 190px 1fr;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateX(32px);
-      transition: opacity .55s ease, transform .65s ease, visibility 0s linear .65s;
-    }
-
-    .hero-slide.is-active {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(0);
-      transition: opacity .55s ease, transform .65s ease, visibility 0s linear 0s;
-    }
-
-    .hero-slide-image {
-      display: grid;
-      overflow: hidden;
-      padding: 0;
-      background: linear-gradient(135deg, #f1e8e2, #fffaf7);
-      place-items: center;
-    }
-
-    .hero-slide-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .hero-slide-content {
-      padding: 22px 26px 36px;
-    }
-
-    .hero-slide-content h2 {
-      margin: 7px 0 8px;
-      color: var(--hero-ink);
-      font-size: clamp(22px, 2.4vw, 28px);
-      line-height: 1.15;
-      font-weight: 800;
-    }
-
-    .hero-slide-content p {
-      max-width: 500px;
-      color: var(--hero-muted);
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    .slide-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 14px;
-      color: var(--hero-ink);
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .slide-meta i {
-      margin-right: 4px;
-      color: var(--first-color);
-    }
-
-    .hero-slider-dots {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      z-index: 3;
-      display: flex;
-      gap: 8px;
-      transform: translateX(-50%);
-    }
-
-    .hero-dot {
-      width: 10px;
-      height: 10px;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: rgba(23, 23, 27, .2);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .hero-dot.is-active {
-      background: var(--first-color);
-      transform: scale(1.25);
-    }
-
-    .float-chip {
-      position: absolute;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border: 1px solid rgba(255, 255, 255, .8);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, .92);
-      box-shadow: 0 14px 35px rgba(55, 35, 25, .12);
-      backdrop-filter: blur(12px);
-      animation: indexFloat 6s ease-in-out infinite;
-    }
-
-    .float-chip .ico {
-      display: grid;
-      width: 35px;
-      height: 35px;
-      flex: none;
-      place-items: center;
-      border-radius: 10px;
-      background: var(--first-color);
-      color: #fff;
-    }
-
-    .float-chip .txt b {
-      display: block;
-      color: var(--hero-ink);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .float-chip .txt span {
-      color: var(--hero-muted);
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .chip-offer {
-      top: 3%;
-      right: -8%;
-    }
-
-    .chip-mentor {
-      bottom: -4%;
-      left: -8%;
-      animation-delay: 1.2s;
-    }
-
-    .chip-progress {
-      right: 5%;
-      bottom: -4%;
-      animation-delay: .6s;
-    }
-
-    @keyframes indexFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    @media (max-width: 991px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-      }
-      .hero-visual {
-        max-width: 540px;
-        margin: 0 auto;
-      }
-      .chip-offer { right: 0; }
-      .chip-mentor { left: 0; }
-    }
-
-    html,
-    body,
-    button,
-    input,
-    select,
-    textarea {
-      font-family: "Poppins", sans-serif;
-    }
-
-    .popup-msg {
-      font-family: "Poppins", sans-serif;
-    }
-
-    #training-tracks,
-    #trackModal {
-      --orange: #ff5532;
-      --orange-soft: #fff0eb;
-      --muted: #777873;
-      --line: #e8e7e2;
-      --paper: #fafaf8;
-      --white: #fff;
-    }
-
-    #training-tracks.section {
-      padding: 68px 24px 76px;
-           color:black;
-    }
-
-    #training-tracks button,
-    #training-tracks input,
-    #trackModal button {
-      font: inherit;
-    }
-
-    #training-tracks button,
-    #training-tracks a,
-    #trackModal button,
-    #trackModal a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    #training-tracks *,
-    #training-tracks *::before,
-    #training-tracks *::after,
-    #trackModal *,
-    #trackModal *::before,
-    #trackModal *::after {
-      box-sizing: border-box;
-    }
-
-    #training-tracks .container {
-      width: min(1120px, 100%);
-      max-width: none;
-      margin: 0 auto;
-      padding: 0;
-    }
-
-    #training-tracks .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 18px;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: none;
-      color: var(--orange);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .17em;
-      text-transform: uppercase;
-    }
-
-    #training-tracks .intro {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 34px;
-    }
-
-    #training-tracks .intro h2 {
-      margin: 0;
-           color:black;
-      letter-spacing: -.055em;
-      text-transform: none;
-    }
-
-    #training-tracks .intro h2 span {
-      background: none;
-      color: var(--orange);
-    }
-
-    #training-tracks .intro-copy {
-      max-width: 350px;
-      margin: 0 0 3px;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.75;
-    }
-
-    #training-tracks .controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 30px;
-      padding: 18px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    #training-tracks .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    #training-tracks .filter {
-      padding: 9px 14px;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      background: transparent;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    #training-tracks .filter:hover {
-      border-color: #f3c0b4;
-      color: var(--orange);
-    }
-
-    #training-tracks .filter.active {
-      background: var(--orange);
-      color: #ffffff;
-    }
-
-    #training-tracks .search {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      width: min(270px, 100%);
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: #ffffff;
-    }
-
-    #training-tracks .search svg {
-      width: 16px;
-      height: 16px;
-      flex: 0 0 auto;
-      color: var(--muted);
-    }
-
-    #training-tracks .search input {
-      width: 100%;
-      min-width: 0;
-      border: 0;
-      outline: 0;
-      font-size: 12px;
-      background: transparent;
-    }
-
-    #training-tracks .search:focus-within {
-      border-color: var(--orange);
-      box-shadow: 0 0 0 3px rgba(255, 85, 50, .09);
-    }
-
-    #training-tracks .result-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      margin: 20px 0 12px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    #training-tracks .result-line strong {
-      color:black;
-    }
-
-    #training-tracks .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    #training-tracks .card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      min-height: 350px;
-      padding: 22px;
-      border: 1px solid #ecebe6;
-      border-radius: 15px;
-      background: var(--white);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
-      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
-    }
-
-    #training-tracks .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--orange);
-      box-shadow: 0 18px 38px rgba(32, 32, 31, .09);
-    }
-
-    #training-tracks .card:focus-visible {
-      outline: 3px solid rgba(255, 85, 50, .24);
-      outline-offset: 3px;
-    }
-
-    #training-tracks .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 0;
-    }
-
-    #training-tracks .number {
-      display: inline-flex;
-      align-items: center;
-      min-height: 30px;
-      padding: 6px 10px;
-      border: 1px solid rgba(255, 85, 50, .18);
-      border-radius: 999px;
-      background: var(--orange-soft);
-      color: var(--orange);
-      font: 700 11px "Poppins", sans-serif;
-      letter-spacing: .08em;
-      transition: color .22s ease, background .22s ease, border-color .22s ease;
-    }
-
-    #training-tracks .icon {
-      display: grid;
-      place-items: center;
-      flex: 0 0 42px;
-      width: 42px;
-      height: 42px;
-      border: 1px solid rgba(255, 85, 50, .18);
-      border-radius: 13px;
-      background: var(--orange-soft);
-      color: var(--orange);
-      box-shadow: 0 5px 12px rgba(255, 85, 50, .08);
-      transition: color .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease;
-    }
-
-    #training-tracks .card:hover .number,
-    #training-tracks .card:focus-within .number,
-    #training-tracks .card:hover .icon,
-    #training-tracks .card:focus-within .icon {
-      border-color: var(--orange);
-      background: var(--orange);
-      color: #fff;
-    }
-
-    #training-tracks .card:hover .icon,
-    #training-tracks .card:focus-within .icon {
-      box-shadow: 0 8px 18px rgba(255, 85, 50, .25);
-      transform: translateY(-2px) rotate(3deg);
-    }
-
-    #training-tracks .icon svg {
-      width: 20px;
-      height: 20px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    #training-tracks .card h2 {
-      min-height: 52px;
-      margin: 15px 0 7px;
-      color: #171717;
-      font: 600 19px/1.35 "Poppins", sans-serif;
-      letter-spacing: -.025em;
-      text-transform: none;
-    }
-
-    #training-tracks .chips,
-    #trackModal .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    #training-tracks .chip,
-    #trackModal .chip {
-      padding: 6px 9px;
-      border-radius: 7px;
-      background: #f5f5f2;
-      color: #656660;
-      font-size: 10px;
-      font-weight: 600;
-    }
-
-    #training-tracks .card > .chips {
-      margin-top: 12px;
-    }
-
-    #training-tracks .card-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid #efeee9;
-    }
-
-    #training-tracks .eligibility,
-    #trackModal .eligibility {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    #training-tracks .eligibility .chip,
-    #trackModal .eligibility .chip {
-      border: 1px solid var(--line);
-      background: #ffffff;
-      font-size: 9px;
-      font-weight: 500;
-    }
-
-    #training-tracks .details-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex: 0 0 auto;
-      padding: 8px 10px;
-      border: 1px solid rgba(255, 85, 50, .16);
-      border-radius: 9px;
-      background: #fff5f1;
-      color: var(--orange);
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: color .2s ease, background .2s ease, border-color .2s ease;
-    }
-
-    #training-tracks .details-btn:hover,
-    #training-tracks .details-btn:focus-visible {
-      border-color: var(--orange);
-      background: var(--orange);
-      color: #fff;
-      outline: none;
-    }
-
-    #training-tracks .details-btn svg {
-      width: 14px;
-      height: 14px;
-      transition: transform .2s ease;
-    }
-
-    #training-tracks .details-btn:hover svg {
-      transform: translate(2px, -2px);
-    }
-
-    #training-tracks .details-btn svg {
-      transition: transform .2s ease;
-    }
-
-    #training-tracks .empty {
-      display: none;
-      padding: 48px 16px;
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-    }
-
-    #training-tracks .empty.show {
-      display: block;
-    }
-
-    #training-tracks .cta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      margin-top: 26px;
-      padding: 22px 24px;
-      border-radius: 15px;
-      background: #20201f;
-      color: #ffffff;
-    }
-
-    #training-tracks .cta h3 {
-      margin: 0;
-      color: #ffffff;
-      font: 700 16px "Poppins", sans-serif;
-      text-transform: none;
-    }
-
-    #training-tracks .cta p {
-      margin: 6px 0 0;
-      color: #c5c5c0;
-      font-size: 12px;
-      font-weight: 400;
-    }
-
-    #training-tracks .cta a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 15px;
-      border-radius: 9px;
-      background: var(--orange);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background .2s ease;
-    }
-
-    #training-tracks .cta a:hover {
-      background: #e94727;
-    }
-
-    #trackModal {
-      position: fixed;
-      inset: 0;
-      z-index: 100000;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      background: rgba(20, 20, 20, .48);
-           color:black;
-      font-family: "Poppins", sans-serif;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .2s ease;
-    }
-
-    #trackModal.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    #trackModal .modal-box {
-      width: min(880px, 96vw);
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 24px 28px;
-      border-radius: 20px;
-      background: #ffffff;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-      transform: translateY(8px);
-      transition: transform .2s ease;
-    }
-
-    #trackModal.open .modal-box {
-      transform: translateY(0);
-    }
-
-    .modal-split-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-top: 18px;
-    }
-
-    @media (max-width: 820px) {
-      .modal-split-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-      #trackModal .modal-box {
-        padding: 20px 18px;
-      }
-    }
-
-    .enroll-form-card {
-      background: #fafaf8;
-      border: 1.5px solid #fed7aa;
-      border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: 0 4px 15px rgba(255, 85, 50, 0.05);
-    }
-
-    .ef-header h4 {
-      font-size: 16px;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 6px 0 2px;
-    }
-
-    .ef-header p {
-      font-size: 11.5px;
-      color: #64748b;
-      margin: 0 0 12px;
-      line-height: 1.45;
-    }
-
-    .ef-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #fff7ed;
-      color: #ea580c;
-      border: 1px solid #ffedd5;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .ef-group {
-      margin-bottom: 11px;
-    }
-
-    .ef-group label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .ef-input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .ef-input-wrap i {
-      position: absolute;
-      left: 12px;
-      color: #94a3b8;
-      font-size: 12px;
-    }
-
-    .ef-input-wrap input {
-      width: 100%;
-      padding: 8px 12px 8px 34px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 9px;
-      background: #ffffff;
-      font-size: 12.5px;
-      font-family: inherit;
-      color: #0f172a;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .ef-input-wrap input:focus {
-      border-color: #ff5532;
-    }
-
-    .ef-row-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .ef-mode-toggle {
-      display: flex;
-      gap: 3px;
-      background: #e2e8f0;
-      padding: 3px;
-      border-radius: 9px;
-    }
-
-    .ef-mode-btn {
-      flex: 1;
-      padding: 6px 4px;
-      border: none;
-      border-radius: 7px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      background: transparent;
-      color: #64748b;
-      transition: all 0.2s;
-    }
-
-    .ef-mode-btn.is-active {
-      background: #ff5532;
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(255, 85, 50, 0.3);
-    }
-
-    .ef-select {
-      width: 100%;
-      padding: 7px 10px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 9px;
-      background: #ffffff;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #0f172a;
-      outline: none;
-    }
-
-    .ef-pricing-box {
-      background: #ffffff;
-      border: 1.5px dashed #fdba74;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin: 12px 0;
-    }
-
-    .ef-price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      color: #475569;
-      margin-bottom: 4px;
-    }
-
-    .ef-price-row:last-child {
-      margin-bottom: 0;
-      padding-top: 4px;
-      border-top: 1px solid #f1f5f9;
-    }
-
-    .ef-reg-price {
-      color: #059669;
-      font-weight: 800;
-      font-size: 13.5px;
-    }
-
-    .ef-full-price {
-      color: #ff5532;
-      font-weight: 900;
-      font-size: 14.5px;
-    }
-
-    .ef-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .ef-btn {
-      width: 100%;
-      padding: 10px 12px;
-      border: none;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .ef-btn-reg {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
-    }
-
-    .ef-btn-reg:hover {
-      background: linear-gradient(135deg, #047857 0%, #065f46 100%);
-      transform: translateY(-1px);
-    }
-
-    .ef-btn-full {
-      background: linear-gradient(135deg, #ff5532 0%, #ea580c 100%);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(255, 85, 50, 0.3);
-    }
-
-    .ef-btn-full:hover {
-      background: linear-gradient(135deg, #e64522 0%, #c2410c 100%);
-      transform: translateY(-1px);
-    }
-
-    .ef-btn-wa {
-      background: #ecfdf5;
-      color: #059669;
-      border: 1px solid #a7f3d0;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .ef-btn-wa:hover {
-      background: #d1fae5;
-    }
-
-    #trackModal .modal-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      align-items: start;
-    }
-
-    #trackModal .modal-label {
-      color: var(--orange);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    #trackModal .modal-box h2 {
-      margin: 8px 0 6px;
-           color:black;
-      font: 700 23px/1.25 "Poppins", sans-serif;
-      letter-spacing: -.04em;
-      text-transform: none;
-    }
-
-    #trackModal .modal-category {
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 400;
-    }
-
-    #trackModal .close {
-      flex: 0 0 auto;
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--muted);
-      font-size: 20px;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    #trackModal .close:hover {
-      border-color: var(--orange);
-      color: var(--orange);
-    }
-
-    #trackModal .modal-block {
-      margin-top: 23px;
-    }
-
-    #trackModal .modal-block h3 {
-      margin: 0 0 9px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    #trackModal .project {
-      padding: 15px;
-      border: 1px solid #f4d4cb;
-      border-radius: 12px;
-      background: #fff6f2;
-      color: #5f5b58;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    #trackModal .modal-actions {
-      display: flex;
-      justify-content: end;
-      gap: 9px;
-      margin-top: 24px;
-      padding-top: 17px;
-      border-top: 1px solid var(--line);
-    }
-
-    #trackModal .modal-actions button,
-    #trackModal .modal-actions a {
-      padding: 10px 13px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: #ffffff;
-           color:black;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    #trackModal .modal-actions a {
-      border-color: var(--orange);
-      background: var(--orange);
-      color: #ffffff;
-    }
-
-    @media (max-width: 900px) {
-      #training-tracks .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      #training-tracks .intro { align-items: start; flex-direction: column; gap: 15px; }
-      #training-tracks .intro-copy { max-width: 520px; }
-    }
-
-    @media (max-width: 560px) {
-      #training-tracks.section { padding: 44px 16px 52px; }
-      #training-tracks .intro h2 { font-size: 31px; }
-      #training-tracks .controls { align-items: stretch; }
-      #training-tracks .filters { gap: 4px; }
-      #training-tracks .filter { padding: 8px 10px; font-size: 11px; }
-      #training-tracks .search { width: 100%; }
-      #training-tracks .grid { grid-template-columns: 1fr; }
-      #training-tracks .card { min-height: 0; padding: 19px; }
-      #training-tracks .card h2 { min-height: 0; font-size: 16px; }
-      #training-tracks .cta { align-items: start; flex-direction: column; padding: 20px; }
-      #trackModal .modal-box { padding: 22px; }
-      #trackModal .modal-box h2 { font-size: 21px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #training-tracks *,
-      #training-tracks *::before,
-      #training-tracks *::after,
-      #trackModal *,
-      #trackModal *::before,
-      #trackModal *::after {
-        transition-duration: .01ms !important;
-      }
-    }
-    #training-tracks .duration-filters {
-      flex: 1 1 auto;
-      gap: 9px;
-    }
-
-    #training-tracks .duration-filters .filter {
-      min-width: 108px;
-      padding: 11px 18px;
-      border: 1px solid var(--line);
-      background: #fff;
-    }
-
-    #training-tracks .duration-filters .filter.active {
-      border-color: var(--orange);
-      background: var(--orange);
-      color: #fff;
-      box-shadow: 0 7px 18px rgba(255, 85, 50, .18);
-    }
-
-    #training-tracks .duration-summary {
-      color: var(--muted);
-    }
-
-    #training-tracks .card-duration {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 13px;
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: #fff2ed;
-      color: #bf3a1d;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    #training-tracks .card-summary {
-      min-height: 48px;
-      margin: 10px 0 0;
-      color: #666760;
-      font-size: 12px;
-      line-height: 1.65;
-    }
-
-    #trackModal .course-overview {
-      color: #5f5b58;
-      font-size: 13px;
-      line-height: 1.75;
-    }
-
-    #trackModal .modal-roadmap {
-      display: grid;
-      gap: 8px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    #trackModal .modal-roadmap li {
-      position: relative;
-      padding: 10px 12px 10px 34px;
-      border: 1px solid #efeee9;
-      border-radius: 10px;
-      color: #5f5b58;
-      font-size: 12px;
-      line-height: 1.55;
-    }
-
-    #trackModal .modal-roadmap li::before {
-      content: "";
-      position: absolute;
-      top: 16px;
-      left: 13px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--orange);
-    }
-
-    @media (max-width: 560px) {
-      #training-tracks .duration-filters { display: grid; grid-template-columns: repeat(3, 1fr); }
-      #training-tracks .duration-filters .filter { min-width: 0; padding: 10px 7px; }
-      #training-tracks .card-summary { min-height: 0; }
-    }
-  
-
-    .tm-fees {
-      padding: clamp(56px, 7vw, 88px) 24px;
-      background: linear-gradient(180deg, #f8f8f5 0%, #fff 100%);
-      color: var(--text-color);
-    }
-
-    .tm-fees-wrap {
-      width: min(1180px, 100%);
-      margin: 0 auto;
-    }
-
-    .tm-fees-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
-      align-items: end;
-      gap: clamp(24px, 5vw, 64px);
-      margin-bottom: 38px;
-    }
-
-    .tm-fees-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 14px;
-      color: var(--first-color);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .17em;
-      text-transform: uppercase;
-    }
-
-
-    .tm-fees-title {
-      margin: 0;
-      max-width: 650px;
-      color: var(--text-color);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -.045em;
-      text-transform: none;
-    }
-
-    .tm-fees-title span {
-      background: none;
-      color: var(--first-color);
-    }
-
-    .tm-fees-head-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
-    }
-
-    .tm-fees-sub {
-      max-width: 440px;
-      margin: 0;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.7;
-      color: var(--second-color);
-    }
-
-    .tm-fees-durations {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      padding: 5px;
-      border: 1px solid #e6e6e1;
-      border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 8px 24px rgba(17, 17, 17, .04);
-    }
-
-    .tm-duration {
-      min-height: 40px;
-      padding: 9px 16px;
-      border: 0;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--second-color);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    .tm-duration:hover {
-      background: #fff0eb;
-      color: var(--first-color);
-    }
-
-    .tm-duration.is-active {
-      background: var(--first-color);
-      color: #fff;
-    }
-
-    .tm-duration.is-active:hover {
-      background: #e94727;
-      color: #fff;
-    }
-
-    .tm-fees-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .tm-fee-card {
-      display: flex;
-      flex-direction: column;
-      min-height: 290px;
-      padding: 26px;
-      border: 1px solid #e6e6e1;
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: 0 12px 32px rgba(17, 17, 17, .045);
-      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
-    }
-
-    .tm-fee-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(255, 85, 50, .45);
-      box-shadow: 0 20px 42px rgba(17, 17, 17, .09);
-    }
-
-    .tm-fee-card--featured {
-      border-color: var(--first-color);
-      box-shadow: 0 14px 36px rgba(255, 85, 50, .1);
-    }
-
-    .tm-fee-badge {
-      align-self: flex-start;
-      margin-bottom: 20px;
-      padding: 7px 11px;
-      border-radius: 999px;
-      background: #fff0eb;
-      color: var(--first-color);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .tm-fee-mode {
-      color: var(--second-color);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .07em;
-      text-transform: uppercase;
-    }
-
-    .tm-fee-price {
-      margin: 11px 0 0;
-      color: var(--text-color);
-      font-size: clamp(30px, 3vw, 38px);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -.045em;
-      text-transform: none;
-    }
-
-    .tm-fee-price--ask {
-      color: var(--first-color);
-      font-size: clamp(20px, 2.1vw, 24px);
-    }
-
-    .tm-fee-note {
-      min-height: 42px;
-      margin: 12px 0 24px;
-      color: var(--second-color);
-      font-size: 12px;
-      font-weight: 400;
-      line-height: 1.7;
-    }
-
-    .tm-fee-save {
-      color: var(--first-color);
-      font-weight: 600;
-    }
-
-    .tm-fee-cta {
-      margin-top: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      background: var(--first-color);
-      background-clip: border-box;
-      color: #fff;
-      box-shadow: none;
-      font-family: "Poppins", sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      transform: none;
-      transition: background .2s ease, transform .2s ease;
-    }
-
-    .tm-fee-cta:hover,
-    .tm-fee-cta:focus-visible {
-      background: #e94727;
-      background-clip: border-box;
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .tm-fee-cta:focus-visible,
-    .tm-duration:focus-visible {
-      outline: 3px solid rgba(255, 85, 50, .28);
-      outline-offset: 2px;
-    }
-
-    .tm-fees-table-card {
-      margin-top: 28px;
-      padding: 24px;
-      border: 1px solid #e8e7e2;
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: 0 12px 32px rgba(17, 17, 17, .035);
-    }
-
-    .tm-fees-table-title {
-      margin: 0 0 16px;
-      color: var(--second-color);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .tm-fees-table-scroll {
-      overflow-x: auto;
-    }
-
-    .tm-fees-table {
-      width: 100%;
-      min-width: 440px;
-      border-collapse: collapse;
-    }
-
-    .tm-fees-table th,
-    .tm-fees-table td {
-      padding: 13px 14px;
-      text-align: left;
-      font-size: 12px;
-    }
-
-    .tm-fees-table thead th {
-      border-bottom: 1px solid #e8e7e2;
-      color: var(--second-color);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .tm-fees-table tbody tr {
-      border-bottom: 1px solid #f1f0ec;
-    }
-
-    .tm-fees-table tbody tr:last-child {
-      border-bottom: 0;
-    }
-
-    .tm-fees-table tbody tr.is-active {
-      background: #fff6f2;
-    }
-
-    .tm-fees-table tbody td:first-child {
-      color: var(--text-color);
-      font-weight: 600;
-    }
-
-    .tm-fees-table .tm-ask {
-      color: var(--first-color);
-      font-weight: 600;
-    }
-
-    .tm-fees-foot {
-      margin: 14px 0 0;
-      color: var(--second-color);
-      font-size: 11px;
-      font-weight: 400;
-      line-height: 1.65;
-    }
-
-    @media (max-width: 900px) {
-      .tm-fees-head { grid-template-columns: 1fr; gap: 24px; }
-      .tm-fees-head-right { gap: 15px; }
-      .tm-fees-sub { max-width: 600px; }
-      .tm-fees-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 620px) {
-      .tm-fees { padding: 48px 16px 56px; }
-      .tm-fees-head { margin-bottom: 26px; }
-      .tm-fees-grid { grid-template-columns: 1fr; }
-      .tm-fee-card { min-height: 0; padding: 22px; }
-      .tm-fee-note { min-height: 0; }
-      .tm-fees-durations { width: 100%; }
-      .tm-duration { flex: 1; padding-inline: 10px; }
-      .tm-fees-table-card { margin-top: 20px; padding: 18px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .tm-fees *,
-      .tm-fees *::before,
-      .tm-fees *::after {
-        transition-duration: .01ms !important;
-      }
-    }
-  
-
-    .ncx-marquee-section {
-      --ncx-accent: #ff5532;
-      --ncx-bg: #080808;
-      --ncx-text: #ffffff;
-      width: 100%;
-      overflow: hidden;
-      position: relative;
-      background: var(--ncx-bg);
-      padding: 23px 0;
-      border-top: 1px solid rgba(255, 85, 50, 0.3);
-      border-bottom: 1px solid rgba(255, 85, 50, 0.3);
-    }
-
-    /* Moving track (two identical groups for a seamless loop) */
-    .ncx-marquee-track {
-      display: flex;
-      width: max-content;
-      animation: ncx-marquee-scroll 32s linear infinite;
-      will-change: transform;
-    }
-
-    /* Pause the loop while hovered */
-    .ncx-marquee-section:hover .ncx-marquee-track {
-      animation-play-state: paused;
-    }
-
-    /* Each repeated content group */
-    .ncx-marquee-content {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-      gap: 27px;
-      padding-right: 27px;
-    }
-
-    /* Main text */
-    .ncx-marquee-solid,
-    .ncx-marquee-outline {
-      flex-shrink: 0;
-      white-space: nowrap;
-      font-family: inherit;
-      /* Poppins, inherited from body */
-      font-size: clamp(30px, 4vw, 40px);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -1.8px;
-    }
-
-    /* Solid white typography */
-    .ncx-marquee-solid {
-      color: var(--ncx-text);
-      transition: color 0.3s ease;
-    }
-
-    /* Transparent fill with an italic Poppins outline for contrast */
-    .ncx-marquee-outline {
-      color: transparent;
-      -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.75);
-      font-style: italic;
-      transition: -webkit-text-stroke-color 0.3s ease;
-    }
-
-    /* Orange diamond separators */
-    .ncx-marquee-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      flex-shrink: 0;
-      background: var(--ncx-accent);
-      transform: rotate(45deg);
-      transition: transform 0.3s ease;
-    }
-
-    /* Hover details */
-    .ncx-marquee-section:hover .ncx-marquee-dot {
-      transform: rotate(45deg) scale(1.2);
-    }
-
-    .ncx-marquee-section:hover .ncx-marquee-solid {
-      color: var(--ncx-accent);
-    }
-
-    /* Right-to-left movement */
-    @keyframes ncx-marquee-scroll {
-      from {
-        transform: translateX(0);
-      }
-
-      to {
-        transform: translateX(-50%);
-      }
-    }
-
-    /* Accessibility */
-    @media (prefers-reduced-motion: reduce) {
-      .ncx-marquee-track {
-        animation: none;
-      }
-    }
-
-    /* Responsive design */
-    @media (max-width: 768px) {
-      .ncx-marquee-section {
-        padding: 18px 0;
-      }
-
-      .ncx-marquee-content {
-        gap: 19px;
-        padding-right: 19px;
-      }
-
-      .ncx-marquee-solid,
-      .ncx-marquee-outline {
-        font-size: 34px;
-        letter-spacing: -1px;
-      }
-
-      .ncx-marquee-dot {
-        width: 7px;
-        height: 7px;
-      }
-    }
-
-    @media (max-width: 480px) {
-
-      .ncx-marquee-solid,
-      .ncx-marquee-outline {
-        font-size: 28px;
-      }
-    }
-  
-
-    .ncx-proof {
-      --ncx-orange: #ff5532;
-      --ncx-paper: #fafaf8;
-      --ncx-card: #ffffff;
-      --ncx-ink: #111111;
-      --ncx-ink-soft: #575757;
-      --ncx-line: rgba(17, 17, 17, .12);
-      --ncx-line-strong: rgba(17, 17, 17, .28);
-      --ncx-sans: "Poppins", sans-serif;
-      --ncx-ease: cubic-bezier(.22, .61, .36, 1);
-
-      position: relative;
-      padding: clamp(44px, 5vw, 64px) clamp(16px, 4vw, 48px) clamp(40px, 4.5vw, 56px);
-      background: var(--ncx-paper);
-      color: var(--ncx-ink);
-      font-family: var(--ncx-sans);
-      overflow: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* subtle halftone corner */
-    .ncx-proof::before {
-      content: "";
-      position: absolute;
-      top: -140px;
-      right: -140px;
-      width: 520px;
-      height: 520px;
-      background-image: radial-gradient(var(--ncx-line-strong) 1.1px, transparent 1.2px);
-      background-size: 15px 15px;
-      opacity: .5;
-      pointer-events: none;
-      -webkit-mask-image: radial-gradient(circle at 70% 30%, #000, transparent 72%);
-      mask-image: radial-gradient(circle at 70% 30%, #000, transparent 72%);
-    }
-
-    .ncx-proof-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    /* hidden radios that drive the CSS-only tabs */
-    .ncx-proof-input {
-      position: absolute;
-      opacity: 0;
-      width: 1px;
-      height: 1px;
-      pointer-events: none;
-    }
-
-    /* ---------- head ---------- */
-    .ncx-proof-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      margin-bottom: 12px;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-     
-    }
-
-    .ncx-proof-eyebrow::before {
-      content: "";
-      width: 30px;
-      height: 1px;
-      background: var(--ncx-orange);
-    }
-
-    .ncx-proof-eyebrow b {
-      font-family: var(--ncx-sans);
-      font-weight: 500;
-      letter-spacing: .04em;
-      color: var(--ncx-ink-soft);
-      font-size: 11px;
-    }
-
-    .ncx-proof-head h2 {
-      line-height: 1.02;
-      letter-spacing: -.035em;
-
-    }
-
-    .ncx-proof-head h2 em {
-      font-family: var(--ncx-sans);
-      font-style: italic;
-      font-weight: 400;
-      letter-spacing: -.02em;
-      color: var(--ncx-orange);
-    }
-
-    .ncx-strike {
-      position: relative;
-      white-space: nowrap;
-    }
-
-    .ncx-strike::after {
-      content: "";
-      position: absolute;
-      left: -.02em;
-      right: -.02em;
-      top: 52%;
-      height: .075em;
-      background: var(--ncx-orange);
-      transform: scaleX(0);
-      transform-origin: left;
-      animation: ncx-strike-in 1.1s var(--ncx-ease) .9s forwards;
-    }
-
-    @keyframes ncx-strike-in {
-      to {
-        transform: scaleX(1);
-      }
-    }
-
-    .ncx-proof-dek {
-      margin-top: 14px;
-      max-width: 60ch;
-      color: var(--ncx-ink-soft);
-      font-size: clamp(13px, 1.1vw, 15px);
-      line-height: 1.6;
-    }
-
-    .ncx-proof-dek strong {
-      color: var(--ncx-ink);
-      font-weight: 600;
-    }
-
-    /* ---------- board / tabs / stage ---------- */
-    .ncx-proof-board {
-      margin-top: clamp(38px, 5vw, 60px);
-      display: grid;
-      grid-template-columns: minmax(240px, .82fr) 1.18fr;
-      gap: clamp(18px, 2.4vw, 32px);
-      align-items: start;
-    }
-
-    @media (max-width: 940px) {
-      .ncx-proof-board {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-    }
-
-    .ncx-proof-tabs {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--ncx-line);
-    }
-
-    .ncx-proof-tab {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 6px 13px 2px;
-      border-bottom: 1px solid var(--ncx-line);
-      cursor: pointer;
-      position: relative;
-      transition: padding .4s var(--ncx-ease);
-    }
-
-    .ncx-proof-tab::after {
-      /* accent fill bar */
-      content: "";
-      position: absolute;
-      left: -2px;
-      bottom: -1px;
-      height: 2px;
-      width: 0;
-      background: var(--ncx-orange);
-      transition: width .5s var(--ncx-ease);
-    }
-
-    .ncx-proof-num {
-      font-family: var(--ncx-sans);
-      font-size: 10.5px;
-      color: var(--ncx-ink-soft);
-      letter-spacing: .06em;
-      transition: color .4s;
-    }
-
-    .ncx-proof-stack {
-      display: block;
-    }
-
-    .ncx-proof-txt {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -.012em;
-      line-height: 1.3;
-    }
-
-    .ncx-proof-hint {
-      display: block;
-      font-size: 11.5px;
-      color: var(--ncx-ink-soft);
-      line-height: 1.45;
-      margin-top: 4px;
-      font-weight: 400;
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: .5s var(--ncx-ease);
-    }
-
-    .ncx-proof-arrow {
-      font-size: 13px;
-      color: var(--ncx-line-strong);
-      transition: .4s var(--ncx-ease);
-    }
-
-    .ncx-proof-tab:hover {
-      padding-left: 10px;
-    }
-
-    .ncx-proof-tab:hover .ncx-proof-arrow {
-      color: var(--ncx-orange);
-    }
-
-    .ncx-proof-stage {
-      position: relative;
-      min-height: clamp(300px, 34vw, 380px);
-      border: 1px solid var(--ncx-line-strong);
-      border-radius: 22px;
-      background: var(--ncx-card);
-      box-shadow: 0 32px 70px -46px rgba(17, 17, 17, .42);
-      overflow: hidden;
-    }
-
-    .ncx-proof-pane {
-      position: absolute;
-      inset: 0;
-      padding: clamp(16px, 2vw, 24px);
-      opacity: 0;
-      transform: translateY(16px) scale(.985);
-      transition: opacity .5s var(--ncx-ease), transform .6s var(--ncx-ease);
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ncx-proof-pane--dark {
-      background: var(--ncx-ink);
-      color: #fff;
-      border-radius: 22px;
-    }
-
-    .ncx-proof-pane-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .ncx-proof-kicker {
-      font-family: var(--ncx-sans);
-      font-size: 9.5px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--ncx-ink-soft);
-    }
-
-    .ncx-proof-pane--dark .ncx-proof-kicker {
-      color: rgba(255, 255, 255, .55);
-    }
-
-    .ncx-proof-chip {
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--ncx-line-strong);
-    }
-
-    .ncx-proof-chip--on {
-      background: var(--ncx-orange);
-      border-color: var(--ncx-orange);
-      color: #fff;
-    }
-
-    .ncx-proof-pane h3 {
-      font-size: clamp(1.1rem, 1.9vw, 1.4rem);
-      letter-spacing: -.03em;
-      line-height: 1.12;
-      font-weight: 700;
-    }
-
-    .ncx-proof-body {
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--ncx-ink-soft);
-      margin-top: 7px;
-      max-width: 48ch;
-    }
-
-    .ncx-proof-pane--dark .ncx-proof-body {
-      color: rgba(255, 255, 255, .62);
-    }
-
-    .ncx-proof-art {
-      position: relative;
-      margin-top: auto;
-      padding-top: 14px;
-    }
-
-    .ncx-proof-art img {
-      display: block;
-      width: 100%;
-      height: clamp(104px, 13vw, 138px);
-      object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid var(--ncx-line);
-      background: var(--ncx-paper);
-    }
-
-    .ncx-proof-pane--dark .ncx-proof-art img {
-      border-color: rgba(255, 255, 255, .16);
-    }
-
-    .ncx-proof-art-tag {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      font-family: var(--ncx-sans);
-      font-size: 9px;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: #fff;
-      background: rgba(17, 17, 17, .62);
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
-
-    /* ---------- checked states (CSS-only tabs) ---------- */
-    #oc1:checked~.ncx-proof-inner .ncx-proof-pane--1,
-    #oc2:checked~.ncx-proof-inner .ncx-proof-pane--2,
-    #oc3:checked~.ncx-proof-inner .ncx-proof-pane--3,
-    #oc4:checked~.ncx-proof-inner .ncx-proof-pane--4,
-    #oc5:checked~.ncx-proof-inner .ncx-proof-pane--5 {
-      opacity: 1;
-      transform: none;
-      pointer-events: auto;
-    }
-
-    #oc1:checked~.ncx-proof-inner .ncx-proof-tab[for="oc1"],
-    #oc2:checked~.ncx-proof-inner .ncx-proof-tab[for="oc2"],
-    #oc3:checked~.ncx-proof-inner .ncx-proof-tab[for="oc3"],
-    #oc4:checked~.ncx-proof-inner .ncx-proof-tab[for="oc4"],
-    #oc5:checked~.ncx-proof-inner .ncx-proof-tab[for="oc5"] {
-      padding-left: 12px;
-    }
-
-    #oc1:checked~.ncx-proof-inner .ncx-proof-tab[for="oc1"]::after,
-    #oc2:checked~.ncx-proof-inner .ncx-proof-tab[for="oc2"]::after,
-    #oc3:checked~.ncx-proof-inner .ncx-proof-tab[for="oc3"]::after,
-    #oc4:checked~.ncx-proof-inner .ncx-proof-tab[for="oc4"]::after,
-    #oc5:checked~.ncx-proof-inner .ncx-proof-tab[for="oc5"]::after {
-      width: calc(100% + 2px);
-    }
-
-    #oc1:checked~.ncx-proof-inner .ncx-proof-tab[for="oc1"] .ncx-proof-hint,
-    #oc2:checked~.ncx-proof-inner .ncx-proof-tab[for="oc2"] .ncx-proof-hint,
-    #oc3:checked~.ncx-proof-inner .ncx-proof-tab[for="oc3"] .ncx-proof-hint,
-    #oc4:checked~.ncx-proof-inner .ncx-proof-tab[for="oc4"] .ncx-proof-hint,
-    #oc5:checked~.ncx-proof-inner .ncx-proof-tab[for="oc5"] .ncx-proof-hint {
-      max-height: 60px;
-      opacity: 1;
-      margin-top: 6px;
-    }
-
-    #oc1:checked~.ncx-proof-inner .ncx-proof-tab[for="oc1"] .ncx-proof-num,
-    #oc2:checked~.ncx-proof-inner .ncx-proof-tab[for="oc2"] .ncx-proof-num,
-    #oc3:checked~.ncx-proof-inner .ncx-proof-tab[for="oc3"] .ncx-proof-num,
-    #oc4:checked~.ncx-proof-inner .ncx-proof-tab[for="oc4"] .ncx-proof-num,
-    #oc5:checked~.ncx-proof-inner .ncx-proof-tab[for="oc5"] .ncx-proof-num {
-      color: var(--ncx-orange);
-    }
-
-    #oc1:checked~.ncx-proof-inner .ncx-proof-tab[for="oc1"] .ncx-proof-arrow,
-    #oc2:checked~.ncx-proof-inner .ncx-proof-tab[for="oc2"] .ncx-proof-arrow,
-    #oc3:checked~.ncx-proof-inner .ncx-proof-tab[for="oc3"] .ncx-proof-arrow,
-    #oc4:checked~.ncx-proof-inner .ncx-proof-tab[for="oc4"] .ncx-proof-arrow,
-    #oc5:checked~.ncx-proof-inner .ncx-proof-tab[for="oc5"] .ncx-proof-arrow {
-      color: var(--ncx-orange);
-      transform: translateX(4px);
-    }
-
-    /* focus ring when a hidden radio receives keyboard focus */
-    .ncx-proof-input:focus-visible~.ncx-proof-inner .ncx-proof-tabs {
-      outline: 2px solid var(--ncx-orange);
-      outline-offset: 6px;
-      border-radius: 6px;
-    }
-
-    /* ---------- foot slabs ---------- */
-    .ncx-proof-slabs {
-      margin-top: clamp(26px, 3vw, 40px);
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 940px) {
-      .ncx-proof-slabs {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .ncx-proof-slab {
-      border-radius: 18px;
-      padding: clamp(18px, 2.2vw, 26px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 150px;
-    }
-
-    .ncx-proof-slab--a {
-      background: var(--ncx-orange);
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .ncx-proof-slab--a::after {
-      content: "";
-      position: absolute;
-      right: -70px;
-      bottom: -90px;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      border: 34px solid rgba(255, 255, 255, .16);
-    }
-
-    .ncx-proof-slab--b {
-      background: var(--ncx-ink);
-      color: var(--ncx-paper);
-    }
-
-    .ncx-proof-slab h4 {
-      font-size: clamp(1.05rem, 1.7vw, 1.3rem);
-      letter-spacing: -.028em;
-      line-height: 1.18;
-      font-weight: 700;
-      max-width: 22ch;
-    }
-
-    .ncx-proof-slab p {
-      font-size: 12px;
-      line-height: 1.55;
-      opacity: .86;
-      max-width: 42ch;
-      margin-top: 6px;
-    }
-
-    .ncx-proof-slab a {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background:white;
-      color: black;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 6px;
-      transition: transform .4s var(--ncx-ease);
-      position: relative;
-      z-index: 1;
-    }
-
-    .ncx-proof-slab--b a {
-      background: var(--ncx-paper);
-      color: var(--ncx-ink);
-    }
-
-    .ncx-proof-slab a:hover {
-      transform: translateX(6px);
-    }
-
-    .ncx-proof-slab a span {
-      transition: .4s var(--ncx-ease);
-    }
-
-    .ncx-proof-slab a:hover span {
-      transform: translateX(3px);
-    }
-
-    .ncx-proof-kv {
-      display: flex;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .ncx-proof-kv div b {
-      display: block;
-      font-family: var(--ncx-sans);
-      font-size: clamp(1.4rem, 2.6vw, 1.95rem);
-      line-height: 1;
-      letter-spacing: -.03em;
-    }
-
-    .ncx-proof-kv div span {
-      font-size: 10px;
-      letter-spacing: .06em;
-      opacity: .7;
-      display: block;
-      margin-top: 5px;
-    }
-
-    /* ---------- reduced motion ---------- */
-    @media (prefers-reduced-motion: reduce) {
-
-      .ncx-proof *,
-      .ncx-proof *::before,
-      .ncx-proof *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-
-      /* keep the heading strike visible without the animation */
-      .ncx-strike::after {
-        transform: scaleX(1) !important;
-      }
-    }
-  
-
-    .itraining-alumni {
-      --alumni-accent: #ff5532;
-      padding: clamp(52px, 7vw, 84px) 20px;
-      overflow: hidden;
-      background: #f7f7f5;
-      color: #20201e;
-      font-family: "Poppins", sans-serif;
-    }
-
-    .itraining-alumni-inner {
-      width: min(1160px, 100%);
-      margin: 0 auto;
-    }
-
-    .itraining-alumni-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 28px;
-      margin-bottom: 28px;
-    }
-
-    .itraining-alumni-kicker {
-      display: inline-flex;
-      margin-bottom: 9px;
-      color: var(--alumni-accent);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .itraining-alumni-heading h2 {
-      margin: 0;
-      color: #20201e;
-      letter-spacing: -.04em;
-      line-height: 1.12;
-    }
-
-    .itraining-alumni-heading h2 span { color: var(--alumni-accent); }
-
-    .itraining-alumni-heading p {
-      max-width: 370px;
-      margin: 0;
-      color: #666760;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .alumni-carousel {
-      position: relative;
-    }
-
-    .alumni-carousel-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .alumni-carousel-button {
-      display: inline-grid;
-      width: 42px;
-      height: 42px;
-      padding: 0;
-      place-items: center;
-      border: 1px solid #e1e1dc;
-      border-radius: 50%;
-      background: #fff;
-      color: #20201e;
-      cursor: pointer;
-      transition: border-color .2s ease, background .2s ease, color .2s ease;
-    }
-
-    .alumni-carousel-button:hover:not(:disabled) {
-      border-color: var(--alumni-accent);
-      background: var(--alumni-accent);
-      color: #fff;
-    }
-
-    .alumni-carousel-button:focus-visible {
-      outline: 3px solid rgba(255, 85, 50, .32);
-      outline-offset: 3px;
-    }
-
-    .alumni-carousel-button:disabled {
-      color: #b7b7b1;
-      cursor: default;
-    }
-
-    .alumni-carousel-track {
-      display: grid;
-      grid-auto-columns: calc((100% - 60px) / 4);
-      grid-auto-flow: column;
-      gap: 20px;
-      overflow-x: auto;
-      padding: 2px 2px 16px;
-      scroll-behavior: smooth;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .alumni-carousel-track::-webkit-scrollbar { display: none; }
-
-    .alumni-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 300px;
-      padding: 24px 18px 20px;
-      border: 1px solid #e9e9e4;
-      border-radius: 16px;
-      background: #fff;
-      box-shadow: 0 8px 26px rgba(30, 30, 25, .045);
-      scroll-snap-align: start;
-      text-align: center;
-      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
-    }
-
-    .alumni-card:hover {
-      transform: translateY(-3px);
-      border-color: #f4b4a5;
-      box-shadow: 0 14px 32px rgba(30, 30, 25, .09);
-    }
-
-    .alumni-photo {
-      width: 104px;
-      height: 104px;
-      flex: 0 0 104px;
-      margin: 0 auto 17px;
-      padding: 3px;
-      border: 2px solid #ffe2d9;
-      border-radius: 50%;
-      background: #fff8f5;
-    }
-
-    .alumni-photo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #f0f0ec;
-    }
-
-    .alumni-card h3 {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      margin: 0;
-      color: #20201e;
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .alumni-role {
-      max-width: 100%;
-      margin: 7px 0 0;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: #fff3ef;
-      color: #d84a2c;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.55;
-    }
-
-    .alumni-company {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      margin: auto 0 0;
-      padding-top: 10px;
-      color: #74756f;
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    @media (max-width: 900px) {
-      .alumni-carousel-track { grid-auto-columns: calc((100% - 40px) / 3); }
-    }
-
-    @media (max-width: 650px) {
-      .itraining-alumni { padding-inline: 16px; }
-      .itraining-alumni-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 22px; }
-      .itraining-alumni-heading p { max-width: 54ch; }
-      .alumni-carousel-controls { margin-top: 14px; }
-      .alumni-carousel-track { grid-auto-columns: 100%; gap: 14px; }
-      .alumni-card { min-height: 286px; padding: 22px 16px 18px; }
-      .alumni-photo { width: 98px; height: 98px; flex-basis: 98px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .alumni-carousel-track { scroll-behavior: auto; }
-      .alumni-card, .alumni-carousel-button { transition-duration: .01ms !important; }
-    }
-  
-</style>
-@endsection
-
-@section('schema')
-@verbatim
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2741,10 +60,34 @@
   ]
 }
 </script>
-@endverbatim
+<link rel="stylesheet" href="{{ asset('css/industrial-training.css') }}?v={{ file_exists(public_path('css/industrial-training.css')) ? filemtime(public_path('css/industrial-training.css')) : '1' }}">
 @endsection
 
 @section('content')
+<div style="display: none; background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%); color: #ffffff; padding: 16px 20px; box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.35); border-bottom: 2px solid #047857;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">
+        🎓
+      </div>
+      <div>
+        <div style="font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">
+          Scholarship Test Submitted Successfully!
+        </div>
+        <div style="font-size: 13px; font-weight: 500; color: #ecfdf5; margin-top: 2px;">
+          Thank you for taking the scholarship assessment! Your verified merit scholarship coupon has been recorded. Complete your seat reservation below.
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <a href="#registration" onclick="if(typeof window.scrollToRegistration==='function'){window.scrollToRegistration();}else{document.getElementById('registration')?.scrollIntoView({behavior:'smooth'});}return false;" style="background: #ffffff; color: #047857; padding: 9px 20px; border-radius: 10px; font-weight: 800; font-size: 13px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: inline-flex; align-items: center; gap: 6px;">
+        <span>Claim Scholarship Seat</span>
+        <i class="fa-solid fa-arrow-down" style="font-size: 11px;"></i>
+      </a>
+    </div>
+  </div>
+</div>
+
 <section id="hero" aria-label="Netcoder career programs">
     <div class="container hero-grid">
 
@@ -2753,14 +96,6 @@
     ====================================== -->
       <div class="hero-copy">
 
-        <!-- Scholarship Test Banner Pill -->
-        <div style="margin-bottom: 16px;">
-          <a href="{{ url('/scholarshiptest') }}" style="display: inline-flex; align-items: center; gap: 8px; background: #fff3ec; border: 1.5px solid #ff5532; color: #ff5532; padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; transition: all 0.2s ease;">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <span>All-India IT Scholarship Test 2026 &bull; Win up to 30% Fee Grant</span>
-            <i class="fa-solid fa-arrow-right text-[11px]"></i>
-          </a>
-        </div>
         <span class="eyebrow">
           <i class="fa-solid fa-bolt icon-small" aria-hidden="true"></i>
           Industrial Training 2026–27 / B.Tech · BCA · Polytechnic
@@ -2768,23 +103,23 @@
 
         <!-- Main hero heading -->
         <h1>
-          Switch your
-          degree to
-          <em>Industry Mode.</em>
+          <span class="hero-heading-from">FROM</span>
+          <span class="hero-heading-main">DEGREE TO</span>
+          <em>INDUSTRY-READY<br>SKILLS.</em>
         </h1>
+
+        <p class="hero-join-line">Join Netcoder Technology.</p>
+        <div class="hero-winter-banner"><i class="fa-regular fa-snowflake" aria-hidden="true"></i> Winter Training Bootcamp</div>
 
         <!-- Hero description -->
         <p class="sub">
-          28-day, 45-day and 6-month industrial training at Netcoder
-          Technology, Dharamshala. Build real-world projects, learn in
-          mentor-led labs and earn a certificate for your training.
-          Choose offline, online or hybrid learning.
+          Practical, Project-Based IT Training for BCA, MCA, B.Tech &amp; Polytechnic Diploma Students.
         </p>
 
         <!-- Primary and secondary calls to action -->
         <div class="hero-ctas">
 
-          <a href="{{ url('/contact') }}" class="btn btn-primary">
+          <a href="#registration" id="heroJourneyButton" aria-haspopup="dialog" class="btn btn-primary">
             <i class="fa-solid fa-rocket" aria-hidden="true"></i>
             Start Your Journey
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -2802,10 +137,10 @@
         <div class="avatar-proof">
 
           <div class="avatar-stack">
-            <img src="{{ asset('images/abhishek.png') }}" alt="Netcoder student" loading="lazy">
-            <img src="{{ asset('images/aditiya.jpg') }}" alt="Netcoder student" loading="lazy">
-            <img src="{{ asset('images/akshay.png') }}" alt="Netcoder student" loading="lazy">
-            <img src="{{ asset('images/harshit.jpeg') }}" alt="Netcoder student" loading="lazy">
+            <img src="https://www.netcoder.in/images/abhishek.png" alt="Netcoder student" loading="lazy">
+            <img src="https://www.netcoder.in/images/aditiya.jpg" alt="Netcoder student" loading="lazy">
+            <img src="https://www.netcoder.in/images/akshay.png" alt="Netcoder student" loading="lazy">
+            <img src="https://www.netcoder.in/images/harshit.jpeg" alt="Netcoder student" loading="lazy">
           </div>
 
           <div class="ap-text">
@@ -2850,248 +185,77 @@
       <!-- END HERO COPY -->
 
 
-      <!-- =====================================
-         RIGHT COLUMN: TRAINING MODE SLIDER
-    ====================================== -->
-      <div class="hero-visual">
-
-        <!-- Browser-style slider container -->
-        <div class="browser-mock">
-
-          <!-- Browser top bar and simulated URL -->
-          <div class="browser-topbar">
-
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-
-            <div class="browser-url" id="heroPortfolioUrl">
-              <i class="fa-solid fa-lock" aria-hidden="true"></i>
-              netcoder.in/training/offline
+            <!-- RIGHT COLUMN: PRE-REGISTRATION LEAD FORM -->
+      <div class="hero-lead-panel" id="registration">
+        <div class="hero-lead-heading">
+          <span class="hero-lead-kicker"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Official Batch Registration</span>
+          <h2>Pre-Register Now &amp; <span>Save 10%</span></h2>
+          <p>Share your details. Our team will contact you to guide you through the next steps.</p>
+        </div>
+        <form id="pageRegistrationForm" class="hero-lead-form">
+          <input type="hidden" name="training_mode" id="regModeInput" value="offline">
+          <fieldset class="hero-mode-field">
+            <legend>Training mode <span>*</span></legend>
+            <div class="reg-mode-selector">
+              <button type="button" class="reg-mode-card is-active" id="regModeCardOffline" aria-pressed="true" onclick="setRegMode('offline')">Offline</button>
+              <button type="button" class="reg-mode-card" id="regModeCardOnline" aria-pressed="false" onclick="setRegMode('online')">Online</button>
+              <button type="button" class="reg-mode-card" id="regModeCardHybrid" aria-pressed="false" onclick="setRegMode('hybrid')">Hybrid</button>
             </div>
-
+          </fieldset>
+          <div class="hero-form-grid">
+            <label class="hero-form-field">Full name <span>*</span>
+              <input type="text" id="regFullName" name="name" required autocomplete="name" placeholder="Enter your full name">
+            </label>
+            <label class="hero-form-field">WhatsApp number <span>*</span>
+              <input type="tel" id="regPhone" name="phone" required inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" title="Enter exactly 10 digits">
+            </label>
+            <label class="hero-form-field">Email address <span>*</span>
+              <input type="email" id="regEmail" name="email" required autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label class="hero-form-field">College / institute <span>*</span>
+              <input type="text" id="regCollege" name="college" required autocomplete="organization" placeholder="Your college name">
+            </label>
+            <label class="hero-form-field">Your course <span>*</span>
+              <select id="regAcademicCourse" name="course" required>
+                <option value="">Select your course</option>
+                <option value="B.Tech">B.Tech</option><option value="BCA">BCA</option><option value="MCA">MCA</option>
+                <option value="BBA / MBA">BBA / MBA</option><option value="Polytechnic">Polytechnic</option><option value="Other">Other</option>
+              </select>
+            </label>
+            <label class="hero-form-field">Preferred training <span>*</span>
+              <select id="regPreferredCourse" name="preferred_course" required>
+                <option value="">Select a training track</option>
+                <option value="Web Development">Web Development</option><option value="Full Stack Development">Full Stack Development</option>
+                <option value="Web Design">Web Design</option><option value="UI/UX Design">UI/UX Design</option>
+                <option value="Data Analytics">Data Analytics</option><option value="Data Science & AI">Data Science &amp; AI</option>
+                <option value="Python with AI">Python with AI</option><option value="Ethical Hacking">Ethical Hacking</option>
+                <option value="Digital Marketing">Digital Marketing</option><option value="SEO & Google Ads">SEO &amp; Google Ads</option>
+                <option value="Graphic Design">Graphic Design</option><option value="Animation">Animation</option>
+                <option value="AutoCAD">AutoCAD</option><option value="Generative AI">Generative AI</option><option value="Other">Other</option>
+              </select>
+            </label>
           </div>
-
-          <!-- Training mode slides -->
-          <div class="hero-slider" aria-live="polite">
-
-            <!-- ---------------------------------
-               SLIDE 1: OFFLINE TRAINING
-          ---------------------------------- -->
-            <article class="hero-slide is-active" data-url="netcoder.in/training/offline">
-
-              <!-- Classroom image -->
-              <div class="hero-slide-image">
-                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85"
-                  alt="Students collaborating in a classroom environment" loading="eager" fetchpriority="high">
-              </div>
-
-              <!-- Offline training information -->
-              <div class="hero-slide-content">
-
-                <span class="slide-kicker">
-                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                  Dharamshala campus
-                </span>
-
-                <h2>Offline Training</h2>
-
-                <p>
-                  Learn directly on campus with hands-on classroom and
-                  lab sessions, daily mentor guidance, team projects
-                  and opportunities to connect with fellow learners.
-                </p>
-
-                <!-- Offline training features -->
-                <div class="slide-meta">
-
-                  <span>
-                    <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
-                    Classroom + lab
-                  </span>
-
-                  <span>
-                    <i class="fa-solid fa-people-group" aria-hidden="true"></i>
-                    Team projects
-                  </span>
-
-                </div>
-
-              </div>
-            </article>
-
-
-            <!-- ---------------------------------
-               SLIDE 2: ONLINE TRAINING
-          ---------------------------------- -->
-            <article class="hero-slide" data-url="netcoder.in/training/online">
-
-              <!-- Online learning image -->
-              <div class="hero-slide-image">
-                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85"
-                  alt="Learner using digital technology for online education" loading="lazy">
-              </div>
-
-              <!-- Online training information -->
-              <div class="hero-slide-content">
-
-                <span class="slide-kicker">
-                  <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                  Live from anywhere
-                </span>
-
-                <h2>Online Training</h2>
-
-                <p>
-                  Learn from home through live instructor-led classes,
-                  recorded sessions, dedicated doubt-solving support
-                  and practical learning with the same certificate.
-                </p>
-
-                <!-- Online training features -->
-                <div class="slide-meta">
-
-                  <span>
-                    <i class="fa-solid fa-video" aria-hidden="true"></i>
-                    Live classes
-                  </span>
-
-                  <span>
-                    <i class="fa-solid fa-laptop" aria-hidden="true"></i>
-                    Learn remotely
-                  </span>
-
-                </div>
-
-              </div>
-            </article>
-
-
-            <!-- ---------------------------------
-               SLIDE 3: HYBRID TRAINING
-          ---------------------------------- -->
-            <article class="hero-slide" data-url="netcoder.in/training/hybrid">
-
-              <!-- Collaborative learning image -->
-              <div class="hero-slide-image">
-                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
-                  alt="Team collaborating in a modern workspace" loading="lazy">
-              </div>
-
-              <!-- Hybrid training information -->
-              <div class="hero-slide-content">
-
-                <span class="slide-kicker">
-                  <i class="fa-solid fa-arrows-left-right-to-line" aria-hidden="true"></i>
-                  Flexible learning
-                </span>
-
-                <h2>Hybrid Training</h2>
-
-                <p>
-                  Combine the convenience of online classes with
-                  campus lab visits, practical reviews and mentor
-                  check-ins. Learn flexibly around your college schedule.
-                </p>
-
-                <!-- Hybrid training features -->
-                <div class="slide-meta">
-
-                  <span>
-                    <i class="fa-solid fa-house-laptop" aria-hidden="true"></i>
-                    Flexible schedule
-                  </span>
-
-                  <span>
-                    <i class="fa-solid fa-user-check" aria-hidden="true"></i>
-                    Mentor check-ins
-                  </span>
-
-                </div>
-
-              </div>
-            </article>
-
-          </div>
-          <!-- END HERO SLIDER -->
-
-
-          <!-- Slider navigation dots -->
-          <div class="hero-slider-dots" aria-label="Choose a training mode">
-
-            <button class="hero-dot is-active" type="button" aria-label="Show Offline Training"
-              aria-pressed="true"></button>
-
-            <button class="hero-dot" type="button" aria-label="Show Online Training" aria-pressed="false"></button>
-
-            <button class="hero-dot" type="button" aria-label="Show Hybrid Training" aria-pressed="false"></button>
-
-          </div>
-
-        </div>
-        <!-- END BROWSER MOCK -->
-
-
-        <!-- =====================================
-           FLOATING BENEFIT CARD 1
-      ====================================== -->
-        <div class="float-chip chip-offer">
-
-          <div class="ico">
-            <i class="fa-solid fa-award" aria-hidden="true"></i>
-          </div>
-
-          <div class="txt">
-            <b>Online from
-
-            </b>
-            <span>₹1,500</span>
-          </div>
-
-        </div>
-
-
-        <!-- =====================================
-           FLOATING BENEFIT CARD 2
-      ====================================== -->
-        <div class="float-chip chip-mentor">
-
-          <div class="ico">
-            <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
-          </div>
-
-          <div class="txt">
-            <b>Certificate + Project
-
-            </b>
-            <span>College-ready report</span>
-          </div>
-
-        </div>
-
-
-        <!-- =====================================
-           FLOATING BENEFIT CARD 3
-      ====================================== -->
-        <div class="float-chip chip-progress">
-
-          <div class="ico">
-            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
-          </div>
-
-          <div class="txt">
-            <b>Career support</b>
-            <span>Portfolio to interview prep</span>
-          </div>
-
-        </div>
-
+          <label class="hero-form-field hero-duration-field">Training duration <span>*</span>
+            <select id="regDurationSelect" name="duration" required>
+              <option value="">Select training duration</option>
+              <option value="4-weeks">4 Weeks</option><option value="6-weeks">6 Weeks</option>
+              <option value="3-months">3 Months</option><option value="6-months">6 Months</option>
+            </select>
+          </label>
+          <label class="hero-lead-consent"><input type="checkbox" name="contact_consent" required> <span>I agree to be contacted about this enquiry. If I am under 18, I have parent/guardian permission to share these details.</span></label>
+          <button class="hero-lead-submit" type="submit"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Verify OTP &amp; Submit</button>
+          <p class="hero-lead-note">No payment is collected. Instant mobile OTP verification &amp; email confirmation.</p>
+          <p class="hero-lead-status" id="leadFormStatus" aria-live="polite"></p>
+        </form>
       </div>
-      <!-- END HERO VISUAL -->
+      <!-- END HERO LEAD FORM -->
 
     </div>
   </section>
   <!-- END CAREER HERO SECTION -->
+
+  
+
 
 
   <!-- =========================================
@@ -3139,204 +303,11 @@
   </section>
   <!-- END NETCODER MOVING MARQUEE -->
 
-
-  <!-- =========================================
-     "WHAT YOU WALK AWAY WITH" — PROOF SECTION
-     Netcoder theme · CSS-only tabs · real imagery
-  ========================================= -->
-  <section class="ncx-proof" aria-labelledby="ncxProofTitle">
-    <!-- Hidden radios drive the CSS-only tabs (must stay siblings of .ncx-proof-inner) -->
-    <input class="ncx-proof-input" type="radio" name="ncxOutcome" id="oc1" checked>
-    <input class="ncx-proof-input" type="radio" name="ncxOutcome" id="oc2">
-    <input class="ncx-proof-input" type="radio" name="ncxOutcome" id="oc3">
-    <input class="ncx-proof-input" type="radio" name="ncxOutcome" id="oc4">
-    <input class="ncx-proof-input" type="radio" name="ncxOutcome" id="oc5">
-
-    <div class="ncx-proof-inner">
-
-      <header class="ncx-proof-head">
-        <h2 id="ncxProofTitle">You don't leave with a <span class="ncx-strike">certificate</span>.<br>
-          You leave with <em>proof.</em>
-        </h2>
-        <p class="ncx-proof-dek">
-          Five things recruiters actually check. Our industrial training is built backwards
-          from them — <strong>real briefs, real reviews, real commits</strong> — and the
-          certificate is the last item on the list, not the first.
-        </p>
-      </header>
-
-      <div class="ncx-proof-board">
-
-        <!-- TAB LIST -->
-        <ul class="ncx-proof-tabs" role="tablist" aria-label="What you walk away with">
-          <li>
-            <label class="ncx-proof-tab" for="oc1" id="ncxTab1" role="tab" aria-controls="ncxPanel1" aria-selected="true">
-              <span class="ncx-proof-num">01</span>
-              <span class="ncx-proof-stack">
-                <span class="ncx-proof-txt">Live projects, built in teams</span>
-                <span class="ncx-proof-hint">Sprints, stand-ups and code reviews on real client briefs.</span>
-              </span>
-           <i class="fa-solid fa-arrow-right ncx-proof-arrow" aria-hidden="true"></i>
-            </label>
-          </li>
-          <li>
-            <label class="ncx-proof-tab" for="oc2" id="ncxTab2" role="tab" aria-controls="ncxPanel2" aria-selected="false">
-              <span class="ncx-proof-num">02</span>
-              <span class="ncx-proof-stack">
-                <span class="ncx-proof-txt">1:1 industry mentors</span>
-                <span class="ncx-proof-hint">Working engineers who read your code line by line.</span>
-              </span>
-           <i class="fa-solid fa-arrow-right ncx-proof-arrow" aria-hidden="true"></i>
-            </label>
-          </li>
-          <li>
-            <label class="ncx-proof-tab" for="oc3" id="ncxTab3" role="tab" aria-controls="ncxPanel3" aria-selected="false">
-              <span class="ncx-proof-num">03</span>
-              <span class="ncx-proof-stack">
-                <span class="ncx-proof-txt">A GitHub you can send</span>
-                <span class="ncx-proof-hint">Every project pushed, documented and pinned to your profile.</span>
-              </span>
-             <i class="fa-solid fa-arrow-right ncx-proof-arrow" aria-hidden="true"></i>
-            </label>
-          </li>
-          <li>
-            <label class="ncx-proof-tab" for="oc4" id="ncxTab4" role="tab" aria-controls="ncxPanel4" aria-selected="false">
-              <span class="ncx-proof-num">04</span>
-              <span class="ncx-proof-stack">
-                <span class="ncx-proof-txt">College-ready report</span>
-                <span class="ncx-proof-hint">Format, abstract and presentation support for submission.</span>
-              </span>
-              <i class="fa-solid fa-arrow-right ncx-proof-arrow" aria-hidden="true"></i>
-            </label>
-          </li>
-          <li>
-            <label class="ncx-proof-tab" for="oc5" id="ncxTab5" role="tab" aria-controls="ncxPanel5" aria-selected="false">
-              <span class="ncx-proof-num">05</span>
-              <span class="ncx-proof-stack">
-                <span class="ncx-proof-txt">Resume &amp; interview prep</span>
-                <span class="ncx-proof-hint">Mock rounds, resume teardown, referral window.</span>
-              </span>
-              <i class="fa-solid fa-arrow-right ncx-proof-arrow" aria-hidden="true"></i>
-            </label>
-          </li>
-        </ul>
-
-        <!-- STAGE -->
-        <div class="ncx-proof-stage">
-
-          <!-- 01 · Live projects -->
-          <figure class="ncx-proof-pane ncx-proof-pane--1" id="ncxPanel1" role="tabpanel" aria-labelledby="ncxTab1">
-            <div class="ncx-proof-pane-head">
-              <span class="ncx-proof-kicker">Week 3 · Sprint board</span>
-              <span class="ncx-proof-chip ncx-proof-chip--on">Team of 4</span>
-            </div>
-            <h3>You ship in a team, not a tutorial.</h3>
-            <p class="ncx-proof-body">Daily stand-ups, a shared board and a mentor playing the client.
-              When the brief changes mid-sprint — it always does — you learn to handle it the way a
-              real team does.</p>
-            <div class="ncx-proof-art">
-              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80"
-                alt="Team of trainees collaborating on a live project sprint" loading="lazy">
-              <span class="ncx-proof-art-tag">Sprint board · 4 contributors</span>
-            </div>
-          </figure>
-
-          <!-- 02 · 1:1 mentors -->
-          <figure class="ncx-proof-pane ncx-proof-pane--2" id="ncxPanel2" role="tabpanel" aria-labelledby="ncxTab2" aria-hidden="true">
-            <div class="ncx-proof-pane-head">
-              <span class="ncx-proof-kicker">Pull request #42 · review</span>
-              <span class="ncx-proof-chip">1:1 mentor</span>
-            </div>
-            <h3>Someone senior reads your code.</h3>
-            <p class="ncx-proof-body">Not a bot, not a generic comment. A working engineer flags the
-              leak, the naming and the missing loading state — the exact things an interview panel would.</p>
-            <div class="ncx-proof-art">
-              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80"
-                alt="Mentor reviewing a student's project in the training lab" loading="lazy">
-              <span class="ncx-proof-art-tag">PR #42 · mentor review</span>
-            </div>
-          </figure>
-
-          <!-- 03 · GitHub (dark) -->
-          <figure class="ncx-proof-pane ncx-proof-pane--3 ncx-proof-pane--dark" id="ncxPanel3" role="tabpanel" aria-labelledby="ncxTab3" aria-hidden="true">
-            <div class="ncx-proof-pane-head">
-              <span class="ncx-proof-kicker">yourname / inventory-dashboard</span>
-              <span class="ncx-proof-chip ncx-proof-chip--on">Public</span>
-            </div>
-            <h3>A profile that looks employed.</h3>
-            <p class="ncx-proof-body">Three to four shipped repos, real commit history and written
-              READMEs. Recruiters open this tab before they read your resume — so it has to say something.</p>
-            <div class="ncx-proof-art">
-              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80"
-                alt="Screen showing project source code" loading="lazy">
-              <span class="ncx-proof-art-tag">Public repo · 128 commits</span>
-            </div>
-          </figure>
-
-          <!-- 04 · College report -->
-          <figure class="ncx-proof-pane ncx-proof-pane--4" id="ncxPanel4" role="tabpanel" aria-labelledby="ncxTab4" aria-hidden="true">
-            <div class="ncx-proof-pane-head">
-              <span class="ncx-proof-kicker">Industrial training file</span>
-              <span class="ncx-proof-chip">For submission</span>
-            </div>
-            <h3>The paperwork your college demands.</h3>
-            <p class="ncx-proof-body">Abstract, system design, snapshots and results — laid out in your
-              university's format, plus a deck for the review day.</p>
-            <div class="ncx-proof-art">
-              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80"
-                alt="Student preparing the industrial training project report" loading="lazy">
-              <span class="ncx-proof-art-tag">Approved file · college-ready</span>
-            </div>
-          </figure>
-
-          <!-- 05 · Career prep -->
-          <figure class="ncx-proof-pane ncx-proof-pane--5" id="ncxPanel5" role="tabpanel" aria-labelledby="ncxTab5" aria-hidden="true">
-            <div class="ncx-proof-pane-head">
-              <span class="ncx-proof-kicker">Career desk · final week</span>
-              <span class="ncx-proof-chip ncx-proof-chip--on">Referrals</span>
-            </div>
-            <h3>Then we put you in the room.</h3>
-            <p class="ncx-proof-body">Resume teardown, two mock interviews recorded and reviewed, and your
-              profile sent to hiring partners from earlier batches.</p>
-            <div class="ncx-proof-art">
-              <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=80"
-                alt="Interview preparation session with the career desk" loading="lazy">
-              <span class="ncx-proof-art-tag">Offer letter · rolling 2026</span>
-            </div>
-          </figure>
-
-        </div>
-      </div>
-      
-
-      <!-- FOOT SLABS -->
-      <div class="ncx-proof-slabs">
-        <div class="ncx-proof-slab ncx-proof-slab--a">
-          <div>
-            <h4>And yes — the certificate arrives too.</h4>
-            <p>Issued by Netcoder Technology on completion of your training and project, with a
-              verifiable certificate ID, so no one has to take your word for it.</p>
-          </div>
-        </div>
-        <div class="ncx-proof-slab ncx-proof-slab--b">
-          <div class="ncx-proof-kv">
-            <div><b>8–12</b><span>weeks, part-time<br>around college</span></div>
-            <div><b>3+</b><span>shipped repos<br>by the end</span></div>
-          </div>
-          <a href="{{ url('/contact') }}">Contact now <span aria-hidden="true"></span></a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-  <!-- END PROOF SECTION -->
-
-
   <!-- 4 streams -->
     <section class="nc-services-section">
         <div class="container">
             <div class="nc-services-heading">
-                <h2><span>Built for the three streams <br> that need it most.</h2>
+                <h2>Built For The Three Streams<br>That Need It Most.</h2>
                 <p>Every B.Tech, BCA and Polytechnic programme asks for industrial training. Most students end up with a certificate and no skills. We flip that: you leave with a project you can demo, explain and put on your resume.</p>
             </div>
 
@@ -3344,7 +315,7 @@
 <div class="nc-services-grid">
 
     <!-- Card 1: B.Tech Students -->
-    <a href="{{ url('/services') }}" class="nc-service-card">
+    <a href="https://www.netcoder.in/services" class="nc-service-card">
         <div class="nc-service-icon">
             <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
         </div>
@@ -3361,7 +332,7 @@
 
 
     <!-- Card 2: BCA / MCA Students -->
-    <a href="{{ url('/services') }}" class="nc-service-card">
+    <a href="https://www.netcoder.in/services" class="nc-service-card">
         <div class="nc-service-icon">
             <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
         </div>
@@ -3379,7 +350,7 @@
 
 
     <!-- Card 3: Polytechnic Students -->
-    <a href="{{ url('/services') }}" class="nc-service-card">
+    <a href="https://www.netcoder.in/services" class="nc-service-card">
         <div class="nc-service-icon">
             <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
         </div>
@@ -3397,7 +368,7 @@
 
 
     <!-- Card 4: Freshers and Job Seekers -->
-    <a href="{{ url('/services') }}" class="nc-service-card">
+    <a href="https://www.netcoder.in/services" class="nc-service-card">
         <div class="nc-service-icon">
             <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
         </div>
@@ -3417,6 +388,173 @@
 
     </section>
 
+
+
+
+
+
+  <!-- =========================================
+     "WHAT YOU WALK AWAY WITH" — PROOF SECTION
+     Netcoder theme · CSS-only tabs · real imagery
+  ========================================= -->
+  <section class="learning-experience" aria-labelledby="learningTitle">
+    <div class="learning-wrap">
+      <header class="learning-heading">
+        <span class="learning-eyebrow">THE NETCODER EXPERIENCE</span>
+        <h2 id="learningTitle">Learn your way.<br>Leave with <span>real experience.</span></h2>
+        <p>Practical training, personal guidance and work you can proudly show.<br>Everything you need to take your next step with confidence.</p>
+      </header>
+      <div class="learning-layout">
+        <div class="learning-benefits">
+          <article class="learning-benefit"><i class="fa-solid fa-people-group" aria-hidden="true"></i><div><h3>Live team projects</h3><p>Build practical projects with shared tasks, code reviews and real development workflows.</p></div></article>
+          <article class="learning-benefit"><i class="fa-solid fa-user-check" aria-hidden="true"></i><div><h3>Personal mentor guidance</h3><p>Get feedback from working professionals as you learn, build and improve.</p></div></article>
+          <article class="learning-benefit"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><div><h3>A portfolio you can share</h3><p>Document your work and publish projects on GitHub to showcase your skills.</p></div></article>
+          <article class="learning-benefit"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><div><h3>College-ready report</h3><p>Prepare your project report and presentation with guidance for college submission.</p></div></article>
+          <article class="learning-benefit"><i class="fa-solid fa-comments" aria-hidden="true"></i><div><h3>Interview preparation</h3><p>Get support with your resume, mock interviews and presenting your project.</p></div></article>
+          <article class="learning-benefit"><i class="fa-solid fa-award" aria-hidden="true"></i><div><h3>Training certificate</h3><p>Receive a Netcoder Technology certificate after completing your training and project.</p></div></article>
+        </div>
+        <div class="learning-preview hero-visual">
+          <div class="learning-mode-tabs" role="group" aria-label="Choose your training mode">
+            <button class="hero-dot is-active" type="button" aria-pressed="true">Offline</button>
+            <button class="hero-dot" type="button" aria-pressed="false">Online</button>
+            <button class="hero-dot" type="button" aria-pressed="false">Hybrid</button>
+          </div>
+          <div class="hero-slider" aria-live="polite"><article class="hero-slide is-active" data-url="netcoder.in/training/offline">
+
+              <!-- Classroom image -->
+              <div class="hero-slide-image">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85"
+                  alt="Students collaborating in a classroom environment" loading="eager" fetchpriority="high">
+              </div>
+
+              <!-- Offline training information -->
+              <div class="hero-slide-content">
+
+                <span class="slide-kicker">
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  Dharamshala campus
+                </span>
+
+                <h2>Offline Training</h2>
+
+                <p>
+                  Learn directly on campus with hands-on classroom and
+                  lab sessions, daily mentor guidance, team projects
+                  and opportunities to connect with fellow learners.
+                </p>
+
+                <!-- Offline training features -->
+                <div class="slide-meta">
+
+                  <span>
+                    <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+                    Classroom + lab
+                  </span>
+
+                  <span>
+                    <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                    Team projects
+                  </span>
+
+                </div>
+
+              </div>
+            </article>
+<article class="hero-slide" data-url="netcoder.in/training/online">
+
+              <!-- Online learning image -->
+              <div class="hero-slide-image">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85"
+                  alt="Learner using digital technology for online education" loading="lazy">
+              </div>
+
+              <!-- Online training information -->
+              <div class="hero-slide-content">
+
+                <span class="slide-kicker">
+                  <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                  Live from anywhere
+                </span>
+
+                <h2>Online Training</h2>
+
+                <p>
+                  Learn from home through live instructor-led classes,
+                  recorded sessions, dedicated doubt-solving support
+                  and practical learning with the same certificate.
+                </p>
+
+                <!-- Online training features -->
+                <div class="slide-meta">
+
+                  <span>
+                    <i class="fa-solid fa-video" aria-hidden="true"></i>
+                    Live classes
+                  </span>
+
+                  <span>
+                    <i class="fa-solid fa-laptop" aria-hidden="true"></i>
+                    Learn remotely
+                  </span>
+
+                </div>
+
+              </div>
+            </article>
+<article class="hero-slide" data-url="netcoder.in/training/hybrid">
+
+              <!-- Collaborative learning image -->
+              <div class="hero-slide-image">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
+                  alt="Team collaborating in a modern workspace" loading="lazy">
+              </div>
+
+              <!-- Hybrid training information -->
+              <div class="hero-slide-content">
+
+                <span class="slide-kicker">
+                  <i class="fa-solid fa-arrows-left-right-to-line" aria-hidden="true"></i>
+                  Flexible learning
+                </span>
+
+                <h2>Hybrid Training</h2>
+
+                <p>
+                  Combine the convenience of online classes with
+                  campus lab visits, practical reviews and mentor
+                  check-ins. Learn flexibly around your college schedule.
+                </p>
+
+                <!-- Hybrid training features -->
+                <div class="slide-meta">
+
+                  <span>
+                    <i class="fa-solid fa-house-laptop" aria-hidden="true"></i>
+                    Flexible schedule
+                  </span>
+
+                  <span>
+                    <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                    Mentor check-ins
+                  </span>
+
+                </div>
+
+              </div>
+            </article>          </div>
+        </div>
+      </div>
+      <div class="learning-footer">
+        <div><span class="learning-footer-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><p><strong>Your next chapter starts with practical skills.</strong><span>Choose your track. Our team will help you get started.</span></p></div>
+        <a href="#registration" id="learningJourneyButton" aria-haspopup="dialog">Start Your Journey <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+  <!-- END PROOF SECTION -->
+
+
+  
+
     
 
     
@@ -3424,15 +562,16 @@
     <div class="container">
       <div class="eyebrow">Training tracks</div>
       <div class="intro">
-        <h2>13 practical tracks.<br><span>One real project each.</span></h2>
+        <h2>14 practical tracks.<br><span>One real project each.</span></h2>
         <p class="intro-copy">Explore practical learning paths, learn industry-relevant tools, and build a project that helps you take the next step in your career.</p>
       </div>
 
       <div class="controls">
         <div class="filters duration-filters" id="durationTabs" role="group" aria-label="Choose a training duration">
-          <button class="filter active" type="button" data-duration="28" aria-pressed="true">28 days</button>
-          <button class="filter" type="button" data-duration="45" aria-pressed="false">45 days</button>
-          <button class="filter" type="button" data-duration="90" aria-pressed="false">3 months</button>
+          <button class="filter active" type="button" data-duration="28" aria-pressed="true">4 Weeks</button>
+          <button class="filter" type="button" data-duration="45" aria-pressed="false">6 Weeks</button>
+          <button class="filter" type="button" data-duration="90" aria-pressed="false">3 Months</button>
+          <button class="filter" type="button" data-duration="180" aria-pressed="false">6 Months</button>
         </div>
         <label class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
@@ -3444,10 +583,6 @@
       <div class="grid" id="tracksGrid"></div>
       <div class="empty" id="emptyState">No tracks found. Try another keyword or category.</div>
 
-      <div class="cta">
-        <div><h3>Not sure where to start?</h3><p>Find a learning path that matches your interests and goals.</p></div>
-        <a href="{{ url('/contact') }}">Talk to our team <span aria-hidden="true">↗</span></a>
-      </div>
     </div>
   </main>
 
@@ -3457,7 +592,7 @@
         <div>
           <div class="modal-label" id="modalId">TRACK 01</div>
           <h2 id="modalTitle">Web Design &amp; UI Development</h2>
-          <div class="modal-category" id="modalCategory">45 Days &bull; Design &amp; Frontend</div>
+          <div class="modal-category" id="modalCategory">6 Weeks &bull; Design &amp; Frontend</div>
         </div>
         <button class="close" id="closeModal" aria-label="Close details">&times;</button>
       </div>
@@ -3489,155 +624,12 @@
           </div>
         </div>
 
-        <!-- Column 2: Direct Admission Form & Two Payment Options -->
-        <div class="modal-col-right">
-          <div class="enroll-form-card">
-            <div class="ef-header">
-              <span class="ef-pill" id="efStepPill"><i class="fa-solid fa-graduation-cap"></i> Step 1 of 2: Candidate Details</span>
-              <h4 id="efCardTitle">Reserve Your Batch Seat</h4>
-              <p id="efCardSub">Enter your basic contact details to unlock payment options &amp; batch confirmation.</p>
-            </div>
-
-            <!-- Form Inputs -->
-            <form id="trackEnrollmentForm" onsubmit="event.preventDefault();">
-              <input type="hidden" id="formTrackTitle" name="track_title" value="">
-              <input type="hidden" id="formTrackDuration" name="duration" value="45_days">
-              <input type="hidden" id="formTrackMode" name="mode" value="online">
-
-              <!-- STEP 1: Candidate & Specialization Details -->
-              <div id="efStep1">
-                <div class="ef-group">
-                  <label for="efApplicantName">Full Name *</label>
-                  <div class="ef-input-wrap">
-                    <i class="fa-solid fa-user"></i>
-                    <input type="text" id="efApplicantName" name="name" placeholder="Enter student full name" required>
-                  </div>
-                </div>
-
-                <div class="ef-group">
-                  <label for="efApplicantPhone">Mobile / WhatsApp Number *</label>
-                  <div class="ef-input-wrap">
-                    <i class="fa-solid fa-phone"></i>
-                    <input type="tel" id="efApplicantPhone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
-                  </div>
-                </div>
-
-                <div class="ef-group">
-                  <label for="efApplicantEmail">Email Address *</label>
-                  <div class="ef-input-wrap">
-                    <i class="fa-solid fa-envelope"></i>
-                    <input type="email" id="efApplicantEmail" name="email" placeholder="student@example.com" required>
-                  </div>
-                </div>
-
-                <div class="ef-group">
-                  <label for="efApplicantCollege">College / University / City</label>
-                  <div class="ef-input-wrap">
-                    <i class="fa-solid fa-building-columns"></i>
-                    <input type="text" id="efApplicantCollege" name="college" placeholder="e.g. HPU / CU / Kangra">
-                  </div>
-                </div>
-
-                <!-- Learning Mode & Duration Choosers -->
-                <div class="ef-row-split">
-                  <div class="ef-group">
-                    <label>Training Mode</label>
-                    <div class="ef-mode-toggle">
-                      <button type="button" class="ef-mode-btn is-active" id="efModeOnline" onclick="setEnrollMode('online')">
-                        <i class="fa-solid fa-laptop"></i> Online
-                      </button>
-                      <button type="button" class="ef-mode-btn" id="efModeOffline" onclick="setEnrollMode('offline')">
-                        <i class="fa-solid fa-users"></i> Offline
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="ef-group">
-                    <label>Tenure</label>
-                    <select id="efTenureSelect" onchange="setEnrollTenure(this.value)" class="ef-select">
-                      <option value="28_days">28 Days Bootcamp</option>
-                      <option value="45_days" selected>45 Days Training</option>
-                      <option value="3_months">3 Months Core</option>
-                      <option value="6_months">6 Months Diploma</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div style="margin-top: 14px;">
-                  <button type="button" onclick="validateEfStep1AndProceed()" class="ef-btn ef-btn-full" style="width:100%; justify-content:center; padding:12px; font-weight:800; cursor:pointer;">
-                    <span>Continue to Payment Options</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                  </button>
-                </div>
-              </div>
-
-              <!-- STEP 2: Show Payment Options -->
-              <div id="efStep2" style="display:none;">
-                {{-- Recap Candidate Details Box --}}
-                <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:10px 14px; margin-bottom:12px; font-size:12px;">
-                  <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                    <div>
-                      <div style="font-weight:800; color:#0f172a;" id="efRecapName">Student Name</div>
-                      <div style="color:#64748b; font-size:11px;" id="efRecapPhone">+91 00000 00000</div>
-                      <div style="color:#ff5532; font-weight:700; margin-top:2px;" id="efRecapTrack">Full Stack</div>
-                      <div style="color:#475569; font-size:11px;" id="efRecapMode">Classroom Campus</div>
-                    </div>
-                    <button type="button" onclick="goBackToEfStep1()" style="background:#ffffff; border:1px solid #fed7aa; border-radius:6px; padding:4px 9px; font-size:11px; font-weight:700; color:#ff5532; cursor:pointer;">
-                      <i class="fa-solid fa-pen-to-square"></i> Edit
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Live Pricing Breakdown -->
-                <div class="ef-pricing-box" style="margin-bottom:12px;">
-                  <div class="ef-price-row">
-                    <span>Base Program Fee:</span>
-                    <span id="efBasePriceDisplay" style="font-weight:600; color:#64748b;">₹4,500</span>
-                  </div>
-                  <div class="ef-price-row" style="color:#059669;">
-                    <span>10% Pre-Registration Discount:</span>
-                    <span id="efDiscountDisplay" style="font-weight:700;">- ₹450</span>
-                  </div>
-                  <div class="ef-price-row" style="border-top:1px dashed #e2e8f0; padding-top:6px; margin-top:4px;">
-                    <span style="font-weight:700; color:#0f172a;">Full Tuition (with 10% OFF):</span>
-                    <strong class="ef-full-price" id="efFullPriceDisplay">₹4,050</strong>
-                  </div>
-                </div>
-
-                <!-- Two Payment Options & Submit -->
-                <div class="ef-actions">
-                  <!-- Option 1: Pay Registration Advance Fee -->
-                  <button type="button" onclick="submitEnrollmentPayment('registration')" class="ef-btn ef-btn-reg" id="btnPayRegFee">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>Lock Seat Advance (<span id="regBtnAmtText">₹500</span>)</span>
-                  </button>
-
-                  <!-- Option 2: Pay Full Course Fee with 10% OFF -->
-                  <button type="button" onclick="submitEnrollmentPayment('full')" class="ef-btn ef-btn-full" id="btnPayFullFee">
-                    <i class="fa-solid fa-bolt"></i>
-                    <span>Pay Full Fees (<span id="fullBtnAmtText">₹4,050</span>)</span>
-                  </button>
-
-                  <!-- Option 3: WhatsApp Direct Enquiry -->
-                  <a href="https://wa.me/917590832055?text=Hello%20Netcoder%2C%20I%20want%20to%20enquire%20about%20Industrial%20Training." id="efWhatsappLink" target="_blank" class="ef-btn ef-btn-wa">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>Chat on WhatsApp with Academic Desk</span>
-                  </a>
-
-                  <button type="button" onclick="goBackToEfStep1()" style="width:100%; background:transparent; border:none; color:#64748b; font-size:11.5px; font-weight:700; padding:6px; cursor:pointer; text-align:center;">
-                    <i class="fa-solid fa-arrow-left"></i> Change candidate name or training mode
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-
+   
       </div>
 
       <div class="modal-actions" style="margin-top: 18px;">
         <button id="closeModalBtn" type="button">Back to tracks</button>
-        <a id="enrollLink" href="{{ url('/contact') }}">General Enquiry ↗</a>
+        <a id="enrollLink" href="#registration" onclick="if(typeof closeModal==='function') closeModal(); if(typeof window.scrollToRegistration==='function'){window.scrollToRegistration();}else{document.getElementById('registration')?.scrollIntoView({behavior:'smooth'});}return false;">Pre-Register for this Track ↓</a>
       </div>
     </div>
   </div>
@@ -3653,8 +645,9 @@
         <div class="tm-fees-head-right">
           <p class="tm-fees-sub">Choose a duration and compare classroom, live online, and hybrid training options.</p>
           <div class="tm-fees-durations" id="tmDurationTabs" role="group" aria-label="Choose training duration">
-            <button class="tm-duration" type="button" data-duration="28" aria-pressed="false">28 days</button>
-            <button class="tm-duration" type="button" data-duration="45" aria-pressed="false">45 days</button>
+            <button class="tm-duration" type="button" data-duration="28" aria-pressed="false">4 weeks</button>
+            <button class="tm-duration" type="button" data-duration="45" aria-pressed="false">6 weeks</button>
+            <button class="tm-duration" type="button" data-duration="90" aria-pressed="false">3 months</button>
             <button class="tm-duration is-active" type="button" data-duration="180" aria-pressed="true">6 months</button>
           </div>
         </div>
@@ -3665,17 +658,17 @@
         <article class="tm-fee-card tm-fee-card--featured" data-tm-card="offline">
           <span class="tm-fee-badge">On campus</span>
           <div class="tm-fee-mode" data-tm-mode>Offline · 6 months</div>
-          <p class="tm-fee-price" data-tm-price>&#8377;25,000</p>
+          <p class="tm-fee-price" data-tm-price>&#8377;24,999</p>
           <p class="tm-fee-note" data-tm-note>Classroom + lab at our Dharamshala campus.</p>
-          <a class="color-btn tm-fee-cta" data-tm-cta href="{{ url('/contact') }}?mode=offline&amp;duration=6%20months">Book this seat <span aria-hidden="true">&#8594;</span></a>
+          <a class="color-btn tm-fee-cta" data-tm-cta href="#registration" onclick="if(typeof selectPlan==='function'){selectPlan('6 months', '₹24,999', 'offline');return false;}">Enquire about this duration <span aria-hidden="true">&#8594;</span></a>
         </article>
 
         <article class="tm-fee-card" data-tm-card="online">
           <span class="tm-fee-badge">Live online</span>
           <div class="tm-fee-mode" data-tm-mode>Online · 6 months</div>
-          <p class="tm-fee-price" data-tm-price>&#8377;12,000</p>
-          <p class="tm-fee-note" data-tm-note>Live classes · <span class="tm-fee-save">save &#8377;13,000</span> vs offline.</p>
-          <a class="color-btn tm-fee-cta" data-tm-cta href="{{ url('/contact') }}?mode=online&amp;duration=6%20months">Book this seat <span aria-hidden="true">&#8594;</span></a>
+          <p class="tm-fee-price" data-tm-price>&#8377;21,499</p>
+          <p class="tm-fee-note" data-tm-note>Live classes · <span class="tm-fee-save">save &#8377;5,000</span> vs offline.</p>
+          <a class="color-btn tm-fee-cta" data-tm-cta href="#registration" onclick="if(typeof selectPlan==='function'){selectPlan('6 months', '₹21,499', 'online');return false;}">Enquire about this duration <span aria-hidden="true">&#8594;</span></a>
         </article>
 
         <article class="tm-fee-card" data-tm-card="hybrid">
@@ -3683,7 +676,7 @@
           <div class="tm-fee-mode" data-tm-mode>Hybrid · 6 months</div>
           <p class="tm-fee-price tm-fee-price--ask" data-tm-price>Ask a counsellor</p>
           <p class="tm-fee-note" data-tm-note>Get the fee on WhatsApp in 2 minutes.</p>
-          <a class="color-btn tm-fee-cta" href="https://wa.me/917590832055?text=Hi%20Netcoder%2C%20I%20want%20the%20hybrid%20training%20fee" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Book this seat</a>
+          <a class="color-btn tm-fee-cta" href="https://wa.me/917590832055?text=Hi%20Netcoder%2C%20I%20want%20the%20hybrid%20training%20fee" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask about hybrid</a>
         </article>
 
       </div>
@@ -3696,9 +689,10 @@
               <tr><th scope="col">Duration</th><th scope="col">Offline</th><th scope="col">Online</th><th scope="col">Hybrid</th></tr>
             </thead>
             <tbody>
-              <tr data-tm-row="28"><td>28 days</td><td>&#8377;1,000</td><td>&#8377;1,500</td><td class="tm-ask">Ask counsellor</td></tr>
-              <tr data-tm-row="45"><td>45 days</td><td>&#8377;3,000</td><td>&#8377;2,500</td><td class="tm-ask">Ask counsellor</td></tr>
-              <tr data-tm-row="180" class="is-active"><td>6 months</td><td>&#8377;25,000</td><td>&#8377;12,000</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="28"><td>4 weeks</td><td>&#8377;3,499</td><td>&#8377;2,499</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="45"><td>6 weeks</td><td>&#8377;4,499</td><td>&#8377;3,499</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="90"><td>3 months</td><td>&#8377;14,999</td><td>&#8377;12,499</td><td class="tm-ask">Ask counsellor</td></tr>
+              <tr data-tm-row="180" class="is-active"><td>6 months</td><td>&#8377;24,999</td><td>&#8377;21,499</td><td class="tm-ask">Ask counsellor</td></tr>
             </tbody>
           </table>
         </div>
@@ -3707,6 +701,7 @@
 
     </div>
   </section>
+
 <!-- Training Roadmap -->
 <section class="timeline container">
 
@@ -3817,24 +812,24 @@
             <div class="logo-row row-1">
                 <div class="logo-track">
 
-                    <div class="logo-card"><img src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic"></div>
-                    <div class="logo-card"><img src="{{ asset('images/social_gtm.avif') }}" alt="Social GTM"></div>
-                    <div class="logo-card"><img src="{{ asset('images/cubix_technology_logo.png') }}" alt="Cubix Technology"></div>
-                    <div class="logo-card"><img src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics"></div>
-                    <div class="logo-card"><img src="{{ asset('images/richest_soft_logo.svg') }}" alt="Richest Soft"></div>
-                    <div class="logo-card"><img src="{{ asset('images/social_Simba.png') }}" alt="Social Simba"></div>
-                    <div class="logo-card"><img src="{{ asset('images/revcatylist_logo.png') }}" alt="Social Simba"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/app_mechanic_logo.png" alt="App Mechanic"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/social_gtm.avif" alt="Social GTM"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/cubix_technology_logo.png" alt="Cubix Technology"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/Development_logics_logo.png" alt="Development Logics"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/richest_soft_logo.svg" alt="Richest Soft"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/social_Simba.png" alt="Social Simba"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/revcatylist_logo.png" alt="Social Simba"></div>
 
-                    <div class="logo-card"><img src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic"></div>
-                    <div class="logo-card"><img src="{{ asset('images/social_gtm.avif') }}" alt="Social GTM"></div>
-                    <div class="logo-card"><img src="{{ asset('images/cubix_technology_logo.png') }}" alt="Cubix Technology"></div>
-                    <div class="logo-card"><img src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics"></div>
-                    <div class="logo-card"><img src="{{ asset('images/richest_soft_logo.svg') }}" alt="Richest Soft"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/app_mechanic_logo.png" alt="App Mechanic"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/social_gtm.avif" alt="Social GTM"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/cubix_technology_logo.png" alt="Cubix Technology"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/Development_logics_logo.png" alt="Development Logics"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/richest_soft_logo.svg" alt="Richest Soft"></div>
 
-                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions">
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/swiftedge_solutions_logo.webp" alt="Swiftedge Solutions">
                     </div>
-                    <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}"
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/cubeinfotech_logo.png" alt="Cube Infotech"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/unmeteredtechnologies_logo.png"
                             alt="Unmetered Technologies"></div>
 
                 </div>
@@ -3845,27 +840,27 @@
             <div class="logo-row row-2">
                 <div class="logo-track">
 
-                    <div class="logo-card"><img src="{{ asset('images/vagabond_logo.png') }}" alt="Vagabond"></div>
-                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions">
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/vagabond_logo.png" alt="Vagabond"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/swiftedge_solutions_logo.webp" alt="Swiftedge Solutions">
                     </div>
-                    <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}"
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/cubeinfotech_logo.png" alt="Cube Infotech"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/unmeteredtechnologies_logo.png"
                             alt="Unmetered Technologies"></div>
-                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies">
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/signore_black.png" alt="Signore Technologies">
                     </div>
 
-                    <div class="logo-card"><img src="{{ asset('images/vagabond_logo.png') }}" alt="Vagabond"></div>
-                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions">
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/vagabond_logo.png" alt="Vagabond"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/swiftedge_solutions_logo.webp" alt="Swiftedge Solutions">
                     </div>
-                    <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}"
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/cubeinfotech_logo.png" alt="Cube Infotech"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/unmeteredtechnologies_logo.png"
                             alt="Unmetered Technologies"></div>
-                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies">
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/signore_black.png" alt="Signore Technologies">
                     </div>
-                    <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}"
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/cubeinfotech_logo.png" alt="Cube Infotech"></div>
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/unmeteredtechnologies_logo.png"
                             alt="Unmetered Technologies"></div>
-                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies">
+                    <div class="logo-card"><img src="https://www.netcoder.in/images/signore_black.png" alt="Signore Technologies">
                     </div>
 
                 </div>
@@ -3888,51 +883,51 @@
     <div class="alumni-carousel" role="region" aria-roledescription="carousel" aria-label="Netcoder alumni">
       <div class="alumni-carousel-track" tabindex="0" aria-label="Alumni stories. Scroll horizontally to explore all alumni.">
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/aditiya.jpg') }}" alt="Aditiya Thakur" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/aditiya.jpg" alt="Aditiya Thakur" loading="lazy"></div>
           <h3>Aditiya Thakur</h3><p class="alumni-role">Full-Stack Developer</p><p class="alumni-company">Signore Technologies Pvt. Ltd.</p>
         </article>
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/akshay.png') }}" alt="Akshay Bhardwaj" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/akshay.png" alt="Akshay Bhardwaj" loading="lazy"></div>
           <h3>Akshay Bhardwaj</h3><p class="alumni-role">Graphic Designer</p><p class="alumni-company">Swiftedge Solutions Pvt. Ltd.</p>
         </article>
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/sunil.png') }}" alt="Sunil" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/sunil.png" alt="Sunil" loading="lazy"></div>
           <h3>Sunil</h3><p class="alumni-role">Graphic Designer</p><p class="alumni-company">Social GTM</p>
         </article>
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/sapna.jpg') }}" alt="Sapna" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/sapna.jpg" alt="Sapna" loading="lazy"></div>
           <h3>Sapna</h3><p class="alumni-role">Front-End Developer</p><p class="alumni-company">Unmetered Technologies LLP</p>
         </article>
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/Manju.jpeg') }}" alt="Manju" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/Manju.jpeg" alt="Manju" loading="lazy"></div>
           <h3>Manju</h3><p class="alumni-role">Graphic Designer</p><p class="alumni-company">Cube Infotech</p>
         </article>
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/Saurabh.jpeg') }}" alt="Saurabh Guleria" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/Saurabh.jpeg" alt="Saurabh Guleria" loading="lazy"></div>
           <h3>Saurabh Guleria</h3><p class="alumni-role">UI/UX Designer</p><p class="alumni-company">App Mechanic</p>
         </article>
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/Shivdeep.png') }}" alt="Shivdeep Singh" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/Shivdeep.png" alt="Shivdeep Singh" loading="lazy"></div>
           <h3>Shivdeep Singh</h3><p class="alumni-role">Sr. Port Engineer</p><p class="alumni-company">Smith Enterprises at JNPT</p>
         </article>
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/Akhil.jpeg') }}" alt="Akhil Katoch" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/Akhil.jpeg" alt="Akhil Katoch" loading="lazy"></div>
           <h3>Akhil Katoch</h3><p class="alumni-role">Full-Stack Developer</p><p class="alumni-company">RichestSoft</p>
         </article>
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/abhishek.png') }}" alt="Abhishek Bhardwaj" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/abhishek.png" alt="Abhishek Bhardwaj" loading="lazy"></div>
           <h3>Abhishek Bhardwaj</h3><p class="alumni-role">Sr. Graphic Designer</p><p class="alumni-company">Social Simba</p>
         </article>
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/harshit.jpeg') }}" alt="Harshit Awasthi" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/harshit.jpeg" alt="Harshit Awasthi" loading="lazy"></div>
           <h3>Harshit Awasthi</h3><p class="alumni-role">UI/UX Designer</p><p class="alumni-company">Development Logics</p>
         </article>
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/manhor.jpeg') }}" alt="Manohar Lal" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/manhor.jpeg" alt="Manohar Lal" loading="lazy"></div>
           <h3>Manohar Lal</h3><p class="alumni-role">Full-Stack Developer</p><p class="alumni-company">Cubix Technologies</p>
         </article>
         <article class="alumni-card">
-          <div class="alumni-photo"><img src="{{ asset('images/rohit.png') }}" alt="Rohit Jaswal" loading="lazy"></div>
+          <div class="alumni-photo"><img src="https://www.netcoder.in/images/rohit.png" alt="Rohit Jaswal" loading="lazy"></div>
           <h3>Rohit Jaswal</h3><p class="alumni-role">UI/UX Designer</p><p class="alumni-company">The Vagabond</p>
         </article>
       </div>
@@ -3957,693 +952,112 @@
     </div>
 
     <div class="accordion-item">
-        <div class="accordion-header active">
+        <div class="accordion-header active" role="button" tabindex="0" aria-expanded="true" aria-controls="faq-answer-1">
             <h5>Which Students Can Join This Industrial Training Program?</h5>
         </div>
-        <div class="accordion-content show">
+        <div class="accordion-content show" id="faq-answer-1" aria-hidden="false">
             <p>This program is designed for BCA, BBA, MCA, MBA, B.Tech, M.Tech, BE, and Polytechnic students who need practical industrial training and internship experience during their academic programs.</p>
         </div>
     </div>
 
     <div class="accordion-item">
-        <div class="accordion-header">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-2">
             <h5>Do You Provide 4 Weeks, 6 Weeks & 6 Months Internship Programs?</h5>
         </div>
-        <div class="accordion-content">
+        <div class="accordion-content" id="faq-answer-2" aria-hidden="true">
             <p>Yes, Netcoder Technology provides flexible industrial training and internship durations including 4 weeks, 6 weeks, and 6 months programs according to university and college requirements.</p>
         </div>
     </div>
 
     <div class="accordion-item">
-        <div class="accordion-header">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-3">
             <h5>Will Students Work On Live Industry Projects During Training?</h5>
         </div>
-        <div class="accordion-content">
+        <div class="accordion-content" id="faq-answer-3" aria-hidden="true">
             <p>Yes, students gain practical exposure through live projects, real-world assignments, and hands-on technical tasks related to modern IT and digital technologies.</p>
         </div>
     </div>
 
     <div class="accordion-item">
-        <div class="accordion-header">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-4">
             <h5>Which Technologies & Domains Are Covered In The Internship?</h5>
         </div>
-        <div class="accordion-content">
+        <div class="accordion-content" id="faq-answer-4" aria-hidden="true">
             <p>The program includes practical training in Full Stack Development, Digital Marketing, Cyber Security, Data Analytics, Graphic & Web Designing, Python technologies, UI/UX Design, and more.</p>
         </div>
     </div>
 
     <div class="accordion-item">
-        <div class="accordion-header">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-5">
             <h5>Why Is Industrial Training Important For IT & Technical Students?</h5>
         </div>
-        <div class="accordion-content">
+        <div class="accordion-content" id="faq-answer-5" aria-hidden="true">
             <p>Industrial training helps students improve practical skills, project experience, technical confidence, and industry understanding, making them more prepared for jobs, freelancing, and future career opportunities.</p>
         </div>
     </div>
 
     <div class="accordion-item">
-        <div class="accordion-header">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-6">
             <h5>Will I receive a certificate after internship?</h5>
         </div>
-        <div class="accordion-content">
+        <div class="accordion-content" id="faq-answer-6" aria-hidden="true">
             <p>Yes, upon successful completion of the internship, you will receive an industry-recognized certificate along with project experience to showcase in your portfolio.</p>
         </div>
     </div>
 </div>
-    
 
+<!-- Firebase OTP Verification & Confirmation Modal -->
+<div id="itOtpModal" class="it-otp-overlay" role="dialog" aria-modal="true" aria-labelledby="itOtpTitle">
+  <div class="it-otp-dialog">
+    <button type="button" id="itOtpCloseBtn" class="it-otp-close" aria-label="Close verification dialog">&times;</button>
 
+    <div id="itOtpStepVerify">
+      <div class="it-otp-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
+      <h3 id="itOtpTitle">Verify Your Mobile Number</h3>
+      <p class="it-otp-sub">We are sending a 6-digit verification code via SMS to <strong id="itOtpPhoneLabel"></strong>.</p>
 
-    <!-- footer -->
-     <!-- footer -->
-    
+      <div class="it-otp-digits">
+        <input type="text" inputmode="numeric" maxlength="1" class="it-otp-digit" aria-label="OTP digit 1" autocomplete="one-time-code">
+        <input type="text" inputmode="numeric" maxlength="1" class="it-otp-digit" aria-label="OTP digit 2">
+        <input type="text" inputmode="numeric" maxlength="1" class="it-otp-digit" aria-label="OTP digit 3">
+        <input type="text" inputmode="numeric" maxlength="1" class="it-otp-digit" aria-label="OTP digit 4">
+        <input type="text" inputmode="numeric" maxlength="1" class="it-otp-digit" aria-label="OTP digit 5">
+        <input type="text" inputmode="numeric" maxlength="1" class="it-otp-digit" aria-label="OTP digit 6">
+      </div>
+
+      <div id="itOtpStatus" class="it-otp-status" aria-live="polite"></div>
+
+      <button type="button" id="itOtpVerifyBtn" class="it-otp-verify-btn">
+        <i class="fa-solid fa-shield-check" aria-hidden="true"></i> Verify &amp; Submit
+      </button>
+
+      <div class="it-otp-resend-row">
+        Didn't receive the code?
+        <button type="button" id="itOtpResendBtn" class="it-otp-resend-btn" disabled>Resend OTP</button>
+        <span id="itOtpTimer"></span>
+      </div>
+    </div>
+
+    <div id="itOtpStepSuccess" style="display: none;">
+      <div class="it-otp-icon is-success"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+      <h3>Registration Confirmed!</h3>
+      <p class="it-otp-sub">Your Application ID is <strong id="itOtpAppNo"></strong>. A confirmation email has been sent and your details are saved with our admission desk.</p>
+      <div id="itOtpSummary" class="it-otp-summary-box"></div>
+      <a id="itOtpWaLink" href="https://wa.me/917590832055" target="_blank" rel="noopener noreferrer" class="it-otp-wa-btn">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Connect on WhatsApp (Optional)
+      </a>
+      <button type="button" id="itOtpDoneBtn" class="it-otp-verify-btn" style="background: #0f172a;">Done</button>
+    </div>
+  </div>
+</div>
+<div id="it-recaptcha-container"></div>
+
 @endsection
 
 @section('scripts')
 <script>
-  (function () {
-    const tracks = [
-      { id:"01", title:"Web Design", category:"Design & Marketing", tech:["HTML","CSS","Responsive design"], eligibility:["B.Tech","BCA","Polytechnic"], summary:"Design attractive, mobile-friendly websites and turn layouts into polished pages.", modules:["Web layout, color, typography and visual hierarchy","HTML page structure and semantic content","CSS styling, responsive layouts and reusable components","Accessibility, browser checks and page refinement","Portfolio website, handoff notes and presentation"], project:"Design and build a responsive business website with a clear page structure and polished visual system." },
-      { id:"02", title:"Web Development", category:"Development", tech:["JavaScript","Frontend","Backend basics"], eligibility:["B.Tech","BCA","Polytechnic"], summary:"Learn how websites work, add interactive features and build a working web application.", modules:["Web fundamentals, HTML, CSS and JavaScript","Interactive interfaces, forms and browser events","APIs, data handling and application structure","Validation, debugging and deployment workflow","Full project build, testing and portfolio presentation"], project:"Build a working web application with interactive forms, reusable pages and a connected data flow." },
-      { id:"03", title:"SEO", category:"Design & Marketing", tech:["On-page SEO","Keyword research","Search Console"], eligibility:["BCA","Polytechnic","All streams"], summary:"Improve search visibility through research, on-page optimization and measurement.", modules:["Search intent, keyword research and competitor review","Technical and on-page SEO foundations","Content briefs, metadata and internal linking","Search Console, rankings and reporting","SEO audit, content plan and improvement presentation"], project:"Audit a sample business website and create an actionable keyword and on-page optimization plan." },
-      { id:"04", title:"SEM & Google Ads", category:"Design & Marketing", tech:["Google Ads","Campaigns","Analytics"], eligibility:["BCA","Polytechnic","All streams"], summary:"Plan paid search campaigns, choose audiences and learn to read performance data.", modules:["Campaign goals, account structure and keyword planning","Ad groups, creative writing and landing-page match","Budget, bids, targeting and conversion tracking","Optimization, reporting and campaign experiments","Search campaign plan with measurable performance goals"], project:"Create a search advertising campaign plan with keywords, ad copy, budget and tracking strategy." },
-      { id:"05", title:"Social Media Marketing", category:"Design & Marketing", tech:["SMM","Instagram","Facebook","Content strategy"], eligibility:["BCA","Polytechnic","All streams"], summary:"Build a consistent social presence with content planning and practical analytics.", modules:["Platform strategy, audience research and brand voice","Content pillars, calendars and creative formats","Community management, reach and engagement","Paid promotion and campaign measurement","Social media calendar and a campaign performance report"], project:"Create a one-month social campaign with a content calendar, sample posts and success metrics." },
-      { id:"06", title:"UI/UX Design", category:"Design & Marketing", tech:["Figma","Wireframes","Prototyping"], eligibility:["B.Tech","BCA","Polytechnic"], summary:"Understand user needs and turn them into clear interface designs and prototypes.", modules:["User research, personas and problem framing","Information architecture and user flows","Wireframes, layout and interface patterns","Visual systems, prototypes and usability checks","UX case study and clickable product prototype"], project:"Design a mobile-friendly product flow and present the research, wireframes and interactive prototype." },
-      { id:"07", title:"Data Analytics", category:"Data & Security", tech:["Excel","SQL","Power BI"], eligibility:["B.Tech","BCA","Polytechnic"], summary:"Clean, explore and present data using spreadsheets, SQL and interactive dashboards.", modules:["Data types, spreadsheet formulas and data cleanup","SQL queries, filtering and data relationships","Exploratory analysis and useful business metrics","Power BI models, charts and dashboard design","Interactive dashboard with findings and recommendations"], project:"Analyze a practical business dataset and deliver a clean, interactive dashboard with insights." },
-      { id:"08", title:"Python with AI", category:"Development", tech:["Python","AI tools","Automation"], eligibility:["B.Tech","BCA","Polytechnic"], summary:"Learn Python fundamentals and use AI concepts to create useful small applications.", modules:["Python syntax, data types and problem solving","Functions, collections, files and reusable code","Working with APIs, libraries and structured data","AI concepts, model use and responsible prompting","Python application that automates a practical task"], project:"Build a Python tool that uses an AI capability or API to solve a practical workflow problem." },
-      { id:"09", title:"Ethical Hacking", category:"Data & Security", tech:["Networking","Linux","Web security"], eligibility:["B.Tech","BCA"], summary:"Explore security testing in a controlled lab and learn responsible reporting practices.", modules:["Networking, Linux and security fundamentals","Reconnaissance and asset mapping in a lab","Common web vulnerabilities and safe testing","Risk prioritization, evidence and remediation","Documented vulnerability assessment in a sandbox"], project:"Complete a permission-based vulnerability assessment in a training lab and prepare a remediation report." },
-      { id:"10", title:"Graphic Design", category:"Design & Marketing", tech:["Photoshop","Illustrator","Visual design"], eligibility:["BCA","Polytechnic","All streams"], summary:"Build visual communication skills and create consistent digital and print assets.", modules:["Composition, color, type and visual hierarchy","Raster and vector design tool foundations","Brand identity, image editing and layout","Social, print and presentation asset formats","Mini brand kit and a portfolio-ready design set"], project:"Create a mini brand identity with a logo direction, social graphics and a print-ready asset." },
-      { id:"11", title:"AutoCAD", category:"Design & Marketing", tech:["2D drafting","3D modelling","Technical drawing"], eligibility:["B.Tech","Polytechnic"], summary:"Practice accurate technical drafting and build confidence with 2D and 3D workflows.", modules:["Workspace, units, coordinates and drawing setup","Precision tools, layers and 2D drafting","Dimensions, annotations and reusable blocks","3D modelling and drawing views","Annotated drawing set and a basic 3D model"], project:"Produce a dimensioned technical drawing set and a basic 3D model from a design brief." },
-      { id:"12", title:"Data Science", category:"Data & Security", tech:["Python","Pandas","Machine learning"], eligibility:["B.Tech","BCA"], summary:"A three-month path through data preparation, statistics and applied machine learning.", longOnly:true, modules:["Python for data science, notebooks and data handling","Pandas cleanup, exploration and visualization","Statistics, feature design and model evaluation","Supervised learning and responsible model use","End-to-end predictive project, report and presentation"], project:"Build and explain a predictive model from a practical dataset, including evaluation and limitations." },
-      { id:"13", title:"Digital Marketing — Complete Course", category:"Design & Marketing", tech:["SEO","SEM","SMM","Analytics"], eligibility:["BCA","Polytechnic","All streams"], summary:"A complete three-month digital marketing path from strategy through campaigns and reporting.", longOnly:true, modules:["Audience research, brand strategy and campaign planning","SEO: keywords, content, on-page and technical foundations","SEM: Google Ads, targeting, budgets and conversion tracking","SMM: content calendars, community and paid social","Analytics, optimization and integrated campaign portfolio"], project:"Plan and report an integrated campaign covering search, paid ads, social content and analytics." }
-    ];
-
-    const icons = [
-      '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
-      '<path d="M8 8 4 12l4 4M16 8l4 4-4 4M14 5l-4 14"/>',
-      '<path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-7"/>',
-      '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
-      '<path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><rect x="9" y="10" width="6" height="5" rx="1"/>',
-      '<path d="m14 5 5 5M4 20l4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/>',
-      '<path d="m3 11 17-6-4 14-4-5-5 4v-6l-4-1Z"/>',
-      '<path d="M4 19 12 4l8 15M7 14h10M9 10h6"/>',
-      '<path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/>',
-      '<circle cx="12" cy="12" r="8"/><path d="m9 12 2 2 4-5"/>',
-      '<path d="M4 19V5h16v14zM8 9h8M8 13h5"/>',
-      '<path d="M5 20 19 6M7 6h12v12"/>'
-    ];
-
-    const section = document.getElementById("training-tracks");
-    const grid = document.getElementById("tracksGrid");
-    const searchInput = document.getElementById("searchInput");
-    const durationButtons = [...section.querySelectorAll("[data-duration]")];
-    const modal = document.getElementById("trackModal");
-    const modalBox = modal.querySelector(".modal-box");
-    const durationLabels = { "28": "28 days", "45": "45 days", "90": "3 months" };
-    let duration = "28";
-    let query = "";
-    let lastFocus = null;
-
-    function makeChip(text, eligibility = false) {
-      const span = document.createElement("span");
-      span.className = "chip";
-      span.textContent = text;
-      if (eligibility) {
-        span.style.background = "#fff";
-        span.style.border = "1px solid var(--line)";
-      }
-      return span;
-    }
-
-    function render() {
-      const filtered = tracks.filter(track => {
-        const available = !track.longOnly || duration === "90";
-        const searchable = [track.title, track.category, track.summary, ...track.tech, ...track.eligibility, ...track.modules].join(" ").toLowerCase();
-        return available && searchable.includes(query.toLowerCase());
-      });
-      const durationLabel = durationLabels[duration];
-      grid.replaceChildren();
-      filtered.forEach((track) => {
-        const originalIndex = Number(track.id) - 1;
-        const card = document.createElement("article");
-        card.className = "card";
-        card.tabIndex = 0;
-        card.setAttribute("role", "button");
-        card.setAttribute("aria-label", `View details for ${track.title}`);
-
-        const top = document.createElement("div");
-        top.className = "card-top";
-        const number = document.createElement("span");
-        number.className = "number";
-        number.textContent = `TRACK ${track.id}`;
-        const icon = document.createElement("span");
-        icon.className = "icon";
-        icon.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[originalIndex]}</svg>`;
-        top.append(number, icon);
-
-        const title = document.createElement("h2");
-        title.textContent = track.title;
-        const summary = document.createElement("p");
-        summary.className = "card-summary";
-        summary.textContent = track.summary;
-        const durationBadge = document.createElement("span");
-        durationBadge.className = "card-duration";
-        durationBadge.textContent = durationLabel + " · practical track";
-        const tech = document.createElement("div");
-        tech.className = "chips";
-        track.tech.forEach(item => tech.append(makeChip(item)));
-
-        const bottom = document.createElement("div");
-        bottom.className = "card-bottom";
-        const eligibility = document.createElement("div");
-        eligibility.className = "eligibility";
-        track.eligibility.forEach(item => eligibility.append(makeChip(item, true)));
-        const details = document.createElement("button");
-        details.className = "details-btn";
-        details.type = "button";
-        details.innerHTML = 'Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
-        details.addEventListener("click", e => { e.stopPropagation(); openModal(track); });
-        bottom.append(eligibility, details);
-        card.append(top, title, summary, durationBadge, tech, bottom);
-        card.addEventListener("click", () => openModal(track));
-        card.addEventListener("keydown", e => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(track); }
-        });
-        grid.append(card);
-      });
-      document.getElementById("resultCount").textContent = filtered.length;
-      document.getElementById("durationSummary").textContent = duration === "28"
-        ? "Build core skills and complete a guided hands-on project"
-        : duration === "45"
-          ? "Go deeper with extra practice, tools and a more complete project"
-          : "Follow an extended course roadmap and build a portfolio-ready project";
-      document.getElementById("emptyState").classList.toggle("show", filtered.length === 0);
-    }
-
-    durationButtons.forEach(button => button.addEventListener("click", () => {
-      duration = button.dataset.duration;
-      durationButtons.forEach(btn => {
-        const active = btn === button;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-pressed", String(active));
-      });
-      render();
-    }));
-    searchInput.addEventListener("input", () => { query = searchInput.value.trim(); render(); });
-
-    function openModal(track) {
-      lastFocus = document.activeElement;
-      const durationLabel = durationLabels[duration];
-      const moduleCount = duration === "28" ? 3 : duration === "45" ? 4 : track.modules.length;
-      const roadmap = track.modules.slice(0, moduleCount);
-      document.getElementById("modalId").textContent = `TRACK ${track.id}`;
-      document.getElementById("modalTitle").textContent = track.title;
-      document.getElementById("modalCategory").textContent = `${durationLabel} · ${track.category}`;
-      document.getElementById("modalOverview").textContent = `${track.summary} The ${durationLabel} plan includes ${moduleCount} focused roadmap stages, mentor-guided practice and a project you can present.`;
-      document.getElementById("modalProject").textContent = duration === "28"
-        ? `${track.project} Finish with a guided first version and a short walkthrough.`
-        : duration === "45"
-          ? `${track.project} Extend it with extra practice, refinement and a project review.`
-          : `${track.project} Complete the extended build with documentation, testing and a portfolio presentation.`;
-      const roadmapList = document.getElementById("modalRoadmap");
-      roadmapList.replaceChildren(...roadmap.map((item, index) => {
-        const li = document.createElement("li");
-        li.textContent = `Stage ${index + 1}: ${item}`;
-        return li;
-      }));
-      const tech = document.getElementById("modalTech");
-      const eligibility = document.getElementById("modalEligibility");
-      tech.replaceChildren(...track.tech.map(t => makeChip(t)));
-      eligibility.replaceChildren(...track.eligibility.map(t => makeChip(t, true)));
-      
-      // Sync Form with Selected Track
-      const formTrackTitle = document.getElementById("formTrackTitle");
-      if (formTrackTitle) formTrackTitle.value = track.title;
-      
-      const tenureMap = { "28": "28_days", "45": "45_days", "90": "3_months", "180": "6_months" };
-      const currentTenureKey = tenureMap[duration] || "45_days";
-      const efTenureSelect = document.getElementById("efTenureSelect");
-      if (efTenureSelect) efTenureSelect.value = currentTenureKey;
-      if (typeof window.setEnrollTenure === "function") {
-        window.setEnrollTenure(currentTenureKey);
-      }
-
-      const enrollLink = document.getElementById("enrollLink");
-      if (enrollLink) {
-        enrollLink.textContent = "Fill Admission Form ↓";
-        enrollLink.onclick = function(e) {
-          e.preventDefault();
-          const inp = document.getElementById('efApplicantName');
-          if (inp) {
-            inp.focus();
-            inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        };
-      }
-
-      modal.classList.add("open");
-      document.body.style.overflow = "hidden";
-      document.getElementById("closeModal").focus();
-    }
-    function closeModal() {
-      modal.classList.remove("open");
-      document.body.style.overflow = "";
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-    document.getElementById("closeModal").addEventListener("click", closeModal);
-    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
-    modal.addEventListener("keydown", e => {
-      if (e.key !== "Tab") return;
-      const items = [...modalBox.querySelectorAll('button, a[href], input')].filter(el => !el.disabled);
-      if (!items.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    });
-    render();
-  })();
+  window.IT_APPLY_URL = "{{ route('training.apply') }}";
+  window.IT_CSRF_TOKEN = "{{ csrf_token() }}";
 </script>
-
-<script>
-  // Course Tracks Direct Admission & Dual Payment System
-  const trackPricing = {
-    "28_days": { label: "28 Days Bootcamp", online: 1500, offline: 2500, reg: 500 },
-    "45_days": { label: "45 Days Industrial Training", online: 3500, offline: 4500, reg: 500 },
-    "3_months": { label: "3 Months Specialization", online: 9500, offline: 12500, reg: 1000 },
-    "6_months": { label: "6 Months Professional Diploma", online: 15500, offline: 20500, reg: 1000 }
-  };
-
-  let currentEnrollMode = 'online';
-  window.submitEnrollmentPayment = async function(planType) {
-    const name = (document.getElementById('efApplicantName')?.value || '').trim();
-    const phone = (document.getElementById('efApplicantPhone')?.value || '').replace(/[^0-9]/g, '');
-    const email = (document.getElementById('efApplicantEmail')?.value || '').trim();
-    const college = (document.getElementById('efApplicantCollege')?.value || '').trim();
-    const track = document.getElementById('formTrackTitle')?.value || 'Industrial Training';
-    const p = window.trackPricing[window.currentEnrollTenure] || window.trackPricing["45_days"];
-    
-    const fullBase = window.currentEnrollMode === 'online' ? p.online : p.offline;
-    const discount = Math.round(fullBase * 0.10);
-    const discountedFullFee = fullBase - discount;
-    const amount = planType === 'registration' ? p.reg : discountedFullFee;
-    const planLabel = planType === 'registration' ? 'Registration Advance Fee' : 'Full Course Tuition Fee (10% OFF)';
-
-    if (!name) {
-      if (typeof Swal !== 'undefined') {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Full Name Required',
-          text: 'Please enter your candidate name to proceed with enrollment.',
-          confirmButtonColor: '#ff5532'
-        });
-      } else {
-        alert('Please enter your full name.');
-      }
-      document.getElementById('efApplicantName')?.focus();
-      return;
-    }
-    if (!phone || phone.length < 10) {
-      if (typeof Swal !== 'undefined') {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Valid Phone Required',
-          text: 'Please enter a valid 10-digit WhatsApp/mobile number so our admissions desk can reach you.',
-          confirmButtonColor: '#ff5532'
-        });
-      } else {
-        alert('Please enter a valid 10-digit mobile number.');
-      }
-      document.getElementById('efApplicantPhone')?.focus();
-      return;
-    }
-    if (!email || !email.includes('@')) {
-      if (typeof Swal !== 'undefined') {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Valid Email Required',
-          text: 'Please enter a valid email address for batch confirmation and course materials.',
-          confirmButtonColor: '#ff5532'
-        });
-      } else {
-        alert('Please enter a valid email address.');
-      }
-      document.getElementById('efApplicantEmail')?.focus();
-      return;
-    }
-
-    const trackSlugMap = {
-      'Full-Stack Web Development': 'full-stack-web-development',
-      'Python with AI & Data Science': 'data-science-machine-learning',
-      'Ethical Hacking & Cyber Security': 'cyber-security-ethical-hacking',
-      'PHP & Laravel Development': 'full-stack-web-development',
-      'UI/UX Design & Figma': 'ui-ux-design-masterclass',
-      'Digital Marketing & Growth': 'digital-marketing-growth',
-      'MERN Stack Engineering': 'full-stack-web-development',
-      'AutoCAD & Technical Design': 'autocad-2d-3d',
-      'Web Design & UI Development': 'full-stack-web-development'
-    };
-    let matchedSlug = 'full-stack-web-development';
-    for (const [k, v] of Object.entries(trackSlugMap)) {
-      if (track.toLowerCase().includes(k.toLowerCase()) || k.toLowerCase().includes(track.toLowerCase())) {
-        matchedSlug = v;
-        break;
-      }
-    }
-
-    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-
-    // 1. Save lead in backend database
-    try {
-      fetch('{{ url("/training-program/apply") }}', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRF-TOKEN': csrfToken
-        },
-        body: JSON.stringify({
-          name: name,
-          phone: phone,
-          email: email,
-          college: college,
-          course_domain: track,
-          duration: window.currentEnrollTenure,
-          training_mode: window.currentEnrollMode,
-          plan_type: planType,
-          amount: amount
-        })
-      });
-    } catch (e) {}
-
-    const waUrl = `https://wa.me/917590832055?text=Hello%20Netcoder%2C%20I%20have%20submitted%20my%20seat%20booking%20for%20${encodeURIComponent(track)}%20(${p.label}%2C%20${window.currentEnrollMode.toUpperCase()}).%0AName%3A%20${encodeURIComponent(name)}%0APhone%3A%20${phone}%0AEmail%3A%20${encodeURIComponent(email)}%0APlan%3A%20${encodeURIComponent(planLabel)}%20(%E2%82%B9${amount}).%20Please%20confirm%20my%20admission.`;
-
-    // 2. Initiate order via /api/checkout/process
-    try {
-      const checkoutRes = await fetch('{{ route("api.checkout.process") }}', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRF-TOKEN': csrfToken,
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          course_slug: matchedSlug,
-          tech_track: track,
-          name: name,
-          full_name: name,
-          email: email,
-          phone: phone,
-          payment_method: 'upi',
-          country: 'India',
-          tenure: window.currentEnrollTenure,
-          mode: window.currentEnrollMode,
-          payment_plan: planType,
-          amount: amount
-        })
-      });
-      const checkoutData = await checkoutRes.json();
-
-      if (typeof Razorpay !== 'undefined' && checkoutData.success && checkoutData.order) {
-        const order = checkoutData.order;
-        const options = {
-          key: order.gatewayKey || "{{ config('services.razorpay.key', 'rzp_live_RemqBc7DHJSmfa') }}",
-          amount: order.amount,
-          currency: "INR",
-          name: "Netcoder Technology",
-          description: `${track} - ${planLabel} (${p.label})`,
-          image: "{{ asset('images/logo.png') }}",
-          prefill: {
-            name: name,
-            email: email,
-            contact: phone
-          },
-          theme: { color: "#ff5532" },
-          handler: async function(paymentResponse) {
-            try {
-              const verifyRes = await fetch('{{ route("api.checkout.verify") }}', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json',
-                  'X-CSRF-TOKEN': csrfToken
-                },
-                body: JSON.stringify({
-                  razorpay_payment_id: paymentResponse.razorpay_payment_id,
-                  razorpay_order_id: paymentResponse.razorpay_order_id || '',
-                  razorpay_signature: paymentResponse.razorpay_signature || '',
-                  order_number: order.orderId
-                })
-              });
-              const verified = await verifyRes.json();
-              const modal = document.getElementById('trackModal');
-              if (modal) modal.classList.remove('open');
-              document.body.style.overflow = '';
-
-              if (verified.success && verified.receipt && typeof openPaymentSlipModal === 'function') {
-                openPaymentSlipModal(verified.receipt, verified.redirect || "{{ route('lms.dashboard') }}");
-              } else {
-                window.location.href = "{{ route('lms.dashboard') }}";
-              }
-            } catch (err) {
-              window.location.href = "{{ route('lms.dashboard') }}";
-            }
-          }
-        };
-
-        if (order.gatewayOrderId && order.gatewayOrderId.startsWith('order_') && !order.gatewayOrderId.startsWith('order_test_')) {
-          options.order_id = order.gatewayOrderId;
-        }
-
-        const rzp = new Razorpay(options);
-        rzp.on('payment.failed', function(resp) {
-          showEnquiryPhotoAlert(name, track, p, amount, planLabel, waUrl);
-        });
-        rzp.open();
-        return;
-      }
-    } catch (apiErr) {
-      console.warn('Checkout error:', apiErr);
-    }
-
-    // Direct Fallback Alert & WhatsApp Connection
-    showEnquiryPhotoAlert(name, track, p, amount, planLabel, waUrl);
-  };
-
-  function showEnquiryPhotoAlert(name, track, p, amount, planLabel, waUrl) {
-    if (typeof Swal !== 'undefined') {
-      Swal.fire({
-        title: `<span style="font-family: Outfit, sans-serif; font-size: 22px; font-weight: 800; color: #0f172a;">Seat Reservation Submitted!</span>`,
-        html: `
-          <div style="font-size: 13.5px; color: #475569; line-height: 1.6; margin-top: 6px;">
-            <p style="margin-bottom: 8px;">
-              Thank you <strong style="color: #ff5532;">${name}</strong>! Your seat registration for <strong>${track}</strong> (<em>${p.label} &bull; ${window.currentEnrollMode.toUpperCase()}</em>) is successfully recorded.
-            </p>
-            <div style="background: #fff7ed; border: 1.5px solid #ffedd5; border-radius: 12px; padding: 12px 16px; margin: 14px 0; text-align: left;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <span style="font-size: 11px; font-weight: 800; color: #c2410c; text-transform: uppercase; letter-spacing: 0.05em;">Selected Option</span>
-                <span style="font-size: 15px; font-weight: 900; color: #ea580c;">₹${amount.toLocaleString('en-IN')}</span>
-              </div>
-              <div style="font-size: 12.5px; color: #334155; font-weight: 600;">${planLabel}</div>
-              <div style="font-size: 11.5px; color: #64748b; margin-top: 4px;">Our Senior Academic Counsellor is reviewing your batch allocation &amp; lab orientation.</div>
-            </div>
-            <p style="font-size: 12px; color: #059669; font-weight: 700; margin: 0;">
-              <i class="fa-solid fa-circle-check"></i> Instant WhatsApp verification link is ready.
-            </p>
-          </div>
-        `,
-        imageUrl: "{{ asset('images/scholarship-student-girl-brand.jpg') }}",
-        imageWidth: 260,
-        imageHeight: 180,
-        imageAlt: "Netcoder Technology Academic Desk",
-        showCancelButton: true,
-        confirmButtonText: '<i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp Now',
-        cancelButtonText: 'Done',
-        confirmButtonColor: '#25D366',
-        cancelButtonColor: '#94a3b8'
-      }).then((result) => {
-        const modal = document.getElementById('trackModal');
-        if (modal) modal.classList.remove('open');
-        document.body.style.overflow = '';
-        if (result.isConfirmed) {
-          window.open(waUrl, '_blank');
-        }
-      });
-    } else {
-      alert(`Thank you ${name}! Your registration for ${track} (${p.label}) has been recorded. Redirecting to WhatsApp for instant verification.`);
-      window.open(waUrl, '_blank');
-      const modal = document.getElementById('trackModal');
-      if (modal) modal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-  }
-
-  // Hero Visual Interactive Browser Slider
-  (function () {
-    const heroVisual = document.querySelector(".hero-visual");
-    if (!heroVisual) return;
-
-    const slides = heroVisual.querySelectorAll(".hero-slide");
-    const dots = heroVisual.querySelectorAll(".hero-dot");
-    const urlDisplay = document.getElementById("heroPortfolioUrl");
-    if (!slides.length) return;
-
-    let current = 0;
-    let timer = null;
-
-    function showSlide(idx) {
-      current = (idx + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle("is-active", i === current));
-      dots.forEach((d, i) => {
-        d.classList.toggle("is-active", i === current);
-        d.setAttribute("aria-pressed", String(i === current));
-      });
-      if (urlDisplay && slides[current]) {
-        urlDisplay.innerHTML = '<i class="fa-solid fa-lock" aria-hidden="true"></i> ' + (slides[current].dataset.url || 'netcoder.in/training');
-      }
-    }
-
-    dots.forEach((dot, idx) => {
-      dot.addEventListener("click", () => {
-        showSlide(idx);
-        restartTimer();
-      });
-    });
-
-    function startTimer() {
-      timer = setInterval(() => showSlide(current + 1), 5000);
-    }
-    function restartTimer() {
-      clearInterval(timer);
-      startTimer();
-    }
-
-    heroVisual.addEventListener("mouseenter", () => clearInterval(timer));
-    heroVisual.addEventListener("mouseleave", () => startTimer());
-
-    startTimer();
-  })();
-</script>
-
-<script>
-  (function () {
-    const root = document.getElementById("training-modes");
-    if (!root) return;
-
-    const fees = {
-      "28":  { label: "28 days",  offline: "₹1,000",  online: "₹1,500",  save: "" },
-      "45":  { label: "45 days",  offline: "₹3,000",  online: "₹2,500",  save: "₹500" },
-      "180": { label: "6 months", offline: "₹25,000", online: "₹12,000", save: "₹13,000" }
-    };
-
-    const tabs = [...root.querySelectorAll(".tm-duration")];
-    const rows = [...root.querySelectorAll("[data-tm-row]")];
-    const cards = [...root.querySelectorAll("[data-tm-card]")];
-
-    function setDuration(key) {
-      const fee = fees[key];
-      if (!fee) return;
-
-      tabs.forEach(tab => {
-        const active = tab.dataset.duration === key;
-        tab.classList.toggle("is-active", active);
-        tab.setAttribute("aria-pressed", String(active));
-      });
-
-      rows.forEach(row => row.classList.toggle("is-active", row.dataset.tmRow === key));
-
-      cards.forEach(card => {
-        const kind = card.dataset.tmCard;
-        const mode = card.querySelector("[data-tm-mode]");
-        const price = card.querySelector("[data-tm-price]");
-        const note = card.querySelector("[data-tm-note]");
-        const cta = card.querySelector("[data-tm-cta]");
-        if (kind === "hybrid") {
-          mode.textContent = "Hybrid · " + fee.label;
-          price.textContent = "Ask a counsellor";
-          note.textContent = "Get the fee on WhatsApp in 2 minutes.";
-        } else if (kind === "offline") {
-          mode.textContent = "Offline · " + fee.label;
-          price.textContent = fee.offline;
-          note.textContent = "Classroom + lab at our Dharamshala campus.";
-          cta.href = "/contact?mode=offline&duration=" + encodeURIComponent(fee.label);
-        } else {
-          mode.textContent = "Online · " + fee.label;
-          price.textContent = fee.online;
-          note.innerHTML = fee.save
-            ? 'Live classes · <span class="tm-fee-save">save ' + fee.save + '</span> vs offline.'
-            : "Live classes with the same project work.";
-          cta.href = "/contact?mode=online&duration=" + encodeURIComponent(fee.label);
-        }
-      });
-    }
-
-    tabs.forEach(tab => tab.addEventListener("click", () => setDuration(tab.dataset.duration)));
-    setDuration("180");
-  })();
-</script>
-
-<script>
-  /* =========================================================
-     PROOF TABS — keep ARIA state in sync with the radio group.
-     The visible tab/panel switching is handled purely in CSS
-     via :checked, so this script only improves accessibility.
-     ========================================================= */
-  (function () {
-    var proof = document.querySelector(".ncx-proof");
-    if (!proof) return;
-
-    var radios = Array.prototype.slice.call(proof.querySelectorAll('input[name="ncxOutcome"]'));
-    var tabs = Array.prototype.slice.call(proof.querySelectorAll(".ncx-proof-tab"));
-    var panes = Array.prototype.slice.call(proof.querySelectorAll(".ncx-proof-pane"));
-    if (!radios.length) return;
-
-    function sync() {
-      radios.forEach(function (radio, index) {
-        var active = radio.checked;
-        if (tabs[index]) tabs[index].setAttribute("aria-selected", String(active));
-        if (panes[index]) panes[index].setAttribute("aria-hidden", String(!active));
-      });
-    }
-
-    radios.forEach(function (radio) { radio.addEventListener("change", sync); });
-    sync(); // set the correct initial ARIA state
-  })();
-</script>
-
-<script>
-  (function () {
-    var carousel = document.querySelector(".alumni-carousel");
-    if (!carousel) return;
-
-    var track = carousel.querySelector(".alumni-carousel-track");
-    var cards = Array.prototype.slice.call(track.querySelectorAll(".alumni-card"));
-    var previous = carousel.querySelector(".alumni-previous");
-    var next = carousel.querySelector(".alumni-next");
-    if (!cards.length || !previous || !next) return;
-
-    function updateControls() {
-      previous.disabled = track.scrollLeft <= 1;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-    }
-
-    function scrollOneCard(direction) {
-      var card = cards[0];
-      var styles = window.getComputedStyle(track);
-      var gap = parseFloat(styles.columnGap) || 0;
-      var distance = card.getBoundingClientRect().width + gap;
-      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      track.scrollBy({ left: direction * distance, behavior: reduceMotion ? "auto" : "smooth" });
-    }
-
-    previous.addEventListener("click", function () { scrollOneCard(-1); });
-    next.addEventListener("click", function () { scrollOneCard(1); });
-    track.addEventListener("scroll", updateControls, { passive: true });
-    window.addEventListener("resize", updateControls);
-    updateControls();
-  })();
-</script>
-
-  @includeIf('partials.payment-receipt-slip-modal')
+<script src="{{ asset('js/industrial-training.js') }}?v={{ file_exists(public_path('js/industrial-training.js')) ? filemtime(public_path('js/industrial-training.js')) : '1' }}"></script>
 @endsection
