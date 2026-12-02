@@ -80,7 +80,11 @@
         </a>
     </li>
     <li>
+<<<<<<< HEAD
         <a href="{{ route('admin.logout') }}" class="menu-link" style="color:#ef4444;">
+=======
+        <a href="{{ admin_url('/logout') }}" class="menu-link" style="color:#ef4444;">
+>>>>>>> 21f02b4ff71708048f0ec6172e35632d28692746
             <i class="fa-solid fa-right-from-bracket"></i>
             <span>Log Out</span>
         </a>

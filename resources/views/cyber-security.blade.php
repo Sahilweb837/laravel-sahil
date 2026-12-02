@@ -36,13 +36,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Courses",
-     "item": "https://www.netcoder.in/courses/"
+     "item": "https://www.netcoder.in/courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Cyber Security Course",
-     "item": "https://www.netcoder.in/cyber-security/"
+     "item": "https://www.netcoder.in/cyber-security"
    }
  ]
 }

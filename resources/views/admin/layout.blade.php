@@ -7,11 +7,9 @@
     <title>{{ $title ?? 'Netcoder Admin | Blog CMS & AI Studio' }}</title>
     <!-- Google Fonts Outfit & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Quill Visual Rich Text Editor CSS & JS -->
-    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
-    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+    <!-- Font Awesome Icons (v6.5.2 + Official Kit for 100% Reliable Icon Rendering) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="https://kit.fontawesome.com/d77f9101f7.js" crossorigin="anonymous"></script>
     
     <style>
         :root {
@@ -514,6 +512,8 @@
             <script>document.addEventListener('DOMContentLoaded', () => showToast('error', 'Error', '{{ session('error') }}')); </script>
         @endif
 
+        @include('admin.components.rich-editor-studio')
+
         @yield('admin.content')
     </main>
 
@@ -887,8 +887,10 @@
             document.getElementById('blogMetaTitle').value = data.meta_title || '';
             document.getElementById('blogMetaDesc').value = data.meta_description || '';
             document.getElementById('blogMetaKeywords').value = data.meta_keywords || '';
-            document.getElementById('blogCanonicalUrl').value = data.canonical_url || '';
-            document.getElementById('blogOgImage').value = data.og_image || '';
+            const canonicalEl = document.getElementById('blogCanonicalUrl');
+            if (canonicalEl) canonicalEl.value = data.canonical_url || '';
+            const ogEl = document.getElementById('blogOgImage');
+            if (ogEl) ogEl.value = data.og_image || '';
             document.getElementById('blogDatePosted').value = new Date().toISOString().split('T')[0];
             
             // Handle image
@@ -897,10 +899,11 @@
                 previewAiImage(document.getElementById('blogAiImage'));
             }
             
-            // Handle content via Quill
-            if (typeof quill !== 'undefined' && quill && data.content) {
-                quill.clipboard.dangerouslyPasteHTML(data.content);
-                document.getElementById('quillContent').value = data.content;
+            // Handle content via Rich Editor
+            const activeMainEditor = window.quill || (window.ncEditors && window.ncEditors.quillEditor);
+            if (activeMainEditor && data.content) {
+                activeMainEditor.clipboard.dangerouslyPasteHTML(data.content);
+                document.getElementById('quillContent').value = activeMainEditor.root.innerHTML;
             }
             
             // Handle sections
@@ -920,7 +923,9 @@
             }
             
             // Trigger preview refresh
-            if (typeof updatePreviewContent === 'function') {
+            if (typeof syncLivePreview === 'function') {
+                syncLivePreview();
+            } else if (typeof updatePreviewContent === 'function') {
                 updatePreviewContent();
             }
             
@@ -1068,7 +1073,7 @@
             if (btnElement) setButtonLoading(btnElement, true);
             showToast('info', 'Recovering...', 'Restoring all blogs from master archive...');
             try {
-                const response = await fetch('/admin/blog/backup/recover-all', {
+                const response = await fetch('{{ admin_url("/blog/backup/recover-all") }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1099,7 +1104,7 @@
             if (btnElement) setButtonLoading(btnElement, true);
             showToast('info', 'Restoring...', 'Please wait while we restore the backup');
             try {
-                const response = await fetch('/admin/blog/backup/restore', {
+                const response = await fetch('{{ admin_url("/blog/backup/restore") }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1123,14 +1128,14 @@
         }
         
         function downloadBackup(filename) {
-            window.location.href = '/admin/blog/backup/download?file=' + encodeURIComponent(filename);
+            window.location.href = '{{ admin_url("/blog/backup/download") }}?file=' + encodeURIComponent(filename);
         }
         
         async function deleteBackup(filename, btnElement) {
             if (!confirm('Are you sure you want to delete this backup?')) return;
             if (btnElement) setButtonLoading(btnElement, true);
             try {
-                const response = await fetch('/admin/blog/backup/delete', {
+                const response = await fetch('{{ admin_url("/blog/backup/delete") }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1218,33 +1223,37 @@
         async function handleSecuritySubmit(event) {
             event.preventDefault();
             const form = event.target;
-            const btn = document.getElementById('securitySubmitBtn');
+            const btn = form.querySelector('button[type="submit"]') || document.getElementById('securitySubmitBtn');
             const formData = new FormData(form);
             
-            setButtonLoading(btn, true);
+            if (btn) setButtonLoading(btn, true);
             
             try {
                 const response = await fetch(form.action, {
                     method: 'POST',
                     body: formData,
-                    headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content }
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    }
                 });
                 if (response.redirected) {
                     window.location.href = response.url;
                     return;
                 }
-                const text = await response.text();
-                if (text.includes('success')) {
-                    showToast('success', 'Settings Saved', 'Security settings updated successfully!');
+                const data = await response.json().catch(() => null);
+                if (response.ok && data && data.success) {
+                    showToast('success', 'Settings Saved', data.message || 'Security settings updated successfully!');
                     closeSecurityModal();
                     setTimeout(() => location.reload(), 1000);
                 } else {
-                    showToast('error', 'Error', 'Failed to update settings');
+                    showToast('error', 'Error', (data && data.message) || 'Failed to update settings');
                 }
             } catch (error) {
                 showToast('error', 'Error', 'Failed to update settings: ' + error.message);
             } finally {
-                setButtonLoading(btn, false);
+                if (btn) setButtonLoading(btn, false);
             }
             return false;
         }

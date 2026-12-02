@@ -1,9 +1,10 @@
-@extends('layouts.app')
+<!-- @extends('layouts.app') -->
 
 @section('title', 'Industrial Training & Internship in Dharamshala | Netcoder Technology')
 @section('meta_description', 'Join Netcoder Technology’s Industrial Training & Internship program in Dharamshala for BCA, MCA, B.Tech, Polytechnic, MBA, and IT students with live projects and practical training.')
 
 @section('canonical')
+    <link rel="canonical" href="https://www.netcoder.in/industrial-training">
     <link rel="canonical" href="https://www.netcoder.in/industrial-training">
 @endsection
 
@@ -64,6 +65,30 @@
 @endsection
 
 @section('content')
+<div style="display: none; background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%); color: #ffffff; padding: 16px 20px; box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.35); border-bottom: 2px solid #047857;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">
+        🎓
+      </div>
+      <div>
+        <div style="font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: #ffffff;">
+          Scholarship Test Submitted Successfully!
+        </div>
+        <div style="font-size: 13px; font-weight: 500; color: #ecfdf5; margin-top: 2px;">
+          Thank you for taking the scholarship assessment! Your verified merit scholarship coupon has been recorded. Complete your seat reservation below.
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <a href="#registration" onclick="if(typeof window.scrollToRegistration==='function'){window.scrollToRegistration();}else{document.getElementById('registration')?.scrollIntoView({behavior:'smooth'});}return false;" style="background: #ffffff; color: #047857; padding: 9px 20px; border-radius: 10px; font-weight: 800; font-size: 13px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: inline-flex; align-items: center; gap: 6px;">
+        <span>Claim Scholarship Seat</span>
+        <i class="fa-solid fa-arrow-down" style="font-size: 11px;"></i>
+      </a>
+    </div>
+  </div>
+</div>
+
 <div style="display: none; background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%); color: #ffffff; padding: 16px 20px; box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.35); border-bottom: 2px solid #047857;">
   <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
     <div style="display: flex; align-items: center; gap: 14px;">
@@ -593,6 +618,7 @@
           <div class="modal-label" id="modalId">TRACK 01</div>
           <h2 id="modalTitle">Web Design &amp; UI Development</h2>
           <div class="modal-category" id="modalCategory">6 Weeks &bull; Design &amp; Frontend</div>
+          <div class="modal-category" id="modalCategory">6 Weeks &bull; Design &amp; Frontend</div>
         </div>
         <button class="close" id="closeModal" aria-label="Close details">&times;</button>
       </div>
@@ -625,10 +651,12 @@
         </div>
 
    
+   
       </div>
 
       <div class="modal-actions" style="margin-top: 18px;">
         <button id="closeModalBtn" type="button">Back to tracks</button>
+        <a id="enrollLink" href="#registration" onclick="if(typeof closeModal==='function') closeModal(); if(typeof window.scrollToRegistration==='function'){window.scrollToRegistration();}else{document.getElementById('registration')?.scrollIntoView({behavior:'smooth'});}return false;">Pre-Register for this Track ↓</a>
         <a id="enrollLink" href="#registration" onclick="if(typeof closeModal==='function') closeModal(); if(typeof window.scrollToRegistration==='function'){window.scrollToRegistration();}else{document.getElementById('registration')?.scrollIntoView({behavior:'smooth'});}return false;">Pre-Register for this Track ↓</a>
       </div>
     </div>
@@ -645,6 +673,9 @@
         <div class="tm-fees-head-right">
           <p class="tm-fees-sub">Choose a duration and compare classroom, live online, and hybrid training options.</p>
           <div class="tm-fees-durations" id="tmDurationTabs" role="group" aria-label="Choose training duration">
+            <button class="tm-duration" type="button" data-duration="28" aria-pressed="false">4 weeks</button>
+            <button class="tm-duration" type="button" data-duration="45" aria-pressed="false">6 weeks</button>
+            <button class="tm-duration" type="button" data-duration="90" aria-pressed="false">3 months</button>
             <button class="tm-duration" type="button" data-duration="28" aria-pressed="false">4 weeks</button>
             <button class="tm-duration" type="button" data-duration="45" aria-pressed="false">6 weeks</button>
             <button class="tm-duration" type="button" data-duration="90" aria-pressed="false">3 months</button>

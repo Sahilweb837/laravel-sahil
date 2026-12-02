@@ -2,16 +2,29 @@
 <div id="cmsTabSection" class="tab-content" style="display: block;">
     @include('admin.partials.stats-cards')
     
-    <div style="display: grid; grid-template-columns: 1fr 480px; gap: 24px;">
-        <div>
+    <div class="cms-studio-grid">
+        <div style="min-width: 0;">
             @include('admin.components.blog-form')
             @include('admin.components.blogs-table')
         </div>
         
-        <div>
+        <div style="min-width: 0;">
             @include('admin.components.live-preview')
         </div>
     </div>
+    <style>
+        .cms-studio-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 440px;
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 1260px) {
+            .cms-studio-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
 </div>
 
 {{-- Analytics Tab --}}
@@ -124,7 +137,7 @@
         
         try {
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
-            const response = await fetch('/admin/blog/toggle-status/' + blogId, {
+            const response = await fetch('{{ admin_url("/blog/toggle-status") }}/' + blogId, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

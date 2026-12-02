@@ -11,7 +11,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        if (file_exists(app_path('helpers.php'))) {
+            require_once app_path('helpers.php');
+        }
     }
 
     /**
@@ -19,6 +21,27 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Safe SQLite Self-Healing (ensure sqlite file exists if requested)
+        try {
+            $defaultConnection = config('database.default');
+            if ($defaultConnection === 'sqlite') {
+                $sqlitePath = config('database.connections.sqlite.database');
+                if ($sqlitePath && $sqlitePath !== ':memory:' && !file_exists($sqlitePath)) {
+                    $dir = dirname($sqlitePath);
+                    if (!is_dir($dir)) {
+                        @mkdir($dir, 0755, true);
+                    }
+                    @touch($sqlitePath);
+                }
+            }
+        } catch (\Throwable $e) {}
+
+        // Auto-recover blogs and feedback if database is empty on fresh deploy
+        try {
+            \App\Services\BlogArchiveService::autoRecoverIfEmpty();
+            \App\Services\FeedbackArchiveService::autoRecoverIfEmpty();
+        } catch (\Throwable $e) {}
+
         \Illuminate\Support\Facades\View::composer([
             'index',
             'career',

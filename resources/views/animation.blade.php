@@ -62,13 +62,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Courses",
-     "item": "https://www.netcoder.in/courses/"
+     "item": "https://www.netcoder.in/courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "2D & 3D Animation Course",
-     "item": "https://www.netcoder.in/animation.html/"
+     "item": "https://www.netcoder.in/animation"
    }
  ]
 }

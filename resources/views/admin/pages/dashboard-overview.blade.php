@@ -1744,10 +1744,18 @@
                             <div style="font-size: 0.85rem; font-weight: 700; color: #0f172a;">{{ $tApp->course_domain }}</div>
                         </div>
 
-                        <div class="hub-card-meta" style="margin-bottom: 12px;">
+                        @php
+                            $isDashPaid = ($tApp->payment_status === 'paid' || in_array($tApp->status, ['enrolled', 'completed']));
+                        @endphp
+                        <div class="hub-card-meta" style="margin-bottom: 12px; flex-wrap: wrap; gap: 6px;">
                             <span class="hub-meta-chip"><i class="fa-solid fa-location-dot"></i> {{ ucfirst($tApp->mode) }}</span>
-                            <span class="hub-meta-chip"><i class="fa-regular fa-clock"></i> {{ $tApp->batch_start ?: 'Flexible' }}</span>
-                            <span class="hub-meta-chip" style="color: #059669;"><i class="fa-solid fa-circle-check"></i> OTP Verified</span>
+                            <span class="hub-meta-chip"><i class="fa-regular fa-calendar-days"></i> {{ $tApp->created_at ? $tApp->created_at->format('d M, h:i A') : 'Recent' }}</span>
+                            @if($isDashPaid)
+                                <span class="hub-meta-chip" style="color: #047857; background: #ecfdf5; font-weight: 750;"><i class="fa-solid fa-circle-check"></i> Paid @if(!empty($tApp->amount))(₹{{ number_format($tApp->amount) }})@endif</span>
+                            @else
+                                <span class="hub-meta-chip" style="color: #c2410c; background: #fff7ed; font-weight: 750;"><i class="fa-regular fa-clock"></i> Unpaid</span>
+                            @endif
+                            <span class="hub-meta-chip" style="color: #059669;"><i class="fa-solid fa-circle-check"></i> Verified</span>
                         </div>
                     </div>
 
@@ -2067,9 +2075,14 @@
         if (btn) setButtonLoading(btn, true);
         showToast('info', 'Creating Backup', 'Generating full snapshot of all blog posts...');
         try {
-            const res = await adminFetch('{{ admin_url("blog/backup/create") }}', {
+            const res = await fetch('{{ admin_url("blog/backup/create") }}', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
                 body: JSON.stringify({ note: 'Manual instant dashboard backup' })
             });
             const data = await res.json().catch(() => null);

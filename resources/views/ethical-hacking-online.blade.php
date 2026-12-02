@@ -3,7 +3,7 @@
 @section('title', 'Online Ethical Hacking Course in India | Netcoder Technology')
 @section('meta_description', 'Join Netcoder Technology’s Online Ethical Hacking Course and learn cyber security, penetration testing, Linux, network security, vulnerability assessment, and ethical hacking through live practical training.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/Ethical-hacking-online">
+    <link rel="canonical" href="https://www.netcoder.in/ethical-hacking-online">
 @endsection
 @section('schema')
 <script type="application/ld+json">
@@ -37,13 +37,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Online Courses",
-     "item": "https://www.netcoder.in/online-courses/"
+     "item": "https://www.netcoder.in/#online-courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Online Ethical Hacking Course",
-     "item": "https://www.netcoder.in/Ethical-hacking-online.php"
+     "item": "https://www.netcoder.in/ethical-hacking-online"
    }
  ]
 }

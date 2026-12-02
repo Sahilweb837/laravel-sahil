@@ -60,10 +60,10 @@
                     <div class="enroll-input-wrap">
                         <i class="fa-solid fa-clock"></i>
                         <select id="enrollTrack" name="track">
-                            <option value="28-Day Fast Track" selected>28-Day Fast Track (Starts ₹3,000)</option>
+                            <option value="28-Day Fast Track" selected>28-Day Fast Track (Starts ₹2,500)</option>
                             <option value="45-Day Applied Track">45-Day Applied Project Track (Starts ₹4,500)</option>
-                            <option value="3-Month Pro Track">3-Month Professional Track (Starts ₹8,000)</option>
-                            <option value="6-Month Placement Track">6-Month 100% Placement Guarantee (Starts ₹24,999)</option>
+                            <option value="3-Month Pro Track">3-Month Professional Track (Starts ₹10,500)</option>
+                            <option value="6-Month Placement Track">6-Month Career Placement Diploma (Starts ₹16,500)</option>
                         </select>
                     </div>
                 </div>

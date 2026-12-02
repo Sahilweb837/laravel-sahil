@@ -152,12 +152,19 @@ class FeedbackArchiveService
                 $table->string('session_interest', 100);
                 $table->text('suggestions')->nullable();
                 $table->json('interested_courses')->nullable();
+                $table->string('status', 50)->default('published');
                 $table->timestamps();
 
                 $table->index('overall_assessment');
                 $table->index('course');
                 $table->index('created_at');
             });
+        } else {
+            if (!Schema::hasColumn('seminar_feedback', 'status')) {
+                Schema::table('seminar_feedback', function (\Illuminate\Database\Schema\Blueprint $table) {
+                    $table->string('status', 50)->default('published');
+                });
+            }
         }
     }
 

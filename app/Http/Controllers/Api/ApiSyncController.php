@@ -50,13 +50,34 @@ class ApiSyncController extends Controller
             ]
         );
 
+        $normMode = str_contains(strtolower((string)$request->input('mode', 'offline')), 'online') ? 'online' : 'offline';
+        $normDuration = match (strtolower(trim((string)$request->input('duration', '6_weeks')))) {
+            '4_weeks', '4 weeks', '28', '28_days' => '4_weeks',
+            '3_months', '3 months', '3m' => '3_months',
+            '6_months', '6 months', '6m' => '6_months',
+            default => '6_weeks',
+        };
+        $baseFee = class_exists(\App\Services\ScholarshipSettingService::class)
+            ? (float) \App\Services\ScholarshipSettingService::getFee($normDuration, $normMode)
+            : 4500.0;
+        $discountedFee = max(0, $baseFee - round(($baseFee * $calc['discount_percent']) / 100));
+
         $attempt = ScholarshipAttempt::create([
             'user_id' => $user->id,
             'student_name' => $validated['student_name'],
             'student_email' => $validated['student_email'],
             'student_phone' => $validated['student_phone'],
+            'college' => $request->input('college'),
+            'city' => $request->input('city'),
+            'education_level' => $request->input('education_level'),
+            'payment_status' => 'unpaid',
+            'attempt_status' => 'active',
             'tech_track' => $validated['tech_track'] ?? 'Full-Stack Web Development',
             'course_slug' => $validated['course_slug'] ?? 'full-stack-web-development',
+            'duration' => $normDuration,
+            'mode' => $normMode,
+            'base_fee' => $baseFee,
+            'discounted_fee' => $discountedFee,
             'score' => $calc['score'],
             'total_questions' => $calc['total'],
             'percentage' => $calc['percentage'],
@@ -90,16 +111,17 @@ class ApiSyncController extends Controller
         $phone = $request->query('phone');
         $email = $request->query('email');
 
-        $query = ScholarshipAttempt::query();
-        if ($phone) {
-            $cleanPhone = preg_replace('/[^0-9]/', '', $phone);
-            $query->where('student_phone', 'LIKE', "%{$cleanPhone}%");
-        }
-        if ($email) {
-            $query->orWhere('student_email', $email);
-        }
+        $query = ScholarshipAttempt::active()->where(function ($q) use ($phone, $email) {
+            if ($phone) {
+                $cleanPhone = preg_replace('/[^0-9]/', '', $phone);
+                $q->where('student_phone', 'LIKE', "%{$cleanPhone}%");
+            }
+            if ($email) {
+                $q->orWhere('student_email', $email);
+            }
+        });
 
-        $attempt = $query->latest('id')->first();
+        $attempt = ($phone || $email) ? $query->latest('id')->first() : null;
 
         return response()->json([
             'has_attempted' => (bool) $attempt,

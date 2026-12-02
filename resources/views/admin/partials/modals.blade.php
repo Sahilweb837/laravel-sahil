@@ -10,7 +10,7 @@
             <button class="modal-close" onclick="closeAiModal()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="modal-body">
-            <form method="POST" action="{{ url('/admin/api/ai/generate-blog') }}" id="aiBlogForm" onsubmit="return handleAiSubmit(event)">
+            <form method="POST" action="{{ admin_url('/api/ai/generate-blog') }}" id="aiBlogForm" onsubmit="return handleAiSubmit(event)">
                 @csrf
                 <div class="form-group">
                     <label>Blog Topic / Title <span style="color:var(--primary-color)">*</span></label>
@@ -67,7 +67,7 @@
                     <li>Uses GPT-4o-mini for cost-effective high-quality content</li>
                 </ul>
             </div>
-            <form method="POST" action="{{ url('/admin/api/ai/save-key') }}" id="keyForm" onsubmit="return handleKeySubmit(event)">
+            <form method="POST" action="{{ admin_url('/api/ai/save-key') }}" id="keyForm" onsubmit="return handleKeySubmit(event)">
                 @csrf
                 <div class="form-group">
                     <label>OpenAI API Key <span style="color:var(--primary-color)">*</span></label>
@@ -108,7 +108,7 @@
             <button class="modal-close" onclick="closeCreateBackupModal()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="modal-body">
-            <form method="POST" action="{{ url('/admin/blog/backup/create') }}" id="createBackupForm" onsubmit="return handleCreateBackupSubmit(event)">
+            <form method="POST" action="{{ admin_url('/blog/backup/create') }}" id="createBackupForm" onsubmit="return handleCreateBackupSubmit(event)">
                 @csrf
                 <div class="form-group">
                     <label>Backup Note (Optional)</label>
@@ -130,7 +130,7 @@
             <button class="modal-close" onclick="closeUploadBackupModal()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="modal-body">
-            <form method="POST" action="{{ url('/admin/blog/backup/upload-restore') }}" id="uploadBackupForm" enctype="multipart/form-data" onsubmit="return handleUploadBackupSubmit(event)">
+            <form method="POST" action="{{ admin_url('/blog/backup/upload-restore') }}" id="uploadBackupForm" enctype="multipart/form-data" onsubmit="return handleUploadBackupSubmit(event)">
                 @csrf
                 <div class="form-group">
                     <label>Backup File <span style="color:var(--primary-color)">*</span></label>
@@ -154,7 +154,7 @@
             <button class="modal-close" onclick="closeCourseModal()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="modal-body">
-            <form method="POST" action="{{ url('/admin/course/store') }}" id="courseForm" enctype="multipart/form-data" onsubmit="return handleCourseSubmit(event)">
+            <form method="POST" action="{{ admin_url('/course/store') }}" id="courseForm" enctype="multipart/form-data" onsubmit="return handleCourseSubmit(event)">
                 @csrf
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
                     <div>
@@ -248,12 +248,12 @@
             <button class="modal-close" onclick="closeSecurityModal()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="modal-body">
-            <form method="POST" action="{{ url('/admin/security/update') }}" id="securityForm" onsubmit="return handleSecuritySubmit(event)">
+            <form method="POST" action="{{ admin_url('/security/update') }}" id="securityModalForm" onsubmit="return handleSecuritySubmit(event)">
                 @csrf
                 <div class="form-group">
                     <label>Allowed Admin Email(s) <span style="color:var(--primary-color)">*</span></label>
-                    <input type="email" name="admin_allowed_email" class="form-control" value="{{ \App\Http\Controllers\AdminAuthController::getSetting('admin_allowed_email', '') }}" placeholder="admin@example.com (comma-separated for multiple)">
-                    <small style="color: var(--text-muted);">Comma-separated list of Google accounts allowed for Firebase login. First login auto-sets this.</small>
+                    <input type="text" name="admin_allowed_email" class="form-control" value="{{ \App\Http\Controllers\AdminAuthController::getSetting('admin_allowed_email', '') }}" placeholder="admin@example.com (comma-separated for multiple)">
+                    <small style="color: var(--text-muted);">Comma-separated list of Google accounts explicitly authorized for admin access.</small>
                 </div>
                 <div class="modal-foot">
                     <button type="button" class="btn-action-top" onclick="closeSecurityModal()"><i class="fa-solid fa-xmark"></i> Cancel</button>

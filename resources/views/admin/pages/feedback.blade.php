@@ -6,7 +6,7 @@
         <h2><i class="fa-solid fa-comment-dots" style="color: var(--primary-color);"></i> Feedback Submissions</h2>
         <div style="display: flex; gap: 10px;">
             <a href="{{ url('/feedback') }}" target="_blank" class="btn-action-top"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Public Form</a>
-            <a href="{{ url('/admin/feedback?export=csv') }}" class="btn-action-top" style="background: #ecfdf5; border-color: #bbf7d0; color: #065f46;"><i class="fa-solid fa-file-csv"></i> Export CSV</a>
+            <a href="{{ admin_url('/feedback?export=csv') }}" class="btn-action-top" style="background: #ecfdf5; border-color: #bbf7d0; color: #065f46;"><i class="fa-solid fa-file-csv"></i> Export CSV</a>
         </div>
     </div>
     
@@ -42,7 +42,7 @@
     </div>
     
     {{-- Filter Bar --}}
-    <form method="GET" action="{{ url('/admin/feedback') }}" id="feedbackFilterForm">
+    <form method="GET" action="{{ admin_url('/feedback') }}" id="feedbackFilterForm">
         <div style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;">
             <div style="flex: 1; min-width: 200px;">
                 <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; display: block;">Search</label>
@@ -86,7 +86,7 @@
             <div style="display: flex; gap: 8px;">
                 <button type="submit" class="btn-publish" style="padding: 12px 20px;"><i class="fa-solid fa-filter"></i> Filter</button>
                 @if(request()->hasAny(['search','assessment','course','status','date_from','date_to']))
-                    <a href="{{ url('/admin/feedback') }}" class="btn-action-top" style="padding: 10px 18px;"><i class="fa-solid fa-xmark"></i> Clear</a>
+                    <a href="{{ admin_url('/feedback') }}" class="btn-action-top" style="padding: 10px 18px;"><i class="fa-solid fa-xmark"></i> Clear</a>
                 @endif
             </div>
         </div>
@@ -98,9 +98,9 @@
             <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 10px;">
                 <i class="fa-solid fa-table-list" style="color: var(--primary-color);"></i>
                 Feedback Records
-                <span class="badge-total">{{ $feedbacks->total() }} records</span>
+                <span class="badge-total">{{ $feedbacks ? $feedbacks->total() : 0 }} records</span>
             </h3>
-            <span style="font-size: 0.85rem; color: var(--text-muted);">Page {{ $feedbacks->currentPage() }} of {{ $feedbacks->lastPage() }}</span>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Page {{ $feedbacks ? $feedbacks->currentPage() : 1 }} of {{ $feedbacks ? $feedbacks->lastPage() : 1 }}</span>
         </div>
         
         <div style="overflow-x: auto;">
@@ -165,7 +165,7 @@
                                     <button type="button" class="tb-btn" style="background: #eff6ff; color: #2563eb; border-color: #bfdbfe;" data-feedback='{{ $feedbackJsonData[$fb->id] ?? "" }}' onclick="openFeedbackDetail({{ $fb->id }}, JSON.parse(this.dataset.feedback))">
                                         <i class="fa-solid fa-eye"></i> View
                                     </button>
-                                    <form method="POST" action="{{ url('/admin/feedback/delete/' . $fb->id) }}" onsubmit="return confirm('Delete this feedback record permanently?');" style="display:inline;">
+                                    <form method="POST" action="{{ admin_url('/feedback/delete/' . $fb->id) }}" onsubmit="return confirm('Delete this feedback record permanently?');" style="display:inline;">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="tb-btn" style="background: #fef2f2; color: #dc2626; border-color: #fecaca;">
                                             <i class="fa-solid fa-trash"></i>
@@ -180,7 +180,7 @@
                                 <i class="fa-solid fa-inbox fa-2x" style="display: block; margin-bottom: 12px;"></i>
                                 No feedback records found.
                                 @if(request()->hasAny(['search','assessment','course','status','date_from','date_to']))
-                                    <br><a href="{{ url('/admin/feedback') }}" style="color: var(--primary-color); font-weight: 600;">Clear filters</a>
+                                    <br><a href="{{ admin_url('/feedback') }}" style="color: var(--primary-color); font-weight: 600;">Clear filters</a>
                                 @endif
                             </td>
                         </tr>
@@ -190,7 +190,7 @@
         </div>
         
         {{-- Pagination --}}
-        @if($feedbacks->hasPages())
+        @if($feedbacks && $feedbacks->hasPages())
         <div style="padding: 16px 24px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
             <span style="font-size: 0.85rem; color: var(--text-muted);">
                 Showing {{ $feedbacks->firstItem() }}–{{ $feedbacks->lastItem() }} of {{ $feedbacks->total() }}

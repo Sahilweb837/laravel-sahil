@@ -3,7 +3,7 @@
 @section('title', 'Online Data Analytics Course | Power BI & SQL Training')
 @section('meta_description', 'Join Netcoder Technology’s Online Data Analytics Course and learn Power BI, SQL, Excel, dashboard creation, reporting, and data visualization through live online training and practical projects.')
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.data-analytics-online">
+    <link rel="canonical" href="https://www.netcoder.in/data-analytics-online">
 @endsection
 @section('schema')
 <script type="application/ld+json">
@@ -37,13 +37,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Online Courses",
-     "item": "https://www.netcoder.in/online-courses/"
+     "item": "https://www.netcoder.in/#online-courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Online Data Analytics Course",
-     "item": "https://www.netcoder.in/data-analytics-online.php/"
+     "item": "https://www.netcoder.in/data-analytics-online"
    }
  ]
 }

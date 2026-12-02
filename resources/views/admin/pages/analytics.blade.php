@@ -100,7 +100,9 @@
                     'users' => 'users',
                     'courses' => 'graduation-cap',
                     'enrollments' => 'user-graduate',
-                    'quizzes' => 'list-check',
+                    'scholarship_test_attempts' => 'clipboard-check',
+                    'scholarship_questions' => 'circle-question',
+                    'training_applications' => 'user-plus',
                     'orders' => 'shopping-cart',
                     'payments' => 'credit-card',
                     'certificates' => 'certificate',
@@ -109,20 +111,30 @@
                     'users' => 'indigo',
                     'courses' => 'indigo',
                     'enrollments' => 'orange',
-                    'quizzes' => 'teal',
+                    'scholarship_test_attempts' => 'teal',
+                    'scholarship_questions' => 'indigo',
+                    'training_applications' => 'orange',
                     'orders' => 'teal',
                     'payments' => 'teal',
                     'certificates' => 'teal',
                 ];
+                $labelMap = [
+                    'scholarship_test_attempts' => 'Scholarship Test Table',
+                    'scholarship_questions' => 'Question Bank',
+                    'training_applications' => 'Training Leads',
+                ];
             @endphp
             @foreach($dbStats as $key => $value)
+                @if(in_array($key, ['php_version', 'db_name'], true))
+                    @continue
+                @endif
                 <div class="stat-card" style="padding: 16px 20px;">
                     <div class="stat-icon stat-{{ $colorMap[$key] ?? 'teal' }}">
                         <i class="fa-solid fa-{{ $iconMap[$key] ?? 'database' }}"></i>
                     </div>
                     <div class="stat-details">
                         <h3>{{ is_numeric($value) ? number_format($value) : $value }}</h3>
-                        <p>{{ ucfirst(str_replace('_', ' ', $key)) }}</p>
+                        <p>{{ $labelMap[$key] ?? ucfirst(str_replace('_', ' ', $key)) }}</p>
                     </div>
                 </div>
             @endforeach

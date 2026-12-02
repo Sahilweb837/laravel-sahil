@@ -12,19 +12,29 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class MentorController extends Controller
 {
     /**
+     * Check whether the authenticated user has instructor or admin portal access.
+     */
+    private function isAuthorizedMentor(User $user): bool
+    {
+        $role = strtolower(trim((string) ($user->role ?? '')));
+        return in_array($role, ['instructor', 'mentor', 'admin', 'super_admin', 'super-admin'], true)
+            || (bool) ($user->is_admin ?? false);
+    }
+
+    /**
      * Mentor Portal Gateway
      * Hidden from sitemap.xml and robots.txt
      */
     public function index(Request $request): View|RedirectResponse
     {
-        // Check if mentor or admin is logged in
-        if (Auth::check() && (Auth::user()->role === 'instructor' || Auth::user()->role === 'admin' || Auth::user()->is_admin)) {
+        if (Auth::check() && $this->isAuthorizedMentor(Auth::user())) {
             return redirect()->route('mentor.dashboard');
         }
 
@@ -32,10 +42,16 @@ class MentorController extends Controller
     }
 
     /**
-     * Mentor Authentication
+     * Mentor Authentication (Rate-limited, without domain-substring privilege escalation)
      */
     public function login(Request $request): RedirectResponse
     {
+        $throttleKey = 'mentor-login:' . ($request->ip() ?: 'unknown');
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            return back()->with('error', "Too many failed login attempts. Please wait {$seconds} seconds before trying again.");
+        }
+
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required',
@@ -43,22 +59,16 @@ class MentorController extends Controller
 
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
-            if ($user->role === 'instructor' || $user->role === 'admin' || $user->is_admin) {
+            if ($this->isAuthorizedMentor($user) && strtolower((string) ($user->status ?? 'active')) === 'active') {
+                RateLimiter::clear($throttleKey);
                 $request->session()->regenerate();
                 return redirect()->intended(route('mentor.dashboard'))->with('success', 'Welcome Mentor ' . $user->name . '! Your secure teaching portal is active.');
             }
 
-            // Auto-promote instructor role if allowed mentor email or credentials
-            if (str_contains(strtolower($user->email), 'mentor') || str_contains(strtolower($user->email), 'instructor') || str_contains(strtolower($user->email), 'netcoder')) {
-                $user->update(['role' => 'instructor']);
-                $request->session()->regenerate();
-                return redirect()->route('mentor.dashboard')->with('success', 'Mentor access granted.');
-            }
-
             Auth::logout();
-            return back()->with('error', 'Access Restricted: This portal is exclusively for verified Netcoder Mentors.');
         }
 
+        RateLimiter::hit($throttleKey, 120);
         return back()->with('error', 'Invalid mentor credentials. Please verify your email and password.');
     }
 
@@ -72,7 +82,7 @@ class MentorController extends Controller
         }
 
         $user = Auth::user();
-        if ($user->role !== 'instructor' && $user->role !== 'admin' && !$user->is_admin) {
+        if (!$this->isAuthorizedMentor($user)) {
             abort(403, 'Unauthorized. Mentor privileges required.');
         }
 

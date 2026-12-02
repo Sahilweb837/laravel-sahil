@@ -14,7 +14,7 @@
   "@type": "ProfessionalService",
   "name": "Netcoder Technology",
   "image": "https://www.netcoder.in/images/logo.png",
-  "url": "https://www.netcoder.in/services.html",
+  "url": "https://www.netcoder.in/services",
   "telephone": "+91-9816732055",
   "address": {
     "@type": "PostalAddress",
@@ -57,7 +57,7 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Services",
-     "item": "https://www.netcoder.in/services.html"
+     "item": "https://www.netcoder.in/services"
    }
  ]
 }

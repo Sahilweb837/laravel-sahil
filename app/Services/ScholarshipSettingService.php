@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Schema;
 class ScholarshipSettingService
 {
     protected static string $settingsFile = 'scholarship_settings.json';
+    protected static ?array $cachedSettings = null;
 
     /**
      * Get path to the scholarship settings JSON file
@@ -28,29 +29,29 @@ class ScholarshipSettingService
             'discount_min' => 10,
             'discount_max' => 30,
             'tenures' => [
-                '28_days' => [
-                    'id' => '28_days',
-                    'name' => '28 Days — Fast-Track Bootcamp',
-                    'display_name' => '28 Days',
+                '4_weeks' => [
+                    'id' => '4_weeks',
+                    'name' => '4 Weeks — Fast-Track Bootcamp',
+                    'display_name' => '4 Weeks',
                     'badge' => 'Fast-Track Immersion Bootcamp',
                     'sub' => '1 Live Practical Mini-Project',
-                    'btn_text' => 'Start 28-Day Assessment Now',
+                    'btn_text' => 'Start 4-Week Assessment Now',
                     'base_fee' => 2500.00,
                     'offline_fee' => 2500.00,
                     'online_fee' => 1500.00,
                     'status' => 'active',
                     'sort_order' => 1,
                 ],
-                '45_days' => [
-                    'id' => '45_days',
-                    'name' => '45 Days — Industrial Training (Popular)',
-                    'display_name' => '45 Days',
+                '6_weeks' => [
+                    'id' => '6_weeks',
+                    'name' => '6 Weeks — Industrial Training (Popular)',
+                    'display_name' => '6 Weeks',
                     'badge' => 'Industrial Training & Major Project',
                     'sub' => 'College Major Project & ISO Certificate',
-                    'btn_text' => 'Start 45-Day Assessment Now',
-                    'base_fee' => 4500.00,
+                    'btn_text' => 'Start 6-Week Assessment Now',
+                    'base_fee' => 5500.00,
                     'offline_fee' => 4500.00,
-                    'online_fee' => 3500.00,
+                    'online_fee' => 5500.00,
                     'status' => 'active',
                     'sort_order' => 2,
                 ],
@@ -61,9 +62,9 @@ class ScholarshipSettingService
                     'badge' => 'Core Specialization & 2 Capstones',
                     'sub' => '2 Live Industry Capstones & Mentorship',
                     'btn_text' => 'Start 3-Month Assessment Now',
-                    'base_fee' => 12500.00,
-                    'offline_fee' => 12500.00,
-                    'online_fee' => 9500.00,
+                    'base_fee' => 13500.00,
+                    'offline_fee' => 13500.00,
+                    'online_fee' => 10500.00,
                     'status' => 'active',
                     'sort_order' => 3,
                 ],
@@ -72,114 +73,152 @@ class ScholarshipSettingService
                     'name' => '6 Months — Professional Diploma',
                     'display_name' => '6 Months',
                     'badge' => 'Professional Diploma & Full Internship',
-                    'sub' => '100% Placement Support & Stipend Track',
+                    'sub' => 'Placement Support & Stipend Track',
                     'btn_text' => 'Start 6-Month Assessment Now',
-                    'base_fee' => 20500.00,
-                    'offline_fee' => 20500.00,
-                    'online_fee' => 15500.00,
+                    'base_fee' => 21500.00,
+                    'offline_fee' => 21500.00,
+                    'online_fee' => 16500.00,
                     'status' => 'active',
                     'sort_order' => 4,
+                ],
+                // Backwards compatibility aliases
+                '28_days' => [
+                    'id' => '4_weeks',
+                    'name' => '4 Weeks — Fast-Track Bootcamp',
+                    'display_name' => '4 Weeks',
+                    'badge' => 'Fast-Track Immersion Bootcamp',
+                    'sub' => '1 Live Practical Mini-Project',
+                    'btn_text' => 'Start 4-Week Assessment Now',
+                    'base_fee' => 2500.00,
+                    'offline_fee' => 2500.00,
+                    'online_fee' => 1500.00,
+                    'status' => 'active',
+                    'sort_order' => 1,
+                ],
+                '45_days' => [
+                    'id' => '6_weeks',
+                    'name' => '6 Weeks — Industrial Training (Popular)',
+                    'display_name' => '6 Weeks',
+                    'badge' => 'Industrial Training & Major Project',
+                    'sub' => 'College Major Project & ISO Certificate',
+                    'btn_text' => 'Start 6-Week Assessment Now',
+                    'base_fee' => 5500.00,
+                    'offline_fee' => 4500.00,
+                    'online_fee' => 5500.00,
+                    'status' => 'active',
+                    'sort_order' => 2,
                 ],
             ],
             'courses' => [
                 [
-                    'slug' => 'full-stack-web-development',
-                    'name' => 'Full-Stack Web Development — MERN & Laravel Core',
-                    'short_name' => 'Full-Stack Web Development',
-                    'sub' => 'MERN & Laravel Core',
-                    'badge' => 'High Demand',
-                    'icon' => 'fa-graduation-cap',
+                    'slug' => 'web-design',
+                    'name' => 'Web Design — HTML, CSS & Responsive UI',
+                    'short_name' => 'Web Design',
+                    'sub' => 'HTML, CSS & Responsive UI',
+                    'badge' => 'Foundation',
+                    'icon' => 'fa-pen-ruler',
                     'category' => 'web-development',
                     'status' => 'active',
                     'sort_order' => 1,
                 ],
                 [
-                    'slug' => 'data-science-machine-learning',
-                    'name' => 'Python AI & Machine Learning — Data Science & Deep Learning',
-                    'short_name' => 'Python AI & Machine Learning',
-                    'sub' => 'AI Models & Data',
-                    'badge' => 'Hot & Trending',
-                    'icon' => 'fa-robot',
-                    'category' => 'data-science-ai',
+                    'slug' => 'web-development',
+                    'name' => 'Web Development — Full-Stack with React & Node',
+                    'short_name' => 'Web Development',
+                    'sub' => 'React, Node & APIs',
+                    'badge' => 'High Demand',
+                    'icon' => 'fa-code',
+                    'category' => 'web-development',
                     'status' => 'active',
                     'sort_order' => 2,
                 ],
                 [
-                    'slug' => 'cyber-security-ethical-hacking',
-                    'name' => 'Cyber Security & Ethical Hacking — Network & Bug Bounty',
-                    'short_name' => 'Cyber Security & Ethical Hacking',
-                    'sub' => 'Network & Bug Bounty',
-                    'badge' => 'Top Rated',
-                    'icon' => 'fa-shield-halved',
-                    'category' => 'cyber-security',
-                    'status' => 'active',
-                    'sort_order' => 3,
-                ],
-                [
-                    'slug' => 'cloud-computing-devops',
-                    'name' => 'Cloud Computing & DevOps — AWS, Docker & CI/CD',
-                    'short_name' => 'Cloud Computing & DevOps',
-                    'sub' => 'AWS, Docker & CI/CD',
-                    'badge' => 'Enterprise',
-                    'icon' => 'fa-cloud',
-                    'category' => 'cloud-devops',
-                    'status' => 'active',
-                    'sort_order' => 4,
-                ],
-                [
-                    'slug' => 'ui-ux-design-masterclass',
-                    'name' => 'UI/UX Design & Product Figma — Design Systems & Wireframing',
-                    'short_name' => 'UI/UX Design & Product Figma',
-                    'sub' => 'Figma & Design Systems',
+                    'slug' => 'ui-ux-design',
+                    'name' => 'UI & UX Design — Figma, Prototyping & Design Systems',
+                    'short_name' => 'UI & UX Design',
+                    'sub' => 'Figma & Prototyping',
                     'badge' => 'Creative',
                     'icon' => 'fa-palette',
                     'category' => 'ui-ux-design',
                     'status' => 'active',
+                    'sort_order' => 3,
+                ],
+                [
+                    'slug' => 'python-with-ai',
+                    'name' => 'Python with AI — Machine Learning & Deep Learning',
+                    'short_name' => 'Python with AI',
+                    'sub' => 'AI, ML & Deep Learning',
+                    'badge' => 'Hot & Trending',
+                    'icon' => 'fa-robot',
+                    'category' => 'data-science-ai',
+                    'status' => 'active',
+                    'sort_order' => 4,
+                ],
+                [
+                    'slug' => 'embedded-systems',
+                    'name' => 'Embedded Systems — Microcontrollers, RTOS & IoT Hardware',
+                    'short_name' => 'Embedded Systems',
+                    'sub' => 'Microcontrollers & RTOS',
+                    'badge' => 'Engineering',
+                    'icon' => 'fa-microchip',
+                    'category' => 'embedded-iot',
+                    'status' => 'active',
                     'sort_order' => 5,
                 ],
                 [
-                    'slug' => 'digital-marketing-growth',
-                    'name' => 'Digital Marketing & Growth SEO — Ads, Analytics & Performance',
-                    'short_name' => 'Digital Marketing & Growth SEO',
-                    'sub' => 'Ads, Analytics & SEO',
-                    'badge' => 'Live ROI',
-                    'icon' => 'fa-bullhorn',
-                    'category' => 'digital-marketing',
+                    'slug' => 'iot-training',
+                    'name' => 'IoT — Internet of Things, Sensors & Smart Systems',
+                    'short_name' => 'IoT — Internet of Things',
+                    'sub' => 'Sensors & Smart Systems',
+                    'badge' => 'Future Tech',
+                    'icon' => 'fa-wifi',
+                    'category' => 'embedded-iot',
                     'status' => 'active',
                     'sort_order' => 6,
                 ],
                 [
-                    'slug' => 'php-training',
-                    'name' => 'PHP & Modern Laravel Framework — MVC & RESTful APIs',
-                    'short_name' => 'PHP & Modern Laravel Framework',
-                    'sub' => 'MVC & RESTful APIs',
-                    'badge' => 'Core IT',
-                    'icon' => 'fa-cubes',
-                    'category' => 'web-development',
+                    'slug' => 'ethical-hacking',
+                    'name' => 'Ethical Hacking — Penetration Testing & Cyber Security',
+                    'short_name' => 'Ethical Hacking',
+                    'sub' => 'Pen Testing & Security',
+                    'badge' => 'Top Rated',
+                    'icon' => 'fa-shield-halved',
+                    'category' => 'cyber-security',
                     'status' => 'active',
                     'sort_order' => 7,
                 ],
                 [
-                    'slug' => 'mern-stack',
-                    'name' => 'MERN Stack Engineering — React, Node, Express & MongoDB',
-                    'short_name' => 'MERN Stack Engineering',
-                    'sub' => 'React, Node & MongoDB',
-                    'badge' => 'Popular',
-                    'icon' => 'fa-layer-group',
-                    'category' => 'web-development',
+                    'slug' => 'digital-marketing',
+                    'name' => 'Digital Marketing — SEO, Social Media & Google Ads',
+                    'short_name' => 'Digital Marketing',
+                    'sub' => 'SEO, Ads & Analytics',
+                    'badge' => 'Live ROI',
+                    'icon' => 'fa-bullhorn',
+                    'category' => 'digital-marketing',
                     'status' => 'active',
                     'sort_order' => 8,
                 ],
                 [
-                    'slug' => 'data-analytics',
-                    'name' => 'Data Analytics & Business Intelligence — Power BI, SQL & Tableau',
-                    'short_name' => 'Data Analytics & Power BI',
-                    'sub' => 'Power BI & SQL Analysis',
-                    'badge' => 'In Demand',
-                    'icon' => 'fa-chart-pie',
-                    'category' => 'data-science-ai',
+                    'slug' => 'autocad-training',
+                    'name' => 'AutoCAD — 2D Drafting, 3D Modeling & Engineering Design',
+                    'short_name' => 'AutoCAD',
+                    'sub' => '2D & 3D CAD Design',
+                    'badge' => 'Engineering',
+                    'icon' => 'fa-drafting-compass',
+                    'category' => 'cad-design',
                     'status' => 'active',
                     'sort_order' => 9,
+                ],
+                [
+                    'slug' => 'solidworks-training',
+                    'name' => 'SolidWorks — 3D Mechanical Design & Product Engineering',
+                    'short_name' => 'SolidWorks',
+                    'sub' => '3D Mechanical Design',
+                    'badge' => 'Manufacturing',
+                    'icon' => 'fa-cube',
+                    'category' => 'cad-design',
+                    'status' => 'active',
+                    'sort_order' => 10,
                 ],
             ],
             'updated_at' => date('Y-m-d H:i:s'),
@@ -191,6 +230,10 @@ class ScholarshipSettingService
      */
     public static function getSettings(): array
     {
+        if (self::$cachedSettings !== null) {
+            return self::$cachedSettings;
+        }
+
         $filePath = self::getFilePath();
         if (File::exists($filePath)) {
             try {
@@ -198,7 +241,8 @@ class ScholarshipSettingService
                 $decoded = json_decode($content, true);
                 if (is_array($decoded) && !empty($decoded['tenures'])) {
                     // Merge with defaults to ensure all keys exist
-                    return array_replace_recursive(self::getDefaultSettings(), $decoded);
+                    self::$cachedSettings = array_replace_recursive(self::getDefaultSettings(), $decoded);
+                    return self::$cachedSettings;
                 }
             } catch (\Throwable $e) {}
         }
@@ -206,6 +250,7 @@ class ScholarshipSettingService
         // Return defaults and write file
         $defaults = self::getDefaultSettings();
         self::saveSettings($defaults);
+        self::$cachedSettings = $defaults;
         return $defaults;
     }
 
@@ -215,6 +260,7 @@ class ScholarshipSettingService
     public static function saveSettings(array $settings): bool
     {
         try {
+            self::$cachedSettings = null;
             $filePath = self::getFilePath();
             $dir = dirname($filePath);
             if (!File::isDirectory($dir)) {
@@ -241,12 +287,15 @@ class ScholarshipSettingService
         if (Schema::hasTable('scholarship_questions')) {
             try {
                 $stats['total'] = DB::table('scholarship_questions')->count();
-                $trackCounts = DB::table('scholarship_questions')
-                    ->select('tech_track', DB::raw('count(*) as count'))
-                    ->groupBy('tech_track')
-                    ->pluck('count', 'tech_track')
-                    ->toArray();
-                $stats['tracks'] = $trackCounts;
+                $column = Schema::hasColumn('scholarship_questions', 'category') ? 'category' : (Schema::hasColumn('scholarship_questions', 'tech_track') ? 'tech_track' : null);
+                if ($column) {
+                    $trackCounts = DB::table('scholarship_questions')
+                        ->select($column, DB::raw('count(*) as count'))
+                        ->groupBy($column)
+                        ->pluck('count', $column)
+                        ->toArray();
+                    $stats['tracks'] = $trackCounts;
+                }
             } catch (\Throwable $e) {}
         }
 
@@ -261,11 +310,11 @@ class ScholarshipSettingService
         $settings = self::getSettings();
         $isOnline = str_contains(strtolower($mode), 'online');
         $normTenure = match (strtolower(trim($tenureId))) {
-            '28', '28 days', '28_days', '4_weeks' => '28_days',
-            '45', '45 days', '45_days', '6_weeks' => '45_days',
+            '28', '28 days', '28_days', '4', '4w', '4 weeks', '4_weeks' => '4_weeks',
+            '45', '45 days', '45_days', '6', '6w', '6 weeks', '6_weeks' => '6_weeks',
             '3', '3m', '3 months', '3_months' => '3_months',
             '6', '6m', '6 months', '6_months' => '6_months',
-            default => '45_days',
+            default => '6_weeks',
         };
 
         if (isset($settings['tenures'][$normTenure])) {
@@ -278,11 +327,11 @@ class ScholarshipSettingService
         }
 
         return (float) match ($normTenure) {
-            '28_days' => $isOnline ? 1500 : 2500,
-            '45_days' => $isOnline ? 3500 : 4500,
-            '3_months' => $isOnline ? 9500 : 12500,
-            '6_months' => $isOnline ? 15500 : 20500,
-            default => $isOnline ? 3500 : 4500,
+            '4_weeks', '28_days' => $isOnline ? 1500 : 2500,
+            '6_weeks', '45_days' => $isOnline ? 5500 : 4500,
+            '3_months' => $isOnline ? 10500 : 13500,
+            '6_months' => $isOnline ? 16500 : 21500,
+            default => $isOnline ? 5500 : 4500,
         };
     }
 }

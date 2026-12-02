@@ -37,13 +37,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Courses",
-     "item": "https://www.netcoder.in/courses/"
+     "item": "https://www.netcoder.in/courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Graphic Design Course",
-     "item": "https://www.netcoder.in/foundation-graphic.html"
+     "item": "https://www.netcoder.in/foundation-graphic"
    }
  ]
 }

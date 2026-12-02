@@ -2,8 +2,15 @@ User-agent: *
 Allow: /
 Disallow: /nickadmin005/
 Disallow: /admin/
+Disallow: /auth/
+Disallow: /student/
+Disallow: /lms/
+Disallow: /mentor/
 Disallow: /api/
 Disallow: /storage/framework/
+Disallow: /clear-cache
+Disallow: /setup-db
+Disallow: /view-show-blade
 
 # Sitemaps
-Sitemap: https://netcoder.in/sitemap.xml
+Sitemap: https://www.netcoder.in/sitemap.xml

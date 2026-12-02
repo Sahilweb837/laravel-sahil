@@ -18,6 +18,11 @@ class ScholarshipAttempt extends Model
         'student_name',
         'student_phone',
         'student_email',
+        'college',
+        'city',
+        'education_level',
+        'payment_status',
+        'attempt_status',
         'tech_track',
         'course_slug',
         'duration',
@@ -39,6 +44,7 @@ class ScholarshipAttempt extends Model
         'max_uses',
         'times_used',
         'answers_summary',
+        'ip_address',
     ];
 
     protected $casts = [
@@ -53,6 +59,17 @@ class ScholarshipAttempt extends Model
         'answers_summary' => 'array',
     ];
 
+    public function scopeActive($query)
+    {
+        if (\Illuminate\Support\Facades\Schema::hasColumn($this->getTable(), 'attempt_status')) {
+            return $query->where(function ($q) {
+                $q->whereNull('attempt_status')
+                  ->orWhereNotIn('attempt_status', ['retake_reset', 'deleted_by_admin', 'registered']);
+            });
+        }
+        return $query;
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
@@ -60,31 +77,28 @@ class ScholarshipAttempt extends Model
 
     /**
      * Compute marks calculation & scholarship tier with one-time unique coupon
+     * Exactly 2% scholarship discount per correct question (max 30% for 15 questions)
      */
-    public static function calculateMarks(int $score, int $total, ?string $seedToken = null): array
+    public static function calculateMarks(int $score, int $total = 15, ?string $seedToken = null): array
     {
         $total = max(1, $total);
         $pct = round(($score / $total) * 100, 1);
 
-        if ($pct >= 85) {
-            $discount = 30;
-            $tier = 'Gold Merit Scholar - 30% Scholarship Awarded';
-            $prefix = 'SCH30';
-        } elseif ($pct >= 70) {
-            $discount = 25;
-            $tier = 'Silver Academic Scholar - 25% Scholarship Awarded';
-            $prefix = 'SCH25';
-        } elseif ($pct >= 50) {
-            $discount = 20;
-            $tier = 'Bronze Achiever - 20% Scholarship Awarded';
-            $prefix = 'SCH20';
+        // 2% per correct question (max 30% for 15 questions)
+        $discount = min(30, max(2, $score * 2));
+
+        if ($discount >= 28) {
+            $tier = "Distinction Gold Scholar - {$discount}% Scholarship Awarded";
+        } elseif ($discount >= 20) {
+            $tier = "Merit Silver Scholar - {$discount}% Scholarship Awarded";
+        } elseif ($discount >= 10) {
+            $tier = "Academic Bronze Scholar - {$discount}% Scholarship Awarded";
         } else {
-            $discount = 15;
-            $tier = 'Participation Award - 15% Scholarship Awarded';
-            $prefix = 'SCH15';
+            $tier = "Scholarship Participant - {$discount}% Scholarship Awarded";
         }
 
-        $uniqueToken = $seedToken ?: strtoupper(Str::random(6));
+        $prefix = 'NT-IDT';
+        $uniqueToken = $seedToken ?: strtoupper(Str::random(5));
         $code = "{$prefix}-{$uniqueToken}";
         $uniqueId = 'NET-SCH-' . strtoupper(Str::random(4)) . '-' . strtoupper(Str::random(4));
 

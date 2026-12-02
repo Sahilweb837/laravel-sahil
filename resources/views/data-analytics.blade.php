@@ -37,13 +37,13 @@
      "@type": "ListItem",
      "position": 2,
      "name": "Courses",
-     "item": "https://www.netcoder.in/courses/"
+     "item": "https://www.netcoder.in/courses"
    },
    {
      "@type": "ListItem",
      "position": 3,
      "name": "Data Analytics Course",
-     "item": "https://www.netcoder.in/data-analytics.html"
+     "item": "https://www.netcoder.in/data-analytics"
    }
  ]
 }

@@ -34,5 +34,11 @@ class DatabaseSeeder extends Seeder
                 ['name' => $t]
             );
         }
+
+        // Auto-recover blogs and feedback if database is fresh
+        try {
+            \App\Services\BlogArchiveService::autoRecoverIfEmpty();
+            \App\Services\FeedbackArchiveService::autoRecoverIfEmpty();
+        } catch (\Throwable $e) {}
     }
 }

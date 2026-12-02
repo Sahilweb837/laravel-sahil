@@ -28,6 +28,10 @@ class TrainingApplication extends Model
         'otp_code',
         'otp_verified',
         'status',
+        'payment_status',
+        'amount',
+        'plan_type',
+        'transaction_id',
         'project_title',
         'notes',
         'ip_address',
@@ -52,21 +56,21 @@ class TrainingApplication extends Model
     public function getDurationLabelAttribute(): string
     {
         return match ($this->duration) {
-            '28_days', '28 days', '28' => '28 Days Boot Camp',
-            '45_days', '45 days', '45' => '45 Days Major Project',
-            '3_months', '3 months', '3m' => '3 Months Tech Immersion',
-            '6_months', '6 months', '6m' => '6 Months Career Diploma',
-            default => ucfirst(str_replace('_', ' ', $this->duration)),
+            '4_weeks', '4 weeks', '4w', '4-weeks', '28_days', '28 days', '28' => '4 Weeks Boot Camp',
+            '6_weeks', '6 weeks', '6w', '6-weeks', '45_days', '45 days', '45' => '6 Weeks Industrial Training',
+            '3_months', '3 months', '3m', '3-months' => '3 Months Tech Immersion',
+            '6_months', '6 months', '6m', '6-months' => '6 Months Career Diploma',
+            default => ucfirst(str_replace('_', ' ', (string)$this->duration)),
         };
     }
 
     public function getDurationBadgeColorAttribute(): string
     {
         return match ($this->duration) {
-            '28_days', '28 days', '28' => '#3b82f6', // blue
-            '45_days', '45 days', '45' => '#f97316', // orange
-            '3_months', '3 months', '3m' => '#8b5cf6', // purple
-            '6_months', '6 months', '6m' => '#059669', // emerald
+            '4_weeks', '4 weeks', '4w', '4-weeks', '28_days', '28 days', '28' => '#3b82f6', // blue
+            '6_weeks', '6 weeks', '6w', '6-weeks', '45_days', '45 days', '45' => '#f97316', // orange
+            '3_months', '3 months', '3m', '3-months' => '#8b5cf6', // purple
+            '6_months', '6 months', '6m', '6-months' => '#059669', // emerald
             default => '#64748b',
         };
     }

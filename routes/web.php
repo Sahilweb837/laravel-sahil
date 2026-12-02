@@ -61,11 +61,10 @@ Route::get('/', function () {
 })->name('home');
 
 // Static Pages
-Route::get('/courses', function () { return view('courses'); })->name('courses');
+Route::get('/courses', function () { return view('on-campus-courses'); })->name('courses');
 Route::get('/services', function () { return view('services'); })->name('services');
-Route::get('/gateway', function () { return view('gateway'); })->name('gateway');
-Route::redirect('/course', '/courses', 301);
-Route::redirect('/learning', '/courses', 301);
+Route::redirect('/course', '/on-campus-courses', 301);
+Route::redirect('/learning', '/on-campus-courses', 301);
 Route::redirect('/service', '/services', 301);
 Route::get('/about', function () { return view('about'); })->name('about');
 Route::get('/contact', function () { return view('contact'); })->name('contact');
@@ -93,7 +92,7 @@ Route::post('/lms/placement/apply', [\App\Http\Controllers\Student\LmsController
 // On-Campus Courses
 Route::get('/on-campus', function () { return view('on-campus-courses'); })->name('on-campus');
 Route::get('/on-campus-courses', function () { return view('on-campus-courses'); })->name('on-campus.courses');
-Route::get('/online-courses', function () { return view('courses'); })->name('online-courses');
+Route::get('/online-courses', function () { return redirect('/#online-courses', 301); })->name('online-courses');
 Route::get('/foundation-graphic', function () { return view('foundation-graphic'); });
 Route::get('/web-designing', function () { return view('web-designing'); });
 Route::get('/ui-ux', function () { return view('ui-ux'); });
@@ -143,7 +142,6 @@ Route::get('/robots.txt', [\App\Http\Controllers\SitemapController::class, 'robo
 
 // Static Blogs
 Route::get('/blog-4', function () { return view('blog-4'); });
-Route::get('/blog-5', function () { return view('blog-5'); });
 Route::get('/graphics-trend-blog', function () { return view('graphics-trend-blog'); });
 Route::get('/typography-blog', function () { return view('typography-blog'); });
 Route::get('/web-dev-blog', function () { return view('web-dev-blog'); });
@@ -161,14 +159,17 @@ if (strtolower($adminPrefix) !== 'admin') {
     })->where('any', '.*');
 }
 
-// SECURE OLD /ADMIN - Cloaked & Locked down: unauthorized bots/scanners get 404 Not Found
-Route::any('/admin{any?}', function () {
-    abort(404, 'Page not found');
+// Redirect legacy /admin to secure $adminPrefix (e.g. /nickadmin005)
+Route::any('/admin{any?}', function ($any = '') use ($adminPrefix) {
+    $clean = ltrim($any, '/');
+    return redirect('/' . $adminPrefix . ($clean ? '/' . $clean : ''), 302);
 })->where('any', '.*');
 
 // Secure Admin Gateway & Auth (under $adminPrefix)
 Route::group(['prefix' => $adminPrefix], function () use ($adminPrefix) {
     Route::get('/', function () use ($adminPrefix) { return redirect('/' . $adminPrefix . '/dashboard'); });
+    Route::get('/setup', [AdminAuthController::class, 'showSetup'])->name('admin.setup');
+    Route::post('/setup', [AdminAuthController::class, 'completeSetup']);
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
     Route::post('/login', [AdminAuthController::class, 'login']);
     Route::post('/login-firebase', [AdminAuthController::class, 'loginFirebase']);
@@ -225,6 +226,11 @@ Route::group(['prefix' => $adminPrefix], function () use ($adminPrefix) {
 
         // Admin Security & 2FA Configuration
         Route::post('/security/update', [AdminAuthController::class, 'updateSecuritySettings'])->name('admin.security.update');
+        Route::post('/security/credentials', [AdminAuthController::class, 'updateCredentials'])->name('admin.security.credentials');
+
+        // Admin Database Control & Scholarship Table Explorer Routes
+        Route::get('/database/tables', [AdminBlogController::class, 'getDatabaseTables'])->name('admin.database.tables');
+        Route::get('/database/table/{table}', [AdminBlogController::class, 'getDatabaseTableRows'])->name('admin.database.table');
 
         // Admin Feedback CRUD & Archive Protection Routes
         Route::post('/feedback/store', [AdminBlogController::class, 'storeFeedback'])->name('admin.feedback.store');
@@ -250,6 +256,20 @@ Route::group(['prefix' => $adminPrefix], function () use ($adminPrefix) {
 
         // Admin Scholarship Test & Fee Settings Route
         Route::post('/scholarship/settings/update', [AdminBlogController::class, 'updateScholarshipSettings'])->name('admin.scholarship.settings.update');
+
+        // Admin Scholarship Candidate Attempt Delete Route (Allows Student to Retake Test)
+        Route::match(['get', 'post', 'delete'], '/scholarship/attempt/delete/{id}', [AdminBlogController::class, 'destroyScholarshipAttempt'])->name('admin.scholarship.attempt.destroy');
+
+        // Admin Scholarship CSV Export Route (All Candidates Data Download)
+        Route::match(['get', 'post'], '/scholarship/export/csv', [AdminBlogController::class, 'exportScholarshipCsv'])->name('admin.scholarship.export.csv');
+
+        // Admin Scholarship Backup & Restore Routes
+        Route::match(['get', 'post'], '/scholarship/backup/sync', [AdminBlogController::class, 'backupScholarship'])->name('admin.scholarship.backup.sync');
+        Route::match(['get', 'post'], '/scholarship/backup/restore', [AdminBlogController::class, 'restoreScholarship'])->name('admin.scholarship.backup.restore');
+
+        // Admin Scholarship Master Question & Answer Sheet Routes
+        Route::get('/scholarship/questions/api', [AdminBlogController::class, 'apiGetScholarshipQuestions'])->name('admin.scholarship.questions.api');
+        Route::post('/scholarship/questions/reseed', [AdminBlogController::class, 'reseedScholarshipQuestions'])->name('admin.scholarship.questions.reseed');
     });
 });
 
@@ -586,7 +606,10 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/api/scholarship/questions', [\App\Http\Controllers\Student\LmsController::class, 'apiGetQuestions'])->name('api.scholarship.questions');
 Route::get('/api/scholarship/settings', [\App\Http\Controllers\Student\LmsController::class, 'apiGetSettings'])->name('api.scholarship.settings');
-Route::get('/api/scholarship/check-user', [\App\Http\Controllers\Student\LmsController::class, 'apiCheckUserAttempt'])->name('api.scholarship.check-user');
+Route::match(['GET', 'POST'], '/api/scholarship/check-user', [\App\Http\Controllers\Student\LmsController::class, 'apiCheckUserAttempt'])->name('api.scholarship.check-user');
+Route::match(['GET', 'POST'], '/api/scholarship/check-attempt', [\App\Http\Controllers\Student\LmsController::class, 'apiCheckUserAttempt'])->name('api.scholarship.check-attempt');
+Route::post('/api/scholarship/send-otp', [\App\Http\Controllers\Student\LmsController::class, 'apiSendOtp'])->name('api.scholarship.send-otp');
+Route::post('/api/scholarship/verify-otp', [\App\Http\Controllers\Student\LmsController::class, 'apiVerifyOtp'])->name('api.scholarship.verify-otp');
 Route::post('/api/scholarship/register-lead', [\App\Http\Controllers\Student\LmsController::class, 'registerLead'])->name('api.scholarship.register-lead');
 Route::get('/lms/checkout/{slug}', [\App\Http\Controllers\Student\LmsController::class, 'checkout'])->name('lms.checkout');
 Route::get('/lms/checkout/success/{orderNumber?}', [\App\Http\Controllers\Student\LmsController::class, 'checkoutStatus'])->name('lms.checkout.status');

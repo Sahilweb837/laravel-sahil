@@ -53,7 +53,7 @@
             </div>
             <div class="browser-address">
                 <i class="fa-solid fa-lock" style="font-size: 0.7rem; color: #10b981;"></i>
-                <span id="previewAddressUrl">https://netcoder.in/blog/preview</span>
+                <span id="previewAddressUrl">https://www.netcoder.in/blog/preview</span>
             </div>
             <div class="browser-viewport-badge" id="previewResolutionBadge">
                 100% Fluid
@@ -368,7 +368,7 @@
     }
 
     function openPreviewInNewTab() {
-        window.open('/admin/blog/preview', '_blank');
+        window.open('{{ admin_url('/blog/preview') }}', '_blank');
     }
 
     // Main Live Preview Synchronization
@@ -409,10 +409,11 @@
         const sections = [];
         const container = isEditing ? document.getElementById('editBlogSectionsContainer') : document.getElementById('blogSectionsContainer');
         if (container) {
-            const blocks = container.querySelectorAll('.section-block-item, .content-block-item, .blog-section-block');
-            blocks.forEach((blk, idx) => {
+            const blocks = container.querySelectorAll('.section-card, .section-block-item, .content-block-item, .blog-section-block');
+            blocks.forEach((blk) => {
                 const sTitle = blk.querySelector('input[name*="section_title"]')?.value || '';
-                const sContent = blk.querySelector('textarea[name*="section_content"], input[name*="section_content"]')?.value || '';
+                const sEditorHtml = blk.querySelector('.section-quill-editor')?._editor?.root?.innerHTML || '';
+                const sContent = sEditorHtml || blk.querySelector('textarea[name*="section_content"], input[name*="section_content"]')?.value || '';
                 if (sTitle || sContent) {
                     sections.push({ title: sTitle, content: sContent });
                 }
@@ -423,7 +424,7 @@
         const addressEl = document.getElementById('previewAddressUrl');
         if (addressEl) {
             const cleanSlug = slug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-            addressEl.textContent = 'https://netcoder.in/blog/' + (cleanSlug || 'preview');
+            addressEl.textContent = 'https://www.netcoder.in/blog/' + (cleanSlug || 'preview');
         }
 
         // Prepare FormData
@@ -447,10 +448,11 @@
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
         formData.append('_token', csrfToken);
 
-        fetch('/admin/blog/preview', {
+        fetch('{{ admin_url('/blog/preview') }}', {
             method: 'POST',
             body: formData,
             headers: {
+                'X-CSRF-TOKEN': csrfToken,
                 'X-Requested-With': 'XMLHttpRequest'
             }
         })
