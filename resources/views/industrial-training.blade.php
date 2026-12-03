@@ -1075,7 +1075,7 @@
       <h3 id="itOtpGreetingTitle">Thank You! Registration Confirmed</h3>
       <p class="it-otp-sub">
         Hi <strong id="itOtpStudentName">Student</strong>, your Industrial Training application (<strong id="itOtpAppNo"></strong>) is confirmed!
-        <strong>Our Netcoder team will reach out to you shortly.</strong> A confirmation email has also been sent to your inbox.
+        <strong>Our Netcoder team will reach out to you shortly.</strong>
       </p>
       <div id="itOtpSummary" class="it-otp-summary-box"></div>
       <a id="itOtpWaLink" href="https://wa.me/917590832055" target="_blank" rel="noopener noreferrer" class="it-otp-wa-btn">

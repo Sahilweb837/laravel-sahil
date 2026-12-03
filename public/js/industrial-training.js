@@ -1015,6 +1015,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var templateParams = {
       name: payload.name,
       email: payload.email,
+      student_email: payload.email,
+      reply_to: payload.email,
       phone: payload.phone,
       number: payload.phone,
       address: (payload.college || 'N/A') + ' (' + (payload.qualification || 'Student') + ')',
@@ -1022,6 +1024,9 @@ document.addEventListener('DOMContentLoaded', function () {
       date: new Date().toLocaleDateString('en-IN'),
       slot: 'App ID: #' + applicationNo,
       message: 'New Industrial Training Registration #' + applicationNo +
+        ' | Name: ' + payload.name +
+        ' | Phone: +91 ' + payload.phone +
+        ' | Email: ' + payload.email +
         ' | Mode: ' + payload.mode +
         ' | Duration: ' + payload.duration_label +
         ' | Track: ' + payload.course_domain +
@@ -1125,7 +1130,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (summaryEl && pendingPayload) {
         summaryEl.innerHTML =
           '<div><strong>Name:</strong> ' + pendingPayload.name + '</div>' +
-          '<div><strong>Mobile:</strong> +91 ' + pendingPayload.phone + ' (OTP Verified)</div>' +
+          '<div><strong>Mobile:</strong> +91 ' + pendingPayload.phone + '</div>' +
           '<div><strong>Email:</strong> ' + pendingPayload.email + '</div>' +
           '<div><strong>Track:</strong> ' + pendingPayload.course_domain + '</div>' +
           '<div><strong>Duration &amp; Mode:</strong> ' + pendingPayload.duration_label + ' (' + pendingPayload.mode.toUpperCase() + ')</div>';
@@ -1141,7 +1146,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       if (leadStatusEl) {
-        leadStatusEl.textContent = 'Registration confirmed (#' + (savedData.application_no || '') + ')! Confirmation email sent and saved to our admission desk.';
+        leadStatusEl.textContent = 'Registration confirmed (#' + (savedData.application_no || '') + ')! Our Netcoder team will reach out to you shortly.';
         leadStatusEl.style.color = '#059669';
       }
 
