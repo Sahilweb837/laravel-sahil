@@ -3471,94 +3471,15 @@ textarea {
 }
 
 /* Training roadmap and hiring partners: standalone versions of the missing page styles. */
-.timeline.container {
-  --roadmap-orange: #ff5532;
-  position: relative;
-  width: min(100% - 32px, 828px);
-  max-width: 828px;
-  margin: 0 auto;
-  padding: 64px 0 52px !important;
-  overflow: visible !important
-}
-
-.timeline.container>h1 {
-  margin: 0 0 48px;
-  width: 100%;
-  text-align: left;
-  color: var(--roadmap-orange);
-  font-size: clamp(25px, 3vw, 32px);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -.035em
-}
-
-.timeline-line {
-  position: absolute;
-  z-index: 0;
-  top: 174px;
-  left: 27px;
-  width: 3px;
-  background: #ffddd5;
-  border-radius: 999px;
-  overflow: hidden
-}
-
-.timeline-progress {
-  position: absolute;
-  inset: 0 0 auto;
-  height: var(--roadmap-progress, 0%);
-  background: var(--roadmap-orange);
-  border-radius: 999px;
-  transform-origin: top;
-  transition: height .08s linear
-}
-
-.timeline-item {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
-  width: 100%;
-  margin: 0 auto 60px
-}
-
-.timeline-item:last-child {
-  margin-bottom: 0
-}
-
-.timeline-item .circle {
-  position: relative;
-  display: grid;
-  place-items: center;
-  margin: 0 auto;
-  width: 48px;
-  height: 48px;
-  border: 5px solid #ffe7e2;
-  border-radius: 50%;
-  background: #ffb7a3df;
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1;
-  box-shadow: 0 0 0 2px #fff;
-  transition: background .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
-}
-
-.timeline-item.is-reached .circle {
-  background: var(--roadmap-orange, #ff5532);
-  border-color: #ffd7cc;
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(255, 85, 50, .28);
-}
-
-.timeline-item.is-active .circle {
-  background: var(--roadmap-orange, #ff5532);
-  border-color: #ffcfc2;
-  box-shadow: 0 0 0 4px rgba(255, 85, 50, .28);
-  transform: scale(1.08);
-}
+.timeline.container{--roadmap-orange:#ff5532;position:relative;width:min(100% - 40px,900px);max-width:900px;margin:0 auto;padding:64px 0 52px;overflow:visible!important}
+.timeline.container>h1{margin:0 0 48px;width:min(100%,828px);margin-left:auto;margin-right:auto;text-align:left;transform:translateX(-42px);color:var(--roadmap-orange);font-size:clamp(25px,3vw,32px);font-weight:800;line-height:1.2;letter-spacing:-.035em}
+.timeline-line{position:absolute;z-index:0;top:174px;bottom:148px;left:calc(50% - 432px);width:2px;background:#ffddd5;overflow:hidden}
+.timeline-progress{position:absolute;inset:0 0 auto;height:var(--roadmap-progress,0%);background:var(--roadmap-orange);transform-origin:top;transition:height .35s ease}
+.timeline-item{position:relative;z-index:1;display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:24px;width:min(100%,828px);margin:0 auto 60px;transform:translateX(-42px)}
+.timeline-item:last-child{margin-bottom:0}
+.timeline-item .circle{position:relative;display:grid;place-items:center;width:48px;height:48px;border:5px solid #ffe7e2;border-radius:50%;background:#ffb9aa;color:#fff;font-size:16px;font-weight:700;line-height:1;box-shadow:0 0 0 2px #fff}
+.timeline-item.is-reached .circle{background:var(--roadmap-orange);border-color:#ffdfd7;color:#fff;transition:background .3s,border-color .3s,box-shadow .3s}
+.timeline-item.is-active .circle{background:var(--roadmap-orange);border-color:#ffdfd7;box-shadow:0 0 0 3px rgba(255,85,50,.16)}
 
 .timeline-card {
   min-height: 120px;
