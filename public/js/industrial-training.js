@@ -557,7 +557,7 @@ document.addEventListener('DOMContentLoaded', function () {
       line.style.height = Math.max(0, Math.round(endY - startY)) + 'px';
     }
 
-    const triggerY = window.innerHeight * 0.62;
+    const triggerY = window.innerHeight * 0.68;
     let activeIndex = -1;
 
     steps.forEach(function (step, index) {
@@ -567,6 +567,10 @@ document.addEventListener('DOMContentLoaded', function () {
         : step.getBoundingClientRect().top;
       if (refTop <= triggerY) activeIndex = index;
     });
+
+    if (lastCircle && lastCircle.getBoundingClientRect().bottom <= window.innerHeight * 0.88) {
+      activeIndex = steps.length - 1;
+    }
 
     steps.forEach(function (step, index) {
       const reached = index <= activeIndex;

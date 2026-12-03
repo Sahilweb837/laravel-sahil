@@ -3535,28 +3535,29 @@ textarea {
   margin: 0 auto;
   width: 48px;
   height: 48px;
-  border: 5px solid #ffd7cc;
+  border: 5px solid #ffece6;
   border-radius: 50%;
-  background: var(--roadmap-orange, #ff5532);
+  background: #ffd0c4;
   color: #ffffff;
   font-size: 16px;
   font-weight: 800;
   line-height: 1;
   box-shadow: 0 0 0 2px #fff;
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: background .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
 }
 
 .timeline-item.is-reached .circle {
   background: var(--roadmap-orange, #ff5532);
   border-color: #ffd7cc;
   color: #ffffff;
+  box-shadow: 0 4px 14px rgba(255, 85, 50, .28);
 }
 
 .timeline-item.is-active .circle {
   background: var(--roadmap-orange, #ff5532);
   border-color: #ffcfc2;
-  box-shadow: 0 0 0 4px rgba(255, 85, 50, .24);
-  transform: scale(1.06);
+  box-shadow: 0 0 0 4px rgba(255, 85, 50, .28);
+  transform: scale(1.08);
 }
 
 .timeline-card {
