@@ -365,10 +365,13 @@ class TrainingController extends Controller
         try {
             $cleanPhone = preg_replace('/[^0-9]/', '', $validated['phone']);
             $appNo = 'TRN-' . date('Y') . '-' . strtoupper(Str::random(5));
+            $name = trim($validated['name']);
+            $email = strtolower(trim($validated['email']));
+            $notesVal = $request->input('notes');
 
             $saveData = [
                 'application_no' => $appNo,
-                'user_id' => $user?->id ?? Auth::id(),
+                'user_id' => Auth::id(),
                 'name' => $name,
                 'email' => $email,
                 'college' => !empty($validated['college']) ? trim($validated['college']) : null,
@@ -380,7 +383,7 @@ class TrainingController extends Controller
                 'payment_status' => $request->input('payment_status', 'unpaid'),
                 'amount' => $request->filled('amount') ? (float)$request->input('amount') : null,
                 'plan_type' => $request->input('plan_type', $request->input('payment_type', null)),
-                'notes' => !empty($validated['notes']) ? trim($validated['notes']) : null,
+                'notes' => !empty($notesVal) ? trim((string)$notesVal) : null,
                 'otp_code' => $enteredOtp ?: null,
                 'otp_verified' => $isOtpValid,
                 'status' => 'pending',
@@ -423,13 +426,6 @@ class TrainingController extends Controller
                 'message' => 'Candidate enquiry registered successfully! Application ID: #' . $application->application_no,
             ]);
         } catch (\Illuminate\Database\QueryException $qe) {
-            Log::error('SQL Query Exception while saving training application: ' . $qe->getMessage());
-            return response()->json([
-                'success' => false,
-                'error_type' => 'sql_error',
-                'message' => 'Could not save application to database: ' . (config('app.debug') ? $qe->getMessage() : 'Database constraint or schema error.'),
-            ], 500);
-        } catch (\Throwable $e) {
             Log::error('SQL Query Exception while saving training application: ' . $qe->getMessage());
             return response()->json([
                 'success' => false,
