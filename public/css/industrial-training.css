@@ -3618,35 +3618,43 @@ textarea {
   }
 }
 
+@media(max-width:980px){
+  .timeline.container>h1,
+  .timeline.container .timeline-item{
+    transform:none;
+    width:100%
+  }
+}
+
 @media(max-width:720px) {
   .timeline.container {
-    width: min(100% - 32px, 560px);
-    padding: 48px 0 32px
+    width: min(100% - 28px, 560px) !important;
+    padding: 44px 0 32px !important
   }
 
   .timeline.container>h1 {
     width: 100%;
-    margin-bottom: 34px;
+    margin-bottom: 30px;
     transform: none
   }
 
-  .timeline-line {
-    left: 22px;
+  .timeline.container .timeline-line {
+    left: 21px;
     top: 135px;
     bottom: 86px
   }
 
-  .timeline-item {
+  .timeline.container .timeline-item {
     width: 100%;
-    grid-template-columns: 46px minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr);
     gap: 14px;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
     transform: none
   }
 
-  .timeline-item .circle {
-    width: 44px;
-    height: 44px;
+  .timeline.container .timeline-item .circle {
+    width: 42px;
+    height: 42px;
     border-width: 4px;
     font-size: 14px
   }
