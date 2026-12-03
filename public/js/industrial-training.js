@@ -533,18 +533,44 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!roadmap) return;
 
   const steps = Array.from(roadmap.querySelectorAll('.timeline-item'));
+  const line = roadmap.querySelector('.timeline-line');
   const progress = roadmap.querySelector('.timeline-progress');
   if (!steps.length || !progress) return;
 
   let framePending = false;
   function updateRoadmapProgress() {
     framePending = false;
+    const roadmapRect = roadmap.getBoundingClientRect();
+    const firstCircle = steps[0].querySelector('.circle');
+    const lastCircle = steps[steps.length - 1].querySelector('.circle');
+
+    if (line && firstCircle && lastCircle) {
+      const firstRect = firstCircle.getBoundingClientRect();
+      const lastRect = lastCircle.getBoundingClientRect();
+      const lineWidth = line.offsetWidth || 3;
+      const centerX = (firstRect.left - roadmapRect.left) + (firstRect.width / 2) - (lineWidth / 2);
+      const startY = (firstRect.top - roadmapRect.top) + (firstRect.height / 2);
+      const endY = (lastRect.top - roadmapRect.top) + (lastRect.height / 2);
+      line.style.left = Math.round(centerX) + 'px';
+      line.style.top = Math.round(startY) + 'px';
+      line.style.bottom = 'auto';
+      line.style.height = Math.max(0, Math.round(endY - startY)) + 'px';
+    }
+
     const triggerY = window.innerHeight * 0.62;
     let activeIndex = -1;
 
     steps.forEach(function (step, index) {
-      if (step.getBoundingClientRect().top <= triggerY) activeIndex = index;
+      const circle = step.querySelector('.circle');
+      const refTop = circle
+        ? (circle.getBoundingClientRect().top + circle.getBoundingClientRect().height / 2)
+        : step.getBoundingClientRect().top;
+      if (refTop <= triggerY) activeIndex = index;
     });
+
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 25) {
+      activeIndex = steps.length - 1;
+    }
 
     steps.forEach(function (step, index) {
       const reached = index <= activeIndex;
