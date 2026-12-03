@@ -538,8 +538,16 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!steps.length || !progress) return;
 
   let framePending = false;
+  let lastScrollY = window.scrollY || window.pageYOffset || 0;
+  let maxReachedIndex = -1;
+  let maxPercent = 0;
+
   function updateRoadmapProgress() {
     framePending = false;
+    const currentScrollY = window.scrollY || window.pageYOffset || 0;
+    const scrollingUp = currentScrollY < lastScrollY;
+    lastScrollY = currentScrollY;
+
     const roadmapRect = roadmap.getBoundingClientRect();
     const firstCircle = steps[0].querySelector('.circle');
     const lastCircle = steps[steps.length - 1].querySelector('.circle');
@@ -557,7 +565,7 @@ document.addEventListener('DOMContentLoaded', function () {
       line.style.height = Math.max(0, Math.round(endY - startY)) + 'px';
     }
 
-    const triggerY = window.innerHeight * 0.68;
+    const triggerY = window.innerHeight * 0.82;
     let activeIndex = -1;
 
     steps.forEach(function (step, index) {
@@ -568,9 +576,14 @@ document.addEventListener('DOMContentLoaded', function () {
       if (refTop <= triggerY) activeIndex = index;
     });
 
-    if (lastCircle && lastCircle.getBoundingClientRect().bottom <= window.innerHeight * 0.88) {
+    if (lastCircle && lastCircle.getBoundingClientRect().bottom <= window.innerHeight * 0.92) {
       activeIndex = steps.length - 1;
     }
+
+    if (!scrollingUp) {
+      activeIndex = Math.max(maxReachedIndex, activeIndex);
+    }
+    maxReachedIndex = activeIndex;
 
     steps.forEach(function (step, index) {
       const reached = index <= activeIndex;
@@ -596,6 +609,10 @@ document.addEventListener('DOMContentLoaded', function () {
     } else {
       percent = activeIndex < 1 ? 0 : (activeIndex / (steps.length - 1)) * 100;
     }
+    if (!scrollingUp) {
+      percent = Math.max(maxPercent, percent);
+    }
+    maxPercent = percent;
     progress.style.setProperty('--roadmap-progress', percent.toFixed(2) + '%');
   }
 
