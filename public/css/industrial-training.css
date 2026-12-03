@@ -742,10 +742,10 @@ body{margin:0;font-family:Poppins,Arial,sans-serif;color:#0f172a;line-height:1.5
         display: none !important;
       }
       .hero-grid {
-        padding: 0 14px !important;
+        padding: 0 12px !important;
       }
-      .reg-mode-selector {
-        grid-template-columns: 1fr !important;
+      .hero-lead-form .reg-mode-selector {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       }
     }
 
@@ -3048,9 +3048,9 @@ body{margin:0;font-family:Poppins,Arial,sans-serif;color:#0f172a;line-height:1.5
 @media(max-width:760px){.accordion.container{width:calc(100% - 32px);padding:52px 0 42px}.accordion .headings{margin-bottom:24px}.accordion .headings h2{font-size:25px}.accordion .accordion-header{padding:14px 8px;min-height:54px}.accordion .accordion-header h5{font-size:15px}.accordion .accordion-content{padding:0 34px 12px 8px}.accordion .accordion-content p{font-size:13px}.site-newsletter{padding:56px 0 22px}.site-newsletter h2{font-size:25px;padding:0 18px}.site-newsletter p{padding:0 18px;font-size:13px}.newsletter-desktop-break{display:none}.newsletter-form{width:calc(100% - 36px);margin-top:24px}.newsletter-form button{width:116px}.site-footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px;padding:22px 0 42px}.site-footer-group h2{font-size:16px}.site-footer-group a{font-size:12px}.site-footer-bottom .site-footer-container{flex-direction:column;align-items:flex-start;gap:10px}.site-footer-bottom p{font-size:12px}}
 
 /* Hero pre-registration form replacing the training-mode preview. */
-.hero-lead-panel{width:100%;padding:36px 24px;border:1px solid rgba(255,85,50,.18);border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 22px 52px rgba(23,23,27,.1)}
-.hero-lead-heading{margin-bottom:14px}
-.hero-lead-kicker{display:inline-flex;align-items:center;gap:7px;margin-bottom:9px;color:#ff5532;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hero-lead-panel{width:100%;max-width:100%;margin:0 auto;padding:32px 24px;border:1px solid rgba(255,85,50,.18);border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 22px 52px rgba(23,23,27,.1)}
+.hero-lead-heading{margin-bottom:14px;text-align:center}
+.hero-lead-kicker{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-bottom:9px;color:#ff5532;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .hero-lead-heading h2{margin:0 0 6px;color:#17171b;font-size:clamp(20px,2.1vw,26px);line-height:1.2;font-weight:800;letter-spacing:-.035em;text-align:center}
 .hero-lead-heading h2 span{color:#ff5532}
 .hero-lead-heading p{margin:0;color:#71717a;font-size:12px;line-height:1.45}
@@ -3147,13 +3147,19 @@ body{margin:0;font-family:Poppins,Arial,sans-serif;color:#0f172a;line-height:1.5
 @media(max-width:390px){.learning-benefits{grid-template-columns:1fr}.learning-benefit{flex-direction:row}.learning-benefit>i{flex:none}}
 @media(prefers-reduced-motion:reduce){.learning-preview .hero-slide{transition:none}}
 
-.registration-popup{width:min(600px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:20px;overflow:auto;background:#fff;box-shadow:0 24px 90px rgba(15,23,42,.25)}
-.registration-popup::backdrop{background:rgba(15,23,42,.38);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-.registration-popup .hero-lead-panel{width:100%;margin:0;border:0;border-radius:0;box-shadow:none;padding-top:45px}
-.registration-popup-close{position:absolute;right:12px;top:10px;z-index:2;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:50%;background:#f1f3f5;color:#172033;font-size:24px;line-height:1;cursor:pointer}
+.registration-popup{position:fixed;inset:0;margin:auto !important;width:min(580px,calc(100vw - 24px)) !important;max-width:calc(100vw - 24px) !important;max-height:calc(100dvh - 24px) !important;padding:0 !important;border:0 !important;border-radius:20px;overflow-y:auto;overflow-x:hidden;background:#fff;box-shadow:0 24px 90px rgba(15,23,42,.28)}
+.registration-popup::backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.registration-popup .hero-lead-panel{width:100% !important;max-width:100% !important;margin:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:46px 26px 26px !important}
+.registration-popup-close{position:absolute;right:14px;top:12px;z-index:5;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:#f1f5f9;color:#172033;font-size:22px;line-height:1;cursor:pointer;transition:background .15s,color .15s}
 .registration-popup-close:hover{background:#ffe8e1;color:#ff5532}
 .registration-popup-close:focus-visible{outline:2px solid #ff5532;outline-offset:2px}
 .registration-placeholder{min-width:0;pointer-events:none}
+@media(max-width:600px){
+  .registration-popup{width:calc(100vw - 20px) !important;max-width:calc(100vw - 20px) !important;max-height:calc(100dvh - 20px) !important;border-radius:16px !important}
+  .registration-popup .hero-lead-panel{padding:44px 16px 20px !important}
+  .hero-lead-panel{margin-inline:auto !important;width:100% !important}
+  .hero-form-grid{grid-template-columns:1fr !important;gap:10px}
+}
 
 
 /* Centre the training preview alongside the complete left column. */

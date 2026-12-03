@@ -807,7 +807,33 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  function sendFirebaseOtp(phoneDigits) {
+  var IT_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyDhOFNMp-SpfKo28_Dse2mNpSYigxyTwxU",
+    authDomain: "contactform-netcoder-website.firebaseapp.com",
+    projectId: "contactform-netcoder-website",
+    storageBucket: "contactform-netcoder-website.firebasestorage.app",
+    messagingSenderId: "121917397761",
+    appId: "1:121917397761:web:2d75b1a46fd02f4d211900",
+    measurementId: "G-7HQZTWRZJ4"
+  };
+
+  function getItFirebaseApp(useDefaultFallback) {
+    if (typeof firebase === 'undefined') return null;
+    if (useDefaultFallback) {
+      return firebase.apps && firebase.apps.length ? firebase.app() : null;
+    }
+    try {
+      return firebase.app('itAuthApp');
+    } catch (e) {
+      try {
+        return firebase.initializeApp(IT_FIREBASE_CONFIG, 'itAuthApp');
+      } catch (e2) {
+        return firebase.apps && firebase.apps.length ? firebase.app() : null;
+      }
+    }
+  }
+
+  function sendFirebaseOtp(phoneDigits, useDefaultFallback) {
     if (typeof firebase === 'undefined' || !firebase.auth) {
       setStatus('Verification service is loading. Please refresh and try again.', 'error');
       return;
@@ -822,12 +848,18 @@ document.addEventListener('DOMContentLoaded', function () {
         window.itRecaptchaVerifier = null;
       }
 
+      var container = document.getElementById('it-recaptcha-container');
+      if (container) container.innerHTML = '';
+
+      var targetApp = getItFirebaseApp(useDefaultFallback);
+      var authInstance = targetApp ? targetApp.auth() : firebase.auth();
+
       window.itRecaptchaVerifier = new firebase.auth.RecaptchaVerifier('it-recaptcha-container', {
         size: 'invisible'
-      });
+      }, targetApp || undefined);
 
       window.itRecaptchaVerifier.render().then(function () {
-        return firebase.auth().signInWithPhoneNumber('+91' + phoneDigits, window.itRecaptchaVerifier);
+        return authInstance.signInWithPhoneNumber('+91' + phoneDigits, window.itRecaptchaVerifier);
       }).then(function (result) {
         confirmationResult = result;
         if (verifyBtn) verifyBtn.disabled = false;
@@ -836,11 +868,16 @@ document.addEventListener('DOMContentLoaded', function () {
         if (digitInputs[0]) digitInputs[0].focus();
       }).catch(function (err) {
         console.error('Firebase OTP error:', err);
-        if (verifyBtn) verifyBtn.disabled = false;
         if (window.itRecaptchaVerifier) {
           try { window.itRecaptchaVerifier.clear(); } catch (e) {}
           window.itRecaptchaVerifier = null;
         }
+        var code = err && err.code ? err.code : '';
+        if (!useDefaultFallback && (code === 'auth/captcha-check-failed' || code === 'auth/unauthorized-domain')) {
+          sendFirebaseOtp(phoneDigits, true);
+          return;
+        }
+        if (verifyBtn) verifyBtn.disabled = false;
         setStatus(err && err.message ? err.message : 'Failed to send OTP. Please check your mobile number.', 'error');
       });
     } catch (err) {
