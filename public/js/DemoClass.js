@@ -31,13 +31,17 @@ window.loadFirebaseSDKs = function() {
 window.openBox = function() {
   const modal = document.querySelector(".book-demo");
   if (modal) modal.style.display = "block";
+  if (typeof window.validateSlotTime === "function") {
+    window.validateSlotTime();
+  }
   // Pre-load Firebase when user opens the Book Demo box
   window.loadFirebaseSDKs().catch(err => console.error("Firebase load failed:", err));
 };
 
 window.closeForm = function() {
-  const modal = document.querySelector(".book-demo");
-  if (modal) modal.style.display = "none";
+  document.querySelectorAll(".book-demo").forEach(modal => {
+    modal.style.display = "none";
+  });
 };
 
 // Safe selector execution
@@ -150,11 +154,21 @@ readyDemo(function () {
     border: "1px solid #ccc"
   };
 
+  function getActiveDemoModal() {
+    const modals = Array.from(document.querySelectorAll(".book-demo"));
+    return modals.find(m => window.getComputedStyle(m).display !== "none") || modals[0] || null;
+  }
+
+  function getActiveVerifyWar(modal) {
+    return (modal && modal.querySelector(".verify_war")) || verify_war;
+  }
+
   function getSlotButtons() {
-    const slotContainer = document.querySelector(".book-demo-slot-btn");
+    const modal = getActiveDemoModal() || document;
+    const slotContainer = modal.querySelector(".book-demo-slot-btn");
     return {
-      morningBtn: document.getElementById("morningBtn") || slotContainer?.querySelector(".btn1") || slotContainer?.querySelector("button:first-of-type"),
-      eveningBtn: document.getElementById("eveningBtn") || slotContainer?.querySelector(".btn2") || slotContainer?.querySelector("button:last-of-type")
+      morningBtn: modal.querySelector("#morningBtn") || slotContainer?.querySelector(".btn1") || slotContainer?.querySelector("button:first-of-type"),
+      eveningBtn: modal.querySelector("#eveningBtn") || slotContainer?.querySelector(".btn2") || slotContainer?.querySelector("button:last-of-type")
     };
   }
 
@@ -267,11 +281,12 @@ readyDemo(function () {
   });
 
   // Dynamically fix the confusing name input placeholder on campus pages
-  const nameInput = document.querySelector(".book-demo #name");
-  if (nameInput && (nameInput.placeholder === "Your Number" || nameInput.getAttribute("placeholder") === "Your Number")) {
-    nameInput.placeholder = "Your Name";
-    nameInput.setAttribute("placeholder", "Your Name");
-  }
+  document.querySelectorAll(".book-demo #name").forEach(nameInput => {
+    if (nameInput.placeholder === "Your Number" || nameInput.getAttribute("placeholder") === "Your Number") {
+      nameInput.placeholder = "Your Name";
+      nameInput.setAttribute("placeholder", "Your Name");
+    }
+  });
 
   // Initialize styling on load
   shiftSlot("Morning");
@@ -310,7 +325,8 @@ readyDemo(function () {
 
   // Define validateSlotTime globally inside DOMContentLoaded so it can be called safely
   window.validateSlotTime = function() {
-    const mainDateInput = document.querySelector(".book-demo #date");
+    const modal = getActiveDemoModal() || document;
+    const mainDateInput = modal.querySelector("#date");
     if (!mainDateInput) return;
 
     const selectedDate = mainDateInput.value || todayStr;
@@ -374,20 +390,71 @@ readyDemo(function () {
   window.validateSlotTime();
 
   /* ================== FETCH COURSES ================== */
-  const allCourses = document.querySelectorAll(".mega-box .mega-col a");
+  const courseLinkSelectors = [
+    ".nc-light-courses-dropdown .nc-course-link-light",
+    ".nc-simple-courses-drop .nc-drop-link",
+    ".mega-box .mega-col a"
+  ];
+  let extractedCourses = [];
+  for (const selector of courseLinkSelectors) {
+    const links = document.querySelectorAll(selector);
+    if (links.length > 0) {
+      extractedCourses = Array.from(links)
+        .map(el => {
+          const firstSpan = el.querySelector("span:first-child");
+          return (firstSpan ? firstSpan.textContent : el.textContent).trim();
+        })
+        .filter(Boolean);
+      if (extractedCourses.length > 0) break;
+    }
+  }
 
-  if (selectDom && allCourses.length) {
-    const courses = Array.from(allCourses).map(c => c.textContent.trim());
+  if (extractedCourses.length === 0) {
+    extractedCourses = [
+      "Web Development",
+      "Full Stack Development",
+      "MERN Stack",
+      "MEAN Stack",
+      "PHP & Laravel Training",
+      "WordPress Development",
+      "Graphic Designing",
+      "Web Designing",
+      "UI & UX Design",
+      "2D / 3D Animation",
+      "Motion Graphics",
+      "Graphics & Web Design",
+      "Digital Content Creator",
+      "AutoCAD Design",
+      "Data Science & Analytics",
+      "Data Science & AI / ML",
+      "Data Analytics",
+      "Cyber Security Master",
+      "Ethical Hacking",
+      "Python Software Engineering",
+      "Digital Marketing",
+      "Social Media Marketing",
+      "Search Engine Optimization",
+      "Industrial Training",
+      "System Design & OS",
+      "DSA in Python"
+    ];
+  }
 
-    selectDom.innerHTML = '<option value="">Select Course</option>';
-
-    courses.forEach(course => {
+  const uniqueCourses = Array.from(new Set(extractedCourses));
+  const allSelectDoms = document.querySelectorAll(".book-demo .demo-courses");
+  allSelectDoms.forEach(sel => {
+    const currentVal = sel.value;
+    sel.innerHTML = '<option value="">Select Course</option>';
+    uniqueCourses.forEach(course => {
       const option = document.createElement("option");
       option.value = course;
       option.textContent = course;
-      selectDom.appendChild(option);
+      sel.appendChild(option);
     });
-  }
+    if (currentVal && uniqueCourses.includes(currentVal)) {
+      sel.value = currentVal;
+    }
+  });
 
   /* ================== AUTO-VERIFY HELPERS & WEBOTP ================== */
   let isAutoVerifying = false;
@@ -639,29 +706,51 @@ readyDemo(function () {
 
   /* ================== VALIDATION ================== */
   function validateForm() {
-    const name = document.querySelector(".book-demo #name") ? document.querySelector(".book-demo #name").value.trim() : "";
-    const email = document.querySelector(".book-demo #email") ? document.querySelector(".book-demo #email").value.trim() : "";
-    const number = document.querySelector(".book-demo #number") ? document.querySelector(".book-demo #number").value.trim() : "";
+    const modal = getActiveDemoModal() || document;
+    const warEl = getActiveVerifyWar(modal);
+    const name = modal.querySelector("#name") ? modal.querySelector("#name").value.trim() : "";
+    const course = modal.querySelector(".demo-courses") ? modal.querySelector(".demo-courses").value.trim() : "";
+    const dateVal = modal.querySelector("#date") ? modal.querySelector("#date").value.trim() : "";
+    const email = modal.querySelector("#email") ? modal.querySelector("#email").value.trim() : "";
+    const rawNumber = modal.querySelector("#number") ? modal.querySelector("#number").value.trim() : "";
+    const number = rawNumber.replace(/\D/g, "");
+    const address = modal.querySelector("#address") ? modal.querySelector("#address").value.trim() : "";
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phoneRegex = /^[6-9]\d{9}$/;
     const nameRegex = /^[a-zA-Z\s]{3,}$/;
 
     if (!nameRegex.test(name)) {
-      verify_war.innerHTML = "Enter valid name";
+      if (warEl) warEl.innerHTML = "Enter valid name";
       return false;
     }
 
-    if (!emailRegex.test(email)) {
-      verify_war.innerHTML = "Enter valid email";
+    if (!course) {
+      if (warEl) warEl.innerHTML = "Please select a course";
+      return false;
+    }
+
+    if (!dateVal) {
+      if (warEl) warEl.innerHTML = "Please select a date";
       return false;
     }
 
     if (!phoneRegex.test(number)) {
-      verify_war.innerHTML = "Enter valid mobile number";
+      if (warEl) warEl.innerHTML = "Enter valid 10-digit mobile number";
       return false;
     }
 
+    if (!emailRegex.test(email)) {
+      if (warEl) warEl.innerHTML = "Enter valid email";
+      return false;
+    }
+
+    if (address.length < 3) {
+      if (warEl) warEl.innerHTML = "Enter valid address";
+      return false;
+    }
+
+    if (warEl) warEl.innerHTML = "";
     return true;
   }
 
@@ -702,7 +791,8 @@ readyDemo(function () {
 
   /* ================== OTP SEND ================== */
   function sendOTP() {
-    const numberEl = document.querySelector(".book-demo #number");
+    const modal = getActiveDemoModal() || document;
+    const numberEl = modal.querySelector("#number");
     const phone = (numberEl ? numberEl.value.trim() : "").replace(/\D/g, "");
 
     if (!/^\d{10}$/.test(phone)) {
@@ -762,7 +852,9 @@ readyDemo(function () {
 
   /* ================== VERIFY BUTTON (opens OTP popup) ================== */
   function verifyOtp() {
-    verify_war.innerHTML = "";
+    const modal = getActiveDemoModal() || document;
+    const warEl = getActiveVerifyWar(modal);
+    if (warEl) warEl.innerHTML = "";
 
     inputs.forEach(input => {
       input.value = "";
@@ -776,7 +868,9 @@ readyDemo(function () {
     }
     isAutoVerifying = false;
 
-    document.querySelector(".book-demo").style.display = "none";
+    document.querySelectorAll(".book-demo").forEach(m => {
+      m.style.display = "none";
+    });
     otpBox.style.display = "block";
 
     if (inputs.length > 0) {
@@ -798,6 +892,11 @@ readyDemo(function () {
 
       if (userInputOtp.length !== 6) {
         errorMsgBody.innerHTML = "Enter 6-digit OTP";
+        return;
+      }
+
+      if (!coderesult) {
+        if (errorMsgBody) errorMsgBody.innerHTML = "Please wait for OTP to be sent first.";
         return;
       }
 
@@ -823,26 +922,52 @@ readyDemo(function () {
 
   /* ================== FINAL SUBMIT ================== */
   function submitForm() {
-    const name = document.querySelector(".book-demo #name") ? document.querySelector(".book-demo #name").value : "";
-    const email = document.querySelector(".book-demo #email") ? document.querySelector(".book-demo #email").value : "";
-    const phone = document.querySelector(".book-demo #number") ? document.querySelector(".book-demo #number").value : "";
-    const course = document.querySelector(".book-demo .demo-courses") ? document.querySelector(".book-demo .demo-courses").value : "";
-    const address = document.querySelector(".book-demo #address") ? document.querySelector(".book-demo #address").value : "";
-    const date = new Date().toLocaleDateString();
+    const modal = getActiveDemoModal() || document;
+    const name = modal.querySelector("#name") ? modal.querySelector("#name").value.trim() : "";
+    const email = modal.querySelector("#email") ? modal.querySelector("#email").value.trim() : "";
+    const phone = modal.querySelector("#number") ? modal.querySelector("#number").value.trim().replace(/\D/g, "") : "";
+    const course = modal.querySelector(".demo-courses") ? modal.querySelector(".demo-courses").value.trim() : "";
+    const address = modal.querySelector("#address") ? modal.querySelector("#address").value.trim() : "";
+    const selectedDateVal = modal.querySelector("#date") ? modal.querySelector("#date").value.trim() : "";
 
-    emailjs.send("service_fall03r", "template_lvuwe08", {
+    let formattedDate = new Date().toLocaleDateString('en-IN');
+    if (selectedDateVal) {
+      const parts = selectedDateVal.split('-');
+      if (parts.length === 3) {
+        const dObj = new Date(parts[0], parts[1] - 1, parts[2]);
+        formattedDate = dObj.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      } else {
+        formattedDate = selectedDateVal;
+      }
+    }
+
+    const templateParams = {
       name: name,
-      email: email,
       phone: phone,
+      email: email,
       address: address,
       course: course,
-      date: date,
-      slot: slot
-    }).then(function(response) {
-       console.log('Email sent successfully!', response.status, response.text);
-    }, function(error) {
-       console.error('Email failed to send...', error);
-    });
+      date: formattedDate,
+      slot: slot || "Morning"
+    };
+
+    if (typeof emailjs !== "undefined") {
+      try {
+        emailjs.init({ publicKey: "arbtZPAg8iH0kJRCt" });
+      } catch (e) {
+        try { emailjs.init("arbtZPAg8iH0kJRCt"); } catch (e2) {}
+      }
+
+      emailjs.send("service_fall03r", "template_lvuwe08", templateParams, {
+        publicKey: "arbtZPAg8iH0kJRCt"
+      }).then(function(response) {
+         console.log('Email sent successfully!', response.status, response.text);
+      }, function(error) {
+         console.error('Email failed to send...', error);
+      });
+    } else {
+      console.error('EmailJS SDK is not loaded.');
+    }
 
     const successModal = document.getElementById("successModal");
     const successSlotText = document.getElementById("successSlotText");
@@ -863,9 +988,14 @@ readyDemo(function () {
     }
 
     // Show the selected date
-    const selectedDateVal = document.querySelector(".book-demo #date") ? document.querySelector(".book-demo #date").value : "";
     if (successDateText) {
-        const d = selectedDateVal ? new Date(selectedDateVal) : new Date();
+        let d = new Date();
+        if (selectedDateVal && selectedDateVal.includes('-')) {
+            const p = selectedDateVal.split('-');
+            d = new Date(p[0], p[1] - 1, p[2]);
+        } else if (selectedDateVal) {
+            d = new Date(selectedDateVal);
+        }
         const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
         successDateText.innerText = d.toLocaleDateString('en-IN', options);
     }
