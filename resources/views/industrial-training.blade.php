@@ -1072,11 +1072,14 @@
 
     <div id="itOtpStepSuccess" style="display: none;">
       <div class="it-otp-icon is-success"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
-      <h3>Registration Confirmed!</h3>
-      <p class="it-otp-sub">Your Application ID is <strong id="itOtpAppNo"></strong>. A confirmation email has been sent and your details are saved with our admission desk.</p>
+      <h3 id="itOtpGreetingTitle">Thank You! Registration Confirmed</h3>
+      <p class="it-otp-sub">
+        Hi <strong id="itOtpStudentName">Student</strong>, your Industrial Training application (<strong id="itOtpAppNo"></strong>) is confirmed!
+        <strong>Our Netcoder team will reach out to you shortly.</strong> A confirmation email has also been sent to your inbox.
+      </p>
       <div id="itOtpSummary" class="it-otp-summary-box"></div>
       <a id="itOtpWaLink" href="https://wa.me/917590832055" target="_blank" rel="noopener noreferrer" class="it-otp-wa-btn">
-        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Connect on WhatsApp (Optional)
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat with Our Team on WhatsApp
       </a>
       <button type="button" id="itOtpDoneBtn" class="it-otp-verify-btn" style="background: #0f172a;">Done</button>
     </div>
