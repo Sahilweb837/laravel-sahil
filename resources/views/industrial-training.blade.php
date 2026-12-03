@@ -1040,9 +1040,9 @@
     <button type="button" id="itOtpCloseBtn" class="it-otp-close" aria-label="Close verification dialog">&times;</button>
 
     <div id="itOtpStepVerify">
-      <div class="it-otp-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
+      <div class="it-otp-eyebrow">SMS Verification</div>
       <h3 id="itOtpTitle">Verify Your Mobile Number</h3>
-      <p class="it-otp-sub">We are sending a 6-digit verification code via SMS to <strong id="itOtpPhoneLabel"></strong>.</p>
+      <p class="it-otp-sub">Enter the 6-digit code sent to <strong id="itOtpPhoneLabel"></strong></p>
 
       <div class="it-otp-digits">
         <input type="text" inputmode="numeric" maxlength="1" class="it-otp-digit" aria-label="OTP digit 1" autocomplete="one-time-code">
@@ -1060,9 +1060,11 @@
       </button>
 
       <div class="it-otp-resend-row">
-        Didn't receive the code?
-        <button type="button" id="itOtpResendBtn" class="it-otp-resend-btn" disabled>Resend OTP</button>
-        <span id="itOtpTimer"></span>
+        <span>Didn't receive the code?</span>
+        <span>
+          <button type="button" id="itOtpResendBtn" class="it-otp-resend-btn" disabled>Resend OTP</button>
+          <span id="itOtpTimer"></span>
+        </span>
       </div>
     </div>
 
