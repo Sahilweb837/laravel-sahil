@@ -61,7 +61,7 @@ Route::get('/', function () {
 })->name('home');
 
 // Static Pages
-Route::get('/courses', function () { return view('on-campus-courses'); })->name('courses');
+Route::get('/courses', function () { return redirect('/', 301); })->name('courses');
 Route::get('/services', function () { return view('services'); })->name('services');
 Route::redirect('/course', '/on-campus-courses', 301);
 Route::redirect('/learning', '/on-campus-courses', 301);
