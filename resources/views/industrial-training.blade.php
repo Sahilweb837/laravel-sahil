@@ -658,7 +658,6 @@
       <div class="modal-actions" style="margin-top: 18px;">
         <button id="closeModalBtn" type="button">Back to tracks</button>
         <a id="enrollLink" href="#registration" onclick="if(typeof closeModal==='function') closeModal(); if(typeof window.scrollToRegistration==='function'){window.scrollToRegistration();}else{document.getElementById('registration')?.scrollIntoView({behavior:'smooth'});}return false;">Pre-Register for this Track ↓</a>
-        <a id="enrollLink" href="#registration" onclick="if(typeof closeModal==='function') closeModal(); if(typeof window.scrollToRegistration==='function'){window.scrollToRegistration();}else{document.getElementById('registration')?.scrollIntoView({behavior:'smooth'});}return false;">Pre-Register for this Track ↓</a>
       </div>
     </div>
   </div>
@@ -674,9 +673,6 @@
         <div class="tm-fees-head-right">
           <p class="tm-fees-sub">Choose a duration and compare classroom, live online, and hybrid training options.</p>
           <div class="tm-fees-durations" id="tmDurationTabs" role="group" aria-label="Choose training duration">
-            <button class="tm-duration" type="button" data-duration="28" aria-pressed="false">4 weeks</button>
-            <button class="tm-duration" type="button" data-duration="45" aria-pressed="false">6 weeks</button>
-            <button class="tm-duration" type="button" data-duration="90" aria-pressed="false">3 months</button>
             <button class="tm-duration" type="button" data-duration="28" aria-pressed="false">4 weeks</button>
             <button class="tm-duration" type="button" data-duration="45" aria-pressed="false">6 weeks</button>
             <button class="tm-duration" type="button" data-duration="90" aria-pressed="false">3 months</button>
