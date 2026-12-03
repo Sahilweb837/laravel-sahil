@@ -589,6 +589,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const reached = index <= activeIndex;
       step.classList.toggle('is-reached', reached);
       step.classList.toggle('is-active', index === activeIndex);
+      step.classList.toggle('is-faded-up', scrollingUp && !reached);
       const marker = step.querySelector('.circle');
       if (marker) {
         if (index === activeIndex) marker.setAttribute('aria-current', 'step');

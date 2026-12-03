@@ -3535,15 +3535,21 @@ textarea {
   margin: 0 auto;
   width: 48px;
   height: 48px;
-  border: 5px solid #ffe0d6;
+  border: 5px solid #ffd7cc;
   border-radius: 50%;
-  background: #ff9c85;
+  background: var(--roadmap-orange, #ff5532);
   color: #ffffff;
   font-size: 16px;
   font-weight: 800;
   line-height: 1;
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 4px 14px rgba(255, 85, 50, .25);
   transition: background .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.timeline-item.is-faded-up .circle {
+  background: #ffb9aa;
+  border-color: #ffe7e2;
+  box-shadow: 0 0 0 2px #fff;
 }
 
 .timeline-item.is-reached .circle {
