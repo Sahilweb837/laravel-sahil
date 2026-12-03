@@ -1,10 +1,9 @@
-<!-- @extends('layouts.app') -->
+@extends('layouts.app')
 
 @section('title', 'Industrial Training & Internship in Dharamshala | Netcoder Technology')
 @section('meta_description', 'Join Netcoder Technology’s Industrial Training & Internship program in Dharamshala for BCA, MCA, B.Tech, Polytechnic, MBA, and IT students with live projects and practical training.')
 
 @section('canonical')
-    <link rel="canonical" href="https://www.netcoder.in/industrial-training">
     <link rel="canonical" href="https://www.netcoder.in/industrial-training">
 @endsection
 
@@ -13,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+@verbatim
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -61,6 +61,7 @@
   ]
 }
 </script>
+@endverbatim
 <link rel="stylesheet" href="{{ asset('css/industrial-training.css') }}?v={{ file_exists(public_path('css/industrial-training.css')) ? filemtime(public_path('css/industrial-training.css')) : '1' }}">
 @endsection
 
