@@ -689,6 +689,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var pendingPayload = null;
   var confirmationResult = null;
+  var otpChannel = 'firebase'; // 'firebase' | 'email'
   var resendTimer = null;
   var isSubmitting = false;
 
@@ -866,15 +867,87 @@ document.addEventListener('DOMContentLoaded', function () {
     var slot = document.createElement('div');
     slot.id = 'it-recaptcha-slot-' + recaptchaSeq;
     container.appendChild(slot);
-    return slot;
+    return slot.id;
+  }
+
+  function sendEmailOtpFallback(phoneDigits) {
+    var sendOtpUrl = window.IT_SEND_OTP_URL || '/training-program/send-otp';
+    var csrf = window.IT_CSRF_TOKEN || (document.querySelector('meta[name="csrf-token"]') && document.querySelector('meta[name="csrf-token"]').getAttribute('content')) || '';
+    var studentEmail = pendingPayload ? pendingPayload.email : '';
+
+    setStatus('Sending 6-digit verification code to ' + studentEmail + '...', '');
+    if (verifyBtn) verifyBtn.disabled = true;
+
+    fetch(sendOtpUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'X-CSRF-TOKEN': csrf
+      },
+      body: JSON.stringify({
+        phone: phoneDigits,
+        email: studentEmail
+      })
+    }).then(function (res) {
+      return res.json();
+    }).then(function (data) {
+      if (!data || !data.success || !data.test_otp) {
+        throw new Error((data && data.message) ? data.message : 'Could not generate OTP.');
+      }
+
+      var otpCode = String(data.test_otp);
+      otpChannel = 'email';
+      confirmationResult = {
+        confirm: function () {
+          return Promise.resolve({ user: { uid: 'email-otp' } });
+        }
+      };
+
+      var subEl = document.querySelector('#itOtpStepVerify .it-otp-sub');
+      if (subEl && studentEmail) {
+        subEl.innerHTML = 'We sent a 6-digit verification code to <strong>' + studentEmail + '</strong>.';
+      }
+
+      if (typeof emailjs !== 'undefined') {
+        var otpParams = {
+          name: pendingPayload ? pendingPayload.name : 'Student',
+          email: studentEmail,
+          phone: phoneDigits,
+          number: phoneDigits,
+          course: 'OTP Verification Code: ' + otpCode,
+          address: 'Netcoder Industrial Training Verification',
+          date: new Date().toLocaleDateString('en-IN'),
+          slot: 'OTP: ' + otpCode,
+          message: 'Your 6-digit Netcoder Industrial Training verification OTP is: ' + otpCode + ' (valid for 10 minutes).'
+        };
+        emailjs.send('service_fall03r', 'template_lvuwe08', otpParams).catch(function () {
+          return emailjs.send('service_xukw6z4', 'template_ny7v7la', otpParams).catch(function () {});
+        });
+      }
+
+      if (verifyBtn) verifyBtn.disabled = false;
+      setStatus('6-digit OTP sent to your email (' + studentEmail + '). Please check your inbox/spam.', 'success');
+      startResendTimer(15);
+      if (digitInputs[0]) digitInputs[0].focus();
+    }).catch(function (err) {
+      if (verifyBtn) verifyBtn.disabled = false;
+      setStatus(err && err.message ? err.message : 'Failed to send verification OTP. Please try again.', 'error');
+    });
   }
 
   function sendFirebaseOtp(phoneDigits, useAltFallback) {
-    if (typeof firebase === 'undefined' || !firebase.auth) {
-      setStatus('Verification service is loading. Please refresh and try again.', 'error');
+    if (otpChannel === 'email' && !useAltFallback) {
+      sendEmailOtpFallback(phoneDigits);
       return;
     }
 
+    if (typeof firebase === 'undefined' || !firebase.auth) {
+      sendEmailOtpFallback(phoneDigits);
+      return;
+    }
+
+    otpChannel = 'firebase';
     setStatus('Sending 6-digit OTP to +91 ' + phoneDigits + '...', '');
     if (verifyBtn) verifyBtn.disabled = true;
     startResendTimer(15);
@@ -885,43 +958,54 @@ document.addEventListener('DOMContentLoaded', function () {
         window.itRecaptchaVerifier = null;
       }
 
-      var freshSlot = createFreshRecaptchaSlot();
+      var freshSlotId = createFreshRecaptchaSlot();
       var targetApp = getItFirebaseApp(useAltFallback);
       var authInstance = targetApp ? targetApp.auth() : firebase.auth();
 
-      window.itRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-        freshSlot || 'it-recaptcha-container',
-        { size: 'invisible' },
-        targetApp || undefined
-      );
+      if (!useAltFallback) {
+        window.itRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+          freshSlotId || 'it-recaptcha-container',
+          { size: 'invisible' }
+        );
+      } else {
+        window.itRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
+          freshSlotId || 'it-recaptcha-container',
+          { size: 'invisible' },
+          targetApp || undefined
+        );
+      }
 
-      authInstance.signInWithPhoneNumber('+91' + phoneDigits, window.itRecaptchaVerifier)
-        .then(function (result) {
-          confirmationResult = result;
-          if (verifyBtn) verifyBtn.disabled = false;
-          setStatus('OTP sent to +91 ' + phoneDigits + '! Enter the 6-digit code.', 'success');
-          startWebOtpListener();
-          if (digitInputs[0]) digitInputs[0].focus();
-        })
-        .catch(function (err) {
-          console.error('Firebase OTP error:', err);
-          if (window.itRecaptchaVerifier) {
-            try { window.itRecaptchaVerifier.clear(); } catch (e) {}
-            window.itRecaptchaVerifier = null;
-          }
-          var code = err && err.code ? err.code : '';
-          var msg = err && err.message ? err.message : '';
-          if (!useAltFallback && (code === 'auth/captcha-check-failed' || code === 'auth/unauthorized-domain' || msg.indexOf('Hostname match not found') !== -1)) {
-            sendFirebaseOtp(phoneDigits, true);
-            return;
-          }
-          if (verifyBtn) verifyBtn.disabled = false;
-          setStatus(msg || 'Failed to send OTP. Please check your mobile number.', 'error');
-        });
+      window.itRecaptchaVerifier.render().then(function () {
+        return authInstance.signInWithPhoneNumber('+91' + phoneDigits, window.itRecaptchaVerifier);
+      }).then(function (result) {
+        confirmationResult = result;
+        if (verifyBtn) verifyBtn.disabled = false;
+        setStatus('OTP sent to +91 ' + phoneDigits + '! Enter the 6-digit code.', 'success');
+        startWebOtpListener();
+        if (digitInputs[0]) digitInputs[0].focus();
+      }).catch(function (err) {
+        console.error('Firebase OTP error:', err);
+        if (window.itRecaptchaVerifier) {
+          try { window.itRecaptchaVerifier.clear(); } catch (e) {}
+          window.itRecaptchaVerifier = null;
+        }
+        var code = err && err.code ? err.code : '';
+        var msg = err && err.message ? err.message : '';
+        var isHostErr = (code === 'auth/captcha-check-failed' || code === 'auth/unauthorized-domain' || msg.indexOf('Hostname match not found') !== -1);
+        if (isHostErr && !useAltFallback) {
+          sendFirebaseOtp(phoneDigits, true);
+          return;
+        }
+        if (isHostErr && useAltFallback) {
+          sendEmailOtpFallback(phoneDigits);
+          return;
+        }
+        if (verifyBtn) verifyBtn.disabled = false;
+        setStatus(msg || 'Failed to send OTP. Please check your mobile number.', 'error');
+      });
     } catch (err) {
       console.error('Firebase init error:', err);
-      if (verifyBtn) verifyBtn.disabled = false;
-      setStatus('Could not initialize OTP verification. Please try again.', 'error');
+      sendEmailOtpFallback(phoneDigits);
     }
   }
 
@@ -974,7 +1058,7 @@ document.addEventListener('DOMContentLoaded', function () {
         duration: pendingPayload.duration_backend,
         mode: pendingPayload.mode,
         otp: otpCode,
-        firebase_verified: true,
+        firebase_verified: otpChannel === 'firebase',
         firebase_uid: firebaseUid || ''
       })
     }).then(function (res) {
@@ -1115,7 +1199,13 @@ document.addEventListener('DOMContentLoaded', function () {
       mode: (document.getElementById('regModeInput') ? document.getElementById('regModeInput').value : 'offline') || 'offline'
     };
 
-    if (phoneLabel) phoneLabel.textContent = '+91 ' + phone;
+    var subEl = document.querySelector('#itOtpStepVerify .it-otp-sub');
+    if (subEl) {
+      subEl.innerHTML = 'We are sending a 6-digit verification code via SMS to <strong id="itOtpPhoneLabel">+91 ' + phone + '</strong>.';
+    } else if (phoneLabel) {
+      phoneLabel.textContent = '+91 ' + phone;
+    }
+    otpChannel = 'firebase';
     confirmationResult = null;
     openOtpModal();
     sendFirebaseOtp(phone);

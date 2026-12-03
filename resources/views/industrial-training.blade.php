@@ -1091,6 +1091,7 @@
 
 @section('scripts')
 <script>
+  window.IT_SEND_OTP_URL = "{{ route('training.send_otp') }}";
   window.IT_APPLY_URL = "{{ route('training.apply') }}";
   window.IT_CSRF_TOKEN = "{{ csrf_token() }}";
 </script>
