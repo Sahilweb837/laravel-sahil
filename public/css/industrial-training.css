@@ -428,6 +428,7 @@ body {
 .hero-heading-main {
   display: block;
   text-transform: uppercase;
+  color: #000000 !important;
 }
 
 .hero-join-line {
@@ -3534,27 +3535,28 @@ textarea {
   margin: 0 auto;
   width: 48px;
   height: 48px;
-  border: 5px solid #ffe7e2;
+  border: 5px solid #ffd7cc;
   border-radius: 50%;
-  background: #ffb9aa;
-  color: #fff;
+  background: var(--roadmap-orange, #ff5532);
+  color: #ffffff;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
-  box-shadow: 0 0 0 2px #fff
+  box-shadow: 0 0 0 2px #fff;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .timeline-item.is-reached .circle {
-  background: var(--roadmap-orange);
-  border-color: #ffdfd7;
-  color: #fff;
-  transition: background .3s, border-color .3s, box-shadow .3s
+  background: var(--roadmap-orange, #ff5532);
+  border-color: #ffd7cc;
+  color: #ffffff;
 }
 
 .timeline-item.is-active .circle {
-  background: var(--roadmap-orange);
-  border-color: #ffdfd7;
-  box-shadow: 0 0 0 3px rgba(255, 85, 50, .16)
+  background: var(--roadmap-orange, #ff5532);
+  border-color: #ffcfc2;
+  box-shadow: 0 0 0 4px rgba(255, 85, 50, .24);
+  transform: scale(1.06);
 }
 
 .timeline-card {
