@@ -841,9 +841,9 @@ document.addEventListener('DOMContentLoaded', function () {
     measurementId: "G-7HQZTWRZJ4"
   };
 
-  function getItFirebaseApp(useDefaultFallback) {
+  function getItFirebaseApp(useAltFallback) {
     if (typeof firebase === 'undefined') return null;
-    if (useDefaultFallback) {
+    if (!useAltFallback) {
       return firebase.apps && firebase.apps.length ? firebase.app() : null;
     }
     try {
@@ -869,10 +869,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return slot;
   }
 
-  // Pre-warm Firebase app on load for faster OTP sending
-  getItFirebaseApp(false);
-
-  function sendFirebaseOtp(phoneDigits, useDefaultFallback) {
+  function sendFirebaseOtp(phoneDigits, useAltFallback) {
     if (typeof firebase === 'undefined' || !firebase.auth) {
       setStatus('Verification service is loading. Please refresh and try again.', 'error');
       return;
@@ -889,7 +886,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       var freshSlot = createFreshRecaptchaSlot();
-      var targetApp = getItFirebaseApp(useDefaultFallback);
+      var targetApp = getItFirebaseApp(useAltFallback);
       var authInstance = targetApp ? targetApp.auth() : firebase.auth();
 
       window.itRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
@@ -913,12 +910,13 @@ document.addEventListener('DOMContentLoaded', function () {
             window.itRecaptchaVerifier = null;
           }
           var code = err && err.code ? err.code : '';
-          if (!useDefaultFallback && (code === 'auth/captcha-check-failed' || code === 'auth/unauthorized-domain')) {
+          var msg = err && err.message ? err.message : '';
+          if (!useAltFallback && (code === 'auth/captcha-check-failed' || code === 'auth/unauthorized-domain' || msg.indexOf('Hostname match not found') !== -1)) {
             sendFirebaseOtp(phoneDigits, true);
             return;
           }
           if (verifyBtn) verifyBtn.disabled = false;
-          setStatus(err && err.message ? err.message : 'Failed to send OTP. Please check your mobile number.', 'error');
+          setStatus(msg || 'Failed to send OTP. Please check your mobile number.', 'error');
         });
     } catch (err) {
       console.error('Firebase init error:', err);
