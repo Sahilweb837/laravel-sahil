@@ -599,13 +599,21 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 document.addEventListener('DOMContentLoaded', function () {
-  const faqItems = Array.from(document.querySelectorAll('.accordion-item'));
+  const faqSection = document.getElementById('itFaqSection');
+  const faqItems = Array.from((faqSection || document).querySelectorAll('.accordion-item'));
   faqItems.forEach(function (item) {
     const header = item.querySelector('.accordion-header');
     const content = item.querySelector('.accordion-content');
     if (!header || !content) return;
 
-    function toggleFaq() {
+    function toggleFaq(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === 'function') {
+          event.stopImmediatePropagation();
+        }
+      }
       const willOpen = !header.classList.contains('active');
       faqItems.forEach(function (otherItem) {
         const otherHeader = otherItem.querySelector('.accordion-header');
@@ -615,17 +623,17 @@ document.addEventListener('DOMContentLoaded', function () {
         otherHeader.classList.toggle('active', isOpen);
         otherHeader.setAttribute('aria-expanded', String(isOpen));
         otherContent.classList.toggle('show', isOpen);
+        otherContent.style.maxHeight = isOpen ? 'none' : '';
         otherContent.setAttribute('aria-hidden', String(!isOpen));
       });
     }
 
-    header.addEventListener('click', toggleFaq);
+    header.addEventListener('click', toggleFaq, true);
     header.addEventListener('keydown', function (event) {
       if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggleFaq();
+        toggleFaq(event);
       }
-    });
+    }, true);
   });
 
   const newsletterForm = document.getElementById('newsletterForm');
