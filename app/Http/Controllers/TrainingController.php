@@ -419,10 +419,11 @@ class TrainingController extends Controller
                 Session::forget('training_otp');
             }
 
-            $this->sendApplicationEmail($application, $validated, $normalizedDuration);
+            $emailSent = $this->sendApplicationEmail($application, $validated, $normalizedDuration);
 
             return response()->json([
                 'success' => true,
+                'email_sent' => $emailSent,
                 'application_no' => $application->application_no,
                 'applicant_name' => $application->name,
                 'duration_label' => $application->duration_label ?? $application->duration,
@@ -708,7 +709,7 @@ class TrainingController extends Controller
         } catch (\Throwable $e) {}
     }
 
-    private function sendApplicationEmail(TrainingApplication $application, array $data, string $duration): void
+    private function sendApplicationEmail(TrainingApplication $application, array $data, string $duration): bool
     {
         $serviceId = config('services.emailjs.training_service_id');
         $templateId = config('services.emailjs.training_template_id');
@@ -717,7 +718,7 @@ class TrainingController extends Controller
 
         if (!$serviceId || !$templateId || !$publicKey || !$privateKey) {
             Log::warning('Industrial Training notification email was skipped because EmailJS credentials are not configured.');
-            return;
+            return false;
         }
 
         $name = trim((string) $data['name']);
@@ -775,12 +776,16 @@ class TrainingController extends Controller
                     'status' => $response->status(),
                     'response' => substr($response->body(), 0, 500),
                 ]);
+                return false;
             }
+
+            return true;
         } catch (\Throwable $e) {
             Log::warning('Industrial Training EmailJS notification request failed.', [
                 'application_no' => $applicationNo,
                 'error' => $e->getMessage(),
             ]);
+            return false;
         }
     }
 }

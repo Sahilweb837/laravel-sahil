@@ -1153,8 +1153,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       if (leadStatusEl) {
-        leadStatusEl.textContent = 'Registration confirmed (#' + (savedData.application_no || '') + ')! Our Netcoder team will reach out to you shortly.';
-        leadStatusEl.style.color = '#059669';
+        if (savedData.email_sent === false) {
+          leadStatusEl.textContent = 'Registration saved (#' + (savedData.application_no || '') + '), but the notification email could not be sent. Please contact our team directly.';
+          leadStatusEl.style.color = '#b45309';
+        } else {
+          leadStatusEl.textContent = 'Registration confirmed (#' + (savedData.application_no || '') + ')! Our Netcoder team will reach out to you shortly.';
+          leadStatusEl.style.color = '#059669';
+        }
       }
 
       form.reset();
