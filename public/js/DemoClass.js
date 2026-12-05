@@ -431,7 +431,7 @@
 
     function clearDemoRecaptcha() {
       if (window.demoRecaptchaVerifier) {
-        try { window.demoRecaptchaVerifier.clear(); } catch (e) {}
+        try { window.demoRecaptchaVerifier.clear(); } catch (e) { }
         window.demoRecaptchaVerifier = null;
       }
       const container = document.getElementById("recaptcha-container");
@@ -445,7 +445,7 @@
         otpConfirmedForCurrentBooking = false;
         isSubmittingBooking = false;
         if (webOtpAbortController) {
-          try { webOtpAbortController.abort(); } catch (e) {}
+          try { webOtpAbortController.abort(); } catch (e) { }
           webOtpAbortController = null;
         }
         clearDemoRecaptcha();
@@ -736,7 +736,7 @@
     function startWebOTPListener() {
       if (!("OTPCredential" in window)) return;
       if (webOtpAbortController) {
-        try { webOtpAbortController.abort(); } catch (e) {}
+        try { webOtpAbortController.abort(); } catch (e) { }
       }
       webOtpAbortController = new AbortController();
 
@@ -755,14 +755,14 @@
           indicator.innerHTML = '<span class="otp-spinner"></span> Auto-filling from SMS...';
           autoVerifyOtp();
         }
-      }).catch(() => {});
+      }).catch(() => { });
     }
 
     function handleOtpSuccessTransition() {
       otpConfirmedForCurrentBooking = true;
       showOtpVerifiedState();
       if (webOtpAbortController) {
-        try { webOtpAbortController.abort(); } catch (e) {}
+        try { webOtpAbortController.abort(); } catch (e) { }
         webOtpAbortController = null;
       }
       clearDemoRecaptcha();

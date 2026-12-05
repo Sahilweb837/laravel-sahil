@@ -3,16 +3,11 @@
 </div>
 
 <ul class="sidebar-menu">
+    <li class="sidebar-section-label">Content &amp; Courses</li>
     <li>
         <div onclick="switchTab('cmsTab')" class="menu-link active" id="btnCmsTab">
             <i class="fa-solid fa-square-rss"></i>
-            <span>Rich Blog Studio & AI</span>
-        </div>
-    </li>
-    <li>
-        <div onclick="switchTab('analyticsTab')" class="menu-link" id="btnAnalyticsTab">
-            <i class="fa-solid fa-chart-line"></i>
-            <span>DB Analytics & Views</span>
+            <span>Rich Blog Studio &amp; AI</span>
         </div>
     </li>
     <li>
@@ -21,28 +16,21 @@
             <span>Course Portal Manager</span>
         </div>
     </li>
+
+    <li class="sidebar-section-label">Admissions &amp; Leads</li>
     <li>
-        <div onclick="switchTab('trainingTab')" class="menu-link" id="btnTrainingTab">
+        <div onclick="openTrainingApplicationsTab()" class="menu-link" id="btnIndustrialTrainingTab">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Industrial Training</span>
+            @if(isset($trainingApplications) && $trainingApplications->count() > 0)
+                <span class="sidebar-badge">{{ $trainingApplications->count() }}</span>
+            @endif
+        </div>
+    </li>
+    <li>
+        <div onclick="openScholarshipTab()" class="menu-link" id="btnTrainingTab">
             <i class="fa-solid fa-award"></i>
-            <span>Scholarship &amp; Training</span>
-        </div>
-    </li>
-    <li>
-        <div onclick="switchTab('dbTab')" class="menu-link" id="btnDbTab">
-            <i class="fa-solid fa-database"></i>
-            <span>DB Control & Tools</span>
-        </div>
-    </li>
-    <li>
-        <div onclick="switchTab('backupTab')" class="menu-link" id="btnBackupTab">
-            <i class="fa-solid fa-clock-rotate-left"></i>
-            <span>Blog Backups & Restore</span>
-        </div>
-    </li>
-    <li>
-        <div onclick="switchTab('securityTab')" class="menu-link" id="btnSecurityTab">
-            <i class="fa-solid fa-shield-halved"></i>
-            <span>Security & 2FA</span>
+            <span>Scholarship &amp; Fees</span>
         </div>
     </li>
     <li>
@@ -51,14 +39,52 @@
             <span>Feedback Submissions</span>
         </div>
     </li>
+
+    <li class="sidebar-section-label">Analytics &amp; System</li>
     <li>
-        <a href="{{ url('/blog') }}" class="menu-link" target="_blank">
+        <div onclick="switchTab('analyticsTab')" class="menu-link" id="btnAnalyticsTab">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>DB Analytics &amp; Views</span>
+        </div>
+    </li>
+    <li>
+        <div onclick="switchTab('dbTab')" class="menu-link" id="btnDbTab">
+            <i class="fa-solid fa-database"></i>
+            <span>DB Control &amp; Tools</span>
+        </div>
+    </li>
+    <li>
+        <div onclick="switchTab('backupTab')" class="menu-link" id="btnBackupTab">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Blog Backups &amp; Restore</span>
+        </div>
+    </li>
+    <li>
+        <div onclick="switchTab('securityTab')" class="menu-link" id="btnSecurityTab">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Security &amp; 2FA</span>
+        </div>
+    </li>
+
+    <li class="sidebar-section-label">Quick Links</li>
+    <li>
+        <a href="{{ url('/industrial-training') }}" class="menu-link" target="_blank">
+            <i class="fa-solid fa-laptop-code"></i>
+            <span>Industrial Training Page</span>
+        </a>
+    </li>
+    <li>
+        <a href="{{ url('/') }}" class="menu-link" target="_blank">
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
             <span>View Live Website</span>
         </a>
     </li>
     <li>
+<<<<<<< HEAD
+        <a href="{{ route('admin.logout') }}" class="menu-link" style="color:#ef4444;">
+=======
         <a href="{{ admin_url('/logout') }}" class="menu-link" style="color:#ef4444;">
+>>>>>>> 21f02b4ff71708048f0ec6172e35632d28692746
             <i class="fa-solid fa-right-from-bracket"></i>
             <span>Log Out</span>
         </a>

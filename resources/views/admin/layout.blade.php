@@ -48,17 +48,25 @@
         /* Sidebar Navigation */
         .sidebar {
             width: 270px; background: var(--sidebar-bg); border-right: 1px solid var(--border-color);
-            padding: 2.2rem 1.5rem; display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 100;
-            transform: translateX(0); transition: transform 0.3s ease;
+            padding: 1.8rem 1.25rem; display: flex; flex-direction: column; position: fixed; height: 100vh; z-index: 100;
+            transform: translateX(0); transition: transform 0.3s ease; overflow-y: auto;
         }
 
-        .sidebar-brand { display: flex; align-items: center; justify-content: center; margin-bottom: 2.5rem; }
-        .sidebar-brand-img { max-width: 160px; height: auto; object-fit: contain; }
-        .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .sidebar-brand { display: flex; align-items: center; justify-content: center; margin-bottom: 1.75rem; }
+        .sidebar-brand-img { max-width: 155px; height: auto; object-fit: contain; }
+        .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 5px; margin-bottom: 1.5rem; }
+        .sidebar-section-label {
+            font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+            color: #94a3b8; padding: 12px 12px 4px; margin-top: 4px;
+        }
+        .sidebar-badge {
+            margin-left: auto; background: #ea580c; color: #ffffff; font-size: 0.7rem; font-weight: 700;
+            padding: 2px 8px; border-radius: 999px; line-height: 1.3;
+        }
 
         .menu-link {
-            display: flex; align-items: center; gap: 14px; padding: 13px 16px; color: var(--text-muted);
-            text-decoration: none; border-radius: 14px; font-weight: 500; font-size: 0.92rem; transition: all 0.25s ease; cursor: pointer;
+            display: flex; align-items: center; gap: 12px; padding: 11px 14px; color: var(--text-muted);
+            text-decoration: none; border-radius: 12px; font-weight: 500; font-size: 0.89rem; transition: all 0.2s ease; cursor: pointer;
         }
         .menu-link:hover { color: var(--text-main); background: rgba(255, 85, 50, 0.06); }
         .menu-link.active { background: rgba(255, 85, 50, 0.12); color: var(--primary-color); font-weight: 700; }
@@ -552,10 +560,10 @@
             }, 250);
         }
 
-        function switchTab(tabName) {
+        function switchTab(tabName, activeBtnId) {
             startPageLoading();
             const allTabs = ['cmsTab','analyticsTab','courseTab','trainingTab','dbTab','backupTab','securityTab','feedbackTab'];
-            const allBtns = ['btnCmsTab','btnAnalyticsTab','btnCourseTab','btnTrainingTab','btnDbTab','btnBackupTab','btnSecurityTab','btnFeedbackTab'];
+            const allBtns = ['btnCmsTab','btnAnalyticsTab','btnCourseTab','btnTrainingTab','btnIndustrialTrainingTab','btnDbTab','btnBackupTab','btnSecurityTab','btnFeedbackTab'];
 
             allTabs.forEach(function(t) {
                 const el = document.getElementById(t + 'Section');
@@ -570,40 +578,57 @@
                     }
                 }
             });
+
+            const targetBtnId = activeBtnId || ('btn' + tabName);
             allBtns.forEach(function(b) {
                 const el = document.getElementById(b);
                 if (el) {
-                    const isActive = b.toLowerCase() === ('btn' + tabName).toLowerCase();
+                    const isActive = b.toLowerCase() === targetBtnId.toLowerCase();
                     el.classList.toggle('active', isActive);
                 }
             });
 
+            try {
+                sessionStorage.setItem('admin_active_tab', tabName);
+                sessionStorage.setItem('admin_active_btn', targetBtnId);
+            } catch (e) {}
+
+            if (window.innerWidth < 1118 && typeof closeSidebar === 'function') {
+                closeSidebar();
+            }
+
             setTimeout(stopPageLoading, 200);
         }
 
-        // Sub-Tab Switcher for Training & Scholarship Studio
-        function switchTrainingSubTab(tabKey) {
-            const subTabs = ['scholarship', 'training', 'payments', 'scholarConfig'];
-            subTabs.forEach(function(k) {
-                const content = document.getElementById('subTab' + k.charAt(0).toUpperCase() + k.slice(1) + 'Content');
-                const btn = document.getElementById('tabBtn' + k.charAt(0).toUpperCase() + k.slice(1));
-                if (content) {
-                    content.style.display = (k === tabKey) ? 'block' : 'none';
-                }
-                if (btn) {
-                    if (k === tabKey) {
-                        btn.style.background = '#ea580c';
-                        btn.style.color = '#ffffff';
-                        btn.style.borderColor = 'transparent';
-                    } else {
-                        btn.style.background = '#ffffff';
-                        btn.style.color = '#475569';
-                        btn.style.borderColor = '#cbd5e1';
+        function openTrainingApplicationsTab() {
+            switchTab('trainingTab', 'btnIndustrialTrainingTab');
+            if (typeof switchTrainingSubTab === 'function') {
+                switchTrainingSubTab('training');
+            }
+            try { sessionStorage.setItem('admin_training_subtab', 'training'); } catch (e) {}
+        }
+
+        function openScholarshipTab() {
+            switchTab('trainingTab', 'btnTrainingTab');
+            if (typeof switchTrainingSubTab === 'function') {
+                switchTrainingSubTab('scholarship');
+            }
+            try { sessionStorage.setItem('admin_training_subtab', 'scholarship'); } catch (e) {}
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const savedTab = sessionStorage.getItem('admin_active_tab');
+                const savedBtn = sessionStorage.getItem('admin_active_btn');
+                const savedSub = sessionStorage.getItem('admin_training_subtab');
+                if (savedTab && document.getElementById(savedTab + 'Section')) {
+                    switchTab(savedTab, savedBtn);
+                    if (savedTab === 'trainingTab' && savedSub && typeof switchTrainingSubTab === 'function') {
+                        switchTrainingSubTab(savedSub);
                     }
                 }
-            });
-        }
-        window.switchTrainingSubTab = switchTrainingSubTab;
+            } catch (e) {}
+        });
 
         // Toast Notifications
         function showToast(type, title, message) {

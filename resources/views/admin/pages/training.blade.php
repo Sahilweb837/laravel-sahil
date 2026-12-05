@@ -83,8 +83,8 @@
             <a href="{{ url('/scholarship-test') }}" target="_blank" class="btn-action-top" style="background: #fff7ed; border-color: #ffedd5; color: #ea580c;">
                 <i class="fa-solid fa-award"></i> Live Scholarship Test
             </a>
-            <a href="{{ url('/training-program') }}" target="_blank" class="btn-action-top" style="background: #f8fafc; border-color: #e2e8f0; color: #334155;">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> Training Page
+            <a href="{{ url('/industrial-training') }}" target="_blank" class="btn-action-top" style="background: #f8fafc; border-color: #e2e8f0; color: #334155;">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Industrial Training Page
             </a>
             <button type="button" onclick="switchTab('feedbackTab')" class="btn-action-top" style="background: #eff6ff; border-color: #dbeafe; color: #1d4ed8;">
                 <i class="fa-solid fa-comment-dots"></i> Seminar Feedback ({{ $totalFeedbacks ?? 0 }})
@@ -510,16 +510,31 @@
                     <option value="pending">Pending</option>
                     <option value="contacted">Contacted</option>
                     <option value="enrolled">Enrolled</option>
+                    <option value="in_progress">In Progress</option>
                     <option value="completed">Completed</option>
                     <option value="cancelled">Cancelled</option>
                 </select>
 
+<<<<<<< HEAD
+                <select id="adminTrainingModeFilter" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; color: #334155;" onchange="filterAdminTrainingTable()">
+                    <option value="">All Modes</option>
+                    <option value="offline">Offline</option>
+                    <option value="online">Online</option>
+                    <option value="hybrid">Hybrid</option>
+                </select>
+
+                <button type="button" onclick="exportTrainingApplicationsCsv()" style="background: #0f172a; color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fa-solid fa-file-csv"></i> Export CSV
+                </button>
+
+=======
                 <select id="adminTrainingPaymentFilter" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; color: #334155;" onchange="filterAdminTrainingTable()">
                     <option value="">All Payment Statuses</option>
                     <option value="paid">🟢 Paid (Confirmed Seat)</option>
                     <option value="unpaid">🟡 Unpaid • Pending Fee</option>
                 </select>
 
+>>>>>>> 21f02b4ff71708048f0ec6172e35632d28692746
                 <span id="adminTrainingCountBadge" style="font-size: 0.8rem; font-weight: 700; color: #475569; background: #e2e8f0; padding: 6px 12px; border-radius: 999px;">
                     Showing {{ $tList->count() }} applicants
                 </span>
@@ -535,11 +550,19 @@
                         <th>Candidate</th>
                         <th>Track Duration</th>
                         <th>Technology Domain</th>
+<<<<<<< HEAD
+                        <th>College / Course</th>
+                        <th>Mode &amp; Batch</th>
+                        <th>Status</th>
+                        <th>Applied Date</th>
+                        <th style="text-align: center;">Actions</th>
+=======
                         <th>College / University</th>
                         <th>Mode &amp; Batch</th>
                         <th>Payment &amp; Fees</th>
                         <th>Lead Status</th>
                         <th>Applied Date &amp; Time</th>
+>>>>>>> 21f02b4ff71708048f0ec6172e35632d28692746
                     </tr>
                 </thead>
                 <tbody>
@@ -547,20 +570,46 @@
                         @php
                             $dColor = $app->duration_badge_color;
                             $sColor = $app->status_color;
+<<<<<<< HEAD
+                            $appDetailPayload = [
+                                'id' => $app->id,
+                                'application_no' => $app->application_no,
+                                'name' => $app->name,
+                                'email' => $app->email,
+                                'phone' => $app->phone,
+                                'college' => $app->college ?: 'Direct Application',
+                                'qualification' => $app->qualification ?: '—',
+                                'course_domain' => $app->course_domain,
+                                'duration_label' => $app->duration_label,
+                                'mode' => ucfirst($app->mode ?? 'offline'),
+                                'status' => $app->status,
+                                'notes' => $app->notes ?? '',
+                                'otp_verified' => (bool) $app->otp_verified,
+                                'ip_address' => $app->ip_address ?? '—',
+                                'created_at' => $app->created_at ? $app->created_at->format('M d, Y h:i A') : 'Recent',
+                            ];
+=======
                             $isAppPaid = ($app->payment_status === 'paid' || in_array($app->status, ['enrolled', 'completed']));
+>>>>>>> 21f02b4ff71708048f0ec6172e35632d28692746
                         @endphp
-                        <tr class="admin-training-row" 
+                        <tr class="admin-training-row"
+                            id="training-row-{{ $app->id }}"
                             data-name="{{ strtolower($app->name) }}"
                             data-phone="{{ strtolower($app->phone) }}"
                             data-email="{{ strtolower($app->email) }}"
                             data-college="{{ strtolower($app->college ?? '') }}"
                             data-domain="{{ strtolower($app->course_domain) }}"
                             data-duration="{{ $app->duration }}"
+<<<<<<< HEAD
+                            data-mode="{{ strtolower($app->mode ?? 'offline') }}"
+                            data-status="{{ $app->status }}">
+=======
                             data-status="{{ $app->status }}"
                             data-payment-status="{{ $isAppPaid ? 'paid' : 'unpaid' }}">
+>>>>>>> 21f02b4ff71708048f0ec6172e35632d28692746
                             <td>
                                 <strong style="color: #0f172a; font-family: monospace; font-size: 0.86rem;">#{{ $app->application_no }}</strong>
-                                <div style="font-size: 0.72rem; color: #10b981;"><i class="fa-solid fa-circle-check"></i> Verified</div>
+                                <div style="font-size: 0.72rem; color: #10b981;"><i class="fa-solid fa-circle-check"></i> {{ $app->otp_verified ? 'OTP Verified' : 'Submitted' }}</div>
                             </td>
                             <td>
                                 <div style="font-weight: 700; color: #0f172a;">{{ $app->name }}</div>
@@ -627,6 +676,7 @@
                                     <option value="pending" {{ $app->status === 'pending' ? 'selected' : '' }}>🟡 Pending</option>
                                     <option value="contacted" {{ $app->status === 'contacted' ? 'selected' : '' }}>🔵 Contacted</option>
                                     <option value="enrolled" {{ $app->status === 'enrolled' ? 'selected' : '' }}>🟢 Enrolled</option>
+                                    <option value="in_progress" {{ $app->status === 'in_progress' ? 'selected' : '' }}>🟣 In Progress</option>
                                     <option value="completed" {{ $app->status === 'completed' ? 'selected' : '' }}>✅ Completed</option>
                                     <option value="cancelled" {{ $app->status === 'cancelled' ? 'selected' : '' }}>🔴 Cancelled</option>
                                 </select>
@@ -641,18 +691,51 @@
                                     <span>{{ $app->created_at ? $app->created_at->format('h:i A') : '' }}</span>
                                 </div>
                             </td>
+                            <td style="text-align: center;">
+                                <div style="display: inline-flex; gap: 6px; align-items: center;">
+                                    <button type="button" class="tb-btn" onclick='openTrainingDetailModal(@json($appDetailPayload))' title="View Details &amp; Notes">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                    <button type="button" class="tb-btn" onclick="deleteTrainingApplication({{ $app->id }}, '{{ $app->application_no }}', this)" title="Delete Application" style="color: #ef4444; border-color: #fecaca;">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <tr>
                             <td colspan="9" style="text-align: center; padding: 40px; color: #94a3b8;">
                                 <i class="fa-solid fa-graduation-cap" style="font-size: 2.2rem; margin-bottom: 10px; display: block; color: #cbd5e1;"></i>
                                 <strong style="color: #0f172a; display: block; font-size: 1rem; margin-bottom: 4px;">No Industrial Training applications yet</strong>
-                                <span>Candidates who register on the public <strong>/training-program</strong> or <strong>/scholarship-test</strong> page will show up here immediately with verified phone numbers.</span>
+                                <span>Students who verify their mobile number and submit the form on <strong>/industrial-training</strong> will appear here immediately.</span>
                             </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
+        </div>
+    </div>
+
+    {{-- Training Application Detail Modal --}}
+    <div id="trainingDetailModal" class="admin-modal-overlay" style="display: none;">
+        <div class="admin-modal-box">
+            <div class="modal-head">
+                <h3><i class="fa-solid fa-id-card" style="color: #ea580c; margin-right: 8px;"></i> Application <span id="tdAppNo"></span></h3>
+                <button type="button" onclick="closeTrainingDetailModal()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:#64748b;">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="tdBodyGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; font-size: 0.88rem;"></div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="tdNotesInput">Counselor / Admin Notes</label>
+                    <textarea id="tdNotesInput" class="form-control" rows="3" placeholder="Add follow-up notes, batch assignment, or remarks..."></textarea>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn-action-top" onclick="closeTrainingDetailModal()">Close</button>
+                <button type="button" class="btn-publish" id="tdSaveNotesBtn" onclick="saveTrainingApplicationNotes()">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Notes
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1602,7 +1685,12 @@
 <script>
     // Sub-Tab Switcher inside Training Panel
     function switchTrainingSubTab(tabKey) {
+<<<<<<< HEAD
+        try { sessionStorage.setItem('admin_training_subtab', tabKey); } catch (e) {}
+        const subTabs = ['scholarship', 'training', 'payments', 'scholarConfig'];
+=======
         const subTabs = ['scholarship', 'training', 'payments', 'scholarConfig', 'answerSheet'];
+>>>>>>> 21f02b4ff71708048f0ec6172e35632d28692746
         subTabs.forEach(k => {
             const content = document.getElementById('subTab' + k.charAt(0).toUpperCase() + k.slice(1) + 'Content');
             const btn = document.getElementById('tabBtn' + k.charAt(0).toUpperCase() + k.slice(1));
@@ -1967,7 +2055,11 @@
         const query = (document.getElementById('adminTrainingSearchInput')?.value || '').toLowerCase().trim();
         const duration = (document.getElementById('adminTrainingDurationFilter')?.value || '').trim();
         const status = (document.getElementById('adminTrainingStatusFilter')?.value || '').trim();
+<<<<<<< HEAD
+        const mode = (document.getElementById('adminTrainingModeFilter')?.value || '').trim();
+=======
         const payment = (document.getElementById('adminTrainingPaymentFilter')?.value || '').trim();
+>>>>>>> 21f02b4ff71708048f0ec6172e35632d28692746
         const rows = document.querySelectorAll('.admin-training-row');
         const countBadge = document.getElementById('adminTrainingCountBadge');
 
@@ -1980,7 +2072,11 @@
             const domain = row.getAttribute('data-domain') || '';
             const rDuration = row.getAttribute('data-duration') || '';
             const rStatus = row.getAttribute('data-status') || '';
+<<<<<<< HEAD
+            const rMode = row.getAttribute('data-mode') || '';
+=======
             const rPayment = row.getAttribute('data-payment-status') || '';
+>>>>>>> 21f02b4ff71708048f0ec6172e35632d28692746
 
             const matchQuery = !query || name.includes(query) || phone.includes(query) || email.includes(query) || college.includes(query) || domain.includes(query);
             let matchDuration = !duration || rDuration === duration;
@@ -1991,9 +2087,15 @@
                 if (duration === '45_days' && (rDuration === '6_weeks' || rDuration === '45')) matchDuration = true;
             }
             const matchStatus = !status || rStatus === status;
+<<<<<<< HEAD
+            const matchMode = !mode || rMode === mode;
+
+            if (matchQuery && matchDuration && matchStatus && matchMode) {
+=======
             const matchPayment = !payment || rPayment === payment;
 
             if (matchQuery && matchDuration && matchStatus && matchPayment) {
+>>>>>>> 21f02b4ff71708048f0ec6172e35632d28692746
                 row.style.display = '';
                 visibleCount++;
             } else {
@@ -2003,6 +2105,121 @@
 
         if (countBadge) {
             countBadge.textContent = `Showing ${visibleCount} of ${rows.length} applicants`;
+        }
+    }
+
+    // Export visible Industrial Training rows to CSV
+    function exportTrainingApplicationsCsv() {
+        const rows = Array.from(document.querySelectorAll('.admin-training-row')).filter(r => r.style.display !== 'none');
+        if (!rows.length) {
+            showToast('warning', 'Nothing to Export', 'No matching training applications found.');
+            return;
+        }
+        const headers = ['Application ID', 'Name', 'Phone', 'Email', 'Duration', 'Track Domain', 'College', 'Mode', 'Status'];
+        const csvLines = [headers.join(',')];
+        rows.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            const appId = (cells[0]?.innerText || '').split('\n')[0].trim();
+            const name = row.getAttribute('data-name') || '';
+            const phone = row.getAttribute('data-phone') || '';
+            const email = row.getAttribute('data-email') || '';
+            const duration = row.getAttribute('data-duration') || '';
+            const domain = row.getAttribute('data-domain') || '';
+            const college = row.getAttribute('data-college') || '';
+            const mode = row.getAttribute('data-mode') || '';
+            const status = row.getAttribute('data-status') || '';
+            const vals = [appId, name, phone, email, duration, domain, college, mode, status].map(v => '"' + String(v).replace(/"/g, '""') + '"');
+            csvLines.push(vals.join(','));
+        });
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'industrial-training-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    let currentTrainingDetailApp = null;
+    function openTrainingDetailModal(app) {
+        currentTrainingDetailApp = app;
+        const modal = document.getElementById('trainingDetailModal');
+        const appNoEl = document.getElementById('tdAppNo');
+        const gridEl = document.getElementById('tdBodyGrid');
+        const notesEl = document.getElementById('tdNotesInput');
+        if (appNoEl) appNoEl.textContent = '#' + (app.application_no || '');
+        if (notesEl) notesEl.value = app.notes || '';
+        if (gridEl) {
+            gridEl.innerHTML = `
+                <div><strong>Candidate:</strong><br>${app.name}</div>
+                <div><strong>Mobile:</strong><br>${app.phone} (${app.otp_verified ? 'OTP Verified' : 'Unverified'})</div>
+                <div><strong>Email:</strong><br>${app.email}</div>
+                <div><strong>College:</strong><br>${app.college}</div>
+                <div><strong>Qualification:</strong><br>${app.qualification}</div>
+                <div><strong>Training Track:</strong><br>${app.course_domain}</div>
+                <div><strong>Duration &amp; Mode:</strong><br>${app.duration_label} (${app.mode})</div>
+                <div><strong>Applied On:</strong><br>${app.created_at}</div>
+            `;
+        }
+        if (modal) modal.style.display = 'flex';
+    }
+
+    function closeTrainingDetailModal() {
+        const modal = document.getElementById('trainingDetailModal');
+        if (modal) modal.style.display = 'none';
+    }
+
+    async function saveTrainingApplicationNotes() {
+        if (!currentTrainingDetailApp) return;
+        const notes = document.getElementById('tdNotesInput')?.value || '';
+        const btn = document.getElementById('tdSaveNotesBtn');
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+        if (btn) btn.classList.add('btn-loading');
+        try {
+            const res = await fetch(`{{ admin_url('training/application/status') }}/${currentTrainingDetailApp.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token, 'Accept': 'application/json' },
+                body: JSON.stringify({ status: currentTrainingDetailApp.status || 'pending', notes })
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+                currentTrainingDetailApp.notes = notes;
+                showToast('success', 'Notes Saved', 'Counselor notes updated successfully.');
+                closeTrainingDetailModal();
+            } else {
+                showToast('error', 'Error', data?.message || 'Could not save notes.');
+            }
+        } catch (e) {
+            showToast('error', 'Network Error', e.message);
+        } finally {
+            if (btn) btn.classList.remove('btn-loading');
+        }
+    }
+
+    async function deleteTrainingApplication(id, appNo, btnEl) {
+        if (!confirm(`Delete Industrial Training application #${appNo}? This cannot be undone.`)) return;
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+        if (btnEl) btnEl.classList.add('btn-loading');
+        try {
+            const res = await fetch(`{{ admin_url('training/application/delete') }}/${id}`, {
+                method: 'DELETE',
+                headers: { 'X-CSRF-TOKEN': token, 'Accept': 'application/json' }
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+                const row = document.getElementById(`training-row-${id}`);
+                if (row) row.remove();
+                filterAdminTrainingTable();
+                showToast('success', 'Deleted', data.message || 'Application removed.');
+            } else {
+                showToast('error', 'Delete Failed', data?.message || 'Could not delete application.');
+            }
+        } catch (e) {
+            showToast('error', 'Network Error', e.message);
+        } finally {
+            if (btnEl) btnEl.classList.remove('btn-loading');
         }
     }
 

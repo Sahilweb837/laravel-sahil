@@ -61,7 +61,7 @@ Route::get('/', function () {
 })->name('home');
 
 // Static Pages
-Route::get('/courses', function () { return view('on-campus-courses'); })->name('courses');
+Route::get('/courses', function () { return redirect('/', 301); })->name('courses');
 Route::get('/services', function () { return view('services'); })->name('services');
 Route::redirect('/course', '/on-campus-courses', 301);
 Route::redirect('/learning', '/on-campus-courses', 301);
@@ -252,6 +252,7 @@ Route::group(['prefix' => $adminPrefix], function () use ($adminPrefix) {
 
         // Admin Training Candidate Applications Routes (28-day, 45-day, 3-month, 6-month)
         Route::post('/training/application/status/{id}', [\App\Http\Controllers\TrainingController::class, 'updateStatus'])->name('admin.training.application.status');
+        Route::match(['get', 'post', 'delete'], '/training/application/delete/{id}', [\App\Http\Controllers\TrainingController::class, 'destroy'])->name('admin.training.application.destroy');
 
         // Admin Scholarship Test & Fee Settings Route
         Route::post('/scholarship/settings/update', [AdminBlogController::class, 'updateScholarshipSettings'])->name('admin.scholarship.settings.update');
