@@ -1577,18 +1577,18 @@
             <h3 style="font-size:1.5rem; font-weight:700; color:#0f172a; margin-bottom:8px;">Book Demo / Request Callback</h3>
             <p style="color:#64748b; font-size:0.9rem; margin-bottom:20px;">We'll reach out within 2 hours.</p>
             
-            <form onsubmit="event.preventDefault(); openBox();">
+            <form id="campusLeadForm" onsubmit="event.preventDefault(); openBox({ name: document.getElementById('leadFullName')?.value || '', phone: document.getElementById('leadPhone')?.value || '', course: document.getElementById('leadCourse')?.value || '' });">
                 <div style="margin-bottom:15px;">
-                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">FULL NAME</label>
-                    <input type="text" placeholder="Your Full Name" required style="width:100%; padding:12px 16px; border-radius:10px; border:1px solid #cbd5e1; outline:none;">
+                    <label for="leadFullName" style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">FULL NAME</label>
+                    <input id="leadFullName" type="text" placeholder="Your Full Name" required style="width:100%; padding:12px 16px; border-radius:10px; border:1px solid #cbd5e1; outline:none;">
                 </div>
                 <div style="margin-bottom:15px;">
-                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">PHONE NUMBER</label>
-                    <input type="tel" placeholder="+91 00000 00000" required style="width:100%; padding:12px 16px; border-radius:10px; border:1px solid #cbd5e1; outline:none;">
+                    <label for="leadPhone" style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">PHONE NUMBER</label>
+                    <input id="leadPhone" type="tel" placeholder="+91 00000 00000" required style="width:100%; padding:12px 16px; border-radius:10px; border:1px solid #cbd5e1; outline:none;">
                 </div>
                 <div style="margin-bottom:20px;">
-                    <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">SELECT COURSE INTEREST</label>
-                    <select required style="width:100%; padding:12px 16px; border-radius:10px; border:1px solid #cbd5e1; outline:none; background:#fff;">
+                    <label for="leadCourse" style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">SELECT COURSE INTEREST</label>
+                    <select id="leadCourse" required style="width:100%; padding:12px 16px; border-radius:10px; border:1px solid #cbd5e1; outline:none; background:#fff;">
                         <option value="">Select a Course</option>
                         <option>Full Stack Web Development</option>
                         <option>UI/UX Design</option>

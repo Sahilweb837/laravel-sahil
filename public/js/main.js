@@ -3,19 +3,10 @@ const EMAILJS_PUBLIC_KEY = "KWfyzx9eYKtFBBsFI";
 const EMAILJS_SERVICE_ID = "service_z9h61fa";
 const EMAILJS_TEMPLATE_ID = "template_a9tmzua";
 
-let emailJsInitialized = false;
+// Brochure email sends pass { publicKey: EMAILJS_PUBLIC_KEY } explicitly per call
+// so we do not clobber the global EmailJS key ("arbtZPAg8iH0kJRCt") used by Book Demo & Contact forms.
 function initEmailJS() {
-    if (emailJsInitialized) return true;
-    if (window.emailjs && typeof emailjs.init === "function") {
-        emailjs.init(EMAILJS_PUBLIC_KEY);
-        emailJsInitialized = true;
-        return true;
-    }
-    return false;
-}
-
-if (!initEmailJS()) {
-    window.addEventListener("load", initEmailJS);
+    return Boolean(window.emailjs && typeof emailjs.send === "function");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -1739,6 +1730,7 @@ function sendFormData() {
         email: email,
         user_email: email,
         from_email: email,
+        reply_to: email,
         number: number,
         phone: number,
         mobile: number,
@@ -1749,7 +1741,7 @@ function sendFormData() {
         subject: "Brochure Request"
     };
 
-    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params)
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params, { publicKey: EMAILJS_PUBLIC_KEY })
         .then(function (res) {
             showBrochureAlert({
                 title: "Great Job!",

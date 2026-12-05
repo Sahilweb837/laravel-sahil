@@ -1269,7 +1269,11 @@
                 emailjs.send("service_xukw6z4", "template_ny7v7la", {
                     name: name,
                     number: number,
+                    phone: number,
                     email: email,
+                    user_email: email,
+                    from_email: email,
+                    reply_to: email,
                     course: "Service Proposal: " + service + " (" + budget + ")",
                     address: "Website Services Consultation",
                     message: message || "Service inquiry submitted from services page"
@@ -1277,12 +1281,16 @@
                     emailjs.send("service_fall03r", "template_xlpq3cw", {
                         name: name,
                         phone: number,
+                        number: number,
                         email: email,
+                        user_email: email,
+                        from_email: email,
+                        reply_to: email,
                         type: "services",
                         service: service,
                         address: budget,
                         message: message || "Services Consultation"
-                    });
+                    }, { publicKey: "arbtZPAg8iH0kJRCt" });
                 });
             }
 

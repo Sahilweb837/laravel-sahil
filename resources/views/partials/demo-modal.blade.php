@@ -1,33 +1,33 @@
 <!-- ================= BOOK DEMO & OTP MODAL SYSTEM ================= -->
-<div class="book-demo">
-    <span class="close-btn" onclick="closeForm()">&times;</span>
+<div class="book-demo" id="bookDemoModal">
+    <span class="close-btn" onclick="closeForm()" role="button" aria-label="Close Book Demo Modal">&times;</span>
     <h2><span>Book Your Demo class</span></h2>
-    <form action onsubmit="return false;">
+    <form id="bookDemoForm" action="" onsubmit="return false;" novalidate>
         <div class="main-inputs">
             <div>
-                <label for="name">Name</label>
-                <input type="text" name="name" id="name" placeholder="Your Name">
+                <label for="demo_name">Name</label>
+                <input type="text" name="name" id="demo_name" placeholder="Your Name" autocomplete="name" required>
             </div>
             <div>
-                <label for="course">Select Course</label>
-                <select name="course" id="course" class="demo-courses">
+                <label for="demo_course">Select Course</label>
+                <select name="course" id="demo_course" class="demo-courses" required>
                 </select>
             </div>
             <div>
-                <label for="date">Select Date</label>
-                <input type="date" name="date" id="date">
+                <label for="demo_date">Select Date</label>
+                <input type="date" name="date" id="demo_date" required>
             </div>
             <div>
-                <label for="number">Phone Number</label>
-                <input type="text" name="number" id="number" placeholder="77788-89999">
+                <label for="demo_number">Phone Number</label>
+                <input type="tel" name="number" id="demo_number" placeholder="98765-43210" inputmode="numeric" autocomplete="tel" required>
             </div>
             <div>
-                <label for="email">Email</label>
-                <input type="email" name="email" id="email" placeholder="your@gmail.com">
+                <label for="demo_email">Email</label>
+                <input type="email" name="email" id="demo_email" placeholder="your@gmail.com" autocomplete="email" required>
             </div>
             <div>
-                <label for="address">Address</label>
-                <input type="text" name="address" id="address" placeholder="Your full address">
+                <label for="demo_address">Address</label>
+                <input type="text" name="address" id="demo_address" placeholder="Your full address" autocomplete="street-address">
             </div>
         </div>
 
@@ -66,34 +66,43 @@
         <p class="verify_war" id="verify_war"></p>
 
         <div class="book-demo-submit">
-            <button type="button" class="color-btn" onclick="verify()">Submit Your Details</button>
+            <button type="button" class="color-btn" id="demoSubmitBtn" onclick="verify()">Submit Your Details</button>
         </div>
     </form>
 </div>
 
 <div class="background" id="otpModal">
     <div class="otp split-layout">
-        <button class="close-btn" id="closeOtpBtn">&times;</button>
+        <button type="button" class="close-btn" id="closeOtpBtn" aria-label="Close OTP Modal">&times;</button>
         <div class="otp-left">
             <img src="{{ asset('images/otp-illustration.png') }}" alt="OTP Security Illustration" loading="lazy" decoding="async">
         </div>
         <div class="otp-right">
-            <form action onsubmit="return false;">
+            <form action="" onsubmit="return false;">
                 <h3>Verify Mobile Number</h3>
                 <div class="otpNumber">
-                    <input type="number">
-                    <input type="number" disabled>
-                    <input type="number" disabled>
-                    <input type="number" disabled>
-                    <input type="number" disabled>
-                    <input type="number" disabled>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1">
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" disabled>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" disabled>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" disabled>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" disabled>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" disabled>
                 </div>
                 <div class="error-msg">
                     <span class="error-msg-span"></span>
                 </div>
                 <p class="otpPara">Verify Captcha To Get OTP</p>
                 <div id="recaptcha-container"></div>
-                <button class="otp-btn-verify">Verify OTP &amp; Book Demo</button>
+                <button type="button" class="otp-btn-verify">Verify OTP &amp; Book Demo</button>
+                <div style="text-align:center; margin-top:8px;">
+                    <button type="button" id="demoResendOtpBtn" style="background:none; border:none; color:#FF5532; font-size:13px; font-weight:600; cursor:pointer; text-decoration:underline;">Resend OTP</button>
+                </div>
+                <div style="text-align:center; margin-top:10px;">
+                    <button type="button" id="demoResendOtpBtn" style="background:none; border:none; color:#FF5532; font-size:13px; font-weight:600; cursor:pointer; text-decoration:underline;">Resend OTP</button>
+                </div>
+                <div style="text-align:center; margin-top:10px;">
+                    <button type="button" id="demoResendOtpBtn" style="background:none; border:none; color:#ff5532; font-size:13px; font-weight:600; cursor:pointer; text-decoration:underline; padding:4px 8px;">Resend OTP</button>
+                </div>
             </form>
         </div>
     </div>

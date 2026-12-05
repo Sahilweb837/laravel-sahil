@@ -490,12 +490,24 @@
     ensureEmailJS();
     if (typeof emailjs === "undefined") return;
 
+    var fullNameVal = ((document.getElementById("fullName") || {}).value || "").trim();
+    var phoneVal = ((document.getElementById("mobileNumber") || {}).value || "").trim();
+    var emailVal = ((document.getElementById("emailAddress") || {}).value || "").trim();
+    var addressVal = ((document.getElementById("address") || {}).value || "").trim();
+    var messageVal = ((document.getElementById("message") || {}).value || "").trim();
+
     var data = {
-      name: (document.getElementById("fullName") || {}).value || "",
-      phone: (document.getElementById("mobileNumber") || {}).value || "",
-      email: (document.getElementById("emailAddress") || {}).value || "",
-      address: (document.getElementById("address") || {}).value || "",
-      message: (document.getElementById("message") || {}).value || "",
+      name: fullNameVal,
+      from_name: fullNameVal,
+      user_name: fullNameVal,
+      phone: phoneVal,
+      number: phoneVal,
+      email: emailVal,
+      user_email: emailVal,
+      from_email: emailVal,
+      reply_to: emailVal,
+      address: addressVal,
+      message: messageVal,
       type: (document.getElementById("educationType") || {}).value || "",
       course: (document.getElementById("courseSelect") || {}).value || "",
       training_type: (document.getElementById("trainingType") || {}).value || "",
@@ -504,7 +516,7 @@
       service: selectedService || ""
     };
 
-    emailjs.send("service_fall03r", "template_xlpq3cw", data)
+    emailjs.send("service_fall03r", "template_xlpq3cw", data, { publicKey: "arbtZPAg8iH0kJRCt" })
       .then(function () {
         console.log("Contact email sent successfully.");
       })

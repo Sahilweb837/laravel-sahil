@@ -343,7 +343,7 @@
         }
     }
     
-    // Live Word Count & Automatic Reading Time Calculation
+    // Live Word Count & Automatic Reading Time Calcu lation
     function updateWordAndReadingTime() {
         if (!quill) return;
         const text = quill.getText().trim();

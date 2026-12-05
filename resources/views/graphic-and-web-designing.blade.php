@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Graphic & Web Designing Course in Dharamshala, Kangra, Himachal Pradesh')
 @section('canonical')
@@ -112,7 +112,7 @@
         </div>
         <div>
             <h2><span>Professional Graphic & Web Designing Training</span></h2>
-            <p>Graphic and Web Designing are among the most in-demand creative skills in today’s digital media and online business industry. Netcoder Technology’s Graphic & Web Designing course in Dharamshala is designed to help students, freelancers, and creative learners build practical visual design and responsive website designing skills used in modern digital platforms.<br>
+            <p>Graphic and Web Designing are among the most in-demand creative skills in todayâ€™s digital media and online business industry. Netcoder Technologyâ€™s Graphic & Web Designing course in Dharamshala is designed to help students, freelancers, and creative learners build practical visual design and responsive website designing skills used in modern digital platforms.<br>
 
 The training program covers <strong>Photoshop, Illustrator, branding, typography, HTML, CSS, responsive web design, UI concepts, website layouts, and digital creative tools through practical assignments and real-world projects. </strong>Students gain hands-on experience designing creative graphics, modern web pages, and digital branding assets using industry-standard tools and technologies.<br>
 
@@ -491,7 +491,7 @@ With project-based learning, portfolio development, and expert mentorship, this 
                 </div>
 
                 <div class="stat-card">
-                    <h3>₹3.5L-10L</h3>
+                    <h3>â‚¹3.5L-10L</h3>
                     <p>Average annual salary range for design professionals</p>
                 </div>
 
@@ -503,7 +503,7 @@ With project-based learning, portfolio development, and expert mentorship, this 
             </div>
 
             <div class="industry-footer">
-                Combined graphic and web design skills give you a competitive edge — businesses need professionals who can handle both branding and website creation.
+                Combined graphic and web design skills give you a competitive edge â€” businesses need professionals who can handle both branding and website creation.
             </div>
 
         </div>
@@ -869,127 +869,4 @@ With project-based learning, portfolio development, and expert mentorship, this 
       </div>
     </div>
   </div>
- <!-- <PopUp Form  -->
-    <div class="book-demo">
-        <span class="close-btn" onclick="closeForm()">×</span>
-        <h2><span>Book Your Demo class</span></h2>
-        <form action="" onsubmit="return false;">
-            <div class="main-inputs">
-                <div>
-                    <label for="name">Name</label>
-                    <input type="text" name="name" id="name" placeholder="Your Number">
-                </div>
-                <!--  -->
-                <div>
-                    <label for="course">Select Course</label>
-                    <select name="course" id="course" class="demo-courses">
-                       
-                    </select>
-                </div>
-                <!--  -->
-                <div>
-                    <label for="date">Select Date</label>
-                    <input type="date" name="date" id="date">
-                </div>
-                <!--  -->
-                <div>
-                    <label for="number">Phone Number</label>
-                    <input type="text" name="number" id="number" placeholder="77788-89999">
-                </div>
-                <!--  -->
-                <div>
-                    <label for="email">Email</label>
-                    <input type="email" name="email" id="email" placeholder="your@gmail.com">
-                </div>
-                <!--  -->
-                <div>
-                    <label for="address">Address</label>
-                    <input type="text" name="address" id="address" placeholder="Your full address">
-                </div>
-                <!--  -->
-            </div>
-            <!--  -->
-            <div class="book-demo-slot">
-                <label for="slot">Select Slot</label>
-                <div class="book-demo-slot-btn">
-                    <button class="btn1" id="morningBtn" onclick="shiftSlot('Morning')">
-                        <svg width="19" height="19" viewBox="0 0 19 19" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M9.66047 13.5123C11.7878 13.5123 13.5123 11.7878 13.5123 9.66047C13.5123 7.53316 11.7878 5.80863 9.66047 5.80863C7.53315 5.80863 5.80862 7.53316 5.80862 9.66047C5.80862 11.7878 7.53315 13.5123 9.66047 13.5123Z"
-                                 stroke-width="1.2" stroke-miterlimit="10" />
-                            <path d="M9.66043 1.3208V3.80876"  stroke-width="1.2" stroke-miterlimit="10"
-                                stroke-linecap="round" />
-                            <path d="M9.66043 15.5122V18.0002"  stroke-width="1.2"
-                                stroke-miterlimit="10" stroke-linecap="round" />
-                            <path d="M1.32108 9.66036H3.80885"  stroke-width="1.2"
-                                stroke-miterlimit="10" stroke-linecap="round" />
-                            <path d="M15.512 9.66036H17.9998"  stroke-width="1.2" stroke-miterlimit="10"
-                                stroke-linecap="round" />
-                            <path d="M3.76312 15.5573L5.52235 13.7983"  stroke-width="1.2"
-                                stroke-miterlimit="10" stroke-linecap="round" />
-                            <path d="M13.7982 5.52266L15.5574 3.76346"  stroke-width="1.2"
-                                stroke-miterlimit="10" stroke-linecap="round" />
-                            <path d="M15.5574 15.5573L13.7982 13.7983"  stroke-width="1.2"
-                                stroke-miterlimit="10" stroke-linecap="round" />
-                            <path d="M5.52235 5.52266L3.76312 3.76346"  stroke-width="1.2"
-                                stroke-miterlimit="10" stroke-linecap="round" />
-                        </svg>
-                       <span> Morning</span>
-                    </button>
-                    <button class="btn2" id="eveningBtn" onclick="shiftSlot('Evening')">
-                        <svg width="22" height="14" viewBox="0 0 14 14" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path d="M18 8C18 4.13487 14.8661 1 11 1C7.13387 1 4 4.13343 4 7.99855" 
-                                stroke-width="1.2" stroke-miterlimit="10" />
-                            <path d="M1 8H21"  stroke-width="1.2" stroke-miterlimit="10"
-                                stroke-linecap="round" />
-                            <path d="M4 10.5H18"  stroke-width="1.2" stroke-miterlimit="10"
-                                stroke-linecap="round" />
-                            <path d="M7.5 13H14.5"  stroke-width="1.2" stroke-miterlimit="10"
-                                stroke-linecap="round" />
-                        </svg>
-                       <span> Evening</span>
-                    </button>
-                </div>
-                <p id="slotWarning" style="color: #ff5532; font-size: 13px; margin-top: 8px; display: none; text-align: center; font-weight: 600;">Morning slot is not available after 12 PM for today.</p>
-            </div>
-            <!--  -->
-      <p class="verify_war" id="verify_war"></p>
-
-            <div class="book-demo-submit">
-                <button class="color-btn" onclick="verify()">Sumbit Your Details</button>
-            </div>
-        </form>
-
-    </div>
-        <div class="background" id="otpModal">
-        <div class="otp split-layout">
-            <button class="close-btn" id="closeOtpBtn">&times;</button>
-            <div class="otp-left">
-                <img src="{{ asset('images/otp-illustration.png') }}" alt="OTP Security Illustration" loading="lazy" decoding="async">
-            </div>
-            <div class="otp-right">
-                <form action onsubmit="return false;">
-                    <h3>Verify Mobile Number</h3>
-                    <div class="otpNumber">
-                        <input type="number">
-                        <input type="number" disabled>
-                        <input type="number" disabled>
-                        <input type="number" disabled>
-                        <input type="number" disabled>
-                        <input type="number" disabled>
-                    </div>
-                    <div class="error-msg">
-                        <span class="error-msg-span"></span>
-                    </div>
-                    <p class="otpPara">Verify Captcha To Get OTP</p>
-                    <div id="recaptcha-container"></div>
-                    <button class="otp-btn-verify">Verify OTP & Book Demo</button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-          <!-- <PopUp Form Endded  -->
 @endsection
