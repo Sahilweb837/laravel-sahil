@@ -900,7 +900,7 @@
             @if($relatedBlogs->isNotEmpty())
                 <section class="related-articles" aria-labelledby="related-articles-title">
                     <h2 id="related-articles-title">Related Articles</h2>
-                    <div class="blog-col related-articles-grid">
+                    <div class="related-articles-grid">
                         @foreach($relatedBlogs as $relatedBlog)
                             @include('partials.blog-card', ['blog' => $relatedBlog])
                         @endforeach
