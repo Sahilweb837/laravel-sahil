@@ -1035,7 +1035,7 @@
 </div>
 
 <!-- Firebase OTP Verification & Confirmation Modal -->
-<div id="itOtpModal" class="it-otp-overlay" role="dialog" aria-modal="true" aria-labelledby="itOtpTitle">
+<div id="itOtpModal" class="it-otp-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="itOtpTitle">
   <div class="it-otp-dialog">
     <button type="button" id="itOtpCloseBtn" class="it-otp-close" aria-label="Close verification dialog">&times;</button>
 

@@ -4819,6 +4819,70 @@ textarea {
   padding: 46px 26px 26px !important
 }
 
+.registration-popup.is-otp-step {
+  width: min(860px, calc(100vw - 20px)) !important;
+  height: min(560px, calc(100vh - 24px)) !important;
+  height: min(560px, calc(100dvh - 24px)) !important;
+  min-height: 490px;
+  max-height: calc(100vh - 20px) !important;
+  max-height: calc(100dvh - 20px) !important;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+
+.registration-popup.is-otp-step .hero-lead-panel {
+  display: none !important;
+}
+
+.registration-popup.is-otp-step .netcoder-otp-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 40 !important;
+  padding: 12px !important;
+  background: rgba(20, 29, 43, 0.42);
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.registration-popup.is-otp-step .netcoder-otp-card {
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(860px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  filter: none !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.registration-popup.is-otp-step .netcoder-otp-form-panel,
+.registration-popup.is-otp-step .netcoder-otp-form-content {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.registration-popup.is-otp-step .it-otp-overlay {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
+.registration-popup.is-otp-step .it-otp-dialog {
+  max-height: calc(100vh - 20px);
+  max-height: calc(100dvh - 20px);
+}
+
 .registration-popup-close {
   position: absolute;
   right: 14px;
@@ -4924,15 +4988,19 @@ textarea {
    FIREBASE OTP VERIFICATION & CONFIRMATION MODAL
    ================================================================ */
 .it-otp-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  isolation: isolate;
   background: rgba(15, 23, 42, 0.68);
   backdrop-filter: blur(6px);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .it-otp-overlay.is-open {
@@ -4942,6 +5010,10 @@ textarea {
 .it-otp-dialog {
   width: 100%;
   max-width: 410px;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: #ffffff;
   border-radius: 12px;
   border: 1px solid #e2e8f0;
@@ -5174,4 +5246,43 @@ textarea {
 .it-otp-wa-btn:hover {
   background: #059669;
   color: #ffffff;
+}
+
+@media (max-width: 480px) {
+  .registration-popup.is-otp-step {
+    height: min(720px, calc(100vh - 20px)) !important;
+    height: min(720px, calc(100dvh - 20px)) !important;
+    min-height: 460px;
+  }
+
+  .it-otp-overlay {
+    align-items: center;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .it-otp-dialog {
+    width: min(100%, 410px);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    padding: 22px 16px 18px;
+    border-radius: 14px;
+  }
+
+  .it-otp-dialog h3 {
+    font-size: 18px;
+  }
+
+  .it-otp-digits {
+    gap: clamp(4px, 2vw, 8px);
+  }
+
+  .it-otp-digit {
+    min-width: 0;
+    height: clamp(42px, 12vw, 48px);
+    font-size: clamp(17px, 5vw, 20px);
+  }
+
+  .it-otp-resend-row {
+    flex-wrap: wrap;
+  }
 }

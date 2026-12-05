@@ -710,6 +710,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var modal = document.getElementById('itOtpModal');
+  // Portal the overlay to <body> so page transforms/stacking contexts cannot trap it behind content.
+  if (modal && modal.parentNode !== document.body) document.body.appendChild(modal);
   var closeBtn = document.getElementById('itOtpCloseBtn');
   var stepVerify = document.getElementById('itOtpStepVerify');
   var stepSuccess = document.getElementById('itOtpStepSuccess');
@@ -726,6 +728,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var otpChannel = 'firebase'; // 'firebase' | 'email'
   var resendTimer = null;
   var isSubmitting = false;
+  var previousBodyOverflow = '';
 
   function mapDurationToBackend(val) {
     var v = String(val || '').toLowerCase().trim();
@@ -799,23 +802,35 @@ document.addEventListener('DOMContentLoaded', function () {
   function openOtpModal() {
     if (!modal) return;
     var regDialog = document.querySelector('dialog.registration-popup[open]');
-    if (regDialog && typeof regDialog.close === 'function') {
-      regDialog.close();
-    }
+    if (regDialog) regDialog.close();
+    if (modal.parentNode !== document.body) document.body.appendChild(modal);
     if (stepVerify) stepVerify.style.display = 'block';
     if (stepSuccess) stepSuccess.style.display = 'none';
     resetDigits();
+    previousBodyOverflow = document.body.style.overflow;
+    modal.setAttribute('aria-hidden', 'false');
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    window.requestAnimationFrame(function () {
+      if (digitInputs[0]) digitInputs[0].focus({ preventScroll: true });
+    });
   }
 
   function closeOtpModal() {
     if (!modal) return;
     modal.classList.remove('is-open');
-    document.body.style.overflow = '';
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = previousBodyOverflow;
     if (resendTimer) {
       clearInterval(resendTimer);
       resendTimer = null;
+    }
+    if (stepSuccess && stepSuccess.style.display !== 'none') {
+      var parentDialog = document.querySelector('dialog.registration-popup[open]');
+      if (parentDialog) parentDialog.close();
+    } else {
+      var activeDialog = document.querySelector('dialog.registration-popup[open]');
+      if (activeDialog) activeDialog.classList.remove('is-otp-step');
     }
   }
 
@@ -823,6 +838,9 @@ document.addEventListener('DOMContentLoaded', function () {
   if (modal) {
     modal.addEventListener('click', function (e) {
       if (e.target === modal) closeOtpModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeOtpModal();
     });
   }
   var doneBtn = document.getElementById('itOtpDoneBtn');
@@ -1247,23 +1265,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     otpChannel = 'firebase';
     confirmationResult = null;
-    if (typeof window.triggerFirebasePhoneVerification === 'function') {
-      window.triggerFirebasePhoneVerification({
-        phone: phone,
-        name: pendingPayload.name,
-        onVerified: function (code, isVerified, credential) {
-          if (isVerified) verifyOtpAndSave(code, credential);
-        }
-      });
-    } else {
-      var subEl = document.querySelector('#itOtpStepVerify .it-otp-sub');
-      if (subEl) {
-        subEl.innerHTML = 'We are sending a 6-digit verification code via SMS to <strong id="itOtpPhoneLabel">+91 ' + phone + '</strong>.';
-      } else if (phoneLabel) {
-        phoneLabel.textContent = '+91 ' + phone;
-      }
-      openOtpModal();
-      sendFirebaseOtp(phone);
+    var subEl = document.querySelector('#itOtpStepVerify .it-otp-sub');
+    if (subEl) {
+      subEl.innerHTML = 'We are sending a 6-digit verification code via SMS to <strong id="itOtpPhoneLabel">+91 ' + phone + '</strong>.';
+    } else if (phoneLabel) {
+      phoneLabel.textContent = '+91 ' + phone;
     }
+    openOtpModal();
+    sendFirebaseOtp(phone);
   });
 })();
