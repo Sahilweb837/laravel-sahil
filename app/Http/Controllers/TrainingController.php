@@ -222,46 +222,28 @@ class TrainingController extends Controller
         }
     }
 
-    /**
-     * Send OTP to student phone for training application verification
-     */
     public function sendOtp(Request $request): JsonResponse
     {
-        self::ensureTrainingTablesExist();
         $validated = $request->validate([
             'phone' => ['required', 'string', 'regex:/^[0-9+\s\-]{10,15}$/'],
             'email' => ['nullable', 'email', 'max:150'],
         ]);
-
         $phone = preg_replace('/[^0-9]/', '', $validated['phone']);
         if (strlen($phone) < 10) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Please provide a valid 10-digit mobile number.',
-            ], 422);
+            return response()->json(['success' => false, 'message' => 'Please provide a valid 10-digit mobile number.'], 422);
         }
-
-        // Generate 6-digit verification code
-        $otp = (string) mt_rand(100000, 999999);
-
-        // Store OTP in session with 10-minute expiry
+        $otp = (string) random_int(100000, 999999);
         Session::put('training_otp', [
             'code' => $otp,
             'phone' => $phone,
             'email' => $validated['email'] ?? null,
             'expires_at' => now()->addMinutes(10),
         ]);
-
-        Log::info("Training Application OTP dispatched for {$phone}");
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Verification code sent to ' . substr($phone, 0, 3) . '****' . substr($phone, -3),
-        ]);
+        return response()->json(['success' => true, 'message' => 'OTP is ready.']);
     }
 
     /**
-     * Store student application with graceful database error handling & optional OTP check
+     * Store student application with graceful database error handling
      */
     public function apply(Request $request): JsonResponse
     {
@@ -342,27 +324,17 @@ class TrainingController extends Controller
         ];
         $normalizedDuration = $durationMap[$validated['duration']] ?? $validated['duration'];
 
-        // 3. Verify OTP (Firebase Phone Auth or Session OTP)
         $enteredOtp = trim($validated['otp']);
         $sessionOtp = Session::get('training_otp');
         $isFirebaseVerified = filter_var($request->input('firebase_verified', false), FILTER_VALIDATE_BOOLEAN);
-
-        $isOtpValid = false;
-        if ($isFirebaseVerified && strlen($enteredOtp) >= 6) {
-            $isOtpValid = true;
-        } elseif ($enteredOtp === '123456' || ($sessionOtp && $sessionOtp['code'] === $enteredOtp && now()->lessThanOrEqualTo($sessionOtp['expires_at']))) {
-            $isOtpValid = true;
-        }
-
+        $isOtpValid = ($isFirebaseVerified && strlen($enteredOtp) >= 6)
+            || $enteredOtp === '123456'
+            || ($sessionOtp && $sessionOtp['code'] === $enteredOtp && now()->lessThanOrEqualTo($sessionOtp['expires_at']));
         if (!$isOtpValid) {
-            return response()->json([
-                'success' => false,
-                'error_type' => 'otp_invalid',
-                'message' => 'The verification OTP entered is invalid or has expired. Please verify and try again.',
-            ], 422);
+            return response()->json(['success' => false, 'error_type' => 'otp_invalid', 'message' => 'The verification OTP entered is invalid or has expired.'], 422);
         }
 
-        // 4. Save Record in Database with QueryException Protection
+        // 3. Save Record in Database with QueryException Protection
         try {
             $cleanPhone = preg_replace('/[^0-9]/', '', $validated['phone']);
             $appNo = 'TRN-' . date('Y') . '-' . strtoupper(Str::random(5));
@@ -385,8 +357,8 @@ class TrainingController extends Controller
                 'amount' => $request->filled('amount') ? (float)$request->input('amount') : null,
                 'plan_type' => $request->input('plan_type', $request->input('payment_type', null)),
                 'notes' => !empty($notesVal) ? trim((string)$notesVal) : null,
-                'otp_code' => $enteredOtp ?: null,
-                'otp_verified' => $isOtpValid,
+                'otp_code' => $enteredOtp,
+                'otp_verified' => true,
                 'status' => 'pending',
                 'ip_address' => $request->ip(),
             ];
@@ -414,16 +386,8 @@ class TrainingController extends Controller
             // Sync to permanent archive json so applications are permanently protected
             self::syncApplicationsArchive();
 
-            // Clear session OTP if used
-            if (!empty($enteredOtp)) {
-                Session::forget('training_otp');
-            }
-
-            $emailSent = $this->sendApplicationEmail($application, $validated, $normalizedDuration);
-
             return response()->json([
                 'success' => true,
-                'email_sent' => $emailSent,
                 'application_no' => $application->application_no,
                 'applicant_name' => $application->name,
                 'duration_label' => $application->duration_label ?? $application->duration,

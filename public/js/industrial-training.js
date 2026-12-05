@@ -1108,6 +1108,30 @@ document.addEventListener('DOMContentLoaded', function () {
       var uid = cred && cred.user ? cred.user.uid : '';
       return saveTrainingApplication(code, uid);
     }).then(function (savedData) {
+      var emailParams = {
+        name: pendingPayload.name,
+        email: pendingPayload.email,
+        student_email: pendingPayload.email,
+        reply_to: pendingPayload.email,
+        phone: '+91 ' + pendingPayload.phone,
+        number: pendingPayload.phone,
+        college: pendingPayload.college || 'N/A',
+        qualification: pendingPayload.qualification || 'Student',
+        domain: pendingPayload.course_domain,
+        course_domain: pendingPayload.course_domain,
+        course: 'Industrial Training',
+        duration: pendingPayload.duration_label,
+        mode: pendingPayload.mode,
+        application_no: savedData.application_no,
+        application_id: savedData.application_no,
+        date: new Date().toLocaleDateString('en-IN'),
+        slot: 'Application ID: #' + savedData.application_no,
+        message: 'Industrial Training Registration #' + savedData.application_no + ' | ' + pendingPayload.name + ' | ' + pendingPayload.email
+      };
+      return window.emailjs.send('service_lerzdx6', 'template_7o533bo', emailParams, {publicKey: 'Ljkb416M26fW2j4GE'})
+        .then(function () { savedData.email_sent = true; return savedData; })
+        .catch(function () { savedData.email_sent = false; return savedData; });
+    }).then(function (savedData) {
       isSubmitting = false;
       if (verifyBtn) {
         verifyBtn.disabled = false;
