@@ -61,7 +61,7 @@
             margin: 0 auto;
             padding: 0 24px;
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 350px;
+            grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
             gap: 36px;
             align-items: start;
         }
@@ -953,7 +953,7 @@
         /* --- Responsive Breakpoints (Clean, Proper & Fluid) --- */
         @media (max-width: 1080px) {
             .blog-inner-container {
-                grid-template-columns: minmax(0, 1fr) 320px;
+                grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
                 gap: 26px;
                 padding: 0 18px;
             }
