@@ -1,7 +1,8 @@
 <!-- ================= BOOK DEMO & OTP MODAL SYSTEM ================= -->
 <div class="book-demo" id="bookDemoModal">
+    <div class="book-demo-dialog" role="dialog" aria-modal="true" aria-labelledby="bookDemoTitle">
     <span class="close-btn" onclick="closeForm()" role="button" aria-label="Close Book Demo Modal">&times;</span>
-    <h2><span>Book Your Demo class</span></h2>
+    <h2 id="bookDemoTitle"><span>Book Your Demo class</span></h2>
     <form id="bookDemoForm" action="" onsubmit="return false;" novalidate>
         <div class="main-inputs">
             <div>
@@ -69,6 +70,7 @@
             <button type="button" class="color-btn" id="demoSubmitBtn" onclick="verify()">Submit Your Details</button>
         </div>
     </form>
+    </div>
 </div>
 
 <div class="background" id="otpModal">

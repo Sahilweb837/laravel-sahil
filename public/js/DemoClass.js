@@ -6,6 +6,7 @@
   const DEMO_EMAILJS_SERVICE_ID = "service_fall03r";
   const DEMO_EMAILJS_TEMPLATE_ID = "template_lvuwe08";
   const DEMO_EMAILJS_FALLBACK_TEMPLATE_ID = "template_xlpq3cw";
+  let demoPageScrollY = 0;
 
   const FALLBACK_COURSES = [
     { label: "Graphic Designing", path: "/foundation-graphic" },
@@ -316,13 +317,29 @@
     const otpBox = getOtpModal();
     if (otpBox) otpBox.style.display = "none";
 
-    modal.style.display = "block";
+    if (modal.style.display !== "flex") {
+      demoPageScrollY = window.scrollY || window.pageYOffset;
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${demoPageScrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+    }
+    modal.style.display = "flex";
     window.loadFirebaseSDKs().catch(err => console.error("Firebase load failed:", err));
   };
 
   window.closeForm = function () {
     const modal = getDemoModal();
-    if (modal) modal.style.display = "none";
+    if (modal && modal.style.display !== "none") {
+      modal.style.display = "none";
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.width = "";
+      window.scrollTo(0, demoPageScrollY);
+    }
   };
 
   // Safe selector execution on load
