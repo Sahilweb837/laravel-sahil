@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Data Science, Machine Learning & AI Course in Dharamshala, Kangra H.P.')
+@section('title', 'Data Science Course in Dharamshala | Netcoder Technology')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/data-science-machine-learning">
 @endsection
@@ -11,7 +11,7 @@
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "Data Science, Machine Learning & AI Training Program",
-  "description": "Professional training covering Python programming, Machine Learning, Artificial Intelligence, Power BI, predictive analytics, automation, data visualization, and real-world AI projects with practical learning.",
+  "description": "Learn Python, SQL, Power BI, Machine Learning & AI at our Dharamshala campus. Live projects, internship support & certificate. Book a free demo class. ",
   "provider": {
     "@type": "Organization",
     "name": "Netcoder Technology",
