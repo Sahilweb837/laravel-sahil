@@ -4883,6 +4883,22 @@ textarea {
   max-height: calc(100dvh - 20px);
 }
 
+/* Keep the shared Netcoder OTP popup inside the viewport without a second scrollbar. */
+.netcoder-otp-overlay {
+  overflow: hidden !important;
+  padding: 12px !important;
+}
+
+.netcoder-otp-card {
+  max-height: calc(100vh - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  min-height: min(490px, calc(100vh - 24px)) !important;
+  min-height: min(490px, calc(100dvh - 24px)) !important;
+  overscroll-behavior: contain;
+}
+
+.netcoder-otp-visual-panel { min-height: 0 !important; }
+
 .registration-popup-close {
   position: absolute;
   right: 14px;

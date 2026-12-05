@@ -729,6 +729,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var resendTimer = null;
   var isSubmitting = false;
   var previousBodyOverflow = '';
+  var usingSharedNetcoderOtp = false;
 
   function mapDurationToBackend(val) {
     var v = String(val || '').toLowerCase().trim();
@@ -802,8 +803,9 @@ document.addEventListener('DOMContentLoaded', function () {
   function openOtpModal() {
     if (!modal) return;
     var regDialog = document.querySelector('dialog.registration-popup[open]');
-    if (regDialog) regDialog.close();
-    if (modal.parentNode !== document.body) document.body.appendChild(modal);
+    // Replace the form with OTP inside the same native popup.
+    if (regDialog && modal.parentNode !== regDialog) regDialog.appendChild(modal);
+    if (regDialog) regDialog.classList.add('is-otp-step');
     if (stepVerify) stepVerify.style.display = 'block';
     if (stepSuccess) stepSuccess.style.display = 'none';
     resetDigits();
@@ -1156,6 +1158,21 @@ document.addEventListener('DOMContentLoaded', function () {
         verifyBtn.innerHTML = '<i class="fa-solid fa-shield-check"></i> Verify &amp; Submit';
       }
 
+      if (usingSharedNetcoderOtp) {
+        usingSharedNetcoderOtp = false;
+        if (leadStatusEl) {
+          leadStatusEl.textContent = savedData.email_sent === false
+            ? 'Registration saved (#' + savedData.application_no + '), but the confirmation email could not be sent.'
+            : 'Registration submitted (#' + savedData.application_no + '). Confirmation email sent.';
+          leadStatusEl.style.color = savedData.email_sent === false ? '#b45309' : '#059669';
+        }
+        form.reset();
+        if (typeof window.setRegMode === 'function') window.setRegMode('offline');
+        var completedDialog = document.querySelector('dialog.registration-popup[open]');
+        if (completedDialog) completedDialog.close();
+        return;
+      }
+
       if (stepVerify) stepVerify.style.display = 'none';
       if (stepSuccess) stepSuccess.style.display = 'block';
       if (modal) {
@@ -1265,6 +1282,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
     otpChannel = 'firebase';
     confirmationResult = null;
+    if (typeof window.triggerFirebasePhoneVerification === 'function') {
+      usingSharedNetcoderOtp = true;
+      var registrationDialog = document.querySelector('dialog.registration-popup[open]');
+      if (registrationDialog) registrationDialog.close();
+      window.triggerFirebasePhoneVerification({
+        phone: phone,
+        name: pendingPayload.name,
+        onVerified: function (code, verified, credential) {
+          if (verified) verifyOtpAndSave(code, credential);
+        }
+      });
+      return;
+    }
+    usingSharedNetcoderOtp = false;
     var subEl = document.querySelector('#itOtpStepVerify .it-otp-sub');
     if (subEl) {
       subEl.innerHTML = 'We are sending a 6-digit verification code via SMS to <strong id="itOtpPhoneLabel">+91 ' + phone + '</strong>.';
