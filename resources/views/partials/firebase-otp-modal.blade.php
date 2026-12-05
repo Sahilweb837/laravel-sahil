@@ -2,9 +2,6 @@
      NETCODER TECHNOLOGY - UNIVERSAL FIREBASE PHONE OTP VERIFICATION MODAL
      Real Firebase Phone SMS OTP with Invisible reCAPTCHA Preloader.
 ===================================================================== -->
-<!-- Google reCAPTCHA script preloaded for Firebase Auth -->
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-
 <div id="netcoderOtpModal" class="netcoder-otp-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="netcoderOtpHeading">
   <div class="netcoder-otp-backdrop" onclick="closeNetcoderOtpModal()"></div>
 

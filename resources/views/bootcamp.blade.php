@@ -980,6 +980,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>window.BOOTCAMP_IMAGES_PATH = "{{ asset('bootcampimages') }}";</script>
   <script src="{{ asset('js/bootcamp.js') }}"></script>
+  @include('partials.firebase-otp-modal')
+  <script src="{{ asset('js/public-form-otp.js') }}?v={{ file_exists(public_path('js/public-form-otp.js')) ? filemtime(public_path('js/public-form-otp.js')) : '1' }}"></script>
 </body>
 
 </html>

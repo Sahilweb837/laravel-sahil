@@ -812,5 +812,7 @@
         }
     });
     </script>
+    @include('partials.firebase-otp-modal')
+    <script src="{{ asset('js/public-form-otp.js') }}?v={{ file_exists(public_path('js/public-form-otp.js')) ? filemtime(public_path('js/public-form-otp.js')) : '1' }}"></script>
 </body>
 </html>

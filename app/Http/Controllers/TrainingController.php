@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
@@ -418,6 +419,8 @@ class TrainingController extends Controller
                 Session::forget('training_otp');
             }
 
+            $this->sendApplicationEmail($application, $validated, $normalizedDuration);
+
             return response()->json([
                 'success' => true,
                 'application_no' => $application->application_no,
@@ -703,5 +706,81 @@ class TrainingController extends Controller
                 );
             }
         } catch (\Throwable $e) {}
+    }
+
+    private function sendApplicationEmail(TrainingApplication $application, array $data, string $duration): void
+    {
+        $serviceId = config('services.emailjs.training_service_id');
+        $templateId = config('services.emailjs.training_template_id');
+        $publicKey = config('services.emailjs.public_key');
+        $privateKey = config('services.emailjs.private_key');
+
+        if (!$serviceId || !$templateId || !$publicKey || !$privateKey) {
+            Log::warning('Industrial Training notification email was skipped because EmailJS credentials are not configured.');
+            return;
+        }
+
+        $name = trim((string) $data['name']);
+        $email = strtolower(trim((string) $data['email']));
+        $phone = preg_replace('/[^0-9]/', '', (string) $data['phone']);
+        $college = trim((string) ($data['college'] ?? '')) ?: 'N/A';
+        $qualification = trim((string) ($data['qualification'] ?? '')) ?: 'Student';
+        $domain = trim((string) $data['course_domain']);
+        $mode = ucfirst((string) ($data['mode'] ?? 'offline'));
+        $durationLabel = $application->duration_label ?: $duration;
+        $applicationNo = (string) $application->application_no;
+
+        $params = [
+            'name' => $name,
+            'email' => $email,
+            'student_email' => $email,
+            'reply_to' => $email,
+            'phone' => $phone,
+            'number' => $phone,
+            'college' => $college,
+            'qualification' => $qualification,
+            'domain' => $domain,
+            'course_domain' => $domain,
+            'course' => $domain . ' - ' . $durationLabel . ' (' . strtoupper($mode) . ')',
+            'duration' => $durationLabel,
+            'mode' => $mode,
+            'application_no' => $applicationNo,
+            'application_id' => $applicationNo,
+            'date' => now()->format('d M Y'),
+            'slot' => 'Application ID: #' . $applicationNo,
+            'address' => $college . ' (' . $qualification . ')',
+            'message' => 'New Industrial Training Registration #' . $applicationNo
+                . ' | Name: ' . $name
+                . ' | Phone: +91 ' . $phone
+                . ' | Email: ' . $email
+                . ' | Mode: ' . $mode
+                . ' | Duration: ' . $durationLabel
+                . ' | Track: ' . $domain
+                . ' | College: ' . $college
+                . ' | Qualification: ' . $qualification,
+        ];
+
+        try {
+            $response = Http::timeout(15)->post('https://api.emailjs.com/api/v1.0/email/send', [
+                'service_id' => $serviceId,
+                'template_id' => $templateId,
+                'user_id' => $publicKey,
+                'accessToken' => $privateKey,
+                'template_params' => $params,
+            ]);
+
+            if (!$response->successful()) {
+                Log::warning('Industrial Training EmailJS notification failed.', [
+                    'application_no' => $applicationNo,
+                    'status' => $response->status(),
+                    'response' => substr($response->body(), 0, 500),
+                ]);
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Industrial Training EmailJS notification request failed.', [
+                'application_no' => $applicationNo,
+                'error' => $e->getMessage(),
+            ]);
+        }
     }
 }

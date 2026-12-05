@@ -596,5 +596,9 @@
     <script src="{{ asset('js/new.js') }}?v={{ file_exists(public_path('js/new.js')) ? filemtime(public_path('js/new.js')) : '20260930' }}"></script>
 
     @yield('scripts')
+
+    {{-- Shared Firebase OTP gate for public forms that do not already verify phones. --}}
+    @include('partials.firebase-otp-modal')
+    <script src="{{ asset('js/public-form-otp.js') }}?v={{ file_exists(public_path('js/public-form-otp.js')) ? filemtime(public_path('js/public-form-otp.js')) : '1' }}"></script>
 </body>
 </html>

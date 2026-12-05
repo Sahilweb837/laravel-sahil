@@ -799,10 +799,12 @@
 </div>
 
 @include('partials.payment-receipt-slip-modal')
+@include('partials.firebase-otp-modal')
 @endsection
 
 @push('scripts')
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="{{ asset('js/public-form-otp.js') }}?v={{ file_exists(public_path('js/public-form-otp.js')) ? filemtime(public_path('js/public-form-otp.js')) : '1' }}"></script>
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 <script>
     // Razorpay Configuration (Matches Netcoder Pre-Registration Setup)

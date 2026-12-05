@@ -1043,40 +1043,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  function sendEmailNotification(payload, applicationNo) {
-    if (typeof emailjs === 'undefined') return Promise.resolve();
-
-    var templateParams = {
-      name: payload.name,
-      email: payload.email,
-      student_email: payload.email,
-      reply_to: payload.email,
-      phone: payload.phone,
-      number: payload.phone,
-      address: (payload.college || 'N/A') + ' (' + (payload.qualification || 'Student') + ')',
-      course: payload.course_domain + ' - ' + payload.duration_label + ' (' + payload.mode.toUpperCase() + ')',
-      date: new Date().toLocaleDateString('en-IN'),
-      slot: 'App ID: #' + applicationNo,
-      message: 'New Industrial Training Registration #' + applicationNo +
-        ' | Name: ' + payload.name +
-        ' | Phone: +91 ' + payload.phone +
-        ' | Email: ' + payload.email +
-        ' | Mode: ' + payload.mode +
-        ' | Duration: ' + payload.duration_label +
-        ' | Track: ' + payload.course_domain +
-        ' | College: ' + (payload.college || 'N/A') +
-        ' | Qualification: ' + (payload.qualification || 'N/A')
-    };
-
-    return emailjs.send('service_fall03r', 'template_lvuwe08', templateParams).catch(function (err) {
-      console.warn('Primary EmailJS template failed, trying fallback:', err);
-      return emailjs.send('service_xukw6z4', 'template_ny7v7la', templateParams).catch(function (err2) {
-        console.warn('Fallback EmailJS notice:', err2);
-      });
-    });
-  }
-
-  function saveToDatabaseAndEmail(otpCode, firebaseUid) {
+  function saveTrainingApplication(otpCode, firebaseUid) {
     var applyUrl = window.IT_APPLY_URL || '/training-program/apply';
     var csrf = window.IT_CSRF_TOKEN || (document.querySelector('meta[name="csrf-token"]') && document.querySelector('meta[name="csrf-token"]').getAttribute('content')) || '';
 
@@ -1109,10 +1076,7 @@ document.addEventListener('DOMContentLoaded', function () {
         throw new Error((result.data && result.data.message) ? result.data.message : 'Could not save your registration.');
       }
 
-      var appNo = result.data.application_no || 'TRN-SAVED';
-      return sendEmailNotification(pendingPayload, appNo).then(function () {
-        return result.data;
-      });
+      return result.data;
     });
   }
 
@@ -1137,7 +1101,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     confirmationResult.confirm(code).then(function (cred) {
       var uid = cred && cred.user ? cred.user.uid : '';
-      return saveToDatabaseAndEmail(code, uid);
+      return saveTrainingApplication(code, uid);
     }).then(function (savedData) {
       isSubmitting = false;
       if (verifyBtn) {
