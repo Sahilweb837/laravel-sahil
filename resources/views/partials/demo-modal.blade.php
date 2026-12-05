@@ -77,7 +77,13 @@
     <div class="otp split-layout">
         <button type="button" class="close-btn" id="closeOtpBtn" aria-label="Close OTP Modal">&times;</button>
         <div class="otp-left">
-            <img src="{{ asset('images/otp-illustration.png') }}" alt="OTP Security Illustration" loading="lazy" decoding="async">
+            <img src="{{ asset('images/netcoder-otp-visual.webp') }}" alt="Student learning with a headset" loading="lazy" decoding="async">
+            <div class="demo-otp-visual-shade"></div>
+            <div class="demo-otp-visual-copy">
+                <p>YOUR NEXT CHAPTER STARTS HERE</p>
+                <h2>Skills that move<br>your future forward.</h2>
+                <span>Learn. Build. Grow.</span>
+            </div>
         </div>
         <div class="otp-right">
             <form action="" onsubmit="return false;">
@@ -98,12 +104,6 @@
                 <button type="button" class="otp-btn-verify">Verify OTP &amp; Book Demo</button>
                 <div style="text-align:center; margin-top:8px;">
                     <button type="button" id="demoResendOtpBtn" style="background:none; border:none; color:#FF5532; font-size:13px; font-weight:600; cursor:pointer; text-decoration:underline;">Resend OTP</button>
-                </div>
-                <div style="text-align:center; margin-top:10px;">
-                    <button type="button" id="demoResendOtpBtn" style="background:none; border:none; color:#FF5532; font-size:13px; font-weight:600; cursor:pointer; text-decoration:underline;">Resend OTP</button>
-                </div>
-                <div style="text-align:center; margin-top:10px;">
-                    <button type="button" id="demoResendOtpBtn" style="background:none; border:none; color:#ff5532; font-size:13px; font-weight:600; cursor:pointer; text-decoration:underline; padding:4px 8px;">Resend OTP</button>
                 </div>
             </form>
         </div>

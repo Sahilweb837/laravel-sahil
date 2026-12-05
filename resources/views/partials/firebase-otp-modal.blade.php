@@ -5,61 +5,59 @@
 <div id="netcoderOtpModal" class="netcoder-otp-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="netcoderOtpHeading">
   <div class="netcoder-otp-backdrop" onclick="closeNetcoderOtpModal()"></div>
 
-  <div class="netcoder-otp-card">
-    <!-- Close Button -->
-    <button type="button" class="netcoder-otp-close" onclick="closeNetcoderOtpModal()" aria-label="Close modal">&times;</button>
-
-    <!-- Header & Badge -->
-    <div class="netcoder-otp-header">
-      <div class="netcoder-otp-icon-wrap">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #ff5532;">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <path d="m9 12 2 2 4-4"/>
-        </svg>
-      </div>
-      <h3 id="netcoderOtpHeading" class="netcoder-otp-title">Verify Mobile Number</h3>
-      <p class="netcoder-otp-subtitle">
-        We sent a 6-digit OTP to <strong id="netcoderOtpPhoneDisplay" style="color: #111827;">+91 ----------</strong>. Enter it below to complete your registration.
-      </p>
-    </div>
-
-    <!-- 6 Segmented OTP Input Boxes -->
-    <div class="netcoder-otp-inputs-grid" id="netcoderOtpInputs">
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="netcoder-otp-digit" data-index="0" autocomplete="one-time-code" autofocus>
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="netcoder-otp-digit" data-index="1">
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="netcoder-otp-digit" data-index="2">
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="netcoder-otp-digit" data-index="3">
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="netcoder-otp-digit" data-index="4">
-      <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" class="netcoder-otp-digit" data-index="5">
-    </div>
-
-    <!-- Feedback & Error Status -->
-    <div id="netcoderOtpStatus" class="netcoder-otp-status" style="display: none;"></div>
-    <div id="netcoderOtpError" class="netcoder-otp-error" style="display: none;"></div>
-
-    <!-- Invisible Recaptcha Mount Point -->
-    <div id="netcoder-recaptcha-container"></div>
-
-    <!-- Action Buttons -->
-    <button type="button" id="netcoderVerifyOtpBtn" class="netcoder-otp-submit-btn" onclick="submitNetcoderOtp()">
-      <span id="netcoderVerifyBtnSpinner" class="netcoder-otp-spinner" style="display: none;"></span>
-      <span id="netcoderVerifyBtnText">Verify OTP &amp; Continue</span>
-    </button>
-
-    <!-- Resend Countdown -->
-    <div class="netcoder-otp-footer">
-      <div id="netcoderResendWrap" style="display: none;">
-        Didn't receive the OTP? 
-        <a href="javascript:void(0)" onclick="resendNetcoderOtp()" style="color: #ff5532; font-weight: 700; text-decoration: none;">Resend OTP</a>
-      </div>
-      <div id="netcoderTimerWrap">
-        Resend code in <strong id="netcoderOtpTimer" style="color: #ea580c;">30</strong>s
+  <section class="netcoder-otp-card" aria-labelledby="netcoderOtpHeading">
+    <div class="netcoder-otp-visual-panel">
+      <img src="{{ asset('images/netcoder-otp-visual.webp') }}" alt="Student listening to music" loading="lazy" decoding="async">
+      <div class="netcoder-otp-visual-shade"></div>
+      <div class="netcoder-otp-visual-copy">
+        <p>YOUR NEXT CHAPTER STARTS HERE</p>
+        <h2>Skills that move<br>your future forward.</h2>
+        <span>Learn. Build. Grow.</span>
       </div>
     </div>
-  </div>
+
+    <div class="netcoder-otp-form-panel">
+      <button type="button" class="netcoder-otp-close" onclick="closeNetcoderOtpModal()" aria-label="Close verification dialog">&times;</button>
+      <div class="netcoder-otp-form-content">
+        <p class="netcoder-otp-label"><span aria-hidden="true">&#10003;</span> SECURE VERIFICATION</p>
+        <h1 id="netcoderOtpHeading">Verify your number</h1>
+        <p class="netcoder-otp-description">Enter the 6-digit code sent by SMS to <strong id="netcoderOtpPhoneDisplay">+91 ----------</strong>.</p>
+
+        <label class="netcoder-otp-code-label" for="netcoderOtpDigit1">Verification code</label>
+        <div class="netcoder-otp-inputs-grid" id="netcoderOtpInputs" aria-label="6-digit verification code">
+          <input id="netcoderOtpDigit1" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 1" class="netcoder-otp-digit" data-index="0" autocomplete="one-time-code" autofocus>
+          <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 2" class="netcoder-otp-digit" data-index="1">
+          <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 3" class="netcoder-otp-digit" data-index="2">
+          <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 4" class="netcoder-otp-digit" data-index="3">
+          <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 5" class="netcoder-otp-digit" data-index="4">
+          <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 6" class="netcoder-otp-digit" data-index="5">
+        </div>
+
+        <div id="netcoderOtpStatus" class="netcoder-otp-status" style="display: none;" aria-live="polite"></div>
+        <div id="netcoderOtpError" class="netcoder-otp-error" style="display: none;" role="alert"></div>
+        <div id="netcoder-recaptcha-container"></div>
+
+        <button type="button" id="netcoderVerifyOtpBtn" class="netcoder-otp-submit-btn" onclick="submitNetcoderOtp()">
+          <span id="netcoderVerifyBtnSpinner" class="netcoder-otp-spinner" style="display: none;"></span>
+          <span id="netcoderVerifyBtnText">Verify phone number</span>
+          <span aria-hidden="true">&#8594;</span>
+        </button>
+
+        <div class="netcoder-otp-footer">
+          <div id="netcoderResendWrap" style="display: none;">
+            Didn't get a text? <button type="button" onclick="resendNetcoderOtp()">Resend code</button>
+          </div>
+          <div id="netcoderTimerWrap">Resend code in <strong id="netcoderOtpTimer">30</strong>s</div>
+        </div>
+        <p class="netcoder-otp-privacy">Your number is only used to secure your registration.</p>
+      </div>
+    </div>
+  </section>
 </div>
 
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
   .netcoder-otp-overlay {
     position: fixed;
     inset: 0;
@@ -67,25 +65,30 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(20, 29, 43, 0.42);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
     animation: netcoderOtpFadeIn 0.25s ease-out;
   }
   .netcoder-otp-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(15, 23, 42, 0.65);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: transparent;
   }
   .netcoder-otp-card {
     position: relative;
-    width: 100%;
-    max-width: 440px;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    width: min(860px, calc(100vw - 40px));
+    min-height: 490px;
+    max-height: calc(100dvh - 40px);
+    overflow: hidden;
     background: #ffffff;
-    border-radius: 20px;
-    padding: 32px 28px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05);
-    text-align: center;
+    border: 1px solid #e7ebf1;
+    border-radius: 18px;
+    box-shadow: 0 24px 75px rgba(24, 37, 58, 0.22);
     z-index: 10;
     animation: netcoderOtpScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -97,147 +100,279 @@
     from { transform: scale(0.92) translateY(10px); opacity: 0; }
     to { transform: scale(1) translateY(0); opacity: 1; }
   }
-  .netcoder-otp-close {
+  .netcoder-otp-visual-panel {
+    position: relative;
+    min-height: 490px;
+    overflow: hidden;
+    background: #192536;
+  }
+  .netcoder-otp-visual-panel > img {
     position: absolute;
-    top: 16px;
-    right: 18px;
-    background: #f1f5f9;
-    border: none;
-    font-size: 24px;
-    line-height: 1;
-    color: #64748b;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    cursor: pointer;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(0.88);
+  }
+  .netcoder-otp-visual-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16, 27, 43, 0.12), rgba(16, 27, 43, 0.12) 35%, rgba(16, 27, 43, 0.88));
+  }
+  .netcoder-otp-visual-copy {
+    position: absolute;
+    left: 30px;
+    right: 24px;
+    bottom: 34px;
+    color: #fff;
+  }
+  .netcoder-otp-visual-copy p {
+    margin: 0 0 13px;
+    color: #ffd1c7;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+  .netcoder-otp-visual-copy h2 {
+    margin: 0 0 15px;
+    color: #fff;
+    font-size: 26px;
+    line-height: 1.24;
+    letter-spacing: -0.6px;
+  }
+  .netcoder-otp-visual-copy span {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 12px;
+  }
+  .netcoder-otp-form-panel {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
+    min-width: 0;
+    padding: 48px 42px;
+    background: #fff;
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: #172033;
+  }
+  .netcoder-otp-form-content {
+    width: 100%;
+    max-width: 405px;
+  }
+  .netcoder-otp-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #e2e7ee;
+    border-radius: 9px;
+    background: #fff;
+    color: #718096;
+    font: 22px/1 Arial, sans-serif;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
   }
   .netcoder-otp-close:hover {
-    background: #e2e8f0;
-    color: #0f172a;
+    background: #f6f8fb;
+    border-color: #cdd5e0;
   }
-  .netcoder-otp-icon-wrap {
-    width: 58px;
-    height: 58px;
-    background: #fff5ef;
-    border: 1px solid #ffedd5;
-    border-radius: 16px;
-    display: inline-flex;
+  .netcoder-otp-label {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
-  }
-  .netcoder-otp-title {
-    font-size: 21px;
+    gap: 8px;
+    margin: 0 0 15px;
+    color: #e84c37;
+    font-size: 10px;
     font-weight: 800;
-    color: #0f172a;
-    margin: 0 0 8px 0;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.11em;
   }
-  .netcoder-otp-subtitle {
-    font-size: 13.5px;
-    color: #64748b;
-    line-height: 1.5;
-    margin: 0 0 24px 0;
+  .netcoder-otp-label span {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff0ed;
+    color: #eb513d;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .netcoder-otp-form-content h1 {
+    margin: 0 0 10px;
+    color: #172033;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+  }
+  .netcoder-otp-description {
+    margin: 0 0 26px;
+    color: #697589;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .netcoder-otp-description strong {
+    color: #273248;
+    font-weight: 700;
+  }
+  .netcoder-otp-code-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #344055;
+    font-size: 12px;
+    font-weight: 700;
   }
   .netcoder-otp-inputs-grid {
     display: flex;
-    gap: 8px;
     justify-content: center;
-    margin-bottom: 18px;
+    gap: 9px;
+    margin-bottom: 12px;
   }
   .netcoder-otp-digit {
-    width: 48px;
-    height: 54px;
-    border: 2px solid #e2e8f0;
-    border-radius: 12px;
-    font-size: 22px;
-    font-weight: 800;
-    text-align: center;
-    color: #0f172a;
-    background: #f8fafc;
-    transition: all 0.15s ease-in-out;
+    width: calc((100% - 45px) / 6);
+    min-width: 0;
+    height: 52px;
+    padding: 0;
+    border: 1px solid #d6deea;
+    border-radius: 9px;
     outline: none;
+    background: #fff;
+    color: #172033;
+    text-align: center;
+    font: 600 20px 'DM Sans', Arial, sans-serif;
+    transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
   }
   .netcoder-otp-digit:focus {
-    border-color: #ff5532;
-    background: #ffffff;
-    box-shadow: 0 0 0 4px rgba(255, 85, 50, 0.15);
+    border-color: #f45a43;
+    box-shadow: 0 0 0 3px rgba(244, 90, 67, 0.12);
   }
   .netcoder-otp-digit.is-filled {
-    border-color: #ff5532;
-    background: #ffffff;
+    border-color: #f45a43;
+    background: #fffaf9;
+  }
+  .netcoder-otp-status,
+  .netcoder-otp-error {
+    padding: 8px 10px;
+    margin: 8px 0 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.5;
   }
   .netcoder-otp-status {
-    font-size: 13px;
-    font-weight: 600;
-    color: #059669;
-    background: #ecfdf5;
     border: 1px solid #a7f3d0;
-    padding: 8px 12px;
-    border-radius: 8px;
-    margin-bottom: 16px;
+    background: #ecfdf5;
+    color: #087c57;
   }
   .netcoder-otp-error {
-    font-size: 13px;
-    font-weight: 600;
-    color: #dc2626;
-    background: #fef2f2;
     border: 1px solid #fecaca;
-    padding: 8px 12px;
-    border-radius: 8px;
-    margin-bottom: 16px;
+    background: #fef2f2;
+    color: #c93434;
   }
   .netcoder-otp-submit-btn {
-    width: 100%;
-    padding: 13px 20px;
-    background: #ff5532;
-    color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(255, 85, 50, 0.35);
-    transition: all 0.2s ease;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 9px;
+    background: #f45138;
+    color: #fff;
+    font: 700 13px 'DM Sans', Arial, sans-serif;
+    cursor: pointer;
+    transition: background 0.16s, transform 0.16s;
   }
-  .netcoder-otp-submit-btn:hover {
-    background: #e64522;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(255, 85, 50, 0.45);
-  }
+  .netcoder-otp-submit-btn:hover { background: #df432e; }
+  .netcoder-otp-submit-btn:active { transform: translateY(1px); }
   .netcoder-otp-submit-btn:disabled {
     opacity: 0.65;
     cursor: not-allowed;
     transform: none;
   }
-  .netcoder-otp-footer {
-    margin-top: 16px;
-    font-size: 13px;
-    color: #64748b;
-  }
   .netcoder-otp-spinner {
     width: 16px;
     height: 16px;
-    border: 2px solid #ffffff;
+    border: 2px solid #fff;
     border-top-color: transparent;
     border-radius: 50%;
     animation: netcoderOtpSpin 0.7s linear infinite;
-    display: inline-block;
   }
-  @keyframes netcoderOtpSpin {
-    to { transform: rotate(360deg); }
+  @keyframes netcoderOtpSpin { to { transform: rotate(360deg); } }
+  .netcoder-otp-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 17px;
+    padding-top: 15px;
+    border-top: 1px solid #edf0f4;
+    color: #7a8597;
+    font-size: 12px;
   }
-  @media (max-width: 480px) {
-    .netcoder-otp-card { padding: 24px 18px; }
-    .netcoder-otp-digit { width: 40px; height: 48px; font-size: 18px; }
+  .netcoder-otp-footer button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #ed513b;
+    font: 700 12px 'DM Sans', Arial, sans-serif;
+    cursor: pointer;
+  }
+  .netcoder-otp-footer button:hover { text-decoration: underline; }
+  .netcoder-otp-footer strong { color: #ea580c; }
+  .netcoder-otp-privacy {
+    margin: 19px 0 0;
+    color: #a1a9b5;
+    text-align: center;
+    font-size: 10px;
+  }
+  .netcoder-otp-privacy::before {
+    content: '\25c7';
+    margin-right: 6px;
+    color: #98a2b1;
+  }
+  @media (max-width: 680px) {
+    .netcoder-otp-overlay { padding: 14px; }
+    .netcoder-otp-card {
+      grid-template-columns: minmax(0, 1fr);
+      width: min(440px, calc(100vw - 28px));
+      min-height: 0;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      border-radius: 16px;
+    }
+    .netcoder-otp-visual-panel {
+      min-height: 142px;
+      height: 142px;
+    }
+    .netcoder-otp-visual-panel > img { object-position: center 42%; }
+    .netcoder-otp-visual-shade {
+      background: linear-gradient(90deg, rgba(16, 27, 43, 0.73), rgba(16, 27, 43, 0.2)), linear-gradient(0deg, rgba(16, 27, 43, 0.38), transparent);
+    }
+    .netcoder-otp-visual-copy {
+      left: 20px;
+      right: 20px;
+      bottom: 17px;
+    }
+    .netcoder-otp-visual-copy p { margin-bottom: 5px; font-size: 9px; }
+    .netcoder-otp-visual-copy h2 { margin-bottom: 0; font-size: 19px; line-height: 1.1; }
+    .netcoder-otp-visual-copy span { display: none; }
+    .netcoder-otp-form-panel { padding: 28px 22px 22px; }
+    .netcoder-otp-close { top: 14px; right: 14px; width: 30px; height: 30px; }
+    .netcoder-otp-label { margin-bottom: 10px; }
+    .netcoder-otp-form-content h1 { font-size: 24px; }
+    .netcoder-otp-description { margin-bottom: 21px; }
+    .netcoder-otp-inputs-grid { gap: 7px; }
+    .netcoder-otp-digit { width: calc((100% - 35px) / 6); height: 48px; }
+    .netcoder-otp-privacy { margin-top: 16px; }
+  }
+  @media (max-width: 360px) {
+    .netcoder-otp-inputs-grid { gap: 5px; }
+    .netcoder-otp-digit { width: calc((100% - 25px) / 6); height: 43px; font-size: 18px; }
   }
 </style>
 
@@ -271,6 +406,38 @@
     let currentCandidateName = "";
     let currentOnVerifiedCallback = null;
     let isVerifying = false;
+    let otpBodyLock = null;
+
+    function lockOtpPageScroll() {
+      if (otpBodyLock) return;
+      const body = document.body;
+      otpBodyLock = {
+        scrollY: window.scrollY || window.pageYOffset,
+        position: body.style.position,
+        top: body.style.top,
+        left: body.style.left,
+        right: body.style.right,
+        width: body.style.width
+      };
+      body.style.position = "fixed";
+      body.style.top = `-${otpBodyLock.scrollY}px`;
+      body.style.left = "0";
+      body.style.right = "0";
+      body.style.width = "100%";
+    }
+
+    function unlockOtpPageScroll() {
+      if (!otpBodyLock) return;
+      const body = document.body;
+      const saved = otpBodyLock;
+      otpBodyLock = null;
+      body.style.position = saved.position;
+      body.style.top = saved.top;
+      body.style.left = saved.left;
+      body.style.right = saved.right;
+      body.style.width = saved.width;
+      window.scrollTo(0, saved.scrollY);
+    }
 
     function loadScript(src, id) {
       return new Promise(function(resolve, reject) {
@@ -449,7 +616,10 @@
 
       // Open Modal
       const modal = document.getElementById("netcoderOtpModal");
-      if (modal) modal.style.display = "flex";
+      if (modal) {
+        lockOtpPageScroll();
+        modal.style.display = "flex";
+      }
       resetOtpInputs();
       showStatus("Connecting to verification service and dispatching SMS...");
 
@@ -551,27 +721,24 @@
       if (spinner) spinner.style.display = "inline-block";
       if (btnText) btnText.textContent = "Verifying Code...";
 
-      let isVerified = false;
+      let userCredential = null;
 
       // 1. Verify with real Firebase confirmationResult
       if (confirmationResult && typeof confirmationResult.confirm === "function") {
         try {
-          const userCredential = await confirmationResult.confirm(otpCode);
-          if (userCredential && userCredential.user) {
-            isVerified = true;
-          }
+          userCredential = await confirmationResult.confirm(otpCode);
         } catch (fbErr) {
           console.warn("Firebase code verification failed:", fbErr);
           showError("Invalid OTP code. Please enter the 6-digit code received on your phone.");
         }
       }
 
-      if (isVerified) {
+      if (userCredential && userCredential.user) {
         showStatus("Mobile number verified successfully!");
         setTimeout(function() {
           closeNetcoderOtpModal();
           if (typeof currentOnVerifiedCallback === "function") {
-            currentOnVerifiedCallback(otpCode, true);
+            currentOnVerifiedCallback(otpCode, true, userCredential);
           }
         }, 400);
       }
@@ -592,7 +759,15 @@
       const modal = document.getElementById("netcoderOtpModal");
       if (modal) modal.style.display = "none";
       if (resendTimerInterval) clearInterval(resendTimerInterval);
+      unlockOtpPageScroll();
     };
+
+    document.addEventListener("keydown", function(event) {
+      const modal = document.getElementById("netcoderOtpModal");
+      if (event.key === "Escape" && modal && modal.style.display !== "none") {
+        window.closeNetcoderOtpModal();
+      }
+    });
 
     // Initialize inputs when DOM is ready
     if (document.readyState === "loading") {

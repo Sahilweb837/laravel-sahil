@@ -107,7 +107,7 @@
     @yield('schema')
 
     <!-- css -->
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ file_exists(public_path('css/style.css')) ? filemtime(public_path('css/style.css')) : '1' }}">
     <link rel="stylesheet" href="{{ asset('css/blog.css') }}">
     <style>
         /* Keep the primary header navigation text-only; icons remain available in page content. */

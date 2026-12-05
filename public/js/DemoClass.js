@@ -434,6 +434,26 @@
     const closeOtpBtn = document.getElementById("closeOtpBtn");
     const resendOtpBtn = document.getElementById("demoResendOtpBtn");
 
+    function lockDemoPageForOtpRetry() {
+      if (document.body.style.position === "fixed") return;
+      demoPageScrollY = window.scrollY || window.pageYOffset;
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${demoPageScrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+    }
+
+    function unlockDemoPageAfterOtpRetry() {
+      if (!usingSharedDemoOtp || document.body.style.position !== "fixed") return;
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.width = "";
+      window.scrollTo(0, demoPageScrollY);
+    }
+
     let coderesult = null;
     let userInputOtp = "";
     let slot = "Morning";
@@ -441,6 +461,7 @@
     let otpConfirmedForCurrentBooking = false;
     let isSubmittingBooking = false;
     let isAutoVerifying = false;
+    let usingSharedDemoOtp = false;
     let webOtpAbortController = null;
 
     const disabledMorningStyles = {
@@ -463,6 +484,7 @@
     if (closeOtpBtn) {
       closeOtpBtn.addEventListener("click", () => {
         if (otpBox) otpBox.style.display = "none";
+        unlockDemoPageAfterOtpRetry();
         isAutoVerifying = false;
         otpConfirmedForCurrentBooking = false;
         isSubmittingBooking = false;
@@ -1064,8 +1086,30 @@
       isAutoVerifying = false;
 
       const demoModal = getDemoModal();
+
+      // Use the shared Netcoder OTP popup on the homepage as well, so it gets
+      // the same responsive layout and scroll handling as the other forms.
+      if (typeof window.triggerFirebasePhoneVerification === "function") {
+        usingSharedDemoOtp = true;
+        if (typeof window.closeForm === "function") {
+          window.closeForm();
+        } else if (demoModal) {
+          demoModal.style.display = "none";
+        }
+
+        window.triggerFirebasePhoneVerification({
+          phone: pendingBookingSnapshot ? pendingBookingSnapshot.phone : "",
+          name: pendingBookingSnapshot ? pendingBookingSnapshot.name : "Student",
+          onVerified: function () {
+            submitForm();
+          }
+        });
+        return;
+      }
+
+      usingSharedDemoOtp = false;
       if (demoModal) demoModal.style.display = "none";
-      if (otpBox) otpBox.style.display = "block";
+      if (otpBox) otpBox.style.display = "flex";
 
       if (inputs.length > 0) {
         setTimeout(() => inputs[0].focus(), 100);
@@ -1246,6 +1290,11 @@
           isSubmittingBooking = false;
           setOtpLoadingState(false);
           console.error("Demo EmailJS error:", error);
+
+          if (usingSharedDemoOtp && otpBox) {
+            lockDemoPageForOtpRetry();
+            otpBox.style.display = "flex";
+          }
 
           const indicator = ensureStatusIndicator();
           indicator.className = "otp-auto-status-indicator";

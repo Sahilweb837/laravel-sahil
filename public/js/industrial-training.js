@@ -1080,14 +1080,15 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  function verifyOtpAndSave() {
+  function verifyOtpAndSave(verifiedCode, verifiedCredential) {
     if (isSubmitting) return;
-    var code = getOtpCode();
+    var code = verifiedCode || getOtpCode();
+    var sharedOtpCredential = verifiedCredential && verifiedCredential.user ? verifiedCredential : null;
     if (code.length !== 6) {
       setStatus('Please enter all 6 digits of the OTP.', 'error');
       return;
     }
-    if (!confirmationResult) {
+    if (!sharedOtpCredential && !confirmationResult) {
       setStatus('Please wait for the OTP to be sent or click Resend OTP.', 'error');
       return;
     }
@@ -1099,7 +1100,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     setStatus('Verifying OTP and saving your registration...', '');
 
-    confirmationResult.confirm(code).then(function (cred) {
+    var credentialPromise = sharedOtpCredential
+      ? Promise.resolve(sharedOtpCredential)
+      : confirmationResult.confirm(code);
+
+    credentialPromise.then(function (cred) {
       var uid = cred && cred.user ? cred.user.uid : '';
       return saveTrainingApplication(code, uid);
     }).then(function (savedData) {
@@ -1111,6 +1116,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
       if (stepVerify) stepVerify.style.display = 'none';
       if (stepSuccess) stepSuccess.style.display = 'block';
+      if (modal) {
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
 
       var greetTitleEl = document.getElementById('itOtpGreetingTitle');
       var studentNameEl = document.getElementById('itOtpStudentName');
@@ -1159,7 +1168,12 @@ document.addEventListener('DOMContentLoaded', function () {
       var msg = (err && err.code === 'auth/invalid-verification-code')
         ? 'Invalid OTP code. Please check and try again.'
         : (err && err.message ? err.message : 'Verification failed. Please try again.');
-      setStatus(msg, 'error');
+      if (sharedOtpCredential && leadStatusEl) {
+        leadStatusEl.textContent = msg;
+        leadStatusEl.style.color = '#dc2626';
+      } else {
+        setStatus(msg, 'error');
+      }
     });
   }
 
@@ -1202,15 +1216,25 @@ document.addEventListener('DOMContentLoaded', function () {
       mode: (document.getElementById('regModeInput') ? document.getElementById('regModeInput').value : 'offline') || 'offline'
     };
 
-    var subEl = document.querySelector('#itOtpStepVerify .it-otp-sub');
-    if (subEl) {
-      subEl.innerHTML = 'We are sending a 6-digit verification code via SMS to <strong id="itOtpPhoneLabel">+91 ' + phone + '</strong>.';
-    } else if (phoneLabel) {
-      phoneLabel.textContent = '+91 ' + phone;
-    }
     otpChannel = 'firebase';
     confirmationResult = null;
-    openOtpModal();
-    sendFirebaseOtp(phone);
+    if (typeof window.triggerFirebasePhoneVerification === 'function') {
+      window.triggerFirebasePhoneVerification({
+        phone: phone,
+        name: pendingPayload.name,
+        onVerified: function (code, isVerified, credential) {
+          if (isVerified) verifyOtpAndSave(code, credential);
+        }
+      });
+    } else {
+      var subEl = document.querySelector('#itOtpStepVerify .it-otp-sub');
+      if (subEl) {
+        subEl.innerHTML = 'We are sending a 6-digit verification code via SMS to <strong id="itOtpPhoneLabel">+91 ' + phone + '</strong>.';
+      } else if (phoneLabel) {
+        phoneLabel.textContent = '+91 ' + phone;
+      }
+      openOtpModal();
+      sendFirebaseOtp(phone);
+    }
   });
 })();
