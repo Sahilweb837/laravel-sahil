@@ -281,6 +281,11 @@
     const modal = getDemoModal();
     if (!modal) return;
 
+    // Keep the fixed overlay outside page sections that may create stacking contexts.
+    if (modal.parentElement !== document.body) {
+      document.body.appendChild(modal);
+    }
+
     let prefill = {};
     if (triggerOrPrefill && typeof triggerOrPrefill === "object" && !(triggerOrPrefill instanceof Element)) {
       prefill = triggerOrPrefill;
