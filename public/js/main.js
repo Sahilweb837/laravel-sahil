@@ -1,10 +1,7 @@
 
 const EMAILJS_PUBLIC_KEY = "KWfyzx9eYKtFBBsFI";
 const EMAILJS_SERVICE_ID = "service_z9h61fa";
-const EMAILJS_TEMPLATE_ID = "template_a9tmzua";
-const BROCHURE_FALLBACK_EMAILJS_PUBLIC_KEY = "arbtZPAg8iH0kJRCt";
-const BROCHURE_FALLBACK_EMAILJS_SERVICE_ID = "service_fall03r";
-const BROCHURE_FALLBACK_EMAILJS_TEMPLATE_ID = "template_xlpq3cw";
+const EMAILJS_TEMPLATE_ID = "template_tobyepw";
 
 // Brochure email sends pass { publicKey: EMAILJS_PUBLIC_KEY } explicitly per call
 // so we do not clobber the global EmailJS key ("arbtZPAg8iH0kJRCt") used by Book Demo & Contact forms.
@@ -1368,6 +1365,70 @@ function showBrochureAlert(options) {
     alert(options.text || options.title || "");
 }
 
+function showBrochureSuccessPopup() {
+    if (document.getElementById("brochure-success-overlay")) return;
+
+    const styleId = "brochure-success-popup-styles";
+    if (!document.getElementById(styleId)) {
+        const style = document.createElement("style");
+        style.id = styleId;
+        style.textContent = `
+            .brochure-success-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:24px;background:rgba(255,255,255,.88);backdrop-filter:blur(7px);}
+            .brochure-success-card{position:relative;box-sizing:border-box;width:min(100%,376px);padding:42px 38px 30px;border:1px solid #f1f1f1;border-radius:18px;background:#fff;box-shadow:0 24px 70px rgba(25,25,25,.18);text-align:center;font-family:inherit;color:#171717;animation:brochure-success-in .22s ease-out;}
+            .brochure-success-close{position:absolute;top:12px;right:12px;width:30px;height:30px;border:0;border-radius:50%;background:#f6f6f6;color:#888;font-size:20px;line-height:1;cursor:pointer;}
+            .brochure-success-logo{display:block;width:118px;height:auto;max-height:42px;object-fit:contain;margin:0 auto 32px;}
+            .brochure-success-check{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 18px;border-radius:50%;background:#fff3eb;color:#ff5532;font-size:28px;font-weight:600;}
+            .brochure-success-eyebrow{margin:0 0 10px;color:#e9654d;font-size:9px;font-weight:800;letter-spacing:2px;}
+            .brochure-success-title{margin:0 auto 12px;max-width:265px;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-1px;}
+            .brochure-success-title span{color:#f2553b;}
+            .brochure-success-copy{margin:0 auto 20px;color:#8b8b8b;font-size:12px;line-height:1.7;}
+            .brochure-success-next{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:14px 16px;border:1px solid #fff0e8;border-radius:10px;background:#fff9f5;text-align:left;}
+            .brochure-success-clock{color:#ef795d;font-size:20px;}
+            .brochure-success-next strong,.brochure-success-next small{display:block;}
+            .brochure-success-next strong{margin-bottom:4px;color:#555;font-size:10px;}
+            .brochure-success-next small{color:#999;font-size:9px;line-height:1.5;}
+            .brochure-success-confirm{width:100%;min-height:40px;border:0;border-radius:6px;background:#ff5532;color:#fff;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+            .brochure-success-confirm:hover{background:#e94727;}
+            @keyframes brochure-success-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+            @media(max-width:420px){.brochure-success-card{padding:38px 24px 24px}.brochure-success-title{font-size:25px}}
+        `;
+        document.head.appendChild(style);
+    }
+
+    const overlay = document.createElement("div");
+    overlay.id = "brochure-success-overlay";
+    overlay.className = "brochure-success-overlay";
+    overlay.setAttribute("role", "presentation");
+    overlay.innerHTML = `
+        <section class="brochure-success-card" role="dialog" aria-modal="true" aria-labelledby="brochure-success-title" aria-describedby="brochure-success-description">
+            <button class="brochure-success-close" type="button" aria-label="Close">&times;</button>
+            <img class="brochure-success-logo" src="/images/logo.png" alt="Netcoder Technology">
+            <div class="brochure-success-check" aria-hidden="true">✓</div>
+            <p class="brochure-success-eyebrow">MESSAGE RECEIVED</p>
+            <h2 class="brochure-success-title" id="brochure-success-title">Thank you for <span>reaching out!</span></h2>
+            <p class="brochure-success-copy" id="brochure-success-description">Your brochure request has been submitted successfully. Our team will get back to you soon.</p>
+            <div class="brochure-success-next"><span class="brochure-success-clock" aria-hidden="true">◷</span><span><strong>What happens next?</strong><small>We’ll review your request and send the brochure to your email.</small></span></div>
+            <button class="brochure-success-confirm" type="button">Got it&nbsp; →</button>
+        </section>`;
+
+    const close = () => {
+        overlay.remove();
+        document.removeEventListener("keydown", onKeydown);
+        document.body.style.overflow = "";
+    };
+    const onKeydown = (event) => {
+        if (event.key === "Escape") close();
+    };
+
+    overlay.addEventListener("click", (event) => {
+        if (event.target === overlay || event.target.closest(".brochure-success-close, .brochure-success-confirm")) close();
+    });
+    document.addEventListener("keydown", onKeydown);
+    document.body.style.overflow = "hidden";
+    document.body.appendChild(overlay);
+    overlay.querySelector(".brochure-success-confirm").focus();
+}
+
 // Start the same shared Netcoder OTP modal used by the other public forms.
 function sendBrochureOtp() {
     if (!valiDateForm()) return;
@@ -1492,8 +1553,11 @@ function sendFormData() {
         mobile_number: number,
         phone_number: number,
         course: courseTitle,
+        course_name: courseTitle,
         page: document.title,
-        subject: "Brochure Request"
+        page_url: window.location.href,
+        subject: `Brochure Request - ${courseTitle}`,
+        message: `Brochure request received.\nName: ${name}\nEmail: ${email}\nPhone: ${number}\nCourse: ${courseTitle}\nPage: ${window.location.href}`
     };
 
     brochureSubmissionInProgress = true;
@@ -1502,40 +1566,11 @@ function sendFormData() {
         brochureSubmitBtn.textContent = "Submitting...";
     }
 
-    const sendBrochureEmail = () => emailjs
+    emailjs
         .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params, { publicKey: EMAILJS_PUBLIC_KEY })
-        .catch(error => {
-            const reason = String(error && (error.text || error.message) || "");
-            const isMissingTemplate = error && error.status === 404 || /template.{0,30}not found/i.test(reason);
-            if (!isMissingTemplate) throw error;
-
-            const fallbackParams = {
-                ...params,
-                type: "Brochure Request",
-                subject: `Brochure Request - ${courseTitle}`,
-                message: `Brochure request received.\nName: ${name}\nEmail: ${email}\nPhone: ${number}\nCourse: ${courseTitle}\nPage: ${window.location.href}`
-            };
-            return emailjs.send(
-                BROCHURE_FALLBACK_EMAILJS_SERVICE_ID,
-                BROCHURE_FALLBACK_EMAILJS_TEMPLATE_ID,
-                fallbackParams,
-                { publicKey: BROCHURE_FALLBACK_EMAILJS_PUBLIC_KEY }
-            );
-        });
-
-    sendBrochureEmail()
         .then(function (res) {
             brochureSubmissionInProgress = false;
-            showBrochureAlert({
-                title: "Thanks for submitting!",
-                text: "Your request has been received. The brochure will be sent to your email soon.",
-                icon: "success",
-                confirmButtonColor: "#FF5532",
-                customClass: {
-                    popup: 'custom-swal-popup',
-                    icon: 'custom-swal-icon'
-                }
-            });
+            showBrochureSuccessPopup();
 
             brochureOtpVerified = false;
             brochureOtpPhone = null;
