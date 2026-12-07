@@ -44,7 +44,6 @@ return [
     'emailjs' => [
         'training_service_id' => env('EMAILJS_TRAINING_SERVICE_ID', 'service_lerzdx6'),
         'training_template_id' => env('EMAILJS_TRAINING_TEMPLATE_ID', 'template_7o533bo'),
-        'brochure_template_id' => env('EMAILJS_BROCHURE_TEMPLATE_ID', 'template_tobyepw'),
         'public_key' => env('EMAILJS_PUBLIC_KEY', 'Ljkb416M26fW2j4GE'),
         'private_key' => env('EMAILJS_PRIVATE_KEY', ''),
     ],

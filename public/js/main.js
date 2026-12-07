@@ -1,3 +1,6 @@
+const BROCHURE_EMAILJS_PUBLIC_KEY = "Ljkb416M26fW2j4GE";
+const BROCHURE_EMAILJS_SERVICE_ID = "service_lerzdx6";
+const BROCHURE_EMAILJS_TEMPLATE_ID = "template_tobyepw";
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -1498,6 +1501,15 @@ function sendFormData() {
         return;
     }
 
+    if (!window.emailjs || typeof window.emailjs.send !== "function") {
+        showBrochureAlert({
+            title: "Email service unavailable",
+            text: "The email service did not load. Refresh the page and try again.",
+            icon: "error"
+        });
+        return;
+    }
+
     if (brochureSubmissionInProgress) return;
 
     const nameEl = getBrochureField("#name");
@@ -1518,6 +1530,27 @@ function sendFormData() {
     const email = emailEl.value.trim();
     const number = numberEl.value.trim();
     const courseTitle = (document.querySelector("h1, .page-title div, .banner h1, .course-heading")?.textContent || document.title || "Brochure").trim();
+    const params = {
+        name: name,
+        user_name: name,
+        from_name: name,
+        fullName: name,
+        email: email,
+        user_email: email,
+        from_email: email,
+        reply_to: email,
+        number: number,
+        phone: number,
+        mobile: number,
+        mobile_number: number,
+        phone_number: number,
+        course: courseTitle,
+        course_name: courseTitle,
+        page: document.title,
+        page_url: window.location.href,
+        subject: `Brochure Request - ${courseTitle}`,
+        message: `Brochure request received.\nName: ${name}\nEmail: ${email}\nPhone: ${number}\nCourse: ${courseTitle}\nPage: ${window.location.href}`
+    };
 
     brochureSubmissionInProgress = true;
     if (brochureSubmitBtn) {
@@ -1525,26 +1558,8 @@ function sendFormData() {
         brochureSubmitBtn.textContent = "Submitting...";
     }
 
-    fetch("/api/brochure/request", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-        },
-        body: JSON.stringify({
-            name: name,
-            email: email,
-            phone: number.replace(/\D/g, "").slice(-10),
-            course: courseTitle,
-            page: document.title,
-            page_url: window.location.href
-        })
-    })
-        .then(async function (response) {
-            const result = await response.json().catch(() => ({}));
-            if (!response.ok) throw new Error(result.message || "Unable to send brochure request. Please try again.");
-            return result;
-        })
+    window.emailjs
+        .send(BROCHURE_EMAILJS_SERVICE_ID, BROCHURE_EMAILJS_TEMPLATE_ID, params, { publicKey: BROCHURE_EMAILJS_PUBLIC_KEY })
         .then(function (res) {
             brochureSubmissionInProgress = false;
             showBrochureSuccessPopup();
@@ -1563,12 +1578,13 @@ function sendFormData() {
                 brochureSubmitBtn.disabled = false;
                 brochureSubmitBtn.textContent = "Retry Submission";
             }
+            const detail = error && (error.text || error.message);
             showBrochureAlert({
                 title: "Submission unsuccessful",
-                text: error && error.message ? error.message : "Your phone is verified. Please retry your request.",
+                text: detail ? `Your phone is verified, but the email could not be sent: ${detail}` : "Your phone is verified. Please retry your request.",
                 icon: "error"
             });
-            console.error("Brochure request error:", error);
+            console.error("Brochure EmailJS error:", error, "service:", BROCHURE_EMAILJS_SERVICE_ID, "template:", BROCHURE_EMAILJS_TEMPLATE_ID);
         });
 }
 
