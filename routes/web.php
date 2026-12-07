@@ -11,6 +11,10 @@ use App\Http\Controllers\AdminBlogController;
 use App\Http\Controllers\AdminLmsController;
 use App\Http\Controllers\FeedbackController;
 
+Route::post('/api/brochure/request', [\App\Http\Controllers\BrochureController::class, 'sendRequest'])
+    ->middleware('throttle:10,1')
+    ->name('api.brochure.request');
+
 // Clear Cache Route
 Route::get('/clear-cache', function () {
     try {
