@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Online Data Science, Machine Learning & AI Course in Himachal Pradesh & pan India')
+@section('title', 'Online Data Science & AI Course | Live Classes | Netcoder')
 @section('meta_description', 'Join Netcoder Technology’s Online Data Science, Machine Learning & AI Course and learn Python, AI, machine learning, Power BI, SQL, and analytics through live practical training and real-world projects.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/data-science-online">
@@ -12,7 +12,7 @@
   "@context": "https://schema.org",
   "@type": "Course",
   "name": "Online Data Science, Machine Learning & AI Training Program",
-  "description": "Professional online training covering Python, machine learning, artificial intelligence, Power BI, SQL, predictive analytics, and data visualization with practical learning.",
+  "description": "20-week live online Data Science & AI program with Python, SQL, Machine Learning, projects and 1:1 mentorship. Learn from anywhere in India. Free demo class.",
   "provider": {
     "@type": "Organization",
     "name": "Netcoder Technology",
