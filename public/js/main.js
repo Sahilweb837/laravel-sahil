@@ -1351,6 +1351,9 @@ const brochureSubmitBtn = brochureForm ? brochureForm.querySelector(".color-btn"
 let brochureConfirmationResult = null;
 let brochureOtpVerified = false;
 let brochureWebOtpAbortController = null;
+let brochureOtpPhone = null;
+let brochureFirebaseApp = null;
+let brochureSubmissionInProgress = false;
 
 function startBrochureWebOTPListener() {
     if (!('OTPCredential' in window)) {
@@ -1530,8 +1533,17 @@ function initBrochureFirebase() {
         return false;
     }
 
-    if (!firebase.apps.length) {
-        firebase.initializeApp(BROCHURE_FIREBASE_CONFIG);
+    try {
+        brochureFirebaseApp = firebase.apps.find(app => app.name === "brochure") ||
+            firebase.initializeApp(BROCHURE_FIREBASE_CONFIG, "brochure");
+    } catch (error) {
+        console.error("Brochure Firebase initialization error:", error);
+        showBrochureAlert({
+            title: "OTP service unavailable",
+            text: "Unable to initialize phone verification. Please try again later.",
+            icon: "error"
+        });
+        return false;
     }
 
     return true;
@@ -1582,6 +1594,14 @@ function sendBrochureOtp() {
 
     const numberEl = getBrochureField("#number");
     const phone = "+91" + numberEl.value.trim().replace(/\D/g, "");
+    if (brochureConfirmationResult && brochureOtpPhone !== phone) {
+        brochureConfirmationResult = null;
+        brochureOtpVerified = false;
+        brochureForm.querySelectorAll(".brochure-otp-input").forEach(input => {
+            input.value = "";
+            input.classList.remove("filled", "verified", "verifying");
+        });
+    }
     const otpWrap = getBrochureField(".brochure-otp-wrap");
     const otpActions = getBrochureField(".brochure-otp-actions");
     const resendBtn = getBrochureField(".brochure-resend-btn");
@@ -1593,16 +1613,19 @@ function sendBrochureOtp() {
     brochureSubmitBtn.textContent = "Sending OTP...";
     setBrochureStatus("");
 
+    const brochureAuth = brochureFirebaseApp.auth();
     if (!window.brochureRecaptchaVerifier) {
         window.brochureRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
             "brochure-recaptcha-container",
-            { size: "invisible" }
+            { size: "invisible" },
+            brochureAuth
         );
     }
 
-    firebase.auth().signInWithPhoneNumber(phone, window.brochureRecaptchaVerifier)
+    brochureAuth.signInWithPhoneNumber(phone, window.brochureRecaptchaVerifier)
         .then(result => {
             brochureConfirmationResult = result;
+            brochureOtpPhone = phone;
             brochureSubmitBtn.disabled = false;
             brochureSubmitBtn.textContent = "Download Brochure";
             if (otpActions) otpActions.style.display = "grid";
@@ -1646,6 +1669,12 @@ function verifyBrochureOtp(event) {
         setBrochureStatus("Please send OTP first.", "error");
         return;
     }
+    if (brochureOtpPhone !== "+91" + getBrochureField("#number").value.trim().replace(/\D/g, "")) {
+        brochureConfirmationResult = null;
+        brochureOtpVerified = false;
+        setBrochureStatus("The phone number changed. Send a new OTP to verify it.", "error");
+        return;
+    }
 
     if (verifyBtn) {
         verifyBtn.disabled = true;
@@ -1669,7 +1698,7 @@ function verifyBrochureOtp(event) {
                 brochureWebOtpAbortController = null;
             }
 
-            setBrochureStatus("✓ OTP verified successfully. Downloading brochure...", "success");
+            setBrochureStatus("OTP verified successfully. Submitting your request...", "success");
             setTimeout(() => {
                 sendFormData();
             }, 1200);
@@ -1702,6 +1731,7 @@ function sendFormData() {
         console.error("EmailJS is not loaded.");
         return;
     }
+    if (brochureSubmissionInProgress) return;
 
     const nameEl = getBrochureField("#name");
     const numberEl = getBrochureField("#number");
@@ -1741,11 +1771,18 @@ function sendFormData() {
         subject: "Brochure Request"
     };
 
+    brochureSubmissionInProgress = true;
+    if (brochureSubmitBtn) {
+        brochureSubmitBtn.disabled = true;
+        brochureSubmitBtn.textContent = "Submitting...";
+    }
+
     emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params, { publicKey: EMAILJS_PUBLIC_KEY })
         .then(function (res) {
+            brochureSubmissionInProgress = false;
             showBrochureAlert({
-                title: "Great Job!",
-                text: "Submission Successful! Your form has been received, and the brochure will be sent to your email soon.",
+                title: "Thanks for submitting!",
+                text: "Your request has been received. The brochure will be sent to your email soon.",
                 icon: "success",
                 confirmButtonColor: "#FF5532",
                 customClass: {
@@ -1756,7 +1793,11 @@ function sendFormData() {
 
             brochureOtpVerified = false;
             brochureConfirmationResult = null;
-            if (brochureSubmitBtn) brochureSubmitBtn.textContent = "Download Brochure";
+            brochureOtpPhone = null;
+            if (brochureSubmitBtn) {
+                brochureSubmitBtn.disabled = false;
+                brochureSubmitBtn.textContent = "Download Brochure";
+            }
 
             const verifyBtn = getBrochureField(".brochure-verify-btn");
             const otpWrap = getBrochureField(".brochure-otp-wrap");
@@ -1772,9 +1813,17 @@ function sendFormData() {
             });
         })
         .catch(function (error) {
+            brochureSubmissionInProgress = false;
+            if (brochureSubmitBtn) {
+                brochureSubmitBtn.disabled = false;
+                brochureSubmitBtn.textContent = "Retry Submission";
+            }
+            const errorDetail = error && (error.text || error.message)
+                ? ` Details: ${error.text || error.message}`
+                : "";
             showBrochureAlert({
-                title: "Something went wrong",
-                text: "Submission Unsuccessful. Please try again later!",
+                title: "Submission unsuccessful",
+                text: `Your phone is verified. Please retry your request.${errorDetail}`,
                 icon: "error"
             });
             console.error("EmailJS error:", error, "service:", EMAILJS_SERVICE_ID, "template:", EMAILJS_TEMPLATE_ID);
@@ -1788,7 +1837,11 @@ if (brochureSubmitBtn) {
 
     brochureSubmitBtn.addEventListener("click", (event) => {
         event.preventDefault();
-        sendBrochureOtp();
+        if (brochureOtpVerified) {
+            sendFormData();
+        } else {
+            sendBrochureOtp();
+        }
     });
 }
 

@@ -8,6 +8,28 @@
   const DEMO_EMAILJS_FALLBACK_TEMPLATE_ID = "template_xlpq3cw";
   let demoPageScrollY = 0;
 
+  function lockDemoPageScroll() {
+    if (!document.body || !document.body.style || document.body.style.position === "fixed") return;
+    demoPageScrollY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${demoPageScrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+  }
+
+  function unlockDemoPageScroll() {
+    if (!document.body || !document.body.style || document.body.style.position !== "fixed") return;
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    if (typeof window.scrollTo === "function") {
+      window.scrollTo(0, demoPageScrollY);
+    }
+  }
+
   const FALLBACK_COURSES = [
     { label: "Graphic Designing", path: "/foundation-graphic" },
     { label: "Web Designing", path: "/web-designing" },
@@ -171,7 +193,7 @@
         if (a.href) {
           path = new URL(a.href, window.location.origin).pathname.replace(/\/+$/, "");
         } else if (typeof a.getAttribute === "function") {
-          path = typeof a.getAttribute === "function" ? (a.getAttribute("href") || "").trim() : "";
+          path = (a.getAttribute("href") || "").trim();
         }
       } catch (e) {
         path = typeof a.getAttribute === "function" ? (a.getAttribute("href") || "").trim() : "";
@@ -323,12 +345,7 @@
     if (otpBox) otpBox.style.display = "none";
 
     if (modal.style.display !== "flex") {
-      demoPageScrollY = window.scrollY || window.pageYOffset;
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${demoPageScrollY}px`;
-      document.body.style.left = "0";
-      document.body.style.right = "0";
-      document.body.style.width = "100%";
+      lockDemoPageScroll();
     }
     modal.style.display = "flex";
     window.loadFirebaseSDKs().catch(err => console.error("Firebase load failed:", err));
@@ -338,12 +355,7 @@
     const modal = getDemoModal();
     if (modal && modal.style.display !== "none") {
       modal.style.display = "none";
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.left = "";
-      document.body.style.right = "";
-      document.body.style.width = "";
-      window.scrollTo(0, demoPageScrollY);
+      unlockDemoPageScroll();
     }
   };
 
@@ -434,26 +446,6 @@
     const closeOtpBtn = document.getElementById("closeOtpBtn");
     const resendOtpBtn = document.getElementById("demoResendOtpBtn");
 
-    function lockDemoPageForOtpRetry() {
-      if (document.body.style.position === "fixed") return;
-      demoPageScrollY = window.scrollY || window.pageYOffset;
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${demoPageScrollY}px`;
-      document.body.style.left = "0";
-      document.body.style.right = "0";
-      document.body.style.width = "100%";
-    }
-
-    function unlockDemoPageAfterOtpRetry() {
-      if (!usingSharedDemoOtp || document.body.style.position !== "fixed") return;
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.left = "";
-      document.body.style.right = "";
-      document.body.style.width = "";
-      window.scrollTo(0, demoPageScrollY);
-    }
-
     let coderesult = null;
     let userInputOtp = "";
     let slot = "Morning";
@@ -484,7 +476,7 @@
     if (closeOtpBtn) {
       closeOtpBtn.addEventListener("click", () => {
         if (otpBox) otpBox.style.display = "none";
-        unlockDemoPageAfterOtpRetry();
+        unlockDemoPageScroll();
         isAutoVerifying = false;
         otpConfirmedForCurrentBooking = false;
         isSubmittingBooking = false;
@@ -1101,6 +1093,7 @@
           phone: pendingBookingSnapshot ? pendingBookingSnapshot.phone : "",
           name: pendingBookingSnapshot ? pendingBookingSnapshot.name : "Student",
           onVerified: function () {
+            otpConfirmedForCurrentBooking = true;
             submitForm();
           }
         });
@@ -1292,7 +1285,7 @@
           console.error("Demo EmailJS error:", error);
 
           if (usingSharedDemoOtp && otpBox) {
-            lockDemoPageForOtpRetry();
+            lockDemoPageScroll();
             otpBox.style.display = "flex";
           }
 
@@ -1372,6 +1365,7 @@
         if (successModal) {
           successModal.style.display = "none";
         }
+        unlockDemoPageScroll();
         resetDemoFormFields();
       }
 
