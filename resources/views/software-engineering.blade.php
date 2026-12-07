@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Software Engineering with Python Course in Dharamshala')
 @section('canonical')
@@ -112,11 +112,11 @@
         </div>
         <div>
             <h2><span>Professional Software Engineering with Python Training</span></h2>
-            <p>Python is one of the most popular programming languages used in software development and automation technologies. Netcoder Technologyâ€™s Software Engineering with Python Course in Dharamshala is designed for students and aspiring developers who want practical programming and software development skills. Our program is ideal for learners searching for professional Python Training in Himachal Pradesh with practical coding experience and live project exposure.<br><br>
+            <p>Python is one of the most popular programming languages used in software development and automation technologies. Netcoder Technology’s Software Engineering with Python Course in Dharamshala is designed for students and aspiring developers who want practical programming and software development skills. Our program is ideal for learners searching for professional Python Training in Himachal Pradesh with practical coding experience and live project exposure.<br><br>
 
 The training covers <strong>Python Programming, Software Development Concepts, Database Management, Automation, APIs, Object-Oriented Programming, Web Technologies, and Real-World Python Projects </strong>through practical assignments and project-based learning. Students gain hands-on experience with modern development tools and software engineering workflows used in the IT industry. <br><br>
 
-Through practical coding and industry-focused mentorship, learners understand how software applications are developed and automated using Python technologies. Netcoder Technologyâ€™s Software Engineering with Python Training in Himachal Pradesh helps students build coding confidence and career-ready skills for opportunities in software development, backend programming, automation, and modern IT industries.
+Through practical coding and industry-focused mentorship, learners understand how software applications are developed and automated using Python technologies. Netcoder Technology’s Software Engineering with Python Training in Himachal Pradesh helps students build coding confidence and career-ready skills for opportunities in software development, backend programming, automation, and modern IT industries.
             </p>
             <a href="#" onclick="openBox()"class="color-btn">Book Demo class</a>
         </div>
@@ -466,7 +466,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹4L-16L</h3>
+                    <h3>₹4L-16L</h3>
                     <p>Average annual salary range for Python developers</p>
                 </div>
 
@@ -478,7 +478,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
             </div>
 
             <div class="industry-footer">
-                Python is the most versatile programming language today â€” from web development to AI, automation to data science, Python powers it all.
+                Python is the most versatile programming language today — from web development to AI, automation to data science, Python powers it all.
             </div>
 
         </div>

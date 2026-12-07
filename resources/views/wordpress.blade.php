@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'WordPress Course in Dharamshala | WordPress Training')
 @section('canonical')
@@ -112,11 +112,11 @@
         </div>
         <div>
             <h2><span>Professional WordPress Development Training</span></h2>
-            <p>WordPress powers millions of modern websites and is one of the most popular platforms for website development and blogging. Netcoder Technologyâ€™s WordPress Course in Dharamshala is designed for students, freelancers, entrepreneurs, and beginners who want practical website creation skills without advanced coding.<br>
+            <p>WordPress powers millions of modern websites and is one of the most popular platforms for website development and blogging. Netcoder Technology’s WordPress Course in Dharamshala is designed for students, freelancers, entrepreneurs, and beginners who want practical website creation skills without advanced coding.<br>
 
 The training covers <strong>WordPress Installation, Elementor, Theme Customization, Plugin Management, Responsive Website Design, Blog Creation, SEO Basics, and Business Website Development</strong> through practical assignments and live projects. Students gain hands-on experience building professional websites using real-world WordPress workflows.
 <br>
-Netcoder Technologyâ€™s WordPress Training in Himachal Pradesh helps learners build practical website development skills for opportunities in freelancing, blogging, website management, digital marketing support, and online business services.
+Netcoder Technology’s WordPress Training in Himachal Pradesh helps learners build practical website development skills for opportunities in freelancing, blogging, website management, digital marketing support, and online business services.
             </p>
             <a href="#"onclick="openBox()" class="color-btn">Book Demo class</a>
         </div>
@@ -556,7 +556,7 @@ Netcoder Technologyâ€™s WordPress Training in Himachal Pradesh helps learne
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹3L-8L</h3>
+                    <h3>₹3L-8L</h3>
                     <p>Average annual salary range for WordPress developers</p>
                 </div>
 
@@ -568,7 +568,7 @@ Netcoder Technologyâ€™s WordPress Training in Himachal Pradesh helps learne
             </div>
 
             <div class="industry-footer">
-                WordPress skills open endless opportunities â€” from building client websites to running your own freelance web design business.
+                WordPress skills open endless opportunities — from building client websites to running your own freelance web design business.
             </div>
 
         </div>

@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Web Development Course in Dharamshala | Web Developer Training')
 @section('canonical')
@@ -112,11 +112,11 @@
         </div>
         <div>
             <h2><span>Professional Web Development Training </span></h2>
-            <p>Web development powers modern websites, business platforms, and web applications used every day. Netcoder Technologyâ€™s Web Development Course in Dharamshala is designed for students, beginners, and aspiring developers who want practical skills in creating responsive and dynamic websites.
+            <p>Web development powers modern websites, business platforms, and web applications used every day. Netcoder Technology’s Web Development Course in Dharamshala is designed for students, beginners, and aspiring developers who want practical skills in creating responsive and dynamic websites.
 <br>
 The training covers <strong>HTML, CSS, JavaScript, Responsive Web Development, Frontend Development, Backend Basics, Database Integration, APIs, and Full Stack Web Concepts through practical coding assignments and live projects.</strong> Students gain hands-on experience building real websites and interactive web applications using modern development practices.
 <br>
-Netcoder Technologyâ€™s Web Development Training in Himachal Pradesh helps learners build strong coding foundations, development confidence, and practical skills for opportunities in frontend development, backend development, full-stack development, freelancing, and modern IT industries.
+Netcoder Technology’s Web Development Training in Himachal Pradesh helps learners build strong coding foundations, development confidence, and practical skills for opportunities in frontend development, backend development, full-stack development, freelancing, and modern IT industries.
             </p>
             <a href="#" onclick="openBox()"class="color-btn">Book Demo class</a>
         </div>
@@ -176,7 +176,7 @@ Netcoder Technologyâ€™s Web Development Training in Himachal Pradesh helps 
                     <h4>6.</h4>
                     <div>
                         <h4>Project and Portfolio Development</h4>
-                        <small>Planning, organizing, and carrying out a full-stack projectâ€”which includes testing and debuggingâ€”take up weeks fourteen and fifteen. After that, the students concentrate on developing an online portfolio website, exhibiting their projects and abilities, and getting ready for freelance work and job interviews.</small>
+                        <small>Planning, organizing, and carrying out a full-stack project—which includes testing and debugging—take up weeks fourteen and fifteen. After that, the students concentrate on developing an online portfolio website, exhibiting their projects and abilities, and getting ready for freelance work and job interviews.</small>
                     </div>
                 </li>
                 <!--  -->
@@ -478,7 +478,7 @@ Netcoder Technologyâ€™s Web Development Training in Himachal Pradesh helps 
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹4L-15L</h3>
+                    <h3>₹4L-15L</h3>
                     <p>Average annual salary range for web developers</p>
                 </div>
 
@@ -490,7 +490,7 @@ Netcoder Technologyâ€™s Web Development Training in Himachal Pradesh helps 
             </div>
 
             <div class="industry-footer">
-                Web development skills are essential â€” from startups to enterprises, every business needs robust, scalable web applications.
+                Web development skills are essential — from startups to enterprises, every business needs robust, scalable web applications.
             </div>
 
         </div>

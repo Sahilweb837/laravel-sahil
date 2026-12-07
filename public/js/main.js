@@ -2,6 +2,9 @@
 const EMAILJS_PUBLIC_KEY = "KWfyzx9eYKtFBBsFI";
 const EMAILJS_SERVICE_ID = "service_z9h61fa";
 const EMAILJS_TEMPLATE_ID = "template_a9tmzua";
+const BROCHURE_FALLBACK_EMAILJS_PUBLIC_KEY = "arbtZPAg8iH0kJRCt";
+const BROCHURE_FALLBACK_EMAILJS_SERVICE_ID = "service_fall03r";
+const BROCHURE_FALLBACK_EMAILJS_TEMPLATE_ID = "template_xlpq3cw";
 
 // Brochure email sends pass { publicKey: EMAILJS_PUBLIC_KEY } explicitly per call
 // so we do not clobber the global EmailJS key ("arbtZPAg8iH0kJRCt") used by Book Demo & Contact forms.
@@ -1499,7 +1502,28 @@ function sendFormData() {
         brochureSubmitBtn.textContent = "Submitting...";
     }
 
-    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params, { publicKey: EMAILJS_PUBLIC_KEY })
+    const sendBrochureEmail = () => emailjs
+        .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params, { publicKey: EMAILJS_PUBLIC_KEY })
+        .catch(error => {
+            const reason = String(error && (error.text || error.message) || "");
+            const isMissingTemplate = error && error.status === 404 || /template.{0,30}not found/i.test(reason);
+            if (!isMissingTemplate) throw error;
+
+            const fallbackParams = {
+                ...params,
+                type: "Brochure Request",
+                subject: `Brochure Request - ${courseTitle}`,
+                message: `Brochure request received.\nName: ${name}\nEmail: ${email}\nPhone: ${number}\nCourse: ${courseTitle}\nPage: ${window.location.href}`
+            };
+            return emailjs.send(
+                BROCHURE_FALLBACK_EMAILJS_SERVICE_ID,
+                BROCHURE_FALLBACK_EMAILJS_TEMPLATE_ID,
+                fallbackParams,
+                { publicKey: BROCHURE_FALLBACK_EMAILJS_PUBLIC_KEY }
+            );
+        });
+
+    sendBrochureEmail()
         .then(function (res) {
             brochureSubmissionInProgress = false;
             showBrochureAlert({

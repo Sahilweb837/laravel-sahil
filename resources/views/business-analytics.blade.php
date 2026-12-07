@@ -1,6 +1,6 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', 'Data Science & Business Analytics Course in Dharamshala Kangra H.P â€“ Netcoder Technology')
+@section('title', 'Data Science & Business Analytics Course in Dharamshala Kangra H.P – Netcoder Technology')
 @section('meta_description', 'Learn Data Science, Business Analytics, Python, Power BI, SQL, machine learning, and data visualization with practical training and real-world projects at Netcoder Technology.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/business-analytics">
@@ -11,7 +11,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Course",
-  "name": "Data Science & Business Analytics Course in Dharamshala, Kangra H.P â€“ Netcoder Technology",
+  "name": "Data Science & Business Analytics Course in Dharamshala, Kangra H.P – Netcoder Technology",
   "description": "Professional training program covering Python, Power BI, SQL, machine learning, data visualization, and business analytics with practical learning.",
   "provider": {
     "@type": "Organization",
@@ -454,7 +454,7 @@
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹5L-18L</h3>
+                    <h3>₹5L-18L</h3>
                     <p>Average annual salary range for business analysts</p>
                 </div>
 
@@ -466,7 +466,7 @@
             </div>
 
             <div class="industry-footer">
-                Business analytics skills are transforming industries â€” data-driven decision making is essential for every modern organization.
+                Business analytics skills are transforming industries — data-driven decision making is essential for every modern organization.
             </div>
 
         </div>

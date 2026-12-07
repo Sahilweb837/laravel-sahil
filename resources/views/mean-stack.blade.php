@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'MEAN Stack Development Course in Dharamshala')
 @section('canonical')
@@ -112,11 +112,11 @@
         </div>
         <div>
             <h2><span>MEAN Stack Development Course</span></h2>
-            <p>MEAN Stack Development is one of the fastest-growing technologies in modern web development. Netcoder Technologyâ€™s MEAN Stack Development Course in Dharamshala is designed for students and aspiring developers who want practical frontend and backend development skills using modern JavaScript technologies. Our program is ideal for learners searching for professional MEAN Stack Training in Himachal Pradesh with real project experience and practical coding exposure. <br>
+            <p>MEAN Stack Development is one of the fastest-growing technologies in modern web development. Netcoder Technology’s MEAN Stack Development Course in Dharamshala is designed for students and aspiring developers who want practical frontend and backend development skills using modern JavaScript technologies. Our program is ideal for learners searching for professional MEAN Stack Training in Himachal Pradesh with real project experience and practical coding exposure. <br>
 
 The training covers <strong>MongoDB, Express.js, Angular, Node.js, REST APIs, responsive web development, database management, Git & GitHub, and real-world web application development</strong> through practical assignments and live projects. Students gain hands-on experience with modern full-stack technologies used in the software industry.
 <br>
-Through practical coding and industry-focused mentorship, learners understand how modern web applications are developed, connected with databases, and deployed using full-stack technologies. Netcoder Technologyâ€™s MEAN Stack Training in Himachal Pradesh helps students build coding confidence, development skills, and career readiness for opportunities in web development, software engineering, frontend development, and backend development.
+Through practical coding and industry-focused mentorship, learners understand how modern web applications are developed, connected with databases, and deployed using full-stack technologies. Netcoder Technology’s MEAN Stack Training in Himachal Pradesh helps students build coding confidence, development skills, and career readiness for opportunities in web development, software engineering, frontend development, and backend development.
             </p>
             <a href="#"onclick="openBox()" class="color-btn">Book Demo class</a>
         </div>
@@ -492,7 +492,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹5L-15L</h3>
+                    <h3>₹5L-15L</h3>
                     <p>Average annual salary range for MEAN developers</p>
                 </div>
 
@@ -504,7 +504,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
             </div>
 
             <div class="industry-footer">
-                MEAN stack skills are valuable for enterprise development â€” Angular's structured framework combined with Node.js creates powerful, scalable applications.
+                MEAN stack skills are valuable for enterprise development — Angular's structured framework combined with Node.js creates powerful, scalable applications.
             </div>
 
         </div>

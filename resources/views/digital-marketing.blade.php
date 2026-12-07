@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Best Digital Marketing Course in Dharamshala, Kangra, H.P. | Netcoder Technology')
 @section('canonical')
@@ -112,7 +112,7 @@
         </div>
         <div>
             <h2><span>Digital Marketing Course & Training</span></h2>
-            <p>Digital marketing has become one of the fastest-growing career fields in todayâ€™s online business and branding industry. Netcoder Technologyâ€™s Digital Marketing course in Dharamshala is designed to help students, freelancers, entrepreneurs, and professionals build practical skills in online marketing, advertising, and digital brand growth.<br>
+            <p>Digital marketing has become one of the fastest-growing career fields in today’s online business and branding industry. Netcoder Technology’s Digital Marketing course in Dharamshala is designed to help students, freelancers, entrepreneurs, and professionals build practical skills in online marketing, advertising, and digital brand growth.<br>
 
 The training program covers <STRONG>SEO, Google Ads, Meta Ads, social media marketing, content marketing, branding, YouTube marketing, analytics, and performance marketing</STRONG> through practical assignments, live projects, and real-world campaign strategies. Students gain hands-on experience working with modern digital marketing tools and audience engagement techniques used across industries.<br>
 
@@ -552,7 +552,7 @@ With project-based learning, expert mentorship, and practical campaign experienc
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹3L-12L</h3>
+                    <h3>₹3L-12L</h3>
                     <p>Average annual salary range for digital marketers</p>
                 </div>
 
@@ -564,7 +564,7 @@ With project-based learning, expert mentorship, and practical campaign experienc
             </div>
 
             <div class="industry-footer">
-                Digital marketing skills are essential â€” every business needs online visibility, customer engagement, and data-driven marketing strategies to grow.
+                Digital marketing skills are essential — every business needs online visibility, customer engagement, and data-driven marketing strategies to grow.
             </div>
 
         </div>

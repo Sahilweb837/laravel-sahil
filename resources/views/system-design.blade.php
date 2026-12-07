@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'System Design & Operating System Course in Dharamshala')
 @section('canonical')
@@ -112,11 +112,11 @@
         </div>
         <div>
             <h2><span>Professional System Design & Operating System Training</span></h2>
-            <p>System Design and Operating System concepts are essential foundations of modern software engineering and scalable application development. Netcoder Technologyâ€™s System Design & Operating System Course in Dharamshala is designed for students and IT learners who want practical knowledge of software architecture, backend technologies, and operating systems. Our program is ideal for learners searching for professional System Design Training in Himachal Pradesh with practical learning exposure.<br>
+            <p>System Design and Operating System concepts are essential foundations of modern software engineering and scalable application development. Netcoder Technology’s System Design & Operating System Course in Dharamshala is designed for students and IT learners who want practical knowledge of software architecture, backend technologies, and operating systems. Our program is ideal for learners searching for professional System Design Training in Himachal Pradesh with practical learning exposure.<br>
 
 The training covers <strong>Operating System Concepts, Process Management, Memory Management, Software Architecture, Scalable System Design, Database Design, APIs, Backend Architecture, and Distributed Systems</strong> through practical assignments and project-based learning. Students gain hands-on understanding of how modern software systems and operating systems work in real-world IT environments.
 <br>
-Through practical learning and industry-focused mentorship, learners understand how scalable applications manage processes, databases, performance, and backend systems. Netcoder Technologyâ€™s System Design & Operating System Training in Himachal Pradesh helps students build analytical thinking and career-ready skills for opportunities in software engineering, backend development, and system architecture.
+Through practical learning and industry-focused mentorship, learners understand how scalable applications manage processes, databases, performance, and backend systems. Netcoder Technology’s System Design & Operating System Training in Himachal Pradesh helps students build analytical thinking and career-ready skills for opportunities in software engineering, backend development, and system architecture.
             </p>
             <a href="#"onclick="openBox()" class="color-btn">Book Demo class</a>
         </div>
@@ -604,7 +604,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹5L-20L</h3>
+                    <h3>₹5L-20L</h3>
                     <p>Average annual salary range for system architects</p>
                 </div>
 
@@ -616,7 +616,7 @@ Through practical learning and industry-focused mentorship, learners understand 
             </div>
 
             <div class="industry-footer">
-                System design skills are crucial for senior engineering roles â€” understanding how to build scalable, reliable systems is essential for career growth.
+                System design skills are crucial for senior engineering roles — understanding how to build scalable, reliable systems is essential for career growth.
             </div>
 
         </div>

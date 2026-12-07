@@ -16,7 +16,7 @@ Route::get('/clear-cache', function () {
     try {
         \Illuminate\Support\Facades\Artisan::call('optimize:clear');
         return '<div style="font-family:sans-serif; padding:40px; text-align:center;">'
-             . '<h2 style="color:green;">âœ“ Cache Cleared Successfully!</h2>'
+             . '<h2 style="color:green;">&#10003; Cache Cleared Successfully!</h2>'
              . '<p>All view, config, route, and application caches have been cleared on the server.</p>'
              . '<a href="' . url('/blog') . '" style="display:inline-block; margin-top:20px; padding:10px 20px; background:#4f46e5; color:#fff; text-decoration:none; border-radius:5px;">Go to Blog</a>'
              . '</div>';

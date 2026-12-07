@@ -1,6 +1,6 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', 'Animation Course in Dharamshala, Kangra H.P. | Netcoder Technology â€“ Animation Training Institute')
+@section('title', 'Animation Course in Dharamshala, Kangra H.P. | Netcoder Technology – Animation Training Institute')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/animation">
 @endsection
@@ -82,7 +82,7 @@
         </div>
         <div>
             <h1><span>Diploma in 2D & 3D Animation in Dharamshala</span></h1>
-            <p>Build creative and professional animation skills with Netcoder Technologyâ€™s industry-focused Animation Course in Dharamshala. Learn character design, sketching, 2D & 3D animation, motion graphics, rigging, texturing, and rendering using tools like Adobe Animate, Maya, Blender, and After Effects.
+            <p>Build creative and professional animation skills with Netcoder Technology’s industry-focused Animation Course in Dharamshala. Learn character design, sketching, 2D & 3D animation, motion graphics, rigging, texturing, and rendering using tools like Adobe Animate, Maya, Blender, and After Effects.
 
 With practical projects, portfolio development, and expert mentorship, this course helps students prepare for careers in animation, multimedia, gaming, VFX, and digital content creation.
             </p>
@@ -135,7 +135,7 @@ With practical projects, portfolio development, and expert mentorship, this cour
                     <div>
                         <h4>Motion Graphics & Compositing </h4>
                         <small>Create engaging explainer videos, logo animations, and motion graphics using Adobe After
-                            Effects. Learn compositing techniques to merge elements seamlessly â€“ a must-have skill for
+                            Effects. Learn compositing techniques to merge elements seamlessly – a must-have skill for
                             students exploring VFX courses in Himachal Pradesh.</small>
                     </div>
                 </li>
@@ -485,7 +485,7 @@ With practical projects, portfolio development, and expert mentorship, this cour
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹3L-10L</h3>
+                    <h3>₹3L-10L</h3>
                     <p>Average annual salary range for animators</p>
                 </div>
 
@@ -497,7 +497,7 @@ With practical projects, portfolio development, and expert mentorship, this cour
             </div>
 
             <div class="industry-footer">
-                Animation skills are in high demand â€” from films and gaming to advertising and e-learning, visual storytelling drives modern digital media.
+                Animation skills are in high demand — from films and gaming to advertising and e-learning, visual storytelling drives modern digital media.
             </div>
 
         </div>

@@ -1,7 +1,7 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'AutoCAD Course in Dharamshala, Kangra, H.P | CAD Training at Netcoder Technology')
-@section('meta_description', 'Join Netcoder Technologyâ€™s AutoCAD Course in Dharamshala and learn 2D drafting, 3D modeling, CAD design, rendering, and technical drawing with practical training and real-world projects.')
+@section('meta_description', 'Join Netcoder Technology’s AutoCAD Course in Dharamshala and learn 2D drafting, 3D modeling, CAD design, rendering, and technical drawing with practical training and real-world projects.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/autocad">
 @endsection
@@ -100,7 +100,7 @@ src="https://www.facebook.com/tr?id=3468135446837756&ev=PageView&noscript=1"
         </div>
         <div>
             <h1><span>AutoCAD Course & Training in Dharamshala</span></h1>
-            <p>Learn professional 2D and 3D drafting skills with Netcoder Technologyâ€™s AutoCAD Course in Dharamshala. This practical training program is designed for students, engineers, architects, interior designers, and mechanical engineering learners who want to build expertise in computer-aided design and technical drafting.
+            <p>Learn professional 2D and 3D drafting skills with Netcoder Technology’s AutoCAD Course in Dharamshala. This practical training program is designed for students, engineers, architects, interior designers, and mechanical engineering learners who want to build expertise in computer-aided design and technical drafting.
 
 The course covers AutoCAD fundamentals, 2D drafting, 3D modeling, floor planning, dimensioning, rendering, and technical drawing techniques through hands-on projects and real-world practice. With expert mentorship and practical learning, students gain the confidence to work on architectural, civil, interior, and mechanical design projects professionally.</p>
             <a href="#" onclick="openBox()" class="color-btn">Book Demo class</a>
@@ -664,7 +664,7 @@ The course covers AutoCAD fundamentals, 2D drafting, 3D modeling, floor planning
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹3L-8L</h3>
+                    <h3>₹3L-8L</h3>
                     <p>Average annual salary range for CAD professionals</p>
                 </div>
 
@@ -676,7 +676,7 @@ The course covers AutoCAD fundamentals, 2D drafting, 3D modeling, floor planning
             </div>
 
             <div class="industry-footer">
-                AutoCAD skills are fundamental â€” from architecture to engineering, precise technical drafting is essential for construction and manufacturing industries.
+                AutoCAD skills are fundamental — from architecture to engineering, precise technical drafting is essential for construction and manufacturing industries.
             </div>
 
         </div>

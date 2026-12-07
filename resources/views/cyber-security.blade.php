@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Cyber Security Course in Dharamshala, Kangra, H.P | Ethical Hacking Training"')
 @section('canonical')
@@ -56,11 +56,11 @@
         </div>
         <div>
             <h2><span>Complete Cyber Security Course</span></h2>
-            <p>Cyber Security is one of the most important technologies in todayâ€™s digital world as businesses focus on protecting data, networks, and online systems from cyber threats. Netcoder Technologyâ€™s Cyber Security Course in Dharamshala is designed for students, IT learners, and aspiring ethical hackers who want practical skills in cybersecurity and digital protection. Our program is ideal for learners searching for professional Cyber Security Training in Himachal Pradesh with practical learning experience.<br><br>
+            <p>Cyber Security is one of the most important technologies in today’s digital world as businesses focus on protecting data, networks, and online systems from cyber threats. Netcoder Technology’s Cyber Security Course in Dharamshala is designed for students, IT learners, and aspiring ethical hackers who want practical skills in cybersecurity and digital protection. Our program is ideal for learners searching for professional Cyber Security Training in Himachal Pradesh with practical learning experience.<br><br>
 
 The training covers <strong>Ethical Hacking, Network Security, Penetration Testing, Kali Linux, Cyber Defense, Web Application Security, Vulnerability Assessment, and Security Tools</strong> through practical assignments and live projects. Students gain hands-on experience with modern cybersecurity techniques used in the IT industry.<br><br>
 
-Through practical learning and industry-focused mentorship, learners understand how cyber attacks happen and how security professionals protect systems and digital infrastructure. Netcoder Technologyâ€™s Cyber Security Training in Himachal Pradesh helps students build technical confidence and career-ready skills for opportunities in cybersecurity, ethical hacking, and network security.
+Through practical learning and industry-focused mentorship, learners understand how cyber attacks happen and how security professionals protect systems and digital infrastructure. Netcoder Technology’s Cyber Security Training in Himachal Pradesh helps students build technical confidence and career-ready skills for opportunities in cybersecurity, ethical hacking, and network security.
             </p>
             <a href="#"onclick="openBox()" class="color-btn">Book Demo class</a>
         </div>
@@ -418,7 +418,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹5L-20L</h3>
+                    <h3>₹5L-20L</h3>
                     <p>Average annual salary range for security professionals</p>
                 </div>
 
@@ -430,7 +430,7 @@ Through practical learning and industry-focused mentorship, learners understand 
             </div>
 
             <div class="industry-footer">
-                Cybersecurity skills are non-negotiable â€” every organization needs security professionals to protect against rising cyber threats and data breaches.
+                Cybersecurity skills are non-negotiable — every organization needs security professionals to protect against rising cyber threats and data breaches.
             </div>
 
         </div>

@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'SEO Course in Dharamshala | Search Engine Optimization Training')
 @section('canonical')
@@ -112,11 +112,11 @@
         </div>
         <div>
             <h2><span>Professional SEO Training Program</span></h2>
-            <p>SEO (Search Engine Optimization) is one of the most important skills for improving website visibility and online business growth. Netcoder Technologyâ€™s SEO Course in Dharamshala is designed for students, freelancers, entrepreneurs, bloggers, and digital marketing learners who want practical skills in website ranking and search engine optimization. Our program is ideal for learners searching for professional SEO Training in Himachal Pradesh with practical learning experience. <br>
+            <p>SEO (Search Engine Optimization) is one of the most important skills for improving website visibility and online business growth. Netcoder Technology’s SEO Course in Dharamshala is designed for students, freelancers, entrepreneurs, bloggers, and digital marketing learners who want practical skills in website ranking and search engine optimization. Our program is ideal for learners searching for professional SEO Training in Himachal Pradesh with practical learning experience. <br>
 
 The training covers <strong>On-Page SEO, Off-Page SEO, Technical SEO, keyword research, Google Search Console, Google Analytics, link building, local SEO, and website optimization strategies</strong> through practical assignments and live projects. Students gain hands-on experience with modern SEO tools and ranking techniques used in digital marketing industries.<br>
 
-Through practical learning and industry-focused mentorship, learners understand how websites rank on Google and how businesses improve online visibility using SEO strategies. Netcoder Technologyâ€™s SEO Training in Himachal Pradesh helps students build optimization skills and career-ready knowledge for opportunities in SEO, digital marketing, freelancing, blogging, and online business growth.
+Through practical learning and industry-focused mentorship, learners understand how websites rank on Google and how businesses improve online visibility using SEO strategies. Netcoder Technology’s SEO Training in Himachal Pradesh helps students build optimization skills and career-ready knowledge for opportunities in SEO, digital marketing, freelancing, blogging, and online business growth.
             </p>
             <a href="#"onclick="openBox()" class="color-btn">Book Demo class</a>
         </div>
@@ -502,7 +502,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹3L-12L</h3>
+                    <h3>₹3L-12L</h3>
                     <p>Average annual salary range for SEO professionals</p>
                 </div>
 
@@ -514,7 +514,7 @@ Through practical learning and industry-focused mentorship, learners understand 
             </div>
 
             <div class="industry-footer">
-                SEO skills drive real business results â€” organic search remains the largest source of website traffic and customer acquisition.
+                SEO skills drive real business results — organic search remains the largest source of website traffic and customer acquisition.
             </div>
 
         </div>

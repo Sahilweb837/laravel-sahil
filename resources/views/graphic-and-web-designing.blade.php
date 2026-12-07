@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Graphic & Web Designing Course in Dharamshala, Kangra, Himachal Pradesh')
 @section('canonical')
@@ -112,7 +112,7 @@
         </div>
         <div>
             <h2><span>Professional Graphic & Web Designing Training</span></h2>
-            <p>Graphic and Web Designing are among the most in-demand creative skills in todayâ€™s digital media and online business industry. Netcoder Technologyâ€™s Graphic & Web Designing course in Dharamshala is designed to help students, freelancers, and creative learners build practical visual design and responsive website designing skills used in modern digital platforms.<br>
+            <p>Graphic and Web Designing are among the most in-demand creative skills in today’s digital media and online business industry. Netcoder Technology’s Graphic & Web Designing course in Dharamshala is designed to help students, freelancers, and creative learners build practical visual design and responsive website designing skills used in modern digital platforms.<br>
 
 The training program covers <strong>Photoshop, Illustrator, branding, typography, HTML, CSS, responsive web design, UI concepts, website layouts, and digital creative tools through practical assignments and real-world projects. </strong>Students gain hands-on experience designing creative graphics, modern web pages, and digital branding assets using industry-standard tools and technologies.<br>
 
@@ -491,7 +491,7 @@ With project-based learning, portfolio development, and expert mentorship, this 
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹3.5L-10L</h3>
+                    <h3>₹3.5L-10L</h3>
                     <p>Average annual salary range for design professionals</p>
                 </div>
 
@@ -503,7 +503,7 @@ With project-based learning, portfolio development, and expert mentorship, this 
             </div>
 
             <div class="industry-footer">
-                Combined graphic and web design skills give you a competitive edge â€” businesses need professionals who can handle both branding and website creation.
+                Combined graphic and web design skills give you a competitive edge — businesses need professionals who can handle both branding and website creation.
             </div>
 
         </div>

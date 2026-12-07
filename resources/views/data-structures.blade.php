@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Algorithms & Data Structures in Python Course in Dharamshala')
 @section('canonical')
@@ -112,7 +112,7 @@
         </div>
         <div>
             <h2><span>Algorithms & Data Structures (DSA) in Python Course</span></h2>
-            <p>Algorithms and Data Structures are the foundation of modern software development and technical problem-solving. Netcoder Technologyâ€™s Algorithms & Data Structures in Python course is designed to help students and aspiring developers build strong programming logic, coding efficiency, and analytical thinking skills. <br>
+            <p>Algorithms and Data Structures are the foundation of modern software development and technical problem-solving. Netcoder Technology’s Algorithms & Data Structures in Python course is designed to help students and aspiring developers build strong programming logic, coding efficiency, and analytical thinking skills. <br>
 
 The training program covers Python fundamentals, arrays, linked lists, stacks, queues, trees, sorting algorithms, searching techniques, recursion, problem-solving strategies, and coding optimization through practical assignments and live coding practice. Students gain hands-on experience solving real coding challenges and implementing efficient algorithms.<br>
 
@@ -512,7 +512,7 @@ With expert mentorship, project-based learning, and practical coding exercises, 
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹5L-25L</h3>
+                    <h3>₹5L-25L</h3>
                     <p>Average salary range for engineers with strong DSA</p>
                 </div>
 
@@ -524,7 +524,7 @@ With expert mentorship, project-based learning, and practical coding exercises, 
             </div>
 
             <div class="industry-footer">
-                Mastering data structures and algorithms is the single most impactful investment for your programming career â€” it's the gateway to top tech companies.
+                Mastering data structures and algorithms is the single most impactful investment for your programming career — it's the gateway to top tech companies.
             </div>
 
         </div>

@@ -1,7 +1,7 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Data Analytics Training in Dharamshala, Kangra, H.P | Power BI & SQL Training')
-@section('meta_description', 'Join Netcoder Technologyâ€™s Data Analytics Course in Dharamshala, Kangra, H.P and learn Power BI, SQL, Excel, dashboard creation, data visualization, and business analytics with practical training.')
+@section('meta_description', 'Join Netcoder Technology’s Data Analytics Course in Dharamshala, Kangra, H.P and learn Power BI, SQL, Excel, dashboard creation, data visualization, and business analytics with practical training.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/data-analytics">
 @endsection
@@ -431,7 +431,7 @@
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹4L-14L</h3>
+                    <h3>₹4L-14L</h3>
                     <p>Average annual salary range for data analysts</p>
                 </div>
 
@@ -443,7 +443,7 @@
             </div>
 
             <div class="industry-footer">
-                Data analytics skills are essential across all industries â€” every organization needs professionals who can turn data into actionable business insights.
+                Data analytics skills are essential across all industries — every organization needs professionals who can turn data into actionable business insights.
             </div>
 
         </div>

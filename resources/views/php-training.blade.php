@@ -1,7 +1,7 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'PHP Training Course in Dharamshala | Netcoder Technology')
-@section('meta_description', 'Join Netcoder Technologyâ€™s PHP Training Course in Dharamshala to learn PHP, MySQL, Laravel, REST APIs, and dynamic web application development with live projects.')
+@section('meta_description', 'Join Netcoder Technology’s PHP Training Course in Dharamshala to learn PHP, MySQL, Laravel, REST APIs, and dynamic web application development with live projects.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/php-training">
 @endsection
@@ -12,11 +12,11 @@
         </div>
         <div>
             <h2><span>Professional PHP Development Training</span></h2>
-            <p>PHP is one of the most popular technologies for backend and dynamic website development. Netcoder Technologyâ€™s PHP Training Course in Dharamshala is designed for students and aspiring developers who want practical skills in backend programming and modern web development. Our program is ideal for learners searching for professional PHP Training in Himachal Pradesh with live project experience and practical coding exposure.<br>
+            <p>PHP is one of the most popular technologies for backend and dynamic website development. Netcoder Technology’s PHP Training Course in Dharamshala is designed for students and aspiring developers who want practical skills in backend programming and modern web development. Our program is ideal for learners searching for professional PHP Training in Himachal Pradesh with live project experience and practical coding exposure.<br>
 
 The training covers <strong>PHP programming, MySQL database management, backend development, APIs, dynamic website development, form handling, authentication systems, and Git & GitHub </strong>through practical assignments and real-world projects. Students gain hands-on experience with modern backend technologies used in the software industry.
 <br>
-Through practical coding and industry-focused mentorship, learners understand how modern websites and web applications are developed and managed using backend technologies. Netcoder Technologyâ€™s PHP Training in Himachal Pradesh helps students build coding confidence and career-ready skills for opportunities in web development and backend programming.
+Through practical coding and industry-focused mentorship, learners understand how modern websites and web applications are developed and managed using backend technologies. Netcoder Technology’s PHP Training in Himachal Pradesh helps students build coding confidence and career-ready skills for opportunities in web development and backend programming.
             </p>
             <a href="#"onclick="openBox()" class="color-btn">Book Demo class</a>
         </div>
@@ -374,7 +374,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹3L-10L</h3>
+                    <h3>₹3L-10L</h3>
                     <p>Average annual salary range for PHP developers</p>
                 </div>
 
@@ -386,7 +386,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
             </div>
 
             <div class="industry-footer">
-                PHP remains the backbone of the web â€” from WordPress to Laravel, PHP powers the majority of websites and web applications worldwide.
+                PHP remains the backbone of the web — from WordPress to Laravel, PHP powers the majority of websites and web applications worldwide.
             </div>
 
         </div>

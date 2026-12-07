@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'No.1 Ethical Hacking Training Institute in Dharamshala, Kangra, Himachal Pradesh.')
 @section('canonical')
@@ -112,7 +112,7 @@
         </div>
         <div>
             <h1><span>Professional Ethical Hacking & Cyber Security Training</span></h1>
-            <p>Cyber security and ethical hacking are among the fastest-growing career fields in todayâ€™s digital technology industry. Netcoder Technologyâ€™s Ethical Hacking course in Dharamshala is designed to help students, IT learners, and professionals build practical cyber security and penetration testing skills used in modern security environments.<br>
+            <p>Cyber security and ethical hacking are among the fastest-growing career fields in today’s digital technology industry. Netcoder Technology’s Ethical Hacking course in Dharamshala is designed to help students, IT learners, and professionals build practical cyber security and penetration testing skills used in modern security environments.<br>
 
 The training program covers ethical hacking concepts, Linux fundamentals, penetration testing, network security, vulnerability assessment, cyber laws, security testing tools, and cyber defense techniques through practical assignments, live labs, and real-world security exercises. Students gain hands-on experience working with modern cyber security tools and ethical hacking methodologies used across industries.<br>
 
@@ -599,19 +599,19 @@ With project-based learning, practical labs, and expert mentorship, this program
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹5L-22L</h3>
+                    <h3>₹5L-22L</h3>
                     <p>Average annual salary range for ethical hackers</p>
                 </div>
 
                 <div class="stat-card">
                     <h3>3.5M</h3>
-                    <p>Unfilled cybersecurity jobs globally â€” huge demand</p>
+                    <p>Unfilled cybersecurity jobs globally — huge demand</p>
                 </div>
 
             </div>
 
             <div class="industry-footer">
-                Ethical hacking skills are critical â€” organizations actively hire security professionals to proactively identify and fix vulnerabilities before attackers exploit them.
+                Ethical hacking skills are critical — organizations actively hire security professionals to proactively identify and fix vulnerabilities before attackers exploit them.
             </div>
 
         </div>

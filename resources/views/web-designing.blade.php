@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Web Designing Course in Dharamshala | Web Design Training')
 @section('canonical')
@@ -112,11 +112,11 @@
         </div>
         <div>
             <h2><span>Creative Web Designing Training Program</span></h2>
-            <p>A professionally designed website is one of the most important parts of any modern business or digital brand. Netcoder Technologyâ€™s Web Designing Course in Dharamshala is designed for students, creative learners, freelancers, and beginners who want to learn how visually attractive and responsive websites are created for real businesses and users.
+            <p>A professionally designed website is one of the most important parts of any modern business or digital brand. Netcoder Technology’s Web Designing Course in Dharamshala is designed for students, creative learners, freelancers, and beginners who want to learn how visually attractive and responsive websites are created for real businesses and users.
 
 This practical training program focuses on both creativity and technical implementation. Students learn how websites are structured, styled, optimized for mobile devices, and designed for better user experience. <br>The course covers <strong>HTML, CSS, Responsive Web Design, Bootstrap, Website Layout Design, User Interface Concepts, Landing Page Design, Mobile-Friendly Design, and Modern Frontend Design Techniques </strong>through live practical projects and website creation exercises.<br>
 
-Unlike theory-based learning, our training focuses heavily on practical website designing workflows used in todayâ€™s web industry. Students work on real website layouts, portfolio pages, responsive business websites, and creative design projects that help improve both design thinking and frontend implementation skills.
+Unlike theory-based learning, our training focuses heavily on practical website designing workflows used in today’s web industry. Students work on real website layouts, portfolio pages, responsive business websites, and creative design projects that help improve both design thinking and frontend implementation skills.
 
 For learners searching for a professional Web Designing Institute in Dharamshala or practical Web Design Training in Himachal Pradesh, this course provides industry-oriented learning with creative exposure and hands-on experience. Netcoder Technology helps students build strong design fundamentals, visual creativity, responsive design understanding, and career-ready skills for opportunities in web designing, UI design, frontend development support, freelancing, and digital creative industries.
             </p>
@@ -468,7 +468,7 @@ For learners searching for a professional Web Designing Institute in Dharamshala
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹3L-9L</h3>
+                    <h3>₹3L-9L</h3>
                     <p>Average annual salary range for web designers</p>
                 </div>
 
@@ -480,7 +480,7 @@ For learners searching for a professional Web Designing Institute in Dharamshala
             </div>
 
             <div class="industry-footer">
-                Web design skills are essential â€” every modern business needs a responsive, visually attractive website to connect with customers online.
+                Web design skills are essential — every modern business needs a responsive, visually attractive website to connect with customers online.
             </div>
 
         </div>

@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Social Media Marketing Course in Dharamshala | Netcoder Technology')
 @section('canonical')
@@ -112,11 +112,11 @@
         </div>
         <div>
             <h2><span>Professional Social Media Marketing Training</span></h2>
-            <p>Social Media Marketing is one of the most important digital marketing skills for brands, businesses, influencers, and content creators. Netcoder Technologyâ€™s Social Media Marketing Course in Dharamshala is designed for students, freelancers, entrepreneurs, and digital marketing learners who want practical skills in online branding and audience engagement. Our program is ideal for learners searching for professional Social Media Marketing Training in Himachal Pradesh with practical marketing experience.<br>
+            <p>Social Media Marketing is one of the most important digital marketing skills for brands, businesses, influencers, and content creators. Netcoder Technology’s Social Media Marketing Course in Dharamshala is designed for students, freelancers, entrepreneurs, and digital marketing learners who want practical skills in online branding and audience engagement. Our program is ideal for learners searching for professional Social Media Marketing Training in Himachal Pradesh with practical marketing experience.<br>
 
 The training covers <strong>Instagram marketing, Facebook marketing, content creation, reels marketing, Meta Ads, branding strategies, audience engagement, social media analytics, and digital campaign management</strong> through practical assignments and live projects. Students gain hands-on experience with modern social media marketing tools and techniques used by businesses and brands.
 <br>
-Through practical learning and industry-focused mentorship, learners understand how businesses grow online visibility and audience engagement using social media platforms. Netcoder Technologyâ€™s Social Media Marketing Training in Himachal Pradesh helps students build creative marketing skills and career-ready knowledge for opportunities in digital marketing, social media management, content creation, freelancing, and online business growth.</p>
+Through practical learning and industry-focused mentorship, learners understand how businesses grow online visibility and audience engagement using social media platforms. Netcoder Technology’s Social Media Marketing Training in Himachal Pradesh helps students build creative marketing skills and career-ready knowledge for opportunities in digital marketing, social media management, content creation, freelancing, and online business growth.</p>
             <a href="#"onclick="openBox()" class="color-btn">Book Demo class</a>
         </div>
     </div>
@@ -504,7 +504,7 @@ Through practical learning and industry-focused mentorship, learners understand 
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹3L-10L</h3>
+                    <h3>₹3L-10L</h3>
                     <p>Average annual salary range for social media marketers</p>
                 </div>
 
@@ -516,7 +516,7 @@ Through practical learning and industry-focused mentorship, learners understand 
             </div>
 
             <div class="industry-footer">
-                Social media marketing skills are indispensable â€” every brand needs a strong social media presence to connect with customers and drive growth.
+                Social media marketing skills are indispensable — every brand needs a strong social media presence to connect with customers and drive growth.
             </div>
 
         </div>

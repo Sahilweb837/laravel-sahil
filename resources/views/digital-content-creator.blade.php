@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Digital Content Creator Course in Dharamshala | Netcoder Technology')
 @section('canonical')
@@ -56,7 +56,7 @@
         </div>
         <div>
             <h2><span>Digital Content Creator</span></h2>
-            <p>Digital content creation has become one of the fastest-growing career opportunities in todayâ€™s social media and digital marketing industry. Netcoder Technologyâ€™s Digital Content Creator course is designed to help <strong>students, influencers, freelancers, entrepreneurs, </strong>and creative learners develop professional content production and visual storytelling skills. <br>
+            <p>Digital content creation has become one of the fastest-growing career opportunities in today’s social media and digital marketing industry. Netcoder Technology’s Digital Content Creator course is designed to help <strong>students, influencers, freelancers, entrepreneurs, </strong>and creative learners develop professional content production and visual storytelling skills. <br>
 
 The training program covers <strong>video editing, reels creation, social media content strategy, graphic content design, branding, storytelling, YouTube content production, photography basics, and digital media tools</strong> through practical assignments and real-world projects. Students gain hands-on experience creating engaging digital content for modern online platforms.<br>
 
@@ -449,7 +449,7 @@ With project-based learning, expert mentorship, and practical creative training,
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹2.5L-8L</h3>
+                    <h3>₹2.5L-8L</h3>
                     <p>Average annual salary range for content creators</p>
                 </div>
 
@@ -461,7 +461,7 @@ With project-based learning, expert mentorship, and practical creative training,
             </div>
 
             <div class="industry-footer">
-                Content creation skills are in massive demand â€” every brand needs engaging video and visual content to attract and retain their audience online.
+                Content creation skills are in massive demand — every brand needs engaging video and visual content to attract and retain their audience online.
             </div>
 
         </div>
@@ -811,7 +811,7 @@ With project-based learning, expert mentorship, and practical creative training,
     <div class="accordion-item">
       <div class="accordion-header"><h5>Which Editing Software & Creative Tools Are Covered?</h5></div>
       <div class="accordion-content">
-        <p>The training includes practical exposure to video editing, graphic design, branding, and digital content production tools used in todayâ€™s creator industry.</p>
+        <p>The training includes practical exposure to video editing, graphic design, branding, and digital content production tools used in today’s creator industry.</p>
       </div>
     </div>
     <div class="accordion-item">

@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Data Science Course in Dharamshala | Netcoder Technology')
 @section('canonical')
@@ -38,7 +38,7 @@
 
     {
       "@type": "Question",
-      "name": "Why Are AI & Machine Learning Important In Todayâ€™s Industry?",
+      "name": "Why Are AI & Machine Learning Important In Today’s Industry?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Modern industries use AI and machine learning for automation, business analytics, recommendation systems, customer insights, prediction models, and intelligent software solutions."
@@ -112,11 +112,11 @@
         </div>
         <div>
             <h2><span>Data Science, Machine Learning & AI Course</span></h2>
-            <p>Data Science, Machine Learning, and Artificial Intelligence are transforming todayâ€™s digital industry and creating high-demand career opportunities. Netcoder Technologyâ€™s <strong>Data Science, Machine Learning & AI Course in Dharamshala</strong> is designed for students, graduates, and professionals who want practical skills in analytics, AI, automation, and modern data technologies. This program is ideal for learners searching for professional Machine Learning & AI Training in Himachal Pradesh with industry-focused practical learning.<br>
+            <p>Data Science, Machine Learning, and Artificial Intelligence are transforming today’s digital industry and creating high-demand career opportunities. Netcoder Technology’s <strong>Data Science, Machine Learning & AI Course in Dharamshala</strong> is designed for students, graduates, and professionals who want practical skills in analytics, AI, automation, and modern data technologies. This program is ideal for learners searching for professional Machine Learning & AI Training in Himachal Pradesh with industry-focused practical learning.<br>
 
 The training covers <strong>Python programming, machine learning, artificial intelligence, generative AI basics, data visualization, predictive analytics, Power BI, and real-world AI projects through practical assignments and live project-based </strong>learning. Students gain hands-on experience with modern tools and technologies used in the data science and AI industry.<br>
 
-Through practical training and industry mentorship, learners understand how businesses use AI and machine learning for automation, analytics, and intelligent decision-making. Netcoder Technologyâ€™s Data Science & AI Training in Himachal Pradesh helps students build analytical thinking, technical confidence, and career-ready skills for opportunities in AI, machine learning, data analytics, and modern technology industries.
+Through practical training and industry mentorship, learners understand how businesses use AI and machine learning for automation, analytics, and intelligent decision-making. Netcoder Technology’s Data Science & AI Training in Himachal Pradesh helps students build analytical thinking, technical confidence, and career-ready skills for opportunities in AI, machine learning, data analytics, and modern technology industries.
             </p>
             <a href="#" onclick="openBox()" class="color-btn">Book Demo class</a>
         </div>
@@ -200,7 +200,7 @@ Through practical training and industry mentorship, learners understand how busi
                     <div>
                         <h4>Model Selection , Feature Engineering and Hyperparameter Tuning </h4>
                         <small>
-                            The topics covered in this course include selecting, managing imbalanced data, hyperparameter tuning, and feature engineering. By preprocessing data, choosing pertinent features, and fine-tuning model parametersâ€”especially for unbalanced datasetsâ€”participants learn how to maximize model performance. To address class imbalance, they investigate methods like resampling, ensemble approaches, and class weighting using Python libraries like scikit-learn. 
+                            The topics covered in this course include selecting, managing imbalanced data, hyperparameter tuning, and feature engineering. By preprocessing data, choosing pertinent features, and fine-tuning model parameters—especially for unbalanced datasets—participants learn how to maximize model performance. To address class imbalance, they investigate methods like resampling, ensemble approaches, and class weighting using Python libraries like scikit-learn. 
                         </small>
                     </div>
                 </li>
@@ -493,7 +493,7 @@ Through practical training and industry mentorship, learners understand how busi
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹6L-25L</h3>
+                    <h3>₹6L-25L</h3>
                     <p>Average annual salary range for data scientists</p>
                 </div>
 
@@ -505,7 +505,7 @@ Through practical training and industry mentorship, learners understand how busi
             </div>
 
             <div class="industry-footer">
-                Data science and machine learning skills are revolutionizing every industry â€” from healthcare to finance, AI-driven solutions are the future.
+                Data science and machine learning skills are revolutionizing every industry — from healthcare to finance, AI-driven solutions are the future.
             </div>
 
         </div>
@@ -847,7 +847,7 @@ Through practical training and industry mentorship, learners understand how busi
       </div>
     </div>
     <div class="accordion-item">
-      <div class="accordion-header"><h5>Why Are AI & Machine Learning Important In Todayâ€™s Industry?</h5></div>
+      <div class="accordion-header"><h5>Why Are AI & Machine Learning Important In Today’s Industry?</h5></div>
       <div class="accordion-content">
         <p>Modern industries use AI and machine learning for automation, business analytics, recommendation systems, customer insights, prediction models, and intelligent software solutions.</p>
       </div>

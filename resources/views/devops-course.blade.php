@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'DevOps Course in Dharamshala | DevOps Training Program')
 @section('canonical')
@@ -56,7 +56,7 @@
         </div>
         <div>
             <h2><span>Professional DevOps Training Program</span></h2>
-            <p>DevOps is transforming the way modern applications are developed, deployed, and managed in todayâ€™s technology industry. Netcoder Technologyâ€™s DevOps course is designed to help students and IT professionals build practical skills in automation, cloud infrastructure, continuous integration, deployment pipelines, and system management. <br><br>
+            <p>DevOps is transforming the way modern applications are developed, deployed, and managed in today’s technology industry. Netcoder Technology’s DevOps course is designed to help students and IT professionals build practical skills in automation, cloud infrastructure, continuous integration, deployment pipelines, and system management. <br><br>
 
 The training program covers Linux fundamentals, <strong>Git & GitHub, Docker, Kubernetes, Jenkins, CI/CD pipelines, cloud deployment concepts, automation workflows, and infrastructure management</strong> through live practical sessions and real-world projects. Students gain hands-on experience working with modern DevOps tools and deployment environments used across the software industry.<br><br>
 
@@ -455,7 +455,7 @@ With practical training, project-based learning, and expert mentorship, this pro
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹6L-22L</h3>
+                    <h3>₹6L-22L</h3>
                     <p>Average annual salary range for DevOps engineers</p>
                 </div>
 
@@ -467,7 +467,7 @@ With practical training, project-based learning, and expert mentorship, this pro
             </div>
 
             <div class="industry-footer">
-                DevOps skills bridge development and operations â€” automating deployment, scaling infrastructure, and ensuring reliability are essential for modern software delivery.
+                DevOps skills bridge development and operations — automating deployment, scaling infrastructure, and ensuring reliability are essential for modern software delivery.
             </div>
 
         </div>

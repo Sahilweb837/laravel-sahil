@@ -1,7 +1,7 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Graphic Design Course in Dharamshala | Netcoder Technology')
-@section('meta_description', 'Join Netcoder Technologyâ€™s Graphic Design Course in Dharamshala and learn Photoshop, Illustrator, branding, visual design, typography, and creative design skills through practical training and projects.')
+@section('meta_description', 'Join Netcoder Technology’s Graphic Design Course in Dharamshala and learn Photoshop, Illustrator, branding, visual design, typography, and creative design skills through practical training and projects.')
 @section('canonical')
     <link rel="canonical" href="https://www.netcoder.in/foundation-graphic">
 @endsection
@@ -57,8 +57,8 @@
         </div>
         <div>
             <h2><span>Foundation Graphic Design Training Program</span></h2>
-            <p>Graphic design has become an essential skill in todayâ€™s digital branding, advertising, and creative media
-                industry. Netcoder Technologyâ€™s Foundation Graphic Design course in Dharamshala is designed to help
+            <p>Graphic design has become an essential skill in today’s digital branding, advertising, and creative media
+                industry. Netcoder Technology’s Foundation Graphic Design course in Dharamshala is designed to help
                 students, creative learners, freelancers, and aspiring designers develop practical visual design and
                 branding skills used across modern industries.<br>
 
@@ -492,7 +492,7 @@
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹3L-8L</h3>
+                    <h3>₹3L-8L</h3>
                     <p>Average annual salary range for graphic designers</p>
                 </div>
 
@@ -504,7 +504,7 @@
             </div>
 
             <div class="industry-footer">
-                Graphic design skills are no longer optional â€” every modern business needs
+                Graphic design skills are no longer optional — every modern business needs
                 creative visual content to attract customers and build brand identity.
             </div>
 

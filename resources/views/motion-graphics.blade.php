@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Motion Graphics Course in Dharamshala | Netcoder Technology')
 @section('canonical')
@@ -113,11 +113,11 @@
         <div>
             <h2><span>Professional Motion Graphics Training
             </span></h2>
-            <p>Motion Graphics and visual content creation are rapidly growing fields in todayâ€™s digital media industry. Netcoder Technologyâ€™s Motion Graphics Course in Dharamshala is designed for students, freelancers, and creative learners who want practical skills in animation, video editing, visual storytelling, and digital content production. Our program is ideal for learners searching for professional Motion Graphics Training in Himachal Pradesh with practical project experience.<br>
+            <p>Motion Graphics and visual content creation are rapidly growing fields in today’s digital media industry. Netcoder Technology’s Motion Graphics Course in Dharamshala is designed for students, freelancers, and creative learners who want practical skills in animation, video editing, visual storytelling, and digital content production. Our program is ideal for learners searching for professional Motion Graphics Training in Himachal Pradesh with practical project experience.<br>
 
 The training covers <strong>Graphic Design and Motion Graphics, Adobe After Effects, video editing, animation principles, visual effects, typography animation, branding visuals, and social media video content</strong> through practical assignments and live creative projects. Students gain hands-on experience with modern creative tools and workflows used in advertising and digital marketing industries.
 <br>
-Through practical projects and industry-focused mentorship, learners understand how motion graphics improve branding, storytelling, advertising, and audience engagement. Netcoder Technologyâ€™s Motion Graphics Training in Himachal Pradesh helps students build creative confidence and career-ready skills for opportunities in animation, video editing, graphic design, content creation, and digital media production.</p>
+Through practical projects and industry-focused mentorship, learners understand how motion graphics improve branding, storytelling, advertising, and audience engagement. Netcoder Technology’s Motion Graphics Training in Himachal Pradesh helps students build creative confidence and career-ready skills for opportunities in animation, video editing, graphic design, content creation, and digital media production.</p>
             <a href="#"onclick="openBox()" class="color-btn">Book Demo class</a>
         </div>
     </div>
@@ -459,7 +459,7 @@ Through practical projects and industry-focused mentorship, learners understand 
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹3.5L-10L</h3>
+                    <h3>₹3.5L-10L</h3>
                     <p>Average annual salary range for motion designers</p>
                 </div>
 
@@ -471,7 +471,7 @@ Through practical projects and industry-focused mentorship, learners understand 
             </div>
 
             <div class="industry-footer">
-                Motion graphics skills are essential â€” from YouTube content to corporate presentations, animated visuals drive audience engagement.
+                Motion graphics skills are essential — from YouTube content to corporate presentations, animated visuals drive audience engagement.
             </div>
 
         </div>

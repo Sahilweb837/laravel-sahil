@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'MERN & Full Stack Development Training in Dharamshala, Kangra, H.P. | Netcoder Technology')
 @section('canonical')
@@ -65,7 +65,7 @@
 
     {
       "@type": "Question",
-      "name": "What Makes Netcoderâ€™s Full Stack Training Different In Dharamshala?",
+      "name": "What Makes Netcoder’s Full Stack Training Different In Dharamshala?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Netcoder Technology focuses on practical coding, real-world projects, MERN Stack technologies, mentorship, and industry-oriented development skills to help learners become job-ready developers."
@@ -112,7 +112,7 @@
         </div>
         <div>
             <h2><span> Professional Full Stack Web Development Training</span></h2>
-            <p>Full Stack Web Development has become one of the most in-demand career skills in todayâ€™s software and technology industry. Netcoder Technologyâ€™s Full Stack Web Development course in Dharamshala is designed to help students, aspiring developers, and IT learners build practical frontend and backend development skills required for modern web applications.<br>
+            <p>Full Stack Web Development has become one of the most in-demand career skills in today’s software and technology industry. Netcoder Technology’s Full Stack Web Development course in Dharamshala is designed to help students, aspiring developers, and IT learners build practical frontend and backend development skills required for modern web applications.<br>
 
 The training program covers <strong>HTML, CSS, JavaScript, React.js, Node.js, Express.js, MongoDB, APIs, responsive design, Git & GitHub, and database management</strong> through practical assignments and real-world development projects. Students gain hands-on experience building dynamic websites and full-stack web applications using industry-standard technologies. <br>
 
@@ -493,7 +493,7 @@ With project-based learning, coding practice, and expert mentorship, this progra
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹5L-18L</h3>
+                    <h3>₹5L-18L</h3>
                     <p>Average annual salary range for full-stack developers</p>
                 </div>
 
@@ -505,7 +505,7 @@ With project-based learning, coding practice, and expert mentorship, this progra
             </div>
 
             <div class="industry-footer">
-                Full-stack development skills make you incredibly versatile â€” companies value developers who can build complete applications from frontend to backend.
+                Full-stack development skills make you incredibly versatile — companies value developers who can build complete applications from frontend to backend.
             </div>
 
         </div>
@@ -864,7 +864,7 @@ With project-based learning, coding practice, and expert mentorship, this progra
       </div>
     </div>
     <div class="accordion-item">
-      <div class="accordion-header"><h5>What Makes Netcoderâ€™s Full Stack Training Different In Dharamshala?</h5></div>
+      <div class="accordion-header"><h5>What Makes Netcoder’s Full Stack Training Different In Dharamshala?</h5></div>
       <div class="accordion-content">
         <p>Netcoder Technology focuses on practical coding, real-world projects, MERN Stack technologies, mentorship, and industry-oriented development skills to help learners become job-ready developers.</p>
       </div>

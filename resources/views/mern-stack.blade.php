@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'MERN Stack Development Course in Dharamshala')
 @section('canonical')
@@ -112,11 +112,11 @@
         </div>
         <div>
             <h2><span>MERN Stack Development Course</span></h2>
-            <p>MERN Stack Development is one of the most in-demand technologies in modern web development. Netcoder Technologyâ€™s MERN Stack Development Course in Dharamshala helps students and aspiring developers build practical frontend and backend development skills using modern JavaScript technologies. Our program is ideal for learners searching for professional MERN Stack Training in Himachal Pradesh with practical coding and live project experience.<br>
+            <p>MERN Stack Development is one of the most in-demand technologies in modern web development. Netcoder Technology’s MERN Stack Development Course in Dharamshala helps students and aspiring developers build practical frontend and backend development skills using modern JavaScript technologies. Our program is ideal for learners searching for professional MERN Stack Training in Himachal Pradesh with practical coding and live project experience.<br>
 
 The training covers <strong>MongoDB, Express.js, React.js, Node.js, REST APIs, responsive web development, database management, and Git & GitHub </strong>through practical assignments and real-world projects. Students gain hands-on experience with modern full-stack technologies used in the software industry.
 <br>
-Through practical coding and industry-focused mentorship, learners understand how modern web applications are developed and deployed using full-stack technologies. Netcoder Technologyâ€™s MERN Stack Training in Himachal Pradesh helps students build coding confidence and career-ready development skills for opportunities in web and software development.
+Through practical coding and industry-focused mentorship, learners understand how modern web applications are developed and deployed using full-stack technologies. Netcoder Technology’s MERN Stack Training in Himachal Pradesh helps students build coding confidence and career-ready development skills for opportunities in web and software development.
             </p>
             <a href="#"onclick="openBox()" class="color-btn">Book Demo class</a>
         </div>
@@ -166,7 +166,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                     <h4>5.</h4>
                     <div>
                         <h4>Full-Stack Integration</h4>
-                        <small>Learn how to use Axios to make HTTP queries from the front end and how to use React to manage API answers.Â Create sign-up and login features, secure your application's routes, and use JSON Web Tokens (JWT) for user authentication.Â Discover full-stack application deployment techniques, such as putting MERN apps on cloud servers like AWS or Herok.</small>
+                        <small>Learn how to use Axios to make HTTP queries from the front end and how to use React to manage API answers. Create sign-up and login features, secure your application's routes, and use JSON Web Tokens (JWT) for user authentication. Discover full-stack application deployment techniques, such as putting MERN apps on cloud servers like AWS or Herok.</small>
                     </div>
                 </li>
                 <!--  -->
@@ -474,7 +474,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
                 </div>
 
                 <div class="stat-card">
-                    <h3>â‚¹5L-16L</h3>
+                    <h3>₹5L-16L</h3>
                     <p>Average annual salary range for MERN developers</p>
                 </div>
 
@@ -486,7 +486,7 @@ Through practical coding and industry-focused mentorship, learners understand ho
             </div>
 
             <div class="industry-footer">
-                MERN stack skills are in massive demand â€” companies need developers who can build fast, modern, full-stack JavaScript applications.
+                MERN stack skills are in massive demand — companies need developers who can build fast, modern, full-stack JavaScript applications.
             </div>
 
         </div>
