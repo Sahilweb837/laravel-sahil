@@ -1348,53 +1348,9 @@ document.querySelectorAll(".course-single").forEach((courseHero) => {
 // brochure-form
 const brochureForm = document.querySelector(".brochure-form");
 const brochureSubmitBtn = brochureForm ? brochureForm.querySelector(".color-btn") : null;
-let brochureConfirmationResult = null;
 let brochureOtpVerified = false;
-let brochureWebOtpAbortController = null;
 let brochureOtpPhone = null;
-let brochureFirebaseApp = null;
 let brochureSubmissionInProgress = false;
-
-function startBrochureWebOTPListener() {
-    if (!('OTPCredential' in window)) {
-        console.log('WebOTP API not supported in this browser.');
-        return;
-    }
-    
-    if (brochureWebOtpAbortController) {
-        brochureWebOtpAbortController.abort();
-    }
-    
-    brochureWebOtpAbortController = new AbortController();
-    
-    navigator.credentials.get({
-        otp: { transport: ['sms'] },
-        signal: brochureWebOtpAbortController.signal
-    }).then(otp => {
-        const code = otp.code;
-        const otpInputs = brochureForm.querySelectorAll(".brochure-otp-input");
-        if (code && code.length === 6 && otpInputs.length === 6) {
-            otpInputs.forEach((inp, idx) => {
-                inp.value = code[idx] || "";
-                inp.classList.add('filled');
-            });
-            setBrochureStatus('<span class="otp-spinner"></span> Auto-filling from SMS...', 'info');
-            verifyBrochureOtp();
-        }
-    }).catch(err => {
-        console.log('Brochure WebOTP closed or failed:', err);
-    });
-}
-
-const BROCHURE_FIREBASE_CONFIG = {
-    apiKey: "AIzaSyDhOFNMp-SpfKo28_Dse2mNpSYigxyTwxU",
-    authDomain: "contactform-netcoder-website.firebaseapp.com",
-    projectId: "contactform-netcoder-website",
-    storageBucket: "contactform-netcoder-website.firebasestorage.app",
-    messagingSenderId: "121917397761",
-    appId: "1:121917397761:web:2d75b1a46fd02f4d211900",
-    measurementId: "G-7HQZTWRZJ4"
-};
 
 function getBrochureField(selector) {
     return brochureForm ? brochureForm.querySelector(selector) : null;
@@ -1409,147 +1365,46 @@ function showBrochureAlert(options) {
     alert(options.text || options.title || "");
 }
 
-function setBrochureStatus(message, type = "info") {
-    const status = getBrochureField(".brochure-otp-status");
-    if (!status) return;
+// Start the same shared Netcoder OTP modal used by the other public forms.
+function sendBrochureOtp() {
+    if (!valiDateForm()) return;
 
-    status.innerHTML = message || "";
-    status.className = "brochure-otp-status otp-auto-status-indicator" + 
-        (type === "error" ? "" : type === "success" ? " verified" : " verifying");
-}
-
-function ensureBrochureOtpUi() {
-    if (!brochureForm || getBrochureField(".brochure-otp-wrap")) return;
-
-    const formBody = brochureSubmitBtn ? brochureSubmitBtn.parentElement : brochureForm.querySelector("form > div");
-    if (!formBody) return;
-
-    const otpHtml = `
-        <div class="brochure-otp-wrap" style="display:none; margin-top:12px;">
-            <div class="brochure-otp-inputs" style="display:flex; gap:8px; justify-content:center; margin-bottom:10px;">
-                <input type="text" class="brochure-otp-input" maxlength="1" inputmode="numeric" autocomplete="one-time-code" style="width:38px; height:38px; text-align:center;">
-                <input type="text" class="brochure-otp-input" maxlength="1" inputmode="numeric" style="width:38px; height:38px; text-align:center;">
-                <input type="text" class="brochure-otp-input" maxlength="1" inputmode="numeric" style="width:38px; height:38px; text-align:center;">
-                <input type="text" class="brochure-otp-input" maxlength="1" inputmode="numeric" style="width:38px; height:38px; text-align:center;">
-                <input type="text" class="brochure-otp-input" maxlength="1" inputmode="numeric" style="width:38px; height:38px; text-align:center;">
-                <input type="text" class="brochure-otp-input" maxlength="1" inputmode="numeric" style="width:38px; height:38px; text-align:center;">
-            </div>
-            <div id="brochure-recaptcha-container"></div>
-           <div class="brochure-otp-actions" 
-     style="display:none; 
-            display:grid; 
-            grid-template-columns:repeat(1, minmax(50px, 1fr)); 
-            justify-items:center;  /*  THIS centers buttons */
-            gap:8px; 
-            margin-top:12px;">
-
-    <button type="button" class="color-btn brochure-verify-btn" 
-            style="width:140px; margin:0; min-height:20px;">
-        Verify OTP
-    </button>
-
-    <button type="button" class="color-btn brochure-resend-btn" 
-            style="width:140px; margin:0; min-height:20px;">
-        Resend OTP
-    </button>
-</div>
-            <p class="brochure-otp-status" style="min-height:18px; margin-top:8px; font-size:13px; text-align:center;"></p>
-        </div>`;
-
-    brochureSubmitBtn.insertAdjacentHTML("afterend", otpHtml);
-
-    const otpInputs = brochureForm.querySelectorAll(".brochure-otp-input");
-    let isBrochureAutoVerifying = false;
-
-    function checkAndAutoVerifyBrochure() {
-        const allFilled = Array.from(otpInputs).every(i => /^\d$/.test(i.value));
-        const verifyBtn = getBrochureField(".brochure-verify-btn");
-        if (allFilled && !isBrochureAutoVerifying) {
-            isBrochureAutoVerifying = true;
-            otpInputs.forEach(i => i.classList.add("verifying"));
-            setTimeout(() => {
-                if (verifyBtn) verifyBtn.click();
-            }, 300);
-        } else if (!allFilled) {
-            isBrochureAutoVerifying = false;
-        }
+    if (typeof window.triggerFirebasePhoneVerification !== "function") {
+        showBrochureAlert({
+            title: "OTP service unavailable",
+            text: "Phone verification is unavailable right now. Please refresh the page and try again.",
+            icon: "error"
+        });
+        return;
     }
 
-    otpInputs.forEach((input, index) => {
-        input.addEventListener("input", function () {
-            this.value = this.value.replace(/[^0-9]/g, "");
-            if (this.value) {
-                this.classList.add('filled');
-                if (index < otpInputs.length - 1) {
-                    otpInputs[index + 1].focus();
-                }
-                checkAndAutoVerifyBrochure();
-            }
-        });
+    const name = getBrochureField("#name").value.trim();
+    const phone = getBrochureField("#number").value.trim().replace(/\D/g, "").slice(-10);
 
-        input.addEventListener("keydown", function (event) {
-            if (event.key === "Backspace") {
-                this.value = "";
-                this.classList.remove('verified', 'verifying', 'filled');
-                if (index > 0) {
-                    otpInputs[index - 1].focus();
-                }
-                isBrochureAutoVerifying = false;
-            }
-        });
+    window.triggerFirebasePhoneVerification({
+        phone: phone,
+        name: name,
+        onVerified: function (_code, verified) {
+            if (!verified) return;
 
-        input.addEventListener("paste", function (event) {
-            event.preventDefault();
-            const pasted = (event.clipboardData || window.clipboardData).getData("text").trim();
-            if (/^\d{6}$/.test(pasted)) {
-                otpInputs.forEach((inp, idx) => {
-                    inp.value = pasted[idx];
-                    inp.classList.add('filled');
+            const currentPhone = getBrochureField("#number").value.trim().replace(/\D/g, "").slice(-10);
+            if (currentPhone !== phone) {
+                brochureOtpVerified = false;
+                showBrochureAlert({
+                    title: "Phone number changed",
+                    text: "Please verify the new phone number before submitting your request.",
+                    icon: "warning"
                 });
-                otpInputs[5].focus();
-                checkAndAutoVerifyBrochure();
+                return;
             }
-        });
+
+            brochureOtpVerified = true;
+            brochureOtpPhone = phone;
+            sendFormData();
+        }
     });
-
-    const verifyBtn = getBrochureField(".brochure-verify-btn");
-    if (verifyBtn) {
-        verifyBtn.addEventListener("click", verifyBrochureOtp);
-    }
-
-    const resendBtn = getBrochureField(".brochure-resend-btn");
-    if (resendBtn) {
-        resendBtn.addEventListener("click", sendBrochureOtp);
-    }
 }
 
-function initBrochureFirebase() {
-    if (!window.firebase || !firebase.auth) {
-        showBrochureAlert({
-            title: "OTP service unavailable",
-            text: "Firebase is not loaded on this page.",
-            icon: "error"
-        });
-        return false;
-    }
-
-    try {
-        brochureFirebaseApp = firebase.apps.find(app => app.name === "brochure") ||
-            firebase.initializeApp(BROCHURE_FIREBASE_CONFIG, "brochure");
-    } catch (error) {
-        console.error("Brochure Firebase initialization error:", error);
-        showBrochureAlert({
-            title: "OTP service unavailable",
-            text: "Unable to initialize phone verification. Please try again later.",
-            icon: "error"
-        });
-        return false;
-    }
-
-    return true;
-}
-
-// function to validate form
 function valiDateForm() {
     const nameEl = getBrochureField("#name");
     const numberEl = getBrochureField("#number");
@@ -1561,163 +1416,30 @@ function valiDateForm() {
     }
 
     const name = nameEl.value.trim();
-    const number = numberEl.value.trim();
+    const number = numberEl.value.trim().replace(/\D/g, "");
     const email = emailEl.value.trim();
+    const valid = /^[a-zA-Z\s\-']+$/.test(name) && number.length === 10 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const phoneRegex = /^\d{10}$/;
-    const nameRegex = /^[a-zA-Z\s\-']+$/;
-    const isValid = emailRegex.test(email) && phoneRegex.test(number.replace(/\D/g, '')) && nameRegex.test(name);
-
-    if (isValid) {
-        return true;
-    } else {
+    if (!valid) {
         showBrochureAlert({
             title: "Invalid input",
-            text: "Please enter a valid name, phone number, and email.",
+            text: "Please enter a valid name, 10-digit phone number, and email address.",
             icon: "warning"
         });
-        return false;
     }
-
-
-
-
-
+    return valid;
 }
-// end
-
-function sendBrochureOtp() {
-    if (!valiDateForm() || !initBrochureFirebase()) return;
-
-    ensureBrochureOtpUi();
-
-    const numberEl = getBrochureField("#number");
-    const phone = "+91" + numberEl.value.trim().replace(/\D/g, "");
-    if (brochureConfirmationResult && brochureOtpPhone !== phone) {
-        brochureConfirmationResult = null;
-        brochureOtpVerified = false;
-        brochureForm.querySelectorAll(".brochure-otp-input").forEach(input => {
-            input.value = "";
-            input.classList.remove("filled", "verified", "verifying");
-        });
-    }
-    const otpWrap = getBrochureField(".brochure-otp-wrap");
-    const otpActions = getBrochureField(".brochure-otp-actions");
-    const resendBtn = getBrochureField(".brochure-resend-btn");
-
-    if (otpWrap) otpWrap.style.display = "block";
-    if (otpActions) otpActions.style.display = "none";
-    if (resendBtn) resendBtn.disabled = true;
-    brochureSubmitBtn.disabled = true;
-    brochureSubmitBtn.textContent = "Sending OTP...";
-    setBrochureStatus("");
-
-    const brochureAuth = brochureFirebaseApp.auth();
-    if (!window.brochureRecaptchaVerifier) {
-        window.brochureRecaptchaVerifier = new firebase.auth.RecaptchaVerifier(
-            "brochure-recaptcha-container",
-            { size: "invisible" },
-            brochureAuth
-        );
-    }
-
-    brochureAuth.signInWithPhoneNumber(phone, window.brochureRecaptchaVerifier)
-        .then(result => {
-            brochureConfirmationResult = result;
-            brochureOtpPhone = phone;
-            brochureSubmitBtn.disabled = false;
-            brochureSubmitBtn.textContent = "Download Brochure";
-            if (otpActions) otpActions.style.display = "grid";
-            if (resendBtn) resendBtn.disabled = false;
-            setBrochureStatus("OTP sent successfully. Enter the 6-digit code.", "success");
-
-            // Start brochure WebOTP SMS receiver
-            startBrochureWebOTPListener();
-
-            const firstInput = getBrochureField(".brochure-otp-input");
-            if (firstInput) firstInput.focus();
-        })
-        .catch(error => {
-            console.error("Brochure OTP error:", error);
-            brochureSubmitBtn.disabled = false;
-            brochureSubmitBtn.textContent = "Download Brochure";
-            if (otpActions) otpActions.style.display = "grid";
-            if (resendBtn) resendBtn.disabled = false;
-            setBrochureStatus(error.message || "Failed to send OTP. Please try again.", "error");
-
-            if (window.brochureRecaptchaVerifier) {
-                window.brochureRecaptchaVerifier.clear();
-                window.brochureRecaptchaVerifier = null;
-            }
-        });
-}
-
-function verifyBrochureOtp(event) {
-    if (event) event.preventDefault();
-
-    const otpInputs = brochureForm.querySelectorAll(".brochure-otp-input");
-    const otp = Array.from(otpInputs).map(input => input.value.trim()).join("");
-    const verifyBtn = getBrochureField(".brochure-verify-btn");
-
-    if (otp.length !== 6) {
-        setBrochureStatus("Enter complete 6-digit OTP.", "error");
-        return;
-    }
-
-    if (!brochureConfirmationResult) {
-        setBrochureStatus("Please send OTP first.", "error");
-        return;
-    }
-    if (brochureOtpPhone !== "+91" + getBrochureField("#number").value.trim().replace(/\D/g, "")) {
-        brochureConfirmationResult = null;
-        brochureOtpVerified = false;
-        setBrochureStatus("The phone number changed. Send a new OTP to verify it.", "error");
-        return;
-    }
-
-    if (verifyBtn) {
-        verifyBtn.disabled = true;
-        verifyBtn.innerHTML = '<span class="otp-spinner"></span> Verifying...';
-    }
-    setBrochureStatus('<span class="otp-spinner"></span> Verifying OTP...', "info");
-
-    brochureConfirmationResult.confirm(otp)
-        .then(() => {
-            brochureOtpVerified = true;
-            otpInputs.forEach(i => {
-                i.classList.remove('verifying');
-                i.classList.add('verified');
-            });
-            if (verifyBtn) {
-                verifyBtn.innerHTML = 'Verified ✓';
-            }
-            
-            if (brochureWebOtpAbortController) {
-                brochureWebOtpAbortController.abort();
-                brochureWebOtpAbortController = null;
-            }
-
-            setBrochureStatus("OTP verified successfully. Submitting your request...", "success");
-            setTimeout(() => {
-                sendFormData();
-            }, 1200);
-        })
-        .catch(error => {
-            console.error("Brochure OTP verify error:", error);
-            brochureOtpVerified = false;
-            otpInputs.forEach(i => i.classList.remove('verifying'));
-            if (verifyBtn) {
-                verifyBtn.disabled = false;
-                verifyBtn.textContent = "Verify OTP";
-            }
-            setBrochureStatus("✗ Invalid or expired OTP. Please try again.", "error");
-        });
-}
-
 // function to send from data of brochure form
 function sendFormData() {
     if (!brochureOtpVerified) {
+        sendBrochureOtp();
+        return;
+    }
+    if (!valiDateForm()) return;
+    const currentPhone = getBrochureField("#number").value.trim().replace(/\D/g, "").slice(-10);
+    if (currentPhone !== brochureOtpPhone) {
+        brochureOtpVerified = false;
+        brochureOtpPhone = null;
         sendBrochureOtp();
         return;
     }
@@ -1792,25 +1514,12 @@ function sendFormData() {
             });
 
             brochureOtpVerified = false;
-            brochureConfirmationResult = null;
             brochureOtpPhone = null;
             if (brochureSubmitBtn) {
                 brochureSubmitBtn.disabled = false;
                 brochureSubmitBtn.textContent = "Download Brochure";
             }
 
-            const verifyBtn = getBrochureField(".brochure-verify-btn");
-            const otpWrap = getBrochureField(".brochure-otp-wrap");
-            const otpActions = getBrochureField(".brochure-otp-actions");
-            if (verifyBtn) {
-                verifyBtn.disabled = false;
-                verifyBtn.textContent = "Verify OTP";
-            }
-            if (otpActions) otpActions.style.display = "none";
-            if (otpWrap) otpWrap.style.display = "none";
-            brochureForm.querySelectorAll(".brochure-otp-input").forEach(input => {
-                input.value = "";
-            });
         })
         .catch(function (error) {
             brochureSubmissionInProgress = false;
@@ -1833,8 +1542,6 @@ function sendFormData() {
 // end
 
 if (brochureSubmitBtn) {
-    ensureBrochureOtpUi();
-
     brochureSubmitBtn.addEventListener("click", (event) => {
         event.preventDefault();
         if (brochureOtpVerified) {
