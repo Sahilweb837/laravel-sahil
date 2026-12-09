@@ -38,7 +38,7 @@
     <div class="cert-card">
         <div class="cert-no">Certificate No: {{ $certificateNo }}</div>
         <div class="cert-border-inner">
-            <img src="{{ asset('images/logo.png') }}" style="height:50px; margin-bottom:20px;" alt="Netcoder Technology" loading="lazy" decoding="async">
+            <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" style="height:50px; margin-bottom:20px;" alt="Netcoder Technology" loading="lazy" decoding="async">
             <h1 class="cert-title">Certificate of Completion</h1>
             <div class="cert-subtitle">This is officially awarded to</div>
 
@@ -51,7 +51,7 @@
 
             <div class="cert-footer">
                 <div class="sig-box">
-                    <img src="{{ asset('images/mission.png') }}" style="height:35px; opacity:0.8;" alt="Signature" loading="lazy" decoding="async">
+                    <img height="2000" width="2000" src="{{ asset('images/mission.webp') }}" style="height:35px; opacity:0.8;" alt="Signature" loading="lazy" decoding="async">
                     <div class="sig-title">Training Director</div>
                 </div>
                 <div style="font-weight:700; color:#ff5532; font-size:0.9rem;">

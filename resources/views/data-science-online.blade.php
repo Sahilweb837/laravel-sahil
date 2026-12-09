@@ -59,7 +59,7 @@
                     <div class="hero-image-box">
 
                         <div class="image-holder">
-                            <img src="{{ asset('images/DataScience-BusinessAnalytics.png') }}" class="main-hero-img" alt="" loading="lazy" decoding="async">
+                            <img height="1187" width="2000" src="{{ asset('images/DataScience-BusinessAnalytics.webp') }}" class="main-hero-img" alt="" loading="lazy" decoding="async">
                         </div>
 
                         <!-- FLOATING TAGS -->
@@ -81,19 +81,19 @@
 
                         <ul>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/Group 643.svg') }}" alt="" loading="lazy" decoding="async">
                                 20-Week Structured Program
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/Group 643.svg') }}" alt="" loading="lazy" decoding="async">
                                 1-on-1 Mentorship & Doubt Support
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/Group 643.svg') }}" alt="" loading="lazy" decoding="async">
                                 20+ Real Industry Projects
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/Group 643.svg') }}" alt="" loading="lazy" decoding="async">
                                 Placement & Certification Support
                             </li>
                         </ul>
@@ -115,7 +115,7 @@
 
     <!-- who should join -->
     <!-- <div class="container about about-2 section-height">
-        <div><img src="{{ asset('images/mission.png') }}" alt loading="lazy" decoding="async"></div>
+        <div><img height="2000" width="2000" src="{{ asset('images/mission.webp') }}" alt="Professional setting goals for business growth" loading="lazy" decoding="async"></div>
         <div>
             <h3>Who Should Join Our </h3>
             <h2><span>How Our Data Science & AI Program Works?</span></h2>
@@ -200,7 +200,7 @@
     </section>
 
     <div class="container break left">
-        <img src="{{ asset('images/which-course.png') }}" alt="Need guidance" loading="lazy" decoding="async">
+        <img height="2000" width="2000" src="{{ asset('images/which-course.webp') }}" alt="Need guidance" loading="lazy" decoding="async">
         <div>
             <h2>Need Guidance To Start In Data Science & AI?</h2>
             <p>Build practical skills in Data Science, Machine Learning, and Artificial Intelligence with Netcoder Technology’s Online Data Science Mentorship Program. Learn Python, data analytics, machine learning, AI concepts, dashboards, and real-world data projects through live mentorship, practical assignments, and industry-focused learning designed for aspiring data professionals.</p>
@@ -210,7 +210,7 @@
 
     <!-- Not Sure -->
     <!-- <div class="container break mt-3">
-        <img src="{{ asset('images/query.png') }}" alt="Have any query" loading="lazy" decoding="async">
+        <img height="2000" width="2000" src="{{ asset('images/query.webp') }}" alt="Have any query" loading="lazy" decoding="async">
         <div>
             <h2>How Our Full Stack Course Works?</h2>
             <p>Learn step-by-step from basics to advanced development with hands-on projects, live sessions, and

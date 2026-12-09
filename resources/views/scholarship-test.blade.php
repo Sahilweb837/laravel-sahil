@@ -45,14 +45,14 @@
   <meta property="og:title" content="All-India IT Scholarship Test 2026 | Netcoder Technology">
   <meta property="og:description" content="Qualify for up to 30% merit scholarship on 4-Week, 6-Week, 3-Month & 6-Month industrial training. 15-question general aptitude & reasoning CBT assessment • 2% scholarship per question.">
   <meta property="og:url" content="https://www.netcoder.in/scholarship-test">
-  <meta property="og:image" content="{{ asset('images/logo.png') }}">
+  <meta property="og:image" content="{{ asset('images/logo.webp') }}">
   <meta property="og:locale" content="en_IN">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="All-India IT Scholarship Test 2026 | Netcoder Technology">
   <meta name="twitter:description" content="Take the 15-question general aptitude CBT assessment and earn 2% scholarship discount per question (up to 30% off) on premium industrial training tracks.">
-  <meta name="twitter:image" content="{{ asset('images/logo.png') }}">
+  <meta name="twitter:image" content="{{ asset('images/logo.webp') }}">
 
   <!-- JSON-LD Structured Data for Scholarship Examination -->
   <script type="application/ld+json">
@@ -94,11 +94,11 @@
 
   @php
     $couponCleanImgPath = public_path('images/scholarship-reward-coupon-clean-base-2x.png');
-    $couponBase64Data = file_exists($couponCleanImgPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($couponCleanImgPath)) : asset('images/scholarship-reward-coupon-clean-base-2x.png');
+    $couponBase64Data = file_exists($couponCleanImgPath) ? 'data:image/png;base64,' . base64_encode(file_get_contents($couponCleanImgPath)) : asset('images/scholarship-reward-coupon-clean-base-2x.webp');
   @endphp
   <script>
     window.REWARD_COUPON_BASE64 = {!! json_encode($couponBase64Data) !!};
-    window.REWARD_COUPON_BASE_IMAGE = "{{ asset('images/scholarship-reward-coupon-clean-base-2x.png') }}";
+    window.REWARD_COUPON_BASE_IMAGE = "{{ asset('images/scholarship-reward-coupon-clean-base-2x.webp') }}";
   </script>
 
   <style>
@@ -984,7 +984,7 @@
       {{-- Brand Logo matching Netcoder Official Logo --}}
       <div class="flex items-center gap-3">
         <a href="{{ url('/') }}" class="inline-flex items-center gap-2 group">
-          <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="h-8 sm:h-10 w-auto object-contain">
+          <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" class="h-8 sm:h-10 w-auto object-contain">
         </a>
       </div>
 
@@ -1094,7 +1094,7 @@
                 <div class="relative shrink-0 w-44 sm:w-52 lg:w-56 text-center mx-auto sm:mx-0">
                   {{-- Floating 3D Graduation Cap --}}
                   <div class="absolute -top-4 right-1 sm:right-3 w-12 sm:w-14 drop-shadow-md animate-bounce duration-1000 z-10 pointer-events-none">
-                    <img src="{{ asset('images/scholarship-cap-3d.png') }}" alt="Cap" class="w-full h-auto">
+                    <img height="240" width="285" src="{{ asset('images/scholarship-cap-3d.webp') }}" alt="Cap" class="w-full h-auto">
                   </div>
                   {{-- Doodle Sparkles --}}
                   <div class="absolute top-1 -left-2 text-orange-400 text-lg font-bold select-none pointer-events-none animate-pulse">
@@ -1106,7 +1106,7 @@
                   {{-- Backdrop Radial Glow --}}
                   <div class="absolute inset-0 bg-radial from-orange-200/50 to-transparent rounded-full filter blur-xl transform scale-90 -z-0"></div>
                   {{-- Student Cutout with Book & Thumbs Up --}}
-                  <img src="{{ asset('images/scholarship-student-girl.png') }}" alt="Netcoder Scholarship Candidate" class="relative z-1 w-full h-auto max-h-[300px] sm:max-h-[360px] object-contain drop-shadow-xl mx-auto" onerror="this.src='{{ asset('images/scholarship-student-girl-brand.jpg') }}';">
+                  <img height="1024" width="1024" src="{{ asset('images/scholarship-student-girl.webp') }}" alt="Netcoder Scholarship Candidate" class="relative z-1 w-full h-auto max-h-[300px] sm:max-h-[360px] object-contain drop-shadow-xl mx-auto" onerror="this.src='{{ asset('images/scholarship-student-girl-brand.webp') }}';">
                 </div>
 
                 {{-- Headline & Value Details --}}
@@ -1824,10 +1824,10 @@
             {{-- Left: 3D Graduation Cap on Orange Books (Matches Reference Image) --}}
             <div class="md:col-span-4 flex justify-center">
               <div class="relative group">
-                <img src="{{ asset('images/scholarship-cap-3d.png') }}" 
+                <img height="240" width="285" src="{{ asset('images/scholarship-cap-3d.webp') }}"
                      alt="Scholarship Awarded" 
                      class="w-48 sm:w-56 md:w-64 h-auto object-contain drop-shadow-xl hover:scale-105 transition-transform duration-300"
-                     onerror="this.src='{{ asset('images/Award- netcoder.jpg') }}';">
+                     onerror="this.src='{{ asset('images/Award- netcoder.webp') }}';">
               </div>
             </div>
 
@@ -1904,7 +1904,7 @@
         {{-- Header --}}
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fed7aa; padding-bottom: 18px; margin-bottom: 22px;">
           <div>
-            <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" style="height: 44px; width: auto;">
+            <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" style="height: 44px; width: auto;">
             <div style="font-size: 11px; font-weight: 800; color: #ff5532; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px;">
               Premier Center for Industrial Training &amp; Software Engineering
             </div>
@@ -2055,7 +2055,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:flex sm:justify-between sm:items-center">
       <div class="flex items-center justify-center sm:justify-start gap-3 mb-4 sm:mb-0">
         <div class="bg-white px-3 py-1.5 rounded-xl inline-flex items-center shadow-sm">
-          <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="h-7 w-auto object-contain">
+          <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" class="h-7 w-auto object-contain">
         </div>
         <span class="text-xs text-gray-400">&bull; Industrial Training &amp; Scholarship Studio</span>
       </div>

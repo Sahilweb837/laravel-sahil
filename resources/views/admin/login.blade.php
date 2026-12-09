@@ -389,7 +389,7 @@
         <div class="login-card">
             <div class="login-header">
                 <div class="brand-logo-container">
-                    <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="brand-logo-img" loading="lazy" decoding="async">
+                    <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" class="brand-logo-img" loading="lazy" decoding="async">
                 </div>
                 <h1>Portal Authorization</h1>
                 <p>Secure administrative access gateway</p>

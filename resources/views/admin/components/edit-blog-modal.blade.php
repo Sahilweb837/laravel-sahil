@@ -204,7 +204,7 @@
         if (blogData.main_image) {
             const assetBase = '{{ asset("") }}';
             const fullImgUrl = blogData.main_image.startsWith('http') ? blogData.main_image : assetBase + blogData.main_image;
-            imgPreview.innerHTML = '<img src="' + fullImgUrl + '" style="max-width: 200px; max-height: 150px; border-radius: 8px; border: 1px solid var(--border-color); object-fit: cover;">';
+            imgPreview.innerHTML = '<img src="' + fullImgUrl + '" alt="Blog image preview" style="max-width: 200px; max-height: 150px; border-radius: 8px; border: 1px solid var(--border-color); object-fit: cover;">';
         } else {
             imgPreview.innerHTML = '';
         }

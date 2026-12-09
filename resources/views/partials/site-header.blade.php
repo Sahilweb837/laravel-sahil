@@ -34,7 +34,7 @@
     <nav class="nc-universal-navbar" aria-label="Main Navigation">
         <!-- BRAND LOGO -->
         <a href="{{ url('/') }}" class="nc-universal-brand" title="Netcoder Technology">
-            <img src="{{ asset('images/logo.png') }}"
+            <img src="{{ asset('images/logo.webp') }}"
                  alt="Netcoder Technology"
                  width="155" height="34"
                  loading="eager" decoding="async"

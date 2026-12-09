@@ -59,7 +59,7 @@
                     <div class="hero-image-box">
 
                         <div class="image-holder">
-                            <img src="{{ asset('images/Cyber attack-pana.png') }}" class="main-hero-img" alt="" loading="lazy" decoding="async">
+                            <img height="2000" width="2000" src="{{ asset('images/Cyber attack-pana.webp') }}" class="main-hero-img" alt="" loading="lazy" decoding="async">
                         </div>
 
                         <!-- FLOATING TAGS -->
@@ -81,19 +81,19 @@
 
                         <ul>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/Group 643.svg') }}" alt="" loading="lazy" decoding="async">
                                 20-Week Structured Program
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/Group 643.svg') }}" alt="" loading="lazy" decoding="async">
                                 Hands-on Cyber Security Labs
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/Group 643.svg') }}" alt="" loading="lazy" decoding="async">
                                 Real-Time Hacking Simulations
                             </li>
                             <li>
-                                <img src="{{ asset('images/Group 643.svg') }}" loading="lazy" decoding="async">
+                                <img src="{{ asset('images/Group 643.svg') }}" alt="" loading="lazy" decoding="async">
                                 Placement & Certification Support
                             </li>
                         </ul>
@@ -115,7 +115,7 @@
 
     <!-- who should join -->
     <!-- <div class="container about about-2 section-height">
-        <div><img src="{{ asset('images/mission.png') }}" alt loading="lazy" decoding="async"></div>
+        <div><img height="2000" width="2000" src="{{ asset('images/mission.webp') }}" alt="Professional setting goals for business growth" loading="lazy" decoding="async"></div>
         <div>
             <h3>Who Should Join Our </h3>
             <h2><span>Ethical Hacking Course?</span></h2>
@@ -206,7 +206,7 @@
     </section>
 
     <div class="container break left">
-        <img src="{{ asset('images/which-course.png') }}" alt="Need guidance" loading="lazy" decoding="async">
+        <img height="2000" width="2000" src="{{ asset('images/which-course.webp') }}" alt="Need guidance" loading="lazy" decoding="async">
         <div>
             <h2>Want To Become An Ethical Hacker?</h2>
             <p>Build practical cybersecurity and ethical hacking skills with Netcoder Technology’s Online Ethical Hacking Mentorship Program. Learn network security, penetration testing, Kali Linux, vulnerability assessment, and modern cyber defense techniques through live mentorship, practical assignments, and real-world security learning designed for aspiring cybersecurity professionals.</p>
@@ -216,7 +216,7 @@
 
     <!-- Not Sure -->
     <!-- <div class="container break mt-3">
-        <img src="{{ asset('images/query.png') }}" alt="Have any query" loading="lazy" decoding="async">
+        <img height="2000" width="2000" src="{{ asset('images/query.webp') }}" alt="Have any query" loading="lazy" decoding="async">
         <div>
             <h2>How Our Full Stack Course Works?</h2>
             <p>Learn step-by-step from basics to advanced development with hands-on projects, live sessions, and

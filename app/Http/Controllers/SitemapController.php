@@ -72,7 +72,6 @@ class SitemapController extends Controller
                 ['/', 'daily', '1.0'],
                 ['/scholarship-test', 'daily', '1.0'],
                 ['/industrial-training', 'weekly', '0.9'],
-                ['/on-campus-courses', 'weekly', '0.9'],
                 ['/about', 'monthly', '0.8'],
                 ['/contact', 'monthly', '0.8'],
                 ['/services', 'monthly', '0.8'],

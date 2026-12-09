@@ -32,7 +32,7 @@
       <!-- Netcoder Brand + PLUS Badge (Matches "coursera PLUS") -->
       <div class="nc-promo-brand">
         <a href="{{ url('/') }}" class="nc-promo-logo-link" title="Netcoder Technology">
-          <img src="{{ asset('images/logo.png') }}" 
+          <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}"
                alt="Netcoder Technology" 
                class="nc-promo-logo" 
                onerror="this.src='{{ asset('images/header-logo.svg') }}';">

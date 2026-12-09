@@ -1429,7 +1429,7 @@
                     $isFree = (bool)($course->is_free ?? false);
                     $cThumb = $course->thumbnail 
                         ? (Str::startsWith($course->thumbnail, ['http://', 'https://']) ? $course->thumbnail : asset($course->thumbnail)) 
-                        : asset('images/course.png');
+                        : asset('images/course.webp');
                 @endphp
                 <div class="hub-card dash-course-card"
                      data-title="{{ strtolower($course->title) }}"
@@ -1570,7 +1570,7 @@
                     $bStatus = strtolower($blog->status ?? 'published');
                     $bThumb = $blog->thumbnail 
                         ? (Str::startsWith($blog->thumbnail, ['http://', 'https://']) ? $blog->thumbnail : asset($blog->thumbnail)) 
-                        : asset('images/full-stact-development.png');
+                        : asset('images/full-stact-development.webp');
                 @endphp
                 <div class="hub-card dash-blog-card"
                      data-title="{{ strtolower($blog->title) }}"

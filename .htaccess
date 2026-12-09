@@ -5,6 +5,11 @@
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Redirect legacy front-controller URLs to clean, canonical page URLs.
+    RewriteCond %{THE_REQUEST} \s/+index\.php(?:/|\?|\s) [NC]
+    RewriteRule ^index\.php(?:/(.*))?$ https://www.netcoder.in/$1 [R=301,L,NE,NC]
+
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>

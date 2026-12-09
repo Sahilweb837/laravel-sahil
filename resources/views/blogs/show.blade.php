@@ -810,12 +810,12 @@
                     </div>
                 </header>
 
-                <img class="blog-featured-image"
+                <img height="1141" width="2000" class="blog-featured-image"
                      src="{{ $blog->image_url }}"
                      alt="{{ $blog->title }}"
                      loading="eager"
                      decoding="async"
-                     onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';">
+                     onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.webp') }}';">
 
                 <div class="article-body">
                     @if(trim((string) $blog->main_content) !== '')
@@ -932,7 +932,7 @@
                             $rDate = is_object($rec) ? $rec->date_posted : ($rec['date_posted'] ?? '');
                         @endphp
                         <a href="{{ url('/blog/' . $rSlug) }}" class="rec-item">
-                            <img src="{{ $rImg }}" alt="{{ $rTitle }}" class="rec-img" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';">
+                            <img height="1141" width="2000" src="{{ $rImg }}" alt="{{ $rTitle }}" class="rec-img" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.webp') }}';">
                             <div class="rec-info">
                                 <h5>{{ $rTitle }}</h5>
                                 <span class="rec-date"><i class="fa-regular fa-calendar"></i> {{ !empty($rDate) ? \Carbon\Carbon::parse($rDate)->format('M d, Y') : '' }}</span>

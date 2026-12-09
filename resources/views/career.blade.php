@@ -64,7 +64,7 @@
         </div>
     </div>
     <div>
-        <img src="{{ asset('images/future.png') }}" alt="Creative Future" loading="lazy" decoding="async">
+        <img height="2000" width="2000" src="{{ asset('images/future.webp') }}" alt="Creative Future" loading="lazy" decoding="async">
     </div>
 </div>
 <!-- creative future end -->
@@ -78,73 +78,73 @@
         <div class="swiper mySwiper">
             <div class="swiper-wrapper">
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/aditiya.jpg') }}" alt="Aditiya Thakur" loading="lazy" decoding="async">
+                    <img height="1080" width="1080" src="{{ asset('images/aditiya.webp') }}" alt="Aditiya Thakur" loading="lazy" decoding="async">
                     <h2>Aditiya Thakur</h2>
                     <h3>Full-Stack Developer</h3>
                     <p>Signore Technologies Pvt. Ltd.</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/akshay.png') }}" alt="Akshay Bhardwaj" loading="lazy" decoding="async">
+                    <img height="204" width="217" src="{{ asset('images/akshay.webp') }}" alt="Akshay Bhardwaj" loading="lazy" decoding="async">
                     <h2>Akshay Bhardwaj</h2>
                     <h3>Graphic Designer</h3>
                     <p>Swiftedge Solutions Pvt.Ltd.</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/sunil.png') }}" alt="Sunil" loading="lazy" decoding="async">
+                    <img height="463" width="343" src="{{ asset('images/sunil.webp') }}" alt="Sunil" loading="lazy" decoding="async">
                     <h2>Sunil</h2>
                     <h3>Graphic Designer</h3>
                     <p>Social Gtm</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/sapna.jpg') }}" alt="Sapna" loading="lazy" decoding="async">
+                    <img height="400" width="399" src="{{ asset('images/sapna.webp') }}" alt="Sapna" loading="lazy" decoding="async">
                     <h2>Sapna</h2>
                     <h3>Front-End Developer</h3>
                     <p>Unmetered Technologies LLP</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/Manju.jpeg') }}" alt="Manju" loading="lazy" decoding="async">
+                    <img height="1600" width="1348" src="{{ asset('images/Manju.webp') }}" alt="Manju" loading="lazy" decoding="async">
                     <h2>Manju</h2>
                     <h3>Graphic Designer</h3>
                     <p>Cube Infotech</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/Saurabh.jpeg') }}" alt="Saurabh Guleria" loading="lazy" decoding="async">
+                    <img height="1600" width="1399" src="{{ asset('images/Saurabh.webp') }}" alt="Saurabh Guleria" loading="lazy" decoding="async">
                     <h2>Saurabh Guleria</h2>
                     <h3>UI/UX Designer</h3>
                     <p>App Mechanic</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/Shivdeep.png') }}" alt="Shivdeep Singh" loading="lazy" decoding="async">
+                    <img height="486" width="500" src="{{ asset('images/Shivdeep.webp') }}" alt="Shivdeep Singh" loading="lazy" decoding="async">
                     <h2>Shivdeep Singh</h2>
                     <h3>Sr.Port Engineer</h3>
                     <p>Smith Enterprises At JNPT</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/Akhil.jpeg') }}" alt="Akhil Katoch" loading="lazy" decoding="async">
+                    <img height="800" width="800" src="{{ asset('images/Akhil.webp') }}" alt="Akhil Katoch" loading="lazy" decoding="async">
                     <h2>Akhil Katoch</h2>
                     <h3>Full-Stack Developer</h3>
                     <p>RichestSoft</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/abhishek.png') }}" alt="Abhishek Bhardwaj" loading="lazy" decoding="async">
+                    <img height="90" width="90" src="{{ asset('images/abhishek.webp') }}" alt="Abhishek Bhardwaj" loading="lazy" decoding="async">
                     <h2>Abhishek Bhardwaj</h2>
                     <h3>Sr. Graphic Designer</h3>
                     <p>Social Simba</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/harshit.jpeg') }}" alt="Harshit Awasthi" loading="lazy" decoding="async">
+                    <img height="800" width="800" src="{{ asset('images/harshit.webp') }}" alt="Harshit Awasthi" loading="lazy" decoding="async">
                     <h2>Harshit Awasthi</h2>
                     <h3>UI/UX Designer</h3>
                     <p>Development Logics</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/manhor.jpeg') }}" alt="Manohar Lal" loading="lazy" decoding="async">
+                    <img height="755" width="755" src="{{ asset('images/manhor.webp') }}" alt="Manohar Lal" loading="lazy" decoding="async">
                     <h2>Manohar Lal</h2>
                     <h3>Full-Stack Developer</h3>
                     <p>Cubix Technologies</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="{{ asset('images/rohit.png') }}" alt="Rohit Jaswal" loading="lazy" decoding="async">
+                    <img height="412" width="424" src="{{ asset('images/rohit.webp') }}" alt="Rohit Jaswal" loading="lazy" decoding="async">
                     <h2>Rohit Jaswal</h2>
                     <h3>UI/UX Designer</h3>
                     <p>The Vagabond</p>

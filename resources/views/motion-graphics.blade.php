@@ -108,7 +108,7 @@
 @section('content')
 <div class="course-single">
         <div>
-            <img src="{{ asset('images/motionGracphics.png') }}" alt="Motion Graphics" loading="lazy" decoding="async">
+            <img height="877" width="2000" src="{{ asset('images/motionGracphics.webp') }}" alt="Motion Graphics" loading="lazy" decoding="async">
         </div>
         <div>
             <h2><span>Professional Motion Graphics Training
@@ -503,23 +503,23 @@ Through practical projects and industry-focused mentorship, learners understand 
             <div class="logo-row row-1">
                 <div class="logo-track">
 
-                    <div class="logo-card"><img src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="120" width="200" src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/social_gtm.avif') }}" alt="Social GTM" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/cubix_technology_logo.png') }}" alt="Cubix Technology" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="724" width="2172" src="{{ asset('images/cubix_technology_logo.webp') }}" alt="Cubix Technology" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="40" width="157" src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/richest_soft_logo.svg') }}" alt="Richest Soft" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/social_Simba.png') }}" alt="Social Simba" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="754" width="2086" src="{{ asset('images/social_Simba.webp') }}" alt="Social Simba" loading="lazy" decoding="async"></div>
 
-                    <div class="logo-card"><img src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="120" width="200" src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/social_gtm.avif') }}" alt="Social GTM" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/cubix_technology_logo.png') }}" alt="Cubix Technology" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="724" width="2172" src="{{ asset('images/cubix_technology_logo.webp') }}" alt="Cubix Technology" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="40" width="157" src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/richest_soft_logo.svg') }}" alt="Richest Soft" loading="lazy" decoding="async"></div>
 
-                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async">
+                    <div class="logo-card"><img height="60" width="60" src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async">
                     </div>
                     <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="289" width="865" src="{{ asset('images/unmeteredtechnologies_logo.webp') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
 
                 </div>
             </div>
@@ -529,24 +529,24 @@ Through practical projects and industry-focused mentorship, learners understand 
             <div class="logo-row row-2">
                 <div class="logo-track">
 
-                    <div class="logo-card"><img src="{{ asset('images/vagabond_logo.png') }}" alt="Vagabond" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async">
+                    <div class="logo-card"><img height="191" width="1000" src="{{ asset('images/vagabond_logo.webp') }}" alt="Vagabond" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="60" width="60" src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async">
                     </div>
                     <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies" loading="lazy" decoding="async">
+                    <div class="logo-card"><img height="289" width="865" src="{{ asset('images/unmeteredtechnologies_logo.webp') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="754" width="2087" src="{{ asset('images/signore_black.webp') }}" alt="Signore Technologies" loading="lazy" decoding="async">
                     </div>
 
-                    <div class="logo-card"><img src="{{ asset('images/vagabond_logo.png') }}" alt="Vagabond" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async">
+                    <div class="logo-card"><img height="191" width="1000" src="{{ asset('images/vagabond_logo.webp') }}" alt="Vagabond" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="60" width="60" src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async">
                     </div>
                     <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies" loading="lazy" decoding="async">
+                    <div class="logo-card"><img height="289" width="865" src="{{ asset('images/unmeteredtechnologies_logo.webp') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="754" width="2087" src="{{ asset('images/signore_black.webp') }}" alt="Signore Technologies" loading="lazy" decoding="async">
                     </div>
                     <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies" loading="lazy" decoding="async">
+                    <div class="logo-card"><img height="289" width="865" src="{{ asset('images/unmeteredtechnologies_logo.webp') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="754" width="2087" src="{{ asset('images/signore_black.webp') }}" alt="Signore Technologies" loading="lazy" decoding="async">
                     </div>
 
                 </div>
@@ -581,20 +581,20 @@ Through practical projects and industry-focused mentorship, learners understand 
             <div class="logo-row row-1">
                 <div class="logo-track">
 
-                    <div class="logo-card"><img src="{{ asset('images/samsung_logo.png') }}" alt="Samsung" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/google_PNG1.png') }}" alt="Google" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/apple-logo-logo-icons-31.png') }}" alt="Apple" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/Flipkart-logo.png') }}" alt="Flipkart" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/amazon-logo-amazon-icon.webp') }}" alt="Amazon" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/swiggy.webp') }}" alt="Swiggy" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/Zomato-logo.png') }}" alt="Zomato" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="243" width="738" src="{{ asset('images/samsung_logo.png') }}" alt="Samsung" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="1250" width="3000" src="{{ asset('images/google_PNG1.webp') }}" alt="Google" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="512" width="512" src="{{ asset('images/apple-logo-logo-icons-31.png') }}" alt="Apple" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="2160" width="3840" src="{{ asset('images/Flipkart-logo.webp') }}" alt="Flipkart" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="80" width="1920" src="{{ asset('images/amazon-logo-amazon-icon.webp') }}" alt="Amazon" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="188" width="700" src="{{ asset('images/swiggy.webp') }}" alt="Swiggy" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="2160" width="3840" src="{{ asset('images/Zomato-logo.webp') }}" alt="Zomato" loading="lazy" decoding="async"></div>
 
 
-                    <div class="logo-card"><img src="{{ asset('images/samsung_logo.png') }}" alt="Samsung" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/google_PNG1.png') }}" alt="Google" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/apple-logo-logo-icons-31.png') }}" alt="Apple" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/Flipkart-logo.png') }}" alt="Flipkart" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/amazon-logo-amazon-icon.webp') }}" alt="Amazon" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="243" width="738" src="{{ asset('images/samsung_logo.png') }}" alt="Samsung" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="1250" width="3000" src="{{ asset('images/google_PNG1.webp') }}" alt="Google" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="512" width="512" src="{{ asset('images/apple-logo-logo-icons-31.png') }}" alt="Apple" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="2160" width="3840" src="{{ asset('images/Flipkart-logo.webp') }}" alt="Flipkart" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="80" width="1920" src="{{ asset('images/amazon-logo-amazon-icon.webp') }}" alt="Amazon" loading="lazy" decoding="async"></div>
 
                 </div>
             </div>

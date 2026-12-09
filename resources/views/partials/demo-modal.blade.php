@@ -77,7 +77,7 @@
     <div class="otp split-layout">
         <button type="button" class="close-btn" id="closeOtpBtn" aria-label="Close OTP Modal">&times;</button>
         <div class="otp-left">
-            <img src="{{ asset('images/netcoder-otp-visual.webp') }}" alt="Student learning with a headset" loading="lazy" decoding="async">
+            <img height="850" width="640" src="{{ asset('images/netcoder-otp-visual.webp') }}" alt="Student learning with a headset" loading="lazy" decoding="async">
             <div class="demo-otp-visual-shade"></div>
             <div class="demo-otp-visual-copy">
                 <p>YOUR NEXT CHAPTER STARTS HERE</p>

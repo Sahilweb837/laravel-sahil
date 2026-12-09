@@ -317,7 +317,7 @@
       <div class="slip-card-render" id="printableSlipArea">
         {{-- Brand Header --}}
         <div class="slip-brand-row">
-          <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" onerror="this.src='{{ asset('images/header-logo.svg') }}';">
+          <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" onerror="this.src='{{ asset('images/header-logo.svg') }}';">
           <div class="slip-brand-info">
             <strong style="color:#0f172a; font-size:12px; display:block;">Netcoder Technology Pvt. Ltd.</strong>
             <span>IT Training &amp; Software Development Hub</span><br>

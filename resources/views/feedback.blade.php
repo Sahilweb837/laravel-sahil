@@ -534,7 +534,7 @@
     <div class="header">
         <div class="brand-logo">
             <a href="{{ url('/') }}" title="Netcoder Technology">
-                <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" loading="eager">
+                <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" loading="eager">
             </a>
         </div>
 

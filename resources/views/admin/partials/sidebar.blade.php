@@ -1,5 +1,5 @@
 <div class="sidebar-brand">
-    <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="sidebar-brand-img" loading="lazy" decoding="async">
+    <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" class="sidebar-brand-img" loading="lazy" decoding="async">
 </div>
 
 <ul class="sidebar-menu">

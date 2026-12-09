@@ -219,7 +219,7 @@
 
                         {{-- Student Avatar & Details --}}
                         <div style="display: flex; align-items: center; gap: 14px; flex: 1.2; min-width: 280px;">
-                            <img src="{{ $student->student_image_url }}" alt="{{ $student->name }}" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #ff5532; box-shadow: 0 4px 10px rgba(0,0,0,0.1); flex-shrink: 0;" onerror="this.src='{{ asset('images/abhishek.png') }}'">
+                            <img height="90" width="90" src="{{ $student->student_image_url }}" alt="{{ $student->name }}" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #ff5532; box-shadow: 0 4px 10px rgba(0,0,0,0.1); flex-shrink: 0;" onerror="this.src='{{ asset('images/abhishek.webp') }}'">
                             <div>
                                 <div style="font-weight: 750; font-size: 0.98rem; color: var(--text-main); display:flex; align-items:center; gap:8px;">
                                     <span>{{ $student->name }}</span>
@@ -238,7 +238,7 @@
 
                         {{-- Company & Package --}}
                         <div style="flex: 1; min-width: 180px; display:flex; align-items:center; gap:12px;">
-                            <img src="{{ $student->company_logo_url }}" alt="{{ $student->company_name }}" style="width: 36px; height: 36px; object-fit: contain; border-radius: 8px; background: #fff; padding: 3px; border: 1px solid #e2e8f0;" onerror="this.src='{{ asset('images/logo.png') }}'">
+                            <img height="1129" width="2534" src="{{ $student->company_logo_url }}" alt="{{ $student->company_name }}" style="width: 36px; height: 36px; object-fit: contain; border-radius: 8px; background: #fff; padding: 3px; border: 1px solid #e2e8f0;" onerror="this.src='{{ asset('images/logo.webp') }}'">
                             <div>
                                 <div style="font-weight: 750; font-size: 0.9rem; color: #1e293b;">
                                     {{ $student->company_name }}

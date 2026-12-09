@@ -62,11 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
 {/* end */ }
 // addEventListener('resize', removeStyle)
 
-var slides = document.querySelectorAll('.slide');
-var btns = document.querySelectorAll('.btn');
-let currentSlide = 1;
-
-
 // //////    card slider
 document.addEventListener("DOMContentLoaded", function () {
     const carousel = document.querySelector(".carousel");
@@ -146,19 +141,17 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 // slider js
-var slides = document.querySelectorAll('.slide');
-var btns = document.querySelectorAll('.btn');
+const sliderContainer = document.querySelector('.slider');
+var slides = sliderContainer ? sliderContainer.querySelectorAll('.slide') : [];
+var btns = sliderContainer ? sliderContainer.querySelectorAll('.btn') : [];
 let sliderSlide = 1;
 
 // Javascript for image slider manual navigation
 var manualNav = function (manual) {
     slides.forEach((slide) => {
         slide.classList.remove('active');
-
-        btns.forEach((btn) => {
-            btn.classList.remove('active');
-        });
     });
+    btns.forEach((btn) => btn.classList.remove('active'));
 
     if (slides[manual]) slides[manual].classList.add('active');
     if (btns[manual]) btns[manual].classList.add('active');
@@ -185,19 +178,19 @@ const autoPlaySlider = () => {
     }, 3000); // change time here (3 sec)
 };
 
-// start autoplay
-autoPlaySlider();
-
 // pause on hover (optional but better UX)
-const sliderContainer = document.querySelector('.slider'); // parent of slides
-
-if (sliderContainer) {
+if (sliderContainer && slides.length > 1) {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        autoPlaySlider();
+    }
     sliderContainer.addEventListener("mouseenter", () => {
         clearInterval(autoPlayInterval);
     });
 
     sliderContainer.addEventListener("mouseleave", () => {
-        autoPlaySlider();
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            autoPlaySlider();
+        }
     });
 }
 

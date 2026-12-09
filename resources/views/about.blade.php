@@ -146,13 +146,13 @@
     </div>
     <!--  -->
     <div>
-      <img src="{{ asset('images/about.png') }}" alt loading="lazy" decoding="async">
+      <img height="2000" width="2000" src="{{ asset('images/about.webp') }}" alt="Learner exploring ideas through study and technology" loading="lazy" decoding="async">
     </div>
   </div>
   <!--  -->
   <div class="container about about-2">
     <div>
-      <img src="{{ asset('images/mission.png') }}" alt loading="lazy" decoding="async">
+      <img height="2000" width="2000" src="{{ asset('images/mission.webp') }}" alt="Professional setting goals for business growth" loading="lazy" decoding="async">
     </div>
     <!--  -->
     <div>
@@ -237,7 +237,7 @@
     </div>
     <!--  -->
     <div>
-      <img src="{{ asset('images/future.png') }}" alt loading="lazy" decoding="async">
+      <img height="2000" width="2000" src="{{ asset('images/future.webp') }}" alt="Learner checking a responsive website on desktop, tablet and phone" loading="lazy" decoding="async">
     </div>
   </div>
   <!-- FAQs -->

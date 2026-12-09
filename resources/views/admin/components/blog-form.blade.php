@@ -595,7 +595,7 @@
         if (input.files && input.files[0]) {
             const reader = new FileReader();
             reader.onload = function(e) {
-                preview.innerHTML = '<img src="' + e.target.result + '" style="max-width: 220px; max-height: 140px; border-radius: 8px; border: 1px solid var(--border-color); object-fit: cover;">';
+                preview.innerHTML = '<img src="' + e.target.result + '" alt="Selected image preview" style="max-width: 220px; max-height: 140px; border-radius: 8px; border: 1px solid var(--border-color); object-fit: cover;">';
                 if (socialImg) {
                     socialImg.src = e.target.result;
                     socialImg.style.display = 'block';
@@ -616,7 +616,7 @@
         const socialPlaceholder = document.getElementById('socialPlaceholderIcon');
 
         if (input.value) {
-            preview.innerHTML = '<img src="' + input.value + '" style="max-width: 220px; max-height: 140px; border-radius: 8px; border: 1px solid var(--border-color); object-fit: cover;" onerror="this.style.display=\'none\'">';
+            preview.innerHTML = '<img src="' + input.value + '" alt="Selected image preview" style="max-width: 220px; max-height: 140px; border-radius: 8px; border: 1px solid var(--border-color); object-fit: cover;" onerror="this.style.display=\'none\'">';
             if (socialImg) {
                 socialImg.src = input.value;
                 socialImg.style.display = 'block';

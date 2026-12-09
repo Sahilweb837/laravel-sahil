@@ -43,7 +43,7 @@
         <!-- BRAND LOGO -->
         <div class="split-brand-row">
             <a href="{{ url('/') }}" class="split-brand-link" title="Netcoder Technology">
-                <img src="{{ asset('images/logo.png') }}" 
+                <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}"
                      alt="Netcoder Technology" 
                      class="split-brand-logo" 
                      onerror="this.src='{{ asset('images/header-logo.svg') }}';">

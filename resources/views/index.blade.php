@@ -248,10 +248,10 @@
                 </div>
                 <div class="avatar-proof">
                     <div class="avatar-stack">
-                        <img src="{{ asset('images/abhishek.png') }}" alt="Netcoder student" loading="lazy" decoding="async">
-                        <img src="{{ asset('images/aditiya.jpg') }}" alt="Netcoder student" loading="lazy" decoding="async">
-                        <img src="{{ asset('images/akshay.png') }}" alt="Netcoder student" loading="lazy" decoding="async">
-                        <img src="{{ asset('images/harshit.jpeg') }}" alt="Netcoder student" loading="lazy" decoding="async">
+                        <img height="90" width="90" src="{{ asset('images/abhishek.webp') }}" alt="Netcoder student" loading="lazy" decoding="async">
+                        <img height="1080" width="1080" src="{{ asset('images/aditiya.webp') }}" alt="Netcoder student" loading="lazy" decoding="async">
+                        <img height="204" width="217" src="{{ asset('images/akshay.webp') }}" alt="Netcoder student" loading="lazy" decoding="async">
+                        <img height="800" width="800" src="{{ asset('images/harshit.webp') }}" alt="Netcoder student" loading="lazy" decoding="async">
                     </div>
                     <div class="ap-text">
                         <b>500+ learners trained</b>
@@ -277,8 +277,8 @@
                     <div class="hero-slider" aria-live="polite">
                         <article class="hero-slide is-active" data-url="netcoder.in/programs/full-stack"
                             data-headline="Digital Career">
-                            <div class="hero-slide-image"><img src="{{ asset('images/full-stact-development.png') }}"
-                                    alt="Full Stack Development training" loading="lazy" decoding="async"></div>
+                            <div class="hero-slide-image"><img height="1094" width="1749" src="{{ asset('images/full-stact-development.webp') }}"
+                                    alt="Full Stack Development training" loading="eager" fetchpriority="high" decoding="async"></div>
                             <div class="hero-slide-content"><span class="slide-kicker">Web Technologies</span>
                                 <h2>Full Stack Web Development</h2>
                                 <p>Build responsive products with front-end, back-end, databases, and deployment skills.
@@ -289,7 +289,7 @@
                         </article>
                         <article class="hero-slide" data-url="netcoder.in/programs/data-science-ai"
                             data-headline="Data Scientist">
-                            <div class="hero-slide-image"><img src="{{ asset('images/DataScience-BusinessAnalytics.png') }}"
+                            <div class="hero-slide-image"><img height="1187" width="2000" src="{{ asset('images/DataScience-BusinessAnalytics.webp') }}"
                                     alt="Data Science and AI training" loading="lazy" decoding="async"></div>
                             <div class="hero-slide-content"><span class="slide-kicker">Future-ready skills</span>
                                 <h2>Data Science &amp; AI</h2>
@@ -302,7 +302,7 @@
                         </article>
                         <article class="hero-slide" data-url="netcoder.in/programs/digital-design"
                             data-headline="Digital Designer">
-                            <div class="hero-slide-image"><img src="{{ asset('images/creative-design-solutions.png') }}"
+                            <div class="hero-slide-image"><img height="1251" width="1894" src="{{ asset('images/creative-design-solutions.webp') }}"
                                     alt="Digital design training" loading="lazy" decoding="async"></div>
                             <div class="hero-slide-content"><span class="slide-kicker">Design &amp; multimedia</span>
                                 <h2>Design, UI/UX &amp; Digital Media</h2>
@@ -372,7 +372,7 @@
     <!-- banner ends -->
     <div class="container multi-hp">
         <div>
-            <img src="{{ asset('images/Multimedia.png') }}" alt loading="lazy" decoding="async">
+            <img height="2000" width="2000" src="{{ asset('images/Multimedia.webp') }}" alt="Learner connecting with people worldwide through digital media" loading="lazy" decoding="async">
         </div>
         <div>
             <h1><span>Netcoder Technology</span> - An EdTech Company Empowering Future Digital Careers</h1>
@@ -638,7 +638,7 @@
             </div>
 
             <div class="online-mentorship-art">
-                <img src="{{ asset('images/Uploading-amico.png') }}" alt="Learner studying through an online course" loading="lazy" decoding="async">
+                <img height="2000" width="2000" src="{{ asset('images/Uploading-amico.webp') }}" alt="Learner studying through an online course" loading="lazy" decoding="async">
             </div>
         </div>
     </section>
@@ -680,40 +680,40 @@
             <!-- ROW 1 -->
             <div class="logo-row row-1">
                 <div class="logo-track">
-                    <div class="logo-card"><img src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="120" width="200" src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/social_gtm.avif') }}" alt="Social GTM" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/cubix_technology_logo.png') }}" alt="Cubix Technology" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="724" width="2172" src="{{ asset('images/cubix_technology_logo.webp') }}" alt="Cubix Technology" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="40" width="157" src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/richest_soft_logo.svg') }}" alt="Richest Soft" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/social_Simba.png') }}" alt="Social Simba" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/revcatylist_logo.png') }}" alt="RevCatylist" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="754" width="2086" src="{{ asset('images/social_Simba.webp') }}" alt="Social Simba" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="58" width="303" src="{{ asset('images/revcatylist_logo.webp') }}" alt="RevCatylist" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="120" width="200" src="{{ asset('images/app_mechanic_logo.png') }}" alt="App Mechanic" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/social_gtm.avif') }}" alt="Social GTM" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/cubix_technology_logo.png') }}" alt="Cubix Technology" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="724" width="2172" src="{{ asset('images/cubix_technology_logo.webp') }}" alt="Cubix Technology" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="40" width="157" src="{{ asset('images/Development_logics_logo.png') }}" alt="Development Logics" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/richest_soft_logo.svg') }}" alt="Richest Soft" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="60" width="60" src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="289" width="865" src="{{ asset('images/unmeteredtechnologies_logo.webp') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
                 </div>
             </div>
 
             <!-- ROW 2 -->
             <div class="logo-row row-2">
                 <div class="logo-track">
-                    <div class="logo-card"><img src="{{ asset('images/vagabond_logo.png') }}" alt="Vagabond" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="191" width="1000" src="{{ asset('images/vagabond_logo.webp') }}" alt="Vagabond" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="60" width="60" src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/vagabond_logo.png') }}" alt="Vagabond" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="289" width="865" src="{{ asset('images/unmeteredtechnologies_logo.webp') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="754" width="2087" src="{{ asset('images/signore_black.webp') }}" alt="Signore Technologies" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="191" width="1000" src="{{ asset('images/vagabond_logo.webp') }}" alt="Vagabond" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="60" width="60" src="{{ asset('images/swiftedge_solutions_logo.webp') }}" alt="Swiftedge Solutions" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="289" width="865" src="{{ asset('images/unmeteredtechnologies_logo.webp') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="754" width="2087" src="{{ asset('images/signore_black.webp') }}" alt="Signore Technologies" loading="lazy" decoding="async"></div>
                     <div class="logo-card"><img src="{{ asset('images/cubeinfotech_logo.png') }}" alt="Cube Infotech" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/unmeteredtechnologies_logo.png') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
-                    <div class="logo-card"><img src="{{ asset('images/signore_black.png') }}" alt="Signore Technologies" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="289" width="865" src="{{ asset('images/unmeteredtechnologies_logo.webp') }}" alt="Unmetered Technologies" loading="lazy" decoding="async"></div>
+                    <div class="logo-card"><img height="754" width="2087" src="{{ asset('images/signore_black.webp') }}" alt="Signore Technologies" loading="lazy" decoding="async"></div>
                 </div>
             </div>
         </div>
@@ -840,7 +840,7 @@
 
     <!-- career guidance cta -->
     <div class="container break" id="career-guidance-cta">
-        <img src="{{ asset('images/query.png') }}" alt="Have any query" loading="lazy" decoding="async">
+        <img height="2000" width="2000" src="{{ asset('images/query.webp') }}" alt="Have any query" loading="lazy" decoding="async">
         <div>
             <h2> Need Guidance for the Right Career Path?</h2>
             <p>Netcoder Technology helps students and professionals explore future-ready learning opportunities with

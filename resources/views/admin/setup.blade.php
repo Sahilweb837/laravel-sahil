@@ -25,7 +25,7 @@
 <body>
     <div class="setup-card">
         <div class="setup-header">
-            <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" loading="lazy" decoding="async">
+            <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" loading="lazy" decoding="async">
             <h1>Create Admin Account</h1>
             <p>One-time secure administrator credential setup</p>
         </div>

@@ -63,8 +63,8 @@ Route::get('/', function () {
 // Static Pages
 Route::get('/courses', function () { return redirect('/', 301); })->name('courses');
 Route::get('/services', function () { return view('services'); })->name('services');
-Route::redirect('/course', '/on-campus-courses', 301);
-Route::redirect('/learning', '/on-campus-courses', 301);
+Route::redirect('/course', '/', 301);
+Route::redirect('/learning', '/', 301);
 Route::redirect('/service', '/services', 301);
 Route::get('/about', function () { return view('about'); })->name('about');
 Route::get('/contact', function () { return view('contact'); })->name('contact');
@@ -89,9 +89,9 @@ Route::post('/placement/apply', [\App\Http\Controllers\Student\LmsController::cl
 Route::get('/lms/placement', [\App\Http\Controllers\Student\LmsController::class, 'placement'])->name('lms.placement');
 Route::post('/lms/placement/apply', [\App\Http\Controllers\Student\LmsController::class, 'applyPlacement'])->name('lms.placement.apply');
 
-// On-Campus Courses
-Route::get('/on-campus', function () { return view('on-campus-courses'); })->name('on-campus');
-Route::get('/on-campus-courses', function () { return view('on-campus-courses'); })->name('on-campus.courses');
+// Legacy course landing URLs redirect to the homepage.
+Route::redirect('/on-campus', '/', 301)->name('on-campus');
+Route::redirect('/on-campus-courses', '/', 301)->name('on-campus.courses');
 Route::get('/online-courses', function () { return redirect('/#online-courses', 301); })->name('online-courses');
 Route::get('/foundation-graphic', function () { return view('foundation-graphic'); });
 Route::get('/web-designing', function () { return view('web-designing'); });

@@ -7,7 +7,7 @@
 
   <section class="netcoder-otp-card" aria-labelledby="netcoderOtpHeading">
     <div class="netcoder-otp-visual-panel">
-      <img src="{{ asset('images/netcoder-otp-visual.webp') }}" alt="Student listening to music" loading="lazy" decoding="async">
+      <img height="850" width="640" src="{{ asset('images/netcoder-otp-visual.webp') }}" alt="Student listening to music" loading="lazy" decoding="async">
       <div class="netcoder-otp-visual-shade"></div>
       <div class="netcoder-otp-visual-copy">
         <p>YOUR NEXT CHAPTER STARTS HERE</p>

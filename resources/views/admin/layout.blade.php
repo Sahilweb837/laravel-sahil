@@ -491,7 +491,7 @@
                     <i class="fa-solid fa-bars"></i>
                 </button>
                 <div class="header-brand">
-                    <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="header-brand-img" loading="lazy" decoding="async">
+                    <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" class="header-brand-img" loading="lazy" decoding="async">
                     <div>
                         <h1>Netcoder Admin</h1>
                         <p>{{ $headerSubtitle ?? 'Blog CMS & AI Studio Control' }}</p>

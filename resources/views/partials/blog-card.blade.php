@@ -3,7 +3,7 @@
     $blogTitle = is_object($blog) ? $blog->title : ($blog['title'] ?? '');
     $blogImageUrl = is_object($blog) && method_exists($blog, 'getImageUrlAttribute') 
         ? $blog->image_url 
-        : (is_object($blog) && !empty($blog->main_image) ? asset($blog->main_image) : asset('images/web-dev-blog.jpg'));
+        : (is_object($blog) && !empty($blog->main_image) ? asset($blog->main_image) : asset('images/web-dev-blog.webp'));
     $blogExcerpt = is_object($blog) ? $blog->excerpt : ($blog['excerpt'] ?? '');
     $blogAuthor = is_object($blog) ? ($blog->author ?: 'Netcoder Team') : ($blog['author'] ?? 'Netcoder Team');
     $blogDate = is_object($blog) ? $blog->formatted_date : (isset($blog['date_posted']) ? \Carbon\Carbon::parse($blog['date_posted'])->format('M d, Y') : now()->format('M d, Y'));
@@ -14,7 +14,7 @@
 <article class="blog-card">
     <div class="blog-card-thumb">
         <a href="{{ url('/blog/' . $blogSlug) }}" title="{{ $blogTitle }}">
-            <img src="{{ $blogImageUrl }}" alt="{{ $blogTitle }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';" decoding="async">
+            <img height="1141" width="2000" src="{{ $blogImageUrl }}" alt="{{ $blogTitle }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.webp') }}';" decoding="async">
         </a>
         @if(!empty($blogCategory))
             <span class="blog-card-badge">{{ $blogCategory }}</span>

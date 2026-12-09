@@ -137,7 +137,7 @@
         if (input.files && input.files[0]) {
             const reader = new FileReader();
             reader.onload = function(e) {
-                preview.innerHTML = '<img src="' + e.target.result + '" style="max-width: 200px; max-height: 150px; border-radius: 8px; border: 1px solid var(--border-color);">';
+                preview.innerHTML = '<img src="' + e.target.result + '" alt="Selected image preview" style="max-width: 200px; max-height: 150px; border-radius: 8px; border: 1px solid var(--border-color);">';
             };
             reader.readAsDataURL(input.files[0]);
         } else {

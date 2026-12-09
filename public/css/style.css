@@ -8855,8 +8855,9 @@ GENERAL SECTION STYLING
 }
 
 .index-page #heroCareerWord {
-    display: block;
-    min-width: 5.8ch;
+    display: inline-block;
+    min-width: 8.5em;
+    white-space: nowrap;
 }
 
 @media (max-width: 900px) {

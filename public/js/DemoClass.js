@@ -258,7 +258,7 @@
       if (byPath) return byPath.label;
     }
 
-    if (currentPath && !["", "/", "/on-campus-courses", "/contact", "/services", "/about", "/blog"].includes(currentPath)) {
+    if (currentPath && !["", "/", "/contact", "/services", "/about", "/blog"].includes(currentPath)) {
       const heading = document.querySelector("h1, .course-heading, .banner h1")?.textContent?.trim();
       if (heading) {
         return matchCourseCandidate(heading, catalog) || "";

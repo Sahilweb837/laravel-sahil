@@ -474,7 +474,7 @@
         
         <!-- LOGO SECTION -->
         <a href="{{ url('/') }}" class="brand-logo" title="Netcoder Technology">
-            <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="brand-logo-img" onerror="this.src='{{ asset('images/header-logo.svg') }}';">
+            <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" class="brand-logo-img" onerror="this.src='{{ asset('images/header-logo.svg') }}';">
         </a>
 
         <!-- RIGHT ACTIONS: PHONE + LOGIN / DASHBOARD BUTTON + HAMBURGER -->
@@ -772,13 +772,13 @@
       <div class="swiper-wrapper">
         @php
           $alumniList = [
-            ['name' => 'Aditiya Thakur', 'role' => 'Full-Stack Developer', 'company' => 'Signore Technologies', 'image' => asset('images/aditiya.jpg'), 'pkg' => '₹4.5 LPA'],
-            ['name' => 'Akshay Bhardwaj', 'role' => 'Graphic Designer', 'company' => 'Swiftedge Solutions', 'image' => asset('images/akshay.png'), 'pkg' => '₹3.8 LPA'],
-            ['name' => 'Sapna', 'role' => 'Front-End Developer', 'company' => 'Unmetered Tech', 'image' => asset('images/sapna.jpg'), 'pkg' => '₹4.2 LPA'],
-            ['name' => 'Sunil', 'role' => 'Graphic Designer', 'company' => 'Social GTM', 'image' => asset('images/sunil.png'), 'pkg' => '₹3.6 LPA'],
-            ['name' => 'Manju', 'role' => 'Graphic Designer', 'company' => 'Cube Infotech', 'image' => asset('images/Manju.jpeg'), 'pkg' => '₹3.9 LPA'],
-            ['name' => 'Saurabh Guleria', 'role' => 'UI/UX Designer', 'company' => 'App Mechanic', 'image' => asset('images/Saurabh.jpeg'), 'pkg' => '₹4.8 LPA'],
-            ['name' => 'Shivdeep Singh', 'role' => 'Sr. Port Engineer', 'company' => 'Smith Enterprises', 'image' => asset('images/Shivdeep.png'), 'pkg' => '₹5.5 LPA'],
+            ['name' => 'Aditiya Thakur', 'role' => 'Full-Stack Developer', 'company' => 'Signore Technologies', 'image' => asset('images/aditiya.webp'), 'pkg' => '₹4.5 LPA'],
+            ['name' => 'Akshay Bhardwaj', 'role' => 'Graphic Designer', 'company' => 'Swiftedge Solutions', 'image' => asset('images/akshay.webp'), 'pkg' => '₹3.8 LPA'],
+            ['name' => 'Sapna', 'role' => 'Front-End Developer', 'company' => 'Unmetered Tech', 'image' => asset('images/sapna.webp'), 'pkg' => '₹4.2 LPA'],
+            ['name' => 'Sunil', 'role' => 'Graphic Designer', 'company' => 'Social GTM', 'image' => asset('images/sunil.webp'), 'pkg' => '₹3.6 LPA'],
+            ['name' => 'Manju', 'role' => 'Graphic Designer', 'company' => 'Cube Infotech', 'image' => asset('images/Manju.webp'), 'pkg' => '₹3.9 LPA'],
+            ['name' => 'Saurabh Guleria', 'role' => 'UI/UX Designer', 'company' => 'App Mechanic', 'image' => asset('images/Saurabh.webp'), 'pkg' => '₹4.8 LPA'],
+            ['name' => 'Shivdeep Singh', 'role' => 'Sr. Port Engineer', 'company' => 'Smith Enterprises', 'image' => asset('images/Shivdeep.webp'), 'pkg' => '₹5.5 LPA'],
           ];
         @endphp
 
@@ -786,7 +786,7 @@
           <div class="swiper-slide">
             <div class="card p-5 text-center card-hover h-full flex flex-col items-center">
               <div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-[#FB8454]/30 shadow-md">
-                <img src="{{ $alumni['image'] }}" alt="{{ $alumni['name'] }}" class="w-full h-full object-cover" onerror="this.src='{{ asset('images/net-coder-logo icon.png') }}';">
+                <img height="800" width="800" src="{{ $alumni['image'] }}" alt="{{ $alumni['name'] }}" class="w-full h-full object-cover" onerror="this.src='{{ asset('images/net-coder-logo icon.webp') }}';">
               </div>
               <h4 class="font-extrabold text-gray-900 text-base mb-1">{{ $alumni['name'] }}</h4>
               <p class="text-xs font-semibold text-[#FB8454] mb-1">{{ $alumni['role'] }}</p>
@@ -1292,7 +1292,7 @@
     <div class="grid md:grid-cols-4 gap-8">
       <div class="md:col-span-2">
         <a href="{{ url('/') }}" class="inline-block mb-4">
-          <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" class="h-10 w-auto">
+          <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" class="h-10 w-auto">
         </a>
         <p class="text-sm text-gray-400 leading-relaxed max-w-sm mb-4">
           Netcoder Technology Dharamshala is a premier IT training and software engineering hub delivering hands-on industrial internship programs for engineering &amp; computer science students.
@@ -1713,7 +1713,7 @@
             currency: 'INR',
             name: 'Netcoder Technology',
             description: `${trackName} - ${payType === 'registration' ? 'Seat Reservation Deposit' : 'Full Program Fee (10% OFF)'}`,
-            image: "{{ asset('images/logo.png') }}",
+            image: "{{ asset('images/logo.webp') }}",
             prefill: {
               name: payload.name,
               email: payload.email,

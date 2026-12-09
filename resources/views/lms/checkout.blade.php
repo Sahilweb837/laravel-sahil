@@ -474,7 +474,7 @@
 @php
     $thumb = $course->thumbnail
         ? (str_starts_with($course->thumbnail, 'http') ? $course->thumbnail : asset($course->thumbnail))
-        : asset('images/full-stact-development.png');
+        : asset('images/full-stact-development.webp');
     $isTestPrice = config('services.lms.test_price_mode', env('LMS_TEST_PRICE_MODE', true));
     $originalPrice = $isTestPrice ? 1.00 : (float) ($course->price ?: $course->active_price);
     $activePrice = $isTestPrice ? 1.00 : (float) $course->active_price;

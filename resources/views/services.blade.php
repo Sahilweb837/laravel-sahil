@@ -80,7 +80,7 @@
 
 <div class="course-single">
         <div>
-            <img src="{{ asset('images/digital-solutions.png') }}" alt="Digital services and website solutions" loading="lazy" decoding="async">
+            <img height="1218" width="1736" src="{{ asset('images/digital-solutions.webp') }}" alt="Digital services and website solutions" loading="lazy" decoding="async">
         </div>
         <div>
             <h2><span>Professional IT & Digital Services</span> for modern businesses</h2>
@@ -164,7 +164,7 @@
                 <!--  -->
             </div>
             <div class="col">
-                <img src="{{ asset('images/creative-design-solutions.png') }}" alt="" loading="lazy" decoding="async">
+                <img height="1251" width="1894" src="{{ asset('images/creative-design-solutions.webp') }}" alt="" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
@@ -285,7 +285,7 @@
                 </ul>
             </div>
             <div class="col">
-                <img src="{{ asset('images/development.png') }}" alt="" loading="lazy" decoding="async">
+                <img height="2000" width="2000" src="{{ asset('images/development.webp') }}" alt="" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
@@ -366,7 +366,7 @@
                 <!--  -->
             </div>
             <div class="col">
-                <img src="{{ asset('images/digital-solutions.png') }}" alt="" loading="lazy" decoding="async">
+                <img height="1218" width="1736" src="{{ asset('images/digital-solutions.webp') }}" alt="" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
@@ -461,7 +461,7 @@
     </section>
 
     <div class="container break" id="services-partnership-cta">
-        <img src="{{ asset('images/query.png') }}" alt="Start a digital partnership with Netcoder Technology" loading="lazy" decoding="async">
+        <img height="2000" width="2000" src="{{ asset('images/query.webp') }}" alt="Start a digital partnership with Netcoder Technology" loading="lazy" decoding="async">
         <div>
             <h2>Ready to make an impact?</h2>
                <p>

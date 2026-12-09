@@ -179,7 +179,7 @@
             @php
                 $thumbUrl = $order->course_thumbnail
                     ? (str_starts_with($order->course_thumbnail, 'http') ? $order->course_thumbnail : asset($order->course_thumbnail))
-                    : asset('images/full-stact-development.png');
+                    : asset('images/full-stact-development.webp');
             @endphp
             <img src="{{ $thumbUrl }}" alt="{{ $order->course_title }}" loading="lazy" class="purchased-thumb">
             <div class="purchased-info">

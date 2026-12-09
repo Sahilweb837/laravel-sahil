@@ -201,7 +201,7 @@ tbody td { padding:14px 16px; font-size:.88rem; vertical-align:middle; }
 <!-- Sidebar -->
 <div class="sidebar">
     <div class="sidebar-logo">
-        <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" loading="lazy">
+        <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" loading="lazy">
     </div>
     <ul class="sidebar-menu">
         <li><a href="{{ admin_url('/dashboard') }}" class="menu-link"><i class="fa-solid fa-square-rss"></i><span>Blog Studio & AI</span></a></li>

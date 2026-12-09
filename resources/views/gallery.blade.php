@@ -27,34 +27,34 @@
 
 <div class="container gallery-card">
     <div>
-        <img src="{{ asset('images/netcoder classroom.jpg') }}" alt="Netcoder Classroom" loading="lazy" decoding="async">
+        <img height="3072" width="4096" src="{{ asset('images/netcoder classroom.webp') }}" alt="Netcoder Classroom" loading="lazy" decoding="async">
     </div>
     <div>
-        <img src="{{ asset('images/netcoder lab.jpg') }}" alt="Netcoder Lab" loading="lazy" decoding="async">
+        <img height="3072" width="4096" src="{{ asset('images/netcoder lab.webp') }}" alt="Netcoder Lab" loading="lazy" decoding="async">
     </div>
     <div>
-        <img src="{{ asset('images/Event-Netcoder.jpg') }}" alt="Netcoder Event" loading="lazy" decoding="async">
+        <img height="791" width="1200" src="{{ asset('images/Event-Netcoder.webp') }}" alt="Netcoder Event" loading="lazy" decoding="async">
     </div>
     <div>
-        <img src="{{ asset('images/Award- netcoder.jpg') }}" alt="Netcoder Award" loading="lazy" decoding="async">
+        <img height="2187" width="2852" src="{{ asset('images/Award- netcoder.webp') }}" alt="Netcoder Award" loading="lazy" decoding="async">
     </div>
     <div>
-        <img src="{{ asset('images/img-NT.jpg') }}" alt="Netcoder Training" loading="lazy" decoding="async">
+        <img height="2734" width="3493" src="{{ asset('images/img-NT.webp') }}" alt="Netcoder Training" loading="lazy" decoding="async">
     </div>
     <div>
-        <img src="{{ asset('images/Int-Netcoder.jpg') }}" alt="Netcoder Internship Certificate" loading="lazy" decoding="async">
+        <img height="2747" width="3383" src="{{ asset('images/Int-Netcoder.webp') }}" alt="Netcoder Internship Certificate" loading="lazy" decoding="async">
     </div>
     <div>
-        <img src="{{ asset('images/Internship- Netcoder.png') }}" alt="Netcoder Internship" loading="lazy" decoding="async">
+        <img height="748" width="1000" src="{{ asset('images/Internship- Netcoder.webp') }}" alt="Netcoder Internship" loading="lazy" decoding="async">
     </div>
     <div>
-        <img src="{{ asset('images/Internship-Students.jpg') }}" alt="Netcoder Students" loading="lazy" decoding="async">
+        <img height="2826" width="3890" src="{{ asset('images/Internship-Students.webp') }}" alt="Netcoder Students" loading="lazy" decoding="async">
     </div>
     <div>
-        <img src="{{ asset('images/Workshop-Netcoder.jpg') }}" alt="Netcoder Workshop" loading="lazy" decoding="async">
+        <img height="1701" width="1907" src="{{ asset('images/Workshop-Netcoder.webp') }}" alt="Netcoder Workshop" loading="lazy" decoding="async">
     </div>
     <div>
-        <img src="{{ asset('images/06.jpg') }}" alt="Netcoder Activity" loading="lazy" decoding="async">
+        <img height="1106" width="1284" src="{{ asset('images/06.webp') }}" alt="Netcoder Activity" loading="lazy" decoding="async">
     </div>
 </div>
 @endsection

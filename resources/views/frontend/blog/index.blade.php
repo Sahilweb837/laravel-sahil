@@ -119,13 +119,13 @@
                                 $recTitle = is_object($rec) ? $rec->title : ($rec['title'] ?? '');
                                 $recImgUrl = is_object($rec) && method_exists($rec, 'getImageUrlAttribute') 
                                     ? $rec->image_url 
-                                    : (is_object($rec) && !empty($rec->main_image) ? asset($rec->main_image) : asset('images/web-dev-blog.jpg'));
+                                    : (is_object($rec) && !empty($rec->main_image) ? asset($rec->main_image) : asset('images/web-dev-blog.webp'));
                                 $recDate = is_object($rec) ? $rec->formatted_date : (isset($rec['date_posted']) ? \Carbon\Carbon::parse($rec['date_posted'])->format('M d, Y') : '');
                             @endphp
                             <div class="recent-post-item">
                                 <div class="recent-post-thumb">
                                     <a href="{{ url('/blog/' . $recSlug) }}">
-                                        <img src="{{ $recImgUrl }}" alt="{{ $recTitle }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.jpg') }}';" decoding="async">
+                                        <img height="1141" width="2000" src="{{ $recImgUrl }}" alt="{{ $recTitle }}" loading="lazy" onerror="this.onerror=null; this.src='{{ asset('images/web-dev-blog.webp') }}';" decoding="async">
                                     </a>
                                 </div>
                                 <div>

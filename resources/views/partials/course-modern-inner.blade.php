@@ -1223,7 +1223,7 @@
         <div class="nc-breadcrumb-bar">
             <a href="{{ url('/') }}"><i class="fa-solid fa-house" style="font-size:12px;"></i> Home</a>
             <span class="sep">></span>
-            <a href="{{ url('/on-campus-courses') }}">Courses</a>
+            <a href="{{ url('/') }}">Courses</a>
             <span class="sep">></span>
             <span class="current">{{ $cTitle }}</span>
         </div>
@@ -1636,7 +1636,7 @@
         <section class="nc-related-section">
             <div class="nc-related-head">
                 <h3>Related Courses</h3>
-                <a href="{{ url('/on-campus-courses') }}">View All →</a>
+                <a href="{{ url('/') }}">View All →</a>
             </div>
 
             <div class="nc-related-grid">

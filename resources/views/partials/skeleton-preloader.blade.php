@@ -172,7 +172,7 @@
 
         if (!p) return;
         var startTime = Date.now();
-        var minVisibleMs = 280; // Flipkart-fast speed: slick instant shimmer without blocking
+        var minVisibleMs = 0; // Reveal the page as soon as its DOM is ready.
 
         function dismissPreloader() {
             var elapsed = Date.now() - startTime;

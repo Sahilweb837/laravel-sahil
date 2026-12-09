@@ -194,15 +194,21 @@
     @yield('styles')
 
     <!-- font awesome kit -->
-    <script src="https://kit.fontawesome.com/d77f9101f7.js" crossorigin="anonymous"></script>
+    <script defer src="https://kit.fontawesome.com/d77f9101f7.js" crossorigin="anonymous"></script>
 
     <!-- EmailJS -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script defer type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script type="text/javascript">
         (function () {
-            emailjs.init({
-                publicKey: "arbtZPAg8iH0kJRCt",
-            });
+            function initializeEmailJS() {
+                if (!window.emailjs || typeof window.emailjs.init !== 'function') return;
+                window.emailjs.init({ publicKey: "arbtZPAg8iH0kJRCt" });
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeEmailJS, { once: true });
+            } else {
+                initializeEmailJS();
+            }
         })();
     </script>
 
@@ -252,7 +258,7 @@
         fbq('init', '3468135446837756');
         fbq('track', 'PageView');
     </script>
-    <noscript><img height="1" width="1" style="display:none"
+    <noscript><img height="1" width="1" alt="" style="display:none"
         src="https://www.facebook.com/tr?id=3468135446837756&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
@@ -282,7 +288,7 @@
             <!-- LOGO -->
             <div class="brand-logo">
                 <a href="{{ url('/') }}">
-                    <img src="{{ asset('images/logo.png') }}">
+                    <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology">
                 </a>
             </div>
 
@@ -398,7 +404,7 @@
         <!-- Side Menu Header (Logo & Close) -->
         <div class="side-menu-header">
             <a href="{{ url('/') }}" class="side-menu-logo" title="Netcoder Technology">
-                <img src="{{ asset('images/logo.png') }}" alt="Netcoder Technology" loading="lazy" decoding="async">
+                <img height="1129" width="2534" src="{{ asset('images/logo.webp') }}" alt="Netcoder Technology" loading="lazy" decoding="async">
             </a>
             <div class="close-icon" id="closeMenu" aria-label="Close Menu">✕</div>
         </div>
@@ -595,8 +601,8 @@
             });
         }
     </script>
-    <!-- Swiper: sync so it's ready when deferred scripts initialize swipers -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Deferred loading keeps Swiper off the HTML parser's blocking path. -->
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <!-- Core Application Scripts: loaded in order before page-specific scripts -->
     <script src="{{ asset('js/DemoClass.js') }}?v={{ file_exists(public_path('js/DemoClass.js')) ? filemtime(public_path('js/DemoClass.js')) : '20260930' }}"></script>
