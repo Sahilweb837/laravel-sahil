@@ -65,7 +65,14 @@
 </script>
 @endsection
 
-@section('content')
+@section('content')<!-- Website tracking -->
+<script>
+window.AisensyConfig = { baseUrl: 'https://backend.aisensy.com' };
+!function(a,i,s,e){a.Aisensy=a.Aisensy||{q:[],init:function(){this.q.push(['init'].concat([].slice.call(arguments)))},track:function(){this.q.push(['track'].concat([].slice.call(arguments)))}};
+var d=i.createElement(s);d.async=1;d.src=e;var f=i.getElementsByTagName(s)[0];f.parentNode.insertBefore(d,f);
+}(window,document,'script','https://d1fviw7lxswn81.cloudfront.net/system/aisensy.min.js');
+Aisensy.init('SIG-Pfve4Ixf2Z');
+</script>
 <!-- Floating Contact Buttons -->
 <div class="float-contact">
     <a href="https://wa.me/919816732055?text=Hi%20Netcoder%2C%20I%20want%20to%20discuss%20a%20project" target="_blank" rel="noopener" class="float-btn float-whatsapp" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
