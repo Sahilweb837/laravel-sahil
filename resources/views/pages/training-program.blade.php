@@ -25,14 +25,7 @@
             }
         } catch (\Throwable $e) {}
     }
-@endphp<!-- Website tracking -->
-<script>
-window.AisensyConfig = { baseUrl: 'https://backend.aisensy.com' };
-!function(a,i,s,e){a.Aisensy=a.Aisensy||{q:[],init:function(){this.q.push(['init'].concat([].slice.call(arguments)))},track:function(){this.q.push(['track'].concat([].slice.call(arguments)))}};
-var d=i.createElement(s);d.async=1;d.src=e;var f=i.getElementsByTagName(s)[0];f.parentNode.insertBefore(d,f);
-}(window,document,'script','https://d1fviw7lxswn81.cloudfront.net/system/aisensy.min.js');
-Aisensy.init('SIG-Pfve4Ixf2Z');
-</script>
+@endphp
 <!doctype html>
 <html lang="en">
 <head>
@@ -461,6 +454,14 @@ Aisensy.init('SIG-Pfve4Ixf2Z');
       border-radius: 999px !important;
     }
   </style>
+    <!-- Website tracking -->
+    <script>
+    window.AisensyConfig = { baseUrl: 'https://backend.aisensy.com' };
+    !function(a,i,s,e){a.Aisensy=a.Aisensy||{q:[],init:function(){this.q.push(['init'].concat([].slice.call(arguments)))},track:function(){this.q.push(['track'].concat([].slice.call(arguments)))}};
+    var d=i.createElement(s);d.async=1;d.src=e;var f=i.getElementsByTagName(s)[0];f.parentNode.insertBefore(d,f);
+    }(window,document,'script','https://d1fviw7lxswn81.cloudfront.net/system/aisensy.min.js');
+    Aisensy.init('SIG-Pfve4Ixf2Z');
+    </script>
 </head>
 <body>
 

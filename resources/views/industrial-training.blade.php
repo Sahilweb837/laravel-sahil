@@ -65,14 +65,7 @@
 <link rel="stylesheet" href="{{ asset('css/industrial-training.css') }}?v={{ file_exists(public_path('css/industrial-training.css')) ? filemtime(public_path('css/industrial-training.css')) : '1' }}">
 @endsection
 
-@section('content')<!-- Website tracking -->
-<script>
-window.AisensyConfig = { baseUrl: 'https://backend.aisensy.com' };
-!function(a,i,s,e){a.Aisensy=a.Aisensy||{q:[],init:function(){this.q.push(['init'].concat([].slice.call(arguments)))},track:function(){this.q.push(['track'].concat([].slice.call(arguments)))}};
-var d=i.createElement(s);d.async=1;d.src=e;var f=i.getElementsByTagName(s)[0];f.parentNode.insertBefore(d,f);
-}(window,document,'script','https://d1fviw7lxswn81.cloudfront.net/system/aisensy.min.js');
-Aisensy.init('SIG-Pfve4Ixf2Z');
-</script>
+@section('content')
 <div style="display: none; background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%); color: #ffffff; padding: 16px 20px; box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.35); border-bottom: 2px solid #047857;">
   <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
     <div style="display: flex; align-items: center; gap: 14px;">
